@@ -4,6 +4,7 @@ import { formatLoad, jsonLoadType, type LoadEntryModeValue, type LoadTrackingTyp
 import { completedWorkoutDurationMinutes } from "@/lib/workout-duration";
 import { getActiveProgramme } from "@/server/active-programme";
 import { coachReviewGuidance } from "@/server/coach-review-guidance";
+import { exerciseSeed } from "@/data/phase-2-catalogue";
 
 const LONDON = "Europe/London";
 
@@ -156,7 +157,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     const category = exercise.equipment?.type === "DUMBBELL" ? "Dumbbells" : exercise.equipment?.type === "BODYWEIGHT" || !exercise.equipment ? "Bodyweight / no equipment" : exercise.equipment?.type === "STEP" ? "Studio accessories" : "Machines";
     categories.set(category, [...(categories.get(category) ?? []), exercise.slug]);
   }
-  lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
+  lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode}${(() => { const detail = exerciseSeed.find((item) => item.slug === exercise.slug); return `${detail?.equipmentRequirements ? ` · requires ${detail.equipmentRequirements.join(" and ")}` : ""}${detail?.instructions ? ` · instructions: ${detail.instructions} · technique: ${detail.techniqueGuidance}` : ""}`; })()}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
   if (activeProgram && currentVersion) {
     const exampleDay = currentVersion.days[0];
     const exampleItem = exampleDay?.workoutExercises[0];

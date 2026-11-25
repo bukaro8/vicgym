@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-28T21:30:11.205Z",
+  "generatedAt": "2026-11-25T18:04:20.084Z",
   "items": [
     {
       "equipmentSlug": "triceps-press",
@@ -287,6 +287,66 @@
         "/media/equipment/studio-accessories/20260830_142012-640.avif",
         "/media/equipment/studio-accessories/20260830_142012-1280.webp",
         "/media/equipment/studio-accessories/20260830_142012-1280.avif"
+      ]
+    },
+    {
+      "equipmentSlug": "exercise:lying-dumbbell-triceps-extension",
+      "role": "PRIMARY",
+      "originalFilename": "Dumbbell Triceps Extension Anatomy Panels.png",
+      "originalSha256": "948d2f7ae1acd6452f2345602dbef29f5bf25746cd32e7b22e8d689f98182146",
+      "derivatives": [
+        "/media/exercises/lying-dumbbell-triceps-extension/Dumbbell Triceps Extension Anatomy Panels-640.webp",
+        "/media/exercises/lying-dumbbell-triceps-extension/Dumbbell Triceps Extension Anatomy Panels-640.avif",
+        "/media/exercises/lying-dumbbell-triceps-extension/Dumbbell Triceps Extension Anatomy Panels-1280.webp",
+        "/media/exercises/lying-dumbbell-triceps-extension/Dumbbell Triceps Extension Anatomy Panels-1280.avif"
+      ]
+    },
+    {
+      "equipmentSlug": "exercise:reverse-grip-incline-dumbbell-press",
+      "role": "PRIMARY",
+      "originalFilename": "ChatGPT Image Nov 25, 2026, 05_51_41 PM-2.png",
+      "originalSha256": "3685ac8d96b0075180bab38797eb161280a09aa6f529ed2770f913ec7fe4e1b4",
+      "derivatives": [
+        "/media/exercises/reverse-grip-incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_41 PM-2-640.webp",
+        "/media/exercises/reverse-grip-incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_41 PM-2-640.avif",
+        "/media/exercises/reverse-grip-incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_41 PM-2-1280.webp",
+        "/media/exercises/reverse-grip-incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_41 PM-2-1280.avif"
+      ]
+    },
+    {
+      "equipmentSlug": "exercise:incline-dumbbell-press",
+      "role": "PRIMARY",
+      "originalFilename": "ChatGPT Image Nov 25, 2026, 05_51_42 PM-3.png",
+      "originalSha256": "c3d6bbe3bef49317185b4a1036781e4c677a7037de264a3612f4290d9772e37f",
+      "derivatives": [
+        "/media/exercises/incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_42 PM-3-640.webp",
+        "/media/exercises/incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_42 PM-3-640.avif",
+        "/media/exercises/incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_42 PM-3-1280.webp",
+        "/media/exercises/incline-dumbbell-press/ChatGPT Image Nov 25, 2026, 05_51_42 PM-3-1280.avif"
+      ]
+    },
+    {
+      "equipmentSlug": "exercise:dumbbell-chest-fly",
+      "role": "PRIMARY",
+      "originalFilename": "ChatGPT Image Nov 25, 2026, 05_51_43 PM-4.png",
+      "originalSha256": "18f555de61a963135b4a5c9eda6f6ae01d9471d0bb2f7cb67ffde6be4b81d8bf",
+      "derivatives": [
+        "/media/exercises/dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_43 PM-4-640.webp",
+        "/media/exercises/dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_43 PM-4-640.avif",
+        "/media/exercises/dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_43 PM-4-1280.webp",
+        "/media/exercises/dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_43 PM-4-1280.avif"
+      ]
+    },
+    {
+      "equipmentSlug": "exercise:incline-dumbbell-chest-fly",
+      "role": "PRIMARY",
+      "originalFilename": "ChatGPT Image Nov 25, 2026, 05_51_45 PM-6.png",
+      "originalSha256": "bc1178c2425b9c454666a1d307d45efeae3934c0cc99e5b65c3a82c444e53fcc",
+      "derivatives": [
+        "/media/exercises/incline-dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_45 PM-6-640.webp",
+        "/media/exercises/incline-dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_45 PM-6-640.avif",
+        "/media/exercises/incline-dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_45 PM-6-1280.webp",
+        "/media/exercises/incline-dumbbell-chest-fly/ChatGPT Image Nov 25, 2026, 05_51_45 PM-6-1280.avif"
       ]
     },
     {

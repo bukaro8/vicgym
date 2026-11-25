@@ -4,6 +4,7 @@ import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { AuthenticatedUser } from "@/server/auth";
 import { assertAdminUser } from "@/server/auth";
 import { applyCoachImportInTransaction, parseCoachImport, previewCoachImport } from "@/server/coach-import";
+import { exerciseSeed } from "@/data/phase-2-catalogue";
 
 export class ProgrammeRequestError extends Error {}
 export const requestFilters = ["PENDING", "COMPLETED", "CANCELLED", "ALL"] as const;
@@ -66,7 +67,7 @@ type PromptExercise = { name: string; slug: string; loadTrackingType: string; lo
 
 export function buildAiProgrammePrompt(profile: CoachBriefProfile, exercises: PromptExercise[]): string {
   const catalogue = exercises.map((exercise) =>
-    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"}`,
+    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"}${(() => { const detail = exerciseSeed.find((item) => item.slug === exercise.slug); return `${detail?.equipmentRequirements ? `; requires ${detail.equipmentRequirements.join(" and ")}` : ""}${detail?.instructions ? ` | instructions: ${detail.instructions} | technique: ${detail.techniqueGuidance}` : ""}`; })()}`,
   );
   const structure = {
     schemaVersion: 2,
