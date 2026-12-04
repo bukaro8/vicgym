@@ -129,7 +129,8 @@ describe("single-page workout", () => {
       await user.click(first.getByRole("button", { name: "Complete set 1" }));
       await user.click(screen.getByRole("button", { name: "Moderate" }));
       await waitFor(() => expect(timerStarted).toHaveBeenCalledTimes(1));
-      await user.click(first.getByRole("button", { name: "Log sets" }));
+      // Timer dispatch precedes the async workout refresh and card collapse.
+      await user.click(await first.findByRole("button", { name: "Log sets" }));
       await user.click(first.getByRole("button", { name: "Edit set 1 effort" }));
       await user.click(screen.getByRole("button", { name: "Hard" }));
       await waitFor(async () => expect((await getOfflineWorkout("workout"))?.exercises[0].sets[0].effort).toBe("HARD"));

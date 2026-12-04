@@ -28,3 +28,14 @@ describe("exercise display media", () => {
     expect(getExerciseVideoMedia({ media: [video] })).toEqual(video);
   });
 });
+
+describe("library media replacement", () => {
+  it("ignores disabled rows and prioritises new uploads independently by kind", () => {
+    const old = { storagePath: "/old.webp", altText: "Old", role: "PRIMARY", kind: "IMAGE", provider: "vicgym-local", disabled: true };
+    const image = { ...old, storagePath: "/new.webp", provider: "vicgym-upload", disabled: false };
+    const video = { storagePath: "/new.mp4", sourceUrl: "/new.mp4", altText: "Video", role: "PRIMARY", kind: "VIDEO", disabled: false };
+    expect(getExercisePrimaryMedia({ media: [old, image, video] })).toBe(image);
+    expect(getExerciseVideoMedia({ media: [old, image, video] })).toBe(video);
+    expect(getExercisePrimaryMedia({ media: [old, video] })).toBeNull();
+  });
+});

@@ -813,3 +813,5 @@ docs/                    Focused deployment, JSON, equipment, and ExerciseDB ref
 - No fabricated workout history, health assumptions, or automatic coaching claims.
 
 Catalogue installation is now explicit. See [V2 catalogue operations](docs/catalogue-operations.md) for installation, administrator bootstrap, backup and rollback procedures.
+
+The administrator Exercise Library supports revision publishing and signed direct Cloudinary illustration/video uploads. Configure the server-side Cloudinary credentials before enabling uploads. See [library storage and deployment](docs/exercise-library.md).

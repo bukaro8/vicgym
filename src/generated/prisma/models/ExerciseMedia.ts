@@ -35,6 +35,7 @@ export type ExerciseMediaSumAggregateOutputType = {
 }
 
 export type ExerciseMediaMinAggregateOutputType = {
+  disabled: boolean | null
   id: string | null
   exerciseId: string | null
   equipmentId: string | null
@@ -53,6 +54,7 @@ export type ExerciseMediaMinAggregateOutputType = {
 }
 
 export type ExerciseMediaMaxAggregateOutputType = {
+  disabled: boolean | null
   id: string | null
   exerciseId: string | null
   equipmentId: string | null
@@ -71,6 +73,7 @@ export type ExerciseMediaMaxAggregateOutputType = {
 }
 
 export type ExerciseMediaCountAggregateOutputType = {
+  disabled: number
   id: number
   exerciseId: number
   equipmentId: number
@@ -99,6 +102,7 @@ export type ExerciseMediaSumAggregateInputType = {
 }
 
 export type ExerciseMediaMinAggregateInputType = {
+  disabled?: true
   id?: true
   exerciseId?: true
   equipmentId?: true
@@ -117,6 +121,7 @@ export type ExerciseMediaMinAggregateInputType = {
 }
 
 export type ExerciseMediaMaxAggregateInputType = {
+  disabled?: true
   id?: true
   exerciseId?: true
   equipmentId?: true
@@ -135,6 +140,7 @@ export type ExerciseMediaMaxAggregateInputType = {
 }
 
 export type ExerciseMediaCountAggregateInputType = {
+  disabled?: true
   id?: true
   exerciseId?: true
   equipmentId?: true
@@ -240,6 +246,7 @@ export type ExerciseMediaGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 export type ExerciseMediaGroupByOutputType = {
+  disabled: boolean
   id: string
   exerciseId: string | null
   equipmentId: string | null
@@ -281,6 +288,7 @@ export type ExerciseMediaWhereInput = {
   AND?: Prisma.ExerciseMediaWhereInput | Prisma.ExerciseMediaWhereInput[]
   OR?: Prisma.ExerciseMediaWhereInput[]
   NOT?: Prisma.ExerciseMediaWhereInput | Prisma.ExerciseMediaWhereInput[]
+  disabled?: Prisma.BoolFilter<"ExerciseMedia"> | boolean
   id?: Prisma.UuidFilter<"ExerciseMedia"> | string
   exerciseId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
   equipmentId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
@@ -301,6 +309,7 @@ export type ExerciseMediaWhereInput = {
 }
 
 export type ExerciseMediaOrderByWithRelationInput = {
+  disabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrderInput | Prisma.SortOrder
   equipmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -327,6 +336,7 @@ export type ExerciseMediaWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ExerciseMediaWhereInput | Prisma.ExerciseMediaWhereInput[]
   OR?: Prisma.ExerciseMediaWhereInput[]
   NOT?: Prisma.ExerciseMediaWhereInput | Prisma.ExerciseMediaWhereInput[]
+  disabled?: Prisma.BoolFilter<"ExerciseMedia"> | boolean
   exerciseId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
   equipmentId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
   role?: Prisma.EnumMediaRoleFilter<"ExerciseMedia"> | $Enums.MediaRole
@@ -346,6 +356,7 @@ export type ExerciseMediaWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "equipmentId_sourceFilename" | "exerciseId_provider_externalId_kind">
 
 export type ExerciseMediaOrderByWithAggregationInput = {
+  disabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrderInput | Prisma.SortOrder
   equipmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -372,6 +383,7 @@ export type ExerciseMediaScalarWhereWithAggregatesInput = {
   AND?: Prisma.ExerciseMediaScalarWhereWithAggregatesInput | Prisma.ExerciseMediaScalarWhereWithAggregatesInput[]
   OR?: Prisma.ExerciseMediaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ExerciseMediaScalarWhereWithAggregatesInput | Prisma.ExerciseMediaScalarWhereWithAggregatesInput[]
+  disabled?: Prisma.BoolWithAggregatesFilter<"ExerciseMedia"> | boolean
   id?: Prisma.UuidWithAggregatesFilter<"ExerciseMedia"> | string
   exerciseId?: Prisma.UuidNullableWithAggregatesFilter<"ExerciseMedia"> | string | null
   equipmentId?: Prisma.UuidNullableWithAggregatesFilter<"ExerciseMedia"> | string | null
@@ -390,6 +402,7 @@ export type ExerciseMediaScalarWhereWithAggregatesInput = {
 }
 
 export type ExerciseMediaCreateInput = {
+  disabled?: boolean
   id?: string
   role: $Enums.MediaRole
   kind?: $Enums.MediaKind
@@ -408,6 +421,7 @@ export type ExerciseMediaCreateInput = {
 }
 
 export type ExerciseMediaUncheckedCreateInput = {
+  disabled?: boolean
   id?: string
   exerciseId?: string | null
   equipmentId?: string | null
@@ -426,6 +440,7 @@ export type ExerciseMediaUncheckedCreateInput = {
 }
 
 export type ExerciseMediaUpdateInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
   kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
@@ -444,6 +459,7 @@ export type ExerciseMediaUpdateInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -462,6 +478,7 @@ export type ExerciseMediaUncheckedUpdateInput = {
 }
 
 export type ExerciseMediaCreateManyInput = {
+  disabled?: boolean
   id?: string
   exerciseId?: string | null
   equipmentId?: string | null
@@ -480,6 +497,7 @@ export type ExerciseMediaCreateManyInput = {
 }
 
 export type ExerciseMediaUpdateManyMutationInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
   kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
@@ -496,6 +514,7 @@ export type ExerciseMediaUpdateManyMutationInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateManyInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +555,7 @@ export type ExerciseMediaExerciseIdProviderExternalIdKindCompoundUniqueInput = {
 }
 
 export type ExerciseMediaCountOrderByAggregateInput = {
+  disabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   equipmentId?: Prisma.SortOrder
@@ -558,6 +578,7 @@ export type ExerciseMediaAvgOrderByAggregateInput = {
 }
 
 export type ExerciseMediaMaxOrderByAggregateInput = {
+  disabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   equipmentId?: Prisma.SortOrder
@@ -576,6 +597,7 @@ export type ExerciseMediaMaxOrderByAggregateInput = {
 }
 
 export type ExerciseMediaMinOrderByAggregateInput = {
+  disabled?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
   equipmentId?: Prisma.SortOrder
@@ -690,6 +712,7 @@ export type EnumMediaKindFieldUpdateOperationsInput = {
 }
 
 export type ExerciseMediaCreateWithoutEquipmentInput = {
+  disabled?: boolean
   id?: string
   role: $Enums.MediaRole
   kind?: $Enums.MediaKind
@@ -707,6 +730,7 @@ export type ExerciseMediaCreateWithoutEquipmentInput = {
 }
 
 export type ExerciseMediaUncheckedCreateWithoutEquipmentInput = {
+  disabled?: boolean
   id?: string
   exerciseId?: string | null
   role: $Enums.MediaRole
@@ -753,6 +777,7 @@ export type ExerciseMediaScalarWhereInput = {
   AND?: Prisma.ExerciseMediaScalarWhereInput | Prisma.ExerciseMediaScalarWhereInput[]
   OR?: Prisma.ExerciseMediaScalarWhereInput[]
   NOT?: Prisma.ExerciseMediaScalarWhereInput | Prisma.ExerciseMediaScalarWhereInput[]
+  disabled?: Prisma.BoolFilter<"ExerciseMedia"> | boolean
   id?: Prisma.UuidFilter<"ExerciseMedia"> | string
   exerciseId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
   equipmentId?: Prisma.UuidNullableFilter<"ExerciseMedia"> | string | null
@@ -771,6 +796,7 @@ export type ExerciseMediaScalarWhereInput = {
 }
 
 export type ExerciseMediaCreateWithoutExerciseInput = {
+  disabled?: boolean
   id?: string
   role: $Enums.MediaRole
   kind?: $Enums.MediaKind
@@ -788,6 +814,7 @@ export type ExerciseMediaCreateWithoutExerciseInput = {
 }
 
 export type ExerciseMediaUncheckedCreateWithoutExerciseInput = {
+  disabled?: boolean
   id?: string
   equipmentId?: string | null
   role: $Enums.MediaRole
@@ -831,6 +858,7 @@ export type ExerciseMediaUpdateManyWithWhereWithoutExerciseInput = {
 }
 
 export type ExerciseMediaCreateManyEquipmentInput = {
+  disabled?: boolean
   id?: string
   exerciseId?: string | null
   role: $Enums.MediaRole
@@ -848,6 +876,7 @@ export type ExerciseMediaCreateManyEquipmentInput = {
 }
 
 export type ExerciseMediaUpdateWithoutEquipmentInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
   kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
@@ -865,6 +894,7 @@ export type ExerciseMediaUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateWithoutEquipmentInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
@@ -882,6 +912,7 @@ export type ExerciseMediaUncheckedUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateManyWithoutEquipmentInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
@@ -899,6 +930,7 @@ export type ExerciseMediaUncheckedUpdateManyWithoutEquipmentInput = {
 }
 
 export type ExerciseMediaCreateManyExerciseInput = {
+  disabled?: boolean
   id?: string
   equipmentId?: string | null
   role: $Enums.MediaRole
@@ -916,6 +948,7 @@ export type ExerciseMediaCreateManyExerciseInput = {
 }
 
 export type ExerciseMediaUpdateWithoutExerciseInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
   kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
@@ -933,6 +966,7 @@ export type ExerciseMediaUpdateWithoutExerciseInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateWithoutExerciseInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
@@ -950,6 +984,7 @@ export type ExerciseMediaUncheckedUpdateWithoutExerciseInput = {
 }
 
 export type ExerciseMediaUncheckedUpdateManyWithoutExerciseInput = {
+  disabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   id?: Prisma.StringFieldUpdateOperationsInput | string
   equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.EnumMediaRoleFieldUpdateOperationsInput | $Enums.MediaRole
@@ -969,6 +1004,7 @@ export type ExerciseMediaUncheckedUpdateManyWithoutExerciseInput = {
 
 
 export type ExerciseMediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  disabled?: boolean
   id?: boolean
   exerciseId?: boolean
   equipmentId?: boolean
@@ -989,6 +1025,7 @@ export type ExerciseMediaSelect<ExtArgs extends runtime.Types.Extensions.Interna
 }, ExtArgs["result"]["exerciseMedia"]>
 
 export type ExerciseMediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  disabled?: boolean
   id?: boolean
   exerciseId?: boolean
   equipmentId?: boolean
@@ -1009,6 +1046,7 @@ export type ExerciseMediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types
 }, ExtArgs["result"]["exerciseMedia"]>
 
 export type ExerciseMediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  disabled?: boolean
   id?: boolean
   exerciseId?: boolean
   equipmentId?: boolean
@@ -1029,6 +1067,7 @@ export type ExerciseMediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
 }, ExtArgs["result"]["exerciseMedia"]>
 
 export type ExerciseMediaSelectScalar = {
+  disabled?: boolean
   id?: boolean
   exerciseId?: boolean
   equipmentId?: boolean
@@ -1046,7 +1085,7 @@ export type ExerciseMediaSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExerciseMediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "exerciseId" | "equipmentId" | "role" | "kind" | "storagePath" | "sourceFilename" | "altText" | "provider" | "externalId" | "sourceUrl" | "attribution" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["exerciseMedia"]>
+export type ExerciseMediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"disabled" | "id" | "exerciseId" | "equipmentId" | "role" | "kind" | "storagePath" | "sourceFilename" | "altText" | "provider" | "externalId" | "sourceUrl" | "attribution" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["exerciseMedia"]>
 export type ExerciseMediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exercise?: boolean | Prisma.ExerciseMedia$exerciseArgs<ExtArgs>
   equipment?: boolean | Prisma.ExerciseMedia$equipmentArgs<ExtArgs>
@@ -1067,6 +1106,7 @@ export type $ExerciseMediaPayload<ExtArgs extends runtime.Types.Extensions.Inter
     equipment: Prisma.$EquipmentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    disabled: boolean
     id: string
     exerciseId: string | null
     equipmentId: string | null
@@ -1165,8 +1205,8 @@ export interface ExerciseMediaDelegate<ExtArgs extends runtime.Types.Extensions.
    * // Get first 10 ExerciseMedias
    * const exerciseMedias = await prisma.exerciseMedia.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const exerciseMediaWithIdOnly = await prisma.exerciseMedia.findMany({ select: { id: true } })
+   * // Only select the `disabled`
+   * const exerciseMediaWithDisabledOnly = await prisma.exerciseMedia.findMany({ select: { disabled: true } })
    * 
    */
   findMany<T extends ExerciseMediaFindManyArgs>(args?: Prisma.SelectSubset<T, ExerciseMediaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1210,9 +1250,9 @@ export interface ExerciseMediaDelegate<ExtArgs extends runtime.Types.Extensions.
    *   ]
    * })
    * 
-   * // Create many ExerciseMedias and only return the `id`
-   * const exerciseMediaWithIdOnly = await prisma.exerciseMedia.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ExerciseMedias and only return the `disabled`
+   * const exerciseMediaWithDisabledOnly = await prisma.exerciseMedia.createManyAndReturn({
+   *   select: { disabled: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1301,9 +1341,9 @@ export interface ExerciseMediaDelegate<ExtArgs extends runtime.Types.Extensions.
    *   ]
    * })
    * 
-   * // Update zero or more ExerciseMedias and only return the `id`
-   * const exerciseMediaWithIdOnly = await prisma.exerciseMedia.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ExerciseMedias and only return the `disabled`
+   * const exerciseMediaWithDisabledOnly = await prisma.exerciseMedia.updateManyAndReturn({
+   *   select: { disabled: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1507,6 +1547,7 @@ export interface Prisma__ExerciseMediaClient<T, Null = never, ExtArgs extends ru
  * Fields of the ExerciseMedia model
  */
 export interface ExerciseMediaFieldRefs {
+  readonly disabled: Prisma.FieldRef<"ExerciseMedia", 'Boolean'>
   readonly id: Prisma.FieldRef<"ExerciseMedia", 'String'>
   readonly exerciseId: Prisma.FieldRef<"ExerciseMedia", 'String'>
   readonly equipmentId: Prisma.FieldRef<"ExerciseMedia", 'String'>

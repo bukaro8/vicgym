@@ -156,3 +156,13 @@ export type ExerciseRequiredEquipment = Prisma.ExerciseRequiredEquipmentModel
  * 
  */
 export type ExerciseRevision = Prisma.ExerciseRevisionModel
+/**
+ * Model CatalogueAsset
+ * 
+ */
+export type CatalogueAsset = Prisma.CatalogueAssetModel
+/**
+ * Model CatalogueUpload
+ * 
+ */
+export type CatalogueUpload = Prisma.CatalogueUploadModel

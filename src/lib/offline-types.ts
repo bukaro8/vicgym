@@ -28,6 +28,7 @@ export type OfflineExercise = {
   loadEntryMode?: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE" | null;
   equipmentName: string | null;
   imagePath: string | null;
+  videoPath?: string | null;
   sets: OfflineSet[];
   previousPerformance?: string[];
 };
@@ -43,6 +44,7 @@ export type OfflineCatalogueExercise = {
   loadEntryMode: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
   equipmentName: string | null;
   imagePath: string | null;
+  videoPath?: string | null;
 };
 
 export type OfflineWorkout = {

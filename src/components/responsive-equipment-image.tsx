@@ -17,14 +17,21 @@ export function ResponsiveEquipmentImage({ image, className, sizes = "(max-width
     );
   }
 
-  const stem = image.storagePath.replace(/-1280\.webp$/, "");
-  const isLocalIllustration = image.provider === "vicgym-local";
+  if (image.storagePath.startsWith("https://res.cloudinary.com/")) {
+    // Incoming uploads are already optimised; request the single reusable CDN asset.
+    return <picture className="block bg-white p-3 sm:p-5"><img src={image.storagePath} alt={image.altText} width={1280} height={960} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className={cn("aspect-[4/3] h-full w-full object-contain", className)}/></picture>;
+  }
+
+  const [pathname, query] = image.storagePath.split("?", 2);
+  const suffix = query ? `?${query}` : "";
+  const stem = pathname.replace(/-1280\.webp$/, "");
+  const isLocalIllustration = ["vicgym-local", "vicgym-upload"].includes(image.provider ?? "");
 
   return (
     <picture className={cn("block", isLocalIllustration && "bg-white p-3 sm:p-5")}>
-      <source type="image/avif" srcSet={`${stem}-640.avif 640w, ${stem}-1280.avif 1280w`} sizes={sizes} />
-      <source type="image/webp" srcSet={`${stem}-640.webp 640w, ${stem}-1280.webp 1280w`} sizes={sizes} />
-      <img src={`${stem}-1280.webp`} alt={image.altText} width={1280} height={960} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className={cn("aspect-[4/3] h-full w-full", isLocalIllustration ? "object-contain object-center" : "object-cover", className, isLocalIllustration && "object-contain object-center")} />
+      <source type="image/avif" srcSet={`${stem}-640.avif${suffix} 640w, ${stem}-1280.avif${suffix} 1280w`} sizes={sizes} />
+      <source type="image/webp" srcSet={`${stem}-640.webp${suffix} 640w, ${stem}-1280.webp${suffix} 1280w`} sizes={sizes} />
+      <img src={`${stem}-1280.webp${suffix}`} alt={image.altText} width={1280} height={960} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" className={cn("aspect-[4/3] h-full w-full", isLocalIllustration ? "object-contain object-center" : "object-cover", className, isLocalIllustration && "object-contain object-center")} />
     </picture>
   );
 }

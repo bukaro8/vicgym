@@ -1,5 +1,6 @@
 export type ExerciseDisplayMedia = {
   id?: string;
+  disabled?: boolean;
   storagePath: string;
   altText: string;
   role: string;
@@ -20,24 +21,27 @@ type ExerciseMediaSource = {
  * always wins so a future real movement image can be added without UI changes.
  */
 export function getExercisePrimaryMedia(exercise: ExerciseMediaSource): ExerciseDisplayMedia | null {
-  const exerciseImages = exercise.media?.filter((media) => media.role === "PRIMARY" && media.kind !== "VIDEO") ?? [];
-  // Local VicGym illustrations are authoritative when a catalogue entry has
-  // also accumulated older provider media rows. This keeps media replacement
-  // safe even before a production seed cleanup has run.
-  const exerciseImage = exerciseImages.find((media) => media.provider === "vicgym-local") ?? exerciseImages[0];
+  const exerciseImages = exercise.media?.filter((media) => !media.disabled && media.role === "PRIMARY" && media.kind !== "VIDEO") ?? [];
+  // Uploaded illustrations take precedence; disabled rows retain older references.
+  const exerciseImage = exerciseImages.find((media) => media.provider === "vicgym-upload") ?? exerciseImages.find((media) => media.provider === "vicgym-local") ?? exerciseImages[0];
   if (exerciseImage) return exerciseImage;
+  if (exercise.media?.some((media) => media.disabled && media.kind !== "VIDEO")) return null;
   return exercise.equipment?.type === "MACHINE"
     ? exercise.equipment.media.find((media) => media.role === "PRIMARY") ?? null
     : null;
 }
 
 export function getExerciseReferenceMedia(exercise: ExerciseMediaSource): ExerciseDisplayMedia[] {
-  if (exercise.media?.length) return exercise.media.filter((media) => media.role === "REFERENCE" && media.kind !== "VIDEO");
+  if (exercise.media?.length) return exercise.media.filter((media) => !media.disabled && media.role === "REFERENCE" && media.kind !== "VIDEO");
   return exercise.equipment?.type === "MACHINE"
     ? exercise.equipment.media.filter((media) => media.role === "REFERENCE")
     : [];
 }
 
 export function getExerciseVideoMedia(exercise: ExerciseMediaSource): ExerciseDisplayMedia | null {
-  return exercise.media?.find((media) => media.kind === "VIDEO" && Boolean(media.sourceUrl)) ?? null;
+  return exercise.media?.find((media) => !media.disabled && media.kind === "VIDEO" && Boolean(media.storagePath || media.sourceUrl)) ?? null;
+}
+
+export function hasExerciseIllustration(exercise: ExerciseMediaSource): boolean {
+  return Boolean(exercise.media?.some((media) => !media.disabled && media.kind !== "VIDEO" && media.role === "PRIMARY"));
 }

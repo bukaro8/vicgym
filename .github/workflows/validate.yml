@@ -30,6 +30,7 @@ jobs:
       - run: npm run verify:catalogue
       - run: npm run verify:revisions
       - run: npm run verify:revision-migration
+      - run: npm run verify:library
       - run: npm run check
       - run: npm run verify:completion
       - run: npm run build

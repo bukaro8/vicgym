@@ -13,7 +13,7 @@ async function main() {
     await client.query("BEGIN");
     await client.query(`CREATE SCHEMA "${schema}"`);
     await client.query(`SET LOCAL search_path TO "${schema}", public`);
-    const directories = (await readdir("prisma/migrations")).filter((name) => /^\d/.test(name)).sort();
+    const directories = (await readdir("prisma/migrations")).filter((name) => /^\d/.test(name) && name <= "20261204170000_exercise_revisions").sort();
     const latest = directories.pop()!;
     assert.equal(latest, "20261204170000_exercise_revisions");
     for (const directory of directories) await client.query(await readFile(`prisma/migrations/${directory}/migration.sql`, "utf8"));

@@ -27,6 +27,10 @@ export function assertSameOriginJson(request: Request): void {
     throw new RequestPolicyError("Content-Type must be application/json", 415);
   }
 
+  assertSameOrigin(request);
+}
+
+export function assertSameOrigin(request: Request): void {
   const fetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
   if (fetchSite && fetchSite !== "same-origin" && fetchSite !== "none") {
     throw new RequestPolicyError("Cross-origin requests are not allowed", 403);

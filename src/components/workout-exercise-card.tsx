@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ChevronDown, Dumbbell } from "lucide-react";
+import { ExerciseMediaViewer } from "@/components/exercise-media-viewer";
 import { ActiveExercise } from "@/components/active-exercise";
 import type { OfflineExercise } from "@/lib/offline-types";
 
@@ -29,6 +30,7 @@ export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, o
     </button>
     {/* Keep the editor mounted so collapsing never discards unfinished inputs. */}
     <div id={`logging-${exercise.id}`} hidden={!expanded} className="border-t px-3 pb-4 sm:px-4">
+      {exercise.videoPath && <ExerciseMediaViewer image={exercise.imagePath ? { storagePath: exercise.imagePath, altText: exercise.name } : null} videoPath={exercise.videoPath} active={expanded} />}
       <ActiveExercise sessionId={sessionId} exerciseSessionId={exercise.id} loadTrackingType={exercise.loadTrackingType} loadEntryMode={exercise.loadEntryMode} initialSets={exercise.sets} previousPerformance={exercise.previousPerformance} onSetSaved={onSetSaved} previousId={null} nextId={null} showNavigation={false}/>
     </div>
   </article>;

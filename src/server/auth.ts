@@ -5,7 +5,8 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import type { PrismaClient, UserRole } from "@/generated/prisma/client";
+import type { PrismaClient } from "@/generated/prisma/client";
+import { assertAdminUser, type AuthenticatedUser } from "@/lib/authorization";
 import { AUTH_COOKIE_NAME } from "@/lib/auth-constants";
 import { getPrisma } from "@/lib/prisma";
 
@@ -14,9 +15,8 @@ export const MAGIC_LINK_TTL_MS = 15 * 60 * 1000;
 export const MAGIC_LINK_REQUEST_COOLDOWN_MS = 60 * 1000;
 export const AUTH_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
-export type AuthenticatedUser = { id: string; email: string; role: UserRole };
+export { assertAdminUser, AdminRequiredError, type AuthenticatedUser } from "@/lib/authorization";
 export class AuthenticationRequiredError extends Error {}
-export class AdminRequiredError extends Error {}
 export class MagicLinkRateLimitError extends Error {}
 
 export function normalizeEmail(email: string): string {
@@ -89,11 +89,6 @@ export async function requireCurrentUser(): Promise<AuthenticatedUser> {
 export async function requireApiUser(): Promise<AuthenticatedUser> {
   const user = await getCurrentUser();
   if (!user) throw new AuthenticationRequiredError("Authentication required");
-  return user;
-}
-
-export function assertAdminUser(user: AuthenticatedUser): AuthenticatedUser {
-  if (user.role !== "ADMIN") throw new AdminRequiredError("Administrator access required");
   return user;
 }
 

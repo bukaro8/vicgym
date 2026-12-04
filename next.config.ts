@@ -4,6 +4,7 @@ import { withSerwist } from "@serwist/turbopack";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  images: { remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }] },
   async headers() {
     const isDevelopment = process.env.NODE_ENV === "development";
     const scriptSources = ["'self'", "'unsafe-inline'"];
@@ -16,10 +17,10 @@ const nextConfig: NextConfig = {
       "default-src 'self'",
       `script-src ${scriptSources.join(" ")}`,
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://res.cloudinary.com",
       "font-src 'self' data:",
-      "connect-src 'self'",
-      "media-src 'self'",
+      "connect-src 'self' https://api.cloudinary.com https://res.cloudinary.com",
+      "media-src 'self' https://res.cloudinary.com https://cdn.exercisedb.dev blob:",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

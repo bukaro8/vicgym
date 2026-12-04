@@ -307,6 +307,7 @@ model ExerciseMuscle {
 }
 
 model ExerciseMedia {
+  disabled Boolean @default(false)
   id             String     @id @default(uuid()) @db.Uuid
   exerciseId     String?    @db.Uuid
   equipmentId    String?    @db.Uuid
@@ -558,4 +559,34 @@ model ExerciseRevision {
   workoutExercises WorkoutExercise[]
   exerciseSessions ExerciseSession[]
   @@unique([exerciseId, version])
+}
+
+model CatalogueAsset {
+  cloudinaryPublicId String? @unique
+  cloudinaryAssetId String? @unique
+  cloudinaryVersion Int?
+  checksum String?
+  id String @id @default(uuid()) @db.Uuid
+  ownerId String @db.Uuid
+  kind MediaKind
+  storagePath String @unique
+  sourceFilename String
+  byteSize Int
+  width Int
+  height Int
+  durationSeconds Float?
+  createdAt DateTime @default(now())
+}
+
+model CatalogueUpload {
+  id String @id @default(uuid()) @db.Uuid
+  ownerId String @db.Uuid
+  kind MediaKind
+  checksum String
+  publicId String @unique
+  sourceFilename String
+  assetId String? @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([ownerId, kind, checksum])
 }

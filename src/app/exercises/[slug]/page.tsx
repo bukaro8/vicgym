@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { OfflineAwareLink } from "@/components/offline-aware-link";
 import { AppShell } from "@/components/app-shell";
+import { ExerciseMediaViewer } from "@/components/exercise-media-viewer";
 import { ResponsiveEquipmentImage } from "@/components/responsive-equipment-image";
 import { equipmentTypeLabel } from "@/lib/display";
 import { getExercisePrimaryMedia, getExerciseReferenceMedia, getExerciseVideoMedia } from "@/lib/exercise-media";
@@ -44,7 +45,7 @@ export default async function ExerciseDetailPage({ params, searchParams }: Route
         <Link href="/exercises" className="inline-flex items-center gap-2 rounded-xl py-2 text-sm font-medium text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" />All exercises</Link>
         <article className="mt-3 overflow-hidden rounded-3xl border bg-card shadow-sm">
           <div className="overflow-hidden border-b bg-muted">
-            <ResponsiveEquipmentImage image={primaryPhoto} priority sizes="(max-width: 1024px) 100vw, 960px" className="max-h-[34rem] object-cover" />
+            <ExerciseMediaViewer image={primaryPhoto} videoPath={movementVideo?.sourceUrl ?? movementVideo?.storagePath} />
           </div>
           <div className="p-5 sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -53,8 +54,8 @@ export default async function ExerciseDetailPage({ params, searchParams }: Route
                 <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-5xl">{exercise.name}</h1>
                 <p className="mt-3 text-sm text-muted-foreground">{exercise.equipment?.name ?? "Bodyweight / no equipment"}</p>
               </div>
-              {(movementVideo?.sourceUrl || exercise.techniqueUrl) && (
-                <a href={movementVideo?.sourceUrl ?? exercise.techniqueUrl ?? "#"} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-semibold text-primary-foreground">Watch movement<ExternalLink className="size-4" aria-hidden="true" /></a>
+              {exercise.techniqueUrl && (
+                <a href={exercise.techniqueUrl ?? "#"} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-sm font-semibold text-primary-foreground">YouTube tutorial<ExternalLink className="size-4" aria-hidden="true" /></a>
               )}
             </div>
 

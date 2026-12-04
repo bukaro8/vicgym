@@ -73,7 +73,9 @@ export const ModelName = {
   ClientMutation: 'ClientMutation',
   CatalogueImport: 'CatalogueImport',
   ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
-  ExerciseRevision: 'ExerciseRevision'
+  ExerciseRevision: 'ExerciseRevision',
+  CatalogueAsset: 'CatalogueAsset',
+  CatalogueUpload: 'CatalogueUpload'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -248,6 +250,7 @@ export type ExerciseMuscleScalarFieldEnum = (typeof ExerciseMuscleScalarFieldEnu
 
 
 export const ExerciseMediaScalarFieldEnum = {
+  disabled: 'disabled',
   id: 'id',
   exerciseId: 'exerciseId',
   equipmentId: 'equipmentId',
@@ -458,6 +461,41 @@ export const ExerciseRevisionScalarFieldEnum = {
 } as const
 
 export type ExerciseRevisionScalarFieldEnum = (typeof ExerciseRevisionScalarFieldEnum)[keyof typeof ExerciseRevisionScalarFieldEnum]
+
+
+export const CatalogueAssetScalarFieldEnum = {
+  cloudinaryPublicId: 'cloudinaryPublicId',
+  cloudinaryAssetId: 'cloudinaryAssetId',
+  cloudinaryVersion: 'cloudinaryVersion',
+  checksum: 'checksum',
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  storagePath: 'storagePath',
+  sourceFilename: 'sourceFilename',
+  byteSize: 'byteSize',
+  width: 'width',
+  height: 'height',
+  durationSeconds: 'durationSeconds',
+  createdAt: 'createdAt'
+} as const
+
+export type CatalogueAssetScalarFieldEnum = (typeof CatalogueAssetScalarFieldEnum)[keyof typeof CatalogueAssetScalarFieldEnum]
+
+
+export const CatalogueUploadScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  checksum: 'checksum',
+  publicId: 'publicId',
+  sourceFilename: 'sourceFilename',
+  assetId: 'assetId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CatalogueUploadScalarFieldEnum = (typeof CatalogueUploadScalarFieldEnum)[keyof typeof CatalogueUploadScalarFieldEnum]
 
 
 export const SortOrder = {

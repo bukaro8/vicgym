@@ -79,3 +79,7 @@ node .next/standalone/server.js
 8. Configure scheduled PostgreSQL backups and test a restoration before relying on the deployment.
 
 Offline workout data is stored in a separate IndexedDB database per authenticated user. Signing out does not delete pending local data, allowing the same account to resume and synchronize later; another account cannot open or replay that namespace. API responses containing authenticated data remain network-only in the service worker.
+
+## Exercise Library media storage
+
+Phase 3 uploads go directly to Cloudinary. Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET as runtime server secrets. New uploads need no local volume or large proxy body limit. Preserve any existing legacy-upload volume for its old URLs. See [library deployment and rollback](exercise-library.md).

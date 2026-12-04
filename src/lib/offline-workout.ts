@@ -56,7 +56,7 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
     position, plannedSets: AD_HOC_DEFAULT_SETS, targetReps: catalogueExercise.defaultTargetReps,
     restSeconds: catalogueExercise.defaultRestSeconds ?? AD_HOC_DEFAULT_REST_SECONDS, autoRest: true, isAdHoc: true,
     loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
-    equipmentName: catalogueExercise.equipmentName, imagePath: catalogueExercise.imagePath, sets,
+    equipmentName: catalogueExercise.equipmentName, imagePath: catalogueExercise.imagePath, videoPath: catalogueExercise.videoPath, sets,
   };
   await commitWorkoutChange(sessionId, (current) => {
     if (current.exercises.some((item) => item.exerciseId === created.exerciseId || item.position === created.position)) throw new Error("The workout changed. Refresh before adding this exercise.");

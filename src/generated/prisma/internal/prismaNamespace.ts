@@ -419,7 +419,9 @@ export const ModelName = {
   ClientMutation: 'ClientMutation',
   CatalogueImport: 'CatalogueImport',
   ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
-  ExerciseRevision: 'ExerciseRevision'
+  ExerciseRevision: 'ExerciseRevision',
+  CatalogueAsset: 'CatalogueAsset',
+  CatalogueUpload: 'CatalogueUpload'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -435,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2141,6 +2143,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CatalogueAsset: {
+      payload: Prisma.$CatalogueAssetPayload<ExtArgs>
+      fields: Prisma.CatalogueAssetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CatalogueAssetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CatalogueAssetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        findFirst: {
+          args: Prisma.CatalogueAssetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CatalogueAssetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        findMany: {
+          args: Prisma.CatalogueAssetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>[]
+        }
+        create: {
+          args: Prisma.CatalogueAssetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        createMany: {
+          args: Prisma.CatalogueAssetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CatalogueAssetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>[]
+        }
+        delete: {
+          args: Prisma.CatalogueAssetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        update: {
+          args: Prisma.CatalogueAssetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        deleteMany: {
+          args: Prisma.CatalogueAssetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CatalogueAssetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CatalogueAssetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>[]
+        }
+        upsert: {
+          args: Prisma.CatalogueAssetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueAssetPayload>
+        }
+        aggregate: {
+          args: Prisma.CatalogueAssetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCatalogueAsset>
+        }
+        groupBy: {
+          args: Prisma.CatalogueAssetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueAssetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CatalogueAssetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueAssetCountAggregateOutputType> | number
+        }
+      }
+    }
+    CatalogueUpload: {
+      payload: Prisma.$CatalogueUploadPayload<ExtArgs>
+      fields: Prisma.CatalogueUploadFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CatalogueUploadFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CatalogueUploadFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        findFirst: {
+          args: Prisma.CatalogueUploadFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CatalogueUploadFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        findMany: {
+          args: Prisma.CatalogueUploadFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>[]
+        }
+        create: {
+          args: Prisma.CatalogueUploadCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        createMany: {
+          args: Prisma.CatalogueUploadCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CatalogueUploadCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>[]
+        }
+        delete: {
+          args: Prisma.CatalogueUploadDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        update: {
+          args: Prisma.CatalogueUploadUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        deleteMany: {
+          args: Prisma.CatalogueUploadDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CatalogueUploadUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CatalogueUploadUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>[]
+        }
+        upsert: {
+          args: Prisma.CatalogueUploadUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueUploadPayload>
+        }
+        aggregate: {
+          args: Prisma.CatalogueUploadAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCatalogueUpload>
+        }
+        groupBy: {
+          args: Prisma.CatalogueUploadGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueUploadGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CatalogueUploadCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueUploadCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2336,6 +2486,7 @@ export type ExerciseMuscleScalarFieldEnum = (typeof ExerciseMuscleScalarFieldEnu
 
 
 export const ExerciseMediaScalarFieldEnum = {
+  disabled: 'disabled',
   id: 'id',
   exerciseId: 'exerciseId',
   equipmentId: 'equipmentId',
@@ -2546,6 +2697,41 @@ export const ExerciseRevisionScalarFieldEnum = {
 } as const
 
 export type ExerciseRevisionScalarFieldEnum = (typeof ExerciseRevisionScalarFieldEnum)[keyof typeof ExerciseRevisionScalarFieldEnum]
+
+
+export const CatalogueAssetScalarFieldEnum = {
+  cloudinaryPublicId: 'cloudinaryPublicId',
+  cloudinaryAssetId: 'cloudinaryAssetId',
+  cloudinaryVersion: 'cloudinaryVersion',
+  checksum: 'checksum',
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  storagePath: 'storagePath',
+  sourceFilename: 'sourceFilename',
+  byteSize: 'byteSize',
+  width: 'width',
+  height: 'height',
+  durationSeconds: 'durationSeconds',
+  createdAt: 'createdAt'
+} as const
+
+export type CatalogueAssetScalarFieldEnum = (typeof CatalogueAssetScalarFieldEnum)[keyof typeof CatalogueAssetScalarFieldEnum]
+
+
+export const CatalogueUploadScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  checksum: 'checksum',
+  publicId: 'publicId',
+  sourceFilename: 'sourceFilename',
+  assetId: 'assetId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CatalogueUploadScalarFieldEnum = (typeof CatalogueUploadScalarFieldEnum)[keyof typeof CatalogueUploadScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3188,6 +3374,8 @@ export type GlobalOmitConfig = {
   catalogueImport?: Prisma.CatalogueImportOmit
   exerciseRequiredEquipment?: Prisma.ExerciseRequiredEquipmentOmit
   exerciseRevision?: Prisma.ExerciseRevisionOmit
+  catalogueAsset?: Prisma.CatalogueAssetOmit
+  catalogueUpload?: Prisma.CatalogueUploadOmit
 }
 
 /* Types for Logging */
