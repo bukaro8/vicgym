@@ -122,3 +122,13 @@ export type ClientMutation = Prisma.ClientMutationModel
  * 
  */
 export type CatalogueImport = Prisma.CatalogueImportModel
+/**
+ * Model ExerciseRequiredEquipment
+ * 
+ */
+export type ExerciseRequiredEquipment = Prisma.ExerciseRequiredEquipmentModel
+/**
+ * Model ExerciseRevision
+ * 
+ */
+export type ExerciseRevision = Prisma.ExerciseRevisionModel

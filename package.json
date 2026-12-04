@@ -31,7 +31,9 @@
     "catalogue:install": "tsx prisma/catalogue-cli.ts install",
     "catalogue:import": "tsx prisma/catalogue-cli.ts import",
     "admin:bootstrap": "tsx prisma/bootstrap-admin.ts",
-    "verify:catalogue": "tsx scripts/verify-catalogue-install.ts"
+    "verify:catalogue": "tsx scripts/verify-catalogue-install.ts",
+    "verify:revisions": "tsx scripts/verify-exercise-revisions.ts",
+    "verify:revision-migration": "tsx scripts/verify-revision-migration.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

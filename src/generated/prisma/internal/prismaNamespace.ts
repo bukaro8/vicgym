@@ -417,7 +417,9 @@ export const ModelName = {
   SetLog: 'SetLog',
   RestPeriod: 'RestPeriod',
   ClientMutation: 'ClientMutation',
-  CatalogueImport: 'CatalogueImport'
+  CatalogueImport: 'CatalogueImport',
+  ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
+  ExerciseRevision: 'ExerciseRevision'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +435,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1991,6 +1993,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ExerciseRequiredEquipment: {
+      payload: Prisma.$ExerciseRequiredEquipmentPayload<ExtArgs>
+      fields: Prisma.ExerciseRequiredEquipmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExerciseRequiredEquipmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExerciseRequiredEquipmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        findFirst: {
+          args: Prisma.ExerciseRequiredEquipmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExerciseRequiredEquipmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        findMany: {
+          args: Prisma.ExerciseRequiredEquipmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>[]
+        }
+        create: {
+          args: Prisma.ExerciseRequiredEquipmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        createMany: {
+          args: Prisma.ExerciseRequiredEquipmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExerciseRequiredEquipmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>[]
+        }
+        delete: {
+          args: Prisma.ExerciseRequiredEquipmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        update: {
+          args: Prisma.ExerciseRequiredEquipmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExerciseRequiredEquipmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExerciseRequiredEquipmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExerciseRequiredEquipmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExerciseRequiredEquipmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRequiredEquipmentPayload>
+        }
+        aggregate: {
+          args: Prisma.ExerciseRequiredEquipmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExerciseRequiredEquipment>
+        }
+        groupBy: {
+          args: Prisma.ExerciseRequiredEquipmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseRequiredEquipmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExerciseRequiredEquipmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseRequiredEquipmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExerciseRevision: {
+      payload: Prisma.$ExerciseRevisionPayload<ExtArgs>
+      fields: Prisma.ExerciseRevisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExerciseRevisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExerciseRevisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        findFirst: {
+          args: Prisma.ExerciseRevisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExerciseRevisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        findMany: {
+          args: Prisma.ExerciseRevisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>[]
+        }
+        create: {
+          args: Prisma.ExerciseRevisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        createMany: {
+          args: Prisma.ExerciseRevisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExerciseRevisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>[]
+        }
+        delete: {
+          args: Prisma.ExerciseRevisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        update: {
+          args: Prisma.ExerciseRevisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExerciseRevisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExerciseRevisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExerciseRevisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExerciseRevisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseRevisionPayload>
+        }
+        aggregate: {
+          args: Prisma.ExerciseRevisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExerciseRevision>
+        }
+        groupBy: {
+          args: Prisma.ExerciseRevisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseRevisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExerciseRevisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseRevisionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2146,6 +2296,10 @@ export const ExerciseScalarFieldEnum = {
   slug: 'slug',
   name: 'name',
   equipmentId: 'equipmentId',
+  instructions: 'instructions',
+  techniqueGuidance: 'techniqueGuidance',
+  defaultRestSeconds: 'defaultRestSeconds',
+  currentRevisionId: 'currentRevisionId',
   defaultTargetReps: 'defaultTargetReps',
   techniqueUrl: 'techniqueUrl',
   active: 'active',
@@ -2259,7 +2413,8 @@ export const WorkoutExerciseScalarFieldEnum = {
   restSeconds: 'restSeconds',
   autoRest: 'autoRest',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  exerciseRevisionId: 'exerciseRevisionId'
 } as const
 
 export type WorkoutExerciseScalarFieldEnum = (typeof WorkoutExerciseScalarFieldEnum)[keyof typeof WorkoutExerciseScalarFieldEnum]
@@ -2301,7 +2456,8 @@ export const ExerciseSessionScalarFieldEnum = {
   loadMultiplierSnapshot: 'loadMultiplierSnapshot',
   notes: 'notes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  exerciseRevisionId: 'exerciseRevisionId'
 } as const
 
 export type ExerciseSessionScalarFieldEnum = (typeof ExerciseSessionScalarFieldEnum)[keyof typeof ExerciseSessionScalarFieldEnum]
@@ -2372,6 +2528,26 @@ export const CatalogueImportScalarFieldEnum = {
 export type CatalogueImportScalarFieldEnum = (typeof CatalogueImportScalarFieldEnum)[keyof typeof CatalogueImportScalarFieldEnum]
 
 
+export const ExerciseRequiredEquipmentScalarFieldEnum = {
+  exerciseId: 'exerciseId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type ExerciseRequiredEquipmentScalarFieldEnum = (typeof ExerciseRequiredEquipmentScalarFieldEnum)[keyof typeof ExerciseRequiredEquipmentScalarFieldEnum]
+
+
+export const ExerciseRevisionScalarFieldEnum = {
+  id: 'id',
+  exerciseId: 'exerciseId',
+  version: 'version',
+  provenance: 'provenance',
+  createdAt: 'createdAt',
+  snapshot: 'snapshot'
+} as const
+
+export type ExerciseRevisionScalarFieldEnum = (typeof ExerciseRevisionScalarFieldEnum)[keyof typeof ExerciseRevisionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2386,6 +2562,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -3003,6 +3186,8 @@ export type GlobalOmitConfig = {
   restPeriod?: Prisma.RestPeriodOmit
   clientMutation?: Prisma.ClientMutationOmit
   catalogueImport?: Prisma.CatalogueImportOmit
+  exerciseRequiredEquipment?: Prisma.ExerciseRequiredEquipmentOmit
+  exerciseRevision?: Prisma.ExerciseRevisionOmit
 }
 
 /* Types for Logging */

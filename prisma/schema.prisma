@@ -251,6 +251,7 @@ model Equipment {
   createdAt DateTime        @default(now())
   updatedAt DateTime        @updatedAt
   exercises Exercise[]
+  requirements ExerciseRequiredEquipment[]
   media     ExerciseMedia[]
 }
 
@@ -259,6 +260,13 @@ model Exercise {
   slug              String            @unique
   name              String
   equipmentId       String?           @db.Uuid
+  instructions      String?
+  techniqueGuidance String?
+  defaultRestSeconds Int             @default(90)
+  currentRevisionId String? @unique @db.Uuid
+  currentRevision ExerciseRevision? @relation("CurrentExerciseRevision", fields: [currentRevisionId], references: [id], onDelete: Restrict)
+  revisions ExerciseRevision[] @relation("ExerciseRevisions")
+  requiredEquipment ExerciseRequiredEquipment[]
   defaultTargetReps Int               @default(12)
   techniqueUrl      String?
   active            Boolean           @default(true)
@@ -399,6 +407,9 @@ model WorkoutExercise {
   @@unique([workoutDayId, position])
   @@unique([workoutDayId, exerciseId])
   @@index([exerciseId])
+  exerciseRevisionId String? @db.Uuid
+  exerciseRevision ExerciseRevision? @relation(fields: [exerciseRevisionId], references: [id], onDelete: Restrict)
+
 }
 
 model WorkoutSession {
@@ -449,6 +460,9 @@ model ExerciseSession {
 
   @@unique([workoutSessionId, position])
   @@index([exerciseId, createdAt])
+  exerciseRevisionId String? @db.Uuid
+  exerciseRevision ExerciseRevision? @relation(fields: [exerciseRevisionId], references: [id], onDelete: Restrict)
+
 }
 
 enum SetEffort {
@@ -522,4 +536,26 @@ model CatalogueImport {
   version   String   @id
   checksum  String
   appliedAt DateTime @default(now())
+}
+
+model ExerciseRequiredEquipment {
+  exerciseId String @db.Uuid
+  equipmentId String @db.Uuid
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Restrict)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  @@id([exerciseId, equipmentId])
+}
+
+model ExerciseRevision {
+  id String @id @default(uuid()) @db.Uuid
+  exerciseId String @db.Uuid
+  version Int
+  provenance String
+  createdAt DateTime @default(now())
+  snapshot Json
+  exercise Exercise @relation("ExerciseRevisions", fields: [exerciseId], references: [id], onDelete: Restrict)
+  currentFor Exercise? @relation("CurrentExerciseRevision")
+  workoutExercises WorkoutExercise[]
+  exerciseSessions ExerciseSession[]
+  @@unique([exerciseId, version])
 }

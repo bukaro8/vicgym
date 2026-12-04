@@ -12,7 +12,7 @@ const id = "11111111-1111-4111-8111-111111111111";
 describe("workout exercise details", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    findUnique.mockResolvedValue({ name: "Dumbbell Row", slug: "row", defaultTargetReps: 12, loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL", equipment: null, muscles: [], media: [], techniqueUrl: null });
+    findUnique.mockResolvedValue({ name: "Dumbbell Row", slug: "row", defaultTargetReps: 12, loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL", equipment: null, requiredEquipment: [], defaultRestSeconds: 90, muscles: [], media: [], techniqueUrl: null });
   });
   it("links back to the owned workout without changing session data", async () => {
     findFirst.mockResolvedValue({ id, exerciseSessions: [{ id: "exercise" }] });

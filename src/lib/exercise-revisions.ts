@@ -1,0 +1,29 @@
+import type { Prisma } from "@/generated/prisma/client";
+
+type MuscleClassification = { role: string; muscle: { id?: string; slug: string; name: string } };
+
+/** Null pins occur only in legacy fixtures/clients. An empty pinned mapping stays empty. */
+export function revisionMuscles(
+  revision: { snapshot: Prisma.JsonValue } | null | undefined,
+  legacy: MuscleClassification[],
+): MuscleClassification[] {
+  if (!revision) return legacy;
+  const snapshot = revision.snapshot as { muscles?: MuscleClassification[] };
+  return snapshot.muscles ?? [];
+}
+
+export function catalogueGuidance(exercise: {
+  instructions?: string | null;
+  techniqueGuidance?: string | null;
+  defaultRestSeconds?: number;
+  defaultTargetReps?: number;
+  requiredEquipment?: Array<{ equipment: { name: string } }>;
+}) {
+  return [
+    exercise.requiredEquipment?.length ? `requires ${exercise.requiredEquipment.map((item) => item.equipment.name).join(" and ")}` : "",
+    exercise.instructions ? `instructions: ${exercise.instructions}` : "",
+    exercise.techniqueGuidance ? `technique: ${exercise.techniqueGuidance}` : "",
+    exercise.defaultTargetReps !== undefined ? `default reps: ${exercise.defaultTargetReps}` : "",
+    exercise.defaultRestSeconds !== undefined ? `default rest: ${exercise.defaultRestSeconds}s` : "",
+  ].filter(Boolean).join(" · ");
+}

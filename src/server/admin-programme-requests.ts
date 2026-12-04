@@ -4,7 +4,7 @@ import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { AuthenticatedUser } from "@/server/auth";
 import { assertAdminUser } from "@/server/auth";
 import { applyCoachImportInTransaction, parseCoachImport, previewCoachImport } from "@/server/coach-import";
-import { exerciseSeed } from "@/data/phase-2-catalogue";
+import { catalogueGuidance } from "@/lib/exercise-revisions";
 
 export class ProgrammeRequestError extends Error {}
 export const requestFilters = ["PENDING", "COMPLETED", "CANCELLED", "ALL"] as const;
@@ -63,11 +63,11 @@ export function formatStoredCoachBrief(profile: CoachBriefProfile): string {
   ].join("\n");
 }
 
-type PromptExercise = { name: string; slug: string; loadTrackingType: string; loadEntryMode: string; equipment?: { name: string } | null };
+type PromptExercise = { name: string; slug: string; loadTrackingType: string; loadEntryMode: string; instructions?: string | null; techniqueGuidance?: string | null; defaultRestSeconds?: number; defaultTargetReps?: number; requiredEquipment?: { equipment: { name: string } }[]; equipment?: { name: string } | null };
 
 export function buildAiProgrammePrompt(profile: CoachBriefProfile, exercises: PromptExercise[]): string {
   const catalogue = exercises.map((exercise) =>
-    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"}${(() => { const detail = exerciseSeed.find((item) => item.slug === exercise.slug); return `${detail?.equipmentRequirements ? `; requires ${detail.equipmentRequirements.join(" and ")}` : ""}${detail?.instructions ? ` | instructions: ${detail.instructions} | technique: ${detail.techniqueGuidance}` : ""}`; })()}`,
+    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"} | ${catalogueGuidance(exercise)}`,
   );
   const structure = {
     schemaVersion: 2,
@@ -168,7 +168,7 @@ export function buildWelcomeEmailPrompt(profile: CoachBriefProfile, programme: W
 
 export async function buildCoachBrief(prisma: PrismaClient, requestId: string) {
   const request = await getProgrammeRequest(prisma, requestId); if (!request) throw new ProgrammeRequestError("Programme request not found"); const profile = request.user.onboardingProfile;
-  const exercises = await prisma.exercise.findMany({ where: { active: true, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { equipment: { select: { name: true } } } });
+  const exercises = await prisma.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { requiredEquipment: { include: { equipment: true } }, equipment: { select: { name: true } } } });
   const storedBrief = formatStoredCoachBrief(profile);
   const lines = ["# VicGym personalised programme coach brief", "", "## COACH BRIEF", "", storedBrief, "", "## VALID VICGYM EXERCISES", "", ...exercises.map((exercise) => `- ${exercise.name} [${exercise.slug}] — ${exercise.equipment?.name ?? "Bodyweight / no equipment"}; tracking: ${questionnaireLabel(exercise.loadTrackingType)}; entry: ${questionnaireLabel(exercise.loadEntryMode)}`), "", "## VICGYM PROGRAMME JSON", "", "Return one schemaVersion 2 create-programme JSON object. Use only exercise slugs listed above. Every exercise requires exercise, sets, targetReps, load, restSeconds, autoRest and position. Use null when a safe starting resistance is unknown. Do not use exerciseSlug or legacy weightKg. The server assigns version 1. Do not invent catalogue exercises."];
   let programmeForWelcome: WelcomePromptProgramme | null = request.createdProgram;

@@ -24,7 +24,7 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
         where: { id: workoutDayId, programVersion: { program: { userId } } },
         include: {
           programVersion: { include: { program: true } },
-          workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true } },
+          workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true, exerciseRevision: true } },
         },
       });
       const settings = await tx.appSettings.findUnique({ where: { userId }, select: { activeProgramId: true } });
@@ -64,14 +64,15 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               return {
               exerciseId: planned.exerciseId,
               position: planned.position,
-              exerciseNameSnapshot: planned.exercise.name,
+              exerciseRevisionId: planned.exerciseRevisionId,
+              exerciseNameSnapshot: (planned.exerciseRevision?.snapshot as { name?: string } | undefined)?.name ?? planned.exercise.name,
               plannedSets: planned.sets,
               targetReps: planned.targetReps,
               restSeconds: planned.restSeconds,
               autoRest: planned.autoRest,
               loadTrackingTypeSnapshot: trackingType,
               loadEntryModeSnapshot: entryMode,
-              loadMultiplierSnapshot: isLegacy ? null : planned.exercise.loadMultiplier,
+              loadMultiplierSnapshot: isLegacy ? null : (planned.exerciseRevision?.snapshot as { loadMultiplier?: number } | undefined)?.loadMultiplier ?? planned.exercise.loadMultiplier,
               setLogs: {
                 create: prefilled.map((loadValue, index) => ({
                   setNumber: index + 1,

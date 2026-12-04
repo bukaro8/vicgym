@@ -71,7 +71,9 @@ export const ModelName = {
   SetLog: 'SetLog',
   RestPeriod: 'RestPeriod',
   ClientMutation: 'ClientMutation',
-  CatalogueImport: 'CatalogueImport'
+  CatalogueImport: 'CatalogueImport',
+  ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
+  ExerciseRevision: 'ExerciseRevision'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -206,6 +208,10 @@ export const ExerciseScalarFieldEnum = {
   slug: 'slug',
   name: 'name',
   equipmentId: 'equipmentId',
+  instructions: 'instructions',
+  techniqueGuidance: 'techniqueGuidance',
+  defaultRestSeconds: 'defaultRestSeconds',
+  currentRevisionId: 'currentRevisionId',
   defaultTargetReps: 'defaultTargetReps',
   techniqueUrl: 'techniqueUrl',
   active: 'active',
@@ -319,7 +325,8 @@ export const WorkoutExerciseScalarFieldEnum = {
   restSeconds: 'restSeconds',
   autoRest: 'autoRest',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  exerciseRevisionId: 'exerciseRevisionId'
 } as const
 
 export type WorkoutExerciseScalarFieldEnum = (typeof WorkoutExerciseScalarFieldEnum)[keyof typeof WorkoutExerciseScalarFieldEnum]
@@ -361,7 +368,8 @@ export const ExerciseSessionScalarFieldEnum = {
   loadMultiplierSnapshot: 'loadMultiplierSnapshot',
   notes: 'notes',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  exerciseRevisionId: 'exerciseRevisionId'
 } as const
 
 export type ExerciseSessionScalarFieldEnum = (typeof ExerciseSessionScalarFieldEnum)[keyof typeof ExerciseSessionScalarFieldEnum]
@@ -432,6 +440,26 @@ export const CatalogueImportScalarFieldEnum = {
 export type CatalogueImportScalarFieldEnum = (typeof CatalogueImportScalarFieldEnum)[keyof typeof CatalogueImportScalarFieldEnum]
 
 
+export const ExerciseRequiredEquipmentScalarFieldEnum = {
+  exerciseId: 'exerciseId',
+  equipmentId: 'equipmentId'
+} as const
+
+export type ExerciseRequiredEquipmentScalarFieldEnum = (typeof ExerciseRequiredEquipmentScalarFieldEnum)[keyof typeof ExerciseRequiredEquipmentScalarFieldEnum]
+
+
+export const ExerciseRevisionScalarFieldEnum = {
+  id: 'id',
+  exerciseId: 'exerciseId',
+  version: 'version',
+  provenance: 'provenance',
+  createdAt: 'createdAt',
+  snapshot: 'snapshot'
+} as const
+
+export type ExerciseRevisionScalarFieldEnum = (typeof ExerciseRevisionScalarFieldEnum)[keyof typeof ExerciseRevisionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -446,6 +474,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

@@ -1,6 +1,5 @@
 import { setEffortSchema, type SetEffortValue } from "@/lib/set-effort";
 import { adjustedRemainingMilliseconds, remainingMilliseconds } from "@/lib/rest-timer";
-import { exerciseSeed } from "@/data/phase-2-catalogue";
 import { clearOfflineTimer, commitWorkoutChange, findOfflineWorkoutSessionForSet, getOfflineTimer, putOfflineTimer, queueOfflineMutation, queueWorkoutCompletion, updateOfflineWorkout } from "@/lib/offline-db";
 import { cardioDurationSeconds } from "@/lib/cardio";
 import type { OfflineCatalogueExercise, OfflineExercise, OfflineSet, OfflineTimer } from "@/lib/offline-types";
@@ -53,9 +52,9 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
     completedAt: null, notes: null,
   }));
   const created: OfflineExercise = {
-    id, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
+    id, exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
     position, plannedSets: AD_HOC_DEFAULT_SETS, targetReps: catalogueExercise.defaultTargetReps,
-    restSeconds: exerciseSeed.find((item) => item.slug === catalogueExercise.slug)?.defaultRestSeconds ?? AD_HOC_DEFAULT_REST_SECONDS, autoRest: true, isAdHoc: true,
+    restSeconds: catalogueExercise.defaultRestSeconds ?? AD_HOC_DEFAULT_REST_SECONDS, autoRest: true, isAdHoc: true,
     loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
     equipmentName: catalogueExercise.equipmentName, imagePath: catalogueExercise.imagePath, sets,
   };
@@ -65,7 +64,7 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
   }, [{
     type: "ADD_EXERCISE", sessionId, targetId: id,
     payload: {
-      exerciseId: catalogueExercise.exerciseId, position, plannedSets: created.plannedSets,
+      exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, position, plannedSets: created.plannedSets,
       targetReps: created.targetReps, restSeconds: created.restSeconds, autoRest: created.autoRest,
       sets: sets.map((set) => ({ id: set.id, setNumber: set.setNumber, targetReps: set.targetReps, actualReps: set.actualReps })),
     },

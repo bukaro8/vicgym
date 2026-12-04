@@ -111,7 +111,7 @@ describe("offline database", () => {
 
   it.each([ ["incline-bench-pulls", 75], ["seated-incline-dumbbell-biceps-curl", 60], ["incline-bench-reverse-fly", 60] ] as const)("preserves %s defaults in local state and sync payload", async (slug, restSeconds) => {
     await putOfflineWorkout(workout);
-    const created = await addExerciseLocally(workout.id, { exerciseId: slug, slug, name: slug, defaultTargetReps: 12, loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL", equipmentName: "Dumbbells", imagePath: `/media/exercises/${slug}/${slug}-1280.webp` });
+    const created = await addExerciseLocally(workout.id, { exerciseId: slug, slug, name: slug, defaultRestSeconds: slug === "incline-bench-pulls" ? 75 : 60, defaultTargetReps: 12, loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL", equipmentName: "Dumbbells", imagePath: `/media/exercises/${slug}/${slug}-1280.webp` });
     expect(created).toMatchObject({ plannedSets: 3, targetReps: 12, restSeconds, autoRest: true, loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL" });
     expect(created.sets).toHaveLength(3);
     expect((await getOfflineOutbox())[0]).toMatchObject({ type: "ADD_EXERCISE", payload: { restSeconds, plannedSets: 3, autoRest: true } });

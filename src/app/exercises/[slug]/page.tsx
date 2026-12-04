@@ -21,8 +21,9 @@ export default async function ExerciseDetailPage({ params, searchParams }: Route
     ? await getPrisma().workoutSession.findFirst({ where: { id: workout, userId: user.id }, select: { id: true, exerciseSessions: { take: 1, select: { id: true } } } }) : null;
   const { slug } = await params;
   const exercise = await getPrisma().exercise.findUnique({
-    where: { slug, active: true },
+    where: { slug },
     include: {
+      requiredEquipment: { include: { equipment: true } },
       media: { orderBy: { sortOrder: "asc" } },
       equipment: { include: { media: { orderBy: { sortOrder: "asc" } } } },
       muscles: { include: { muscle: true } },
@@ -63,6 +64,11 @@ export default async function ExerciseDetailPage({ params, searchParams }: Route
               <div className="rounded-2xl border bg-background p-4"><p className="text-xs text-muted-foreground">Secondary muscles</p><p className="mt-2 font-semibold leading-6">{secondaryMuscles.length ? secondaryMuscles.map((muscle) => muscle.name).join(", ") : "None recorded"}</p></div>
               <div className="rounded-2xl border bg-background p-4"><p className="text-xs text-muted-foreground">Load tracking</p><p className="mt-2 font-semibold leading-6">{loadInputLabel(exercise.loadTrackingType, exercise.loadEntryMode) ?? (exercise.loadTrackingType === "BODYWEIGHT" ? "Bodyweight" : "Reps only")}</p></div>
             </div>
+            {exercise.instructions && <section className="mt-5"><h2 className="font-semibold">Instructions</h2><p>{exercise.instructions}</p></section>}
+            {exercise.techniqueGuidance && <section className="mt-5"><h2 className="font-semibold">Technique</h2><p>{exercise.techniqueGuidance}</p></section>}
+            <p className="mt-4">Default rest {exercise.defaultRestSeconds}s</p>
+            {exercise.requiredEquipment.length > 0 && <p>Requires {exercise.requiredEquipment.map((item) => item.equipment.name).join(" and ")}</p>}
+            {!exercise.active && <p>Archived exercise</p>}
             <Link href={`/progress/exercises/${exercise.slug}`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-2xl border bg-background px-4 text-sm font-semibold text-primary"><BarChart3 className="size-4" />View progress history</Link>
           </div>
         </article>

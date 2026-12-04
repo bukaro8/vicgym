@@ -4,7 +4,7 @@ import { formatLoad, jsonLoadType, type LoadEntryModeValue, type LoadTrackingTyp
 import { completedWorkoutDurationMinutes } from "@/lib/workout-duration";
 import { getActiveProgramme } from "@/server/active-programme";
 import { coachReviewGuidance } from "@/server/coach-review-guidance";
-import { exerciseSeed } from "@/data/phase-2-catalogue";
+import { revisionMuscles, catalogueGuidance } from "@/lib/exercise-revisions";
 
 const LONDON = "Europe/London";
 
@@ -72,7 +72,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     include: {
       programVersion: { include: { program: true } },
       workoutDay: { select: { slug: true } },
-      exerciseSessions: { orderBy: { position: "asc" }, include: { setLogs: { orderBy: { setNumber: "asc" }, include: { restPeriod: true } }, exercise: { include: { muscles: { include: { muscle: true } } } } } },
+      exerciseSessions: { orderBy: { position: "asc" }, include: { exerciseRevision: true, setLogs: { orderBy: { setNumber: "asc" }, include: { restPeriod: true } }, exercise: { include: { muscles: { include: { muscle: true } } } } } },
     },
   });
   const activeProgram = await getActiveProgramme(prisma, userId);
@@ -80,7 +80,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
   const availableExercises = await prisma.exercise.findMany({
     where: { active: true },
     orderBy: [{ equipment: { type: "asc" } }, { name: "asc" }],
-    include: { equipment: { select: { available: true, type: true, name: true } }, muscles: { include: { muscle: true } } },
+    include: { requiredEquipment: { include: { equipment: true } }, equipment: { select: { available: true, type: true, name: true } }, muscles: { include: { muscle: true } } },
   });
   const currentVersion = activeProgram?.activeVersion ?? null;
   const versions = activeProgram && currentVersion ? await prisma.programVersion.findMany({ where: { programId: activeProgram.id, program: { userId }, versionNumber: { lte: currentVersion.versionNumber } }, orderBy: { versionNumber: "desc" }, take: 3, include: { days: { orderBy: { rotationOrder: "asc" }, include: { workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true } } } } } }) : [];
@@ -120,8 +120,8 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     if (session.cardioPlanned) { cardioSeconds += session.cardioDurationSeconds; lines.push(`Cardio: ${session.cardioDurationSeconds ? `${Math.floor(session.cardioDurationSeconds / 60)} min ${session.cardioDurationSeconds % 60} sec` : "planned but not recorded"}`); }
     for (const item of session.exerciseSessions) {
       const sets: ReportSet[] = item.setLogs.filter((set) => set.completedAt).map((set) => ({ setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort }));
-      const primary = item.exercise.muscles.filter((muscle) => muscle.role === "PRIMARY").map((muscle) => muscle.muscle.name);
-      const secondary = item.exercise.muscles.filter((muscle) => muscle.role === "SECONDARY").map((muscle) => muscle.muscle.name);
+      const primary = revisionMuscles(item.exerciseRevision, item.exercise.muscles).filter((muscle) => muscle.role === "PRIMARY").map((muscle) => muscle.muscle.name);
+      const secondary = revisionMuscles(item.exerciseRevision, item.exercise.muscles).filter((muscle) => muscle.role === "SECONDARY").map((muscle) => muscle.muscle.name);
       const exercise: ReportExercise = { slug: item.exercise.slug, name: item.exerciseNameSnapshot, targetReps: item.targetReps, restSeconds: item.restSeconds, notes: item.notes, sets, primary, secondary, progression: comparePerformance(sets, historyCache.get(item.id)) };
       lines.push("", `${exercise.name} [${exercise.slug}]${item.isAdHoc ? " · Extra/ad-hoc exercise" : ""}`, `Target reps: ${exercise.targetReps}`, `Configured rest: ${exercise.restSeconds} sec`, `Primary muscle: ${primary.join(", ") || "—"}`, `Secondary muscles: ${secondary.join(", ") || "—"}`);
       if (sets.length) {
@@ -151,13 +151,16 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
   for (const item of history) { const key = `${item.exerciseId}:${item.loadTrackingTypeSnapshot}:${item.loadEntryModeSnapshot}`; recent.set(key, [...(recent.get(key) ?? []), item].slice(-3)); }
   for (const entries of recent.values()) for (const item of entries) lines.push(`- ${item.exercise.slug} · ${localDate(item.workoutSession.completedAt!)} · ${item.workoutSession.programVersion.program.slug} v${item.workoutSession.programVersion.versionNumber} · ${item.loadTrackingTypeSnapshot ?? "LEGACY"}/${item.loadEntryModeSnapshot ?? "LEGACY"} · ${item.setLogs.length}/${item.plannedSets} sets · rest ${item.restSeconds}s: ${item.setLogs.map((set) => `S${set.setNumber} ${formatLoad(item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, item.loadEntryModeSnapshot as LoadEntryModeValue | null, set.loadValue === null ? null : Number(set.loadValue), { legacyWeightKg: set.weightKg === null ? null : Number(set.weightKg), blank: "unknown load" })} × ${set.actualReps ?? "unknown"}/${set.targetReps} target · ${set.effort ? effortLabel[set.effort] : "unrated"}`).join("; ")}${item.notes ? ` · Notes: ${item.notes}` : ""}`);
   if (!recent.size) lines.push("No recent comparable exposures available. Do not infer a trend.");
+  if (sessions.some((session) => session.exerciseSessions.some((item) => item.exerciseRevision?.provenance === "RECONSTRUCTED"))) {
+    lines.push("", "Historical muscle classifications marked RECONSTRUCTED reflect the catalogue at migration, not independently verified original classifications.");
+  }
   const categories = new Map<string, string[]>();
   for (const exercise of availableExercises) {
     if (exercise.equipment && !exercise.equipment.available) continue;
     const category = exercise.equipment?.type === "DUMBBELL" ? "Dumbbells" : exercise.equipment?.type === "BODYWEIGHT" || !exercise.equipment ? "Bodyweight / no equipment" : exercise.equipment?.type === "STEP" ? "Studio accessories" : "Machines";
     categories.set(category, [...(categories.get(category) ?? []), exercise.slug]);
   }
-  lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode}${(() => { const detail = exerciseSeed.find((item) => item.slug === exercise.slug); return `${detail?.equipmentRequirements ? ` · requires ${detail.equipmentRequirements.join(" and ")}` : ""}${detail?.instructions ? ` · instructions: ${detail.instructions} · technique: ${detail.techniqueGuidance}` : ""}`; })()}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
+  lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode} · ${catalogueGuidance(exercise)}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
   if (activeProgram && currentVersion) {
     const exampleDay = currentVersion.days[0];
     const exampleItem = exampleDay?.workoutExercises[0];

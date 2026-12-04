@@ -5,7 +5,7 @@ import type { SemiPersonalisedInput } from "@/lib/onboarding";
 import { setActiveProgramme } from "@/server/active-programme";
 
 export type StarterCatalogueExercise = {
-  id: string; slug: string; name: string; defaultTargetReps: number;
+  id: string; slug: string; name: string; defaultRestSeconds?: number; defaultTargetReps: number;
   loadTrackingType: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY";
   loadEntryMode: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
   equipmentType: string | null; primaryMuscle: string | null;
@@ -56,7 +56,7 @@ export function generateStarterProgramme(catalogue: StarterCatalogueExercise[], 
       sets: input.experience === "BEGINNER" ? 2 : (input.experience === "EXPERIENCED" && position < 2) || (input.goal === "BUILD_MUSCLE" && position === 0) ? 4 : 3,
       targetReps: exercise.defaultTargetReps, plannedWeightKg: null, plannedLoadValue: null,
       loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode,
-      restSeconds: (input.goal === "LOSE_FAT" ? 60 : input.goal === "BUILD_MUSCLE" ? 90 : 75) + (input.experience === "EXPERIENCED" && position < 2 ? 30 : 0), autoRest: true,
+      restSeconds: exercise.defaultRestSeconds ?? ((input.goal === "LOSE_FAT" ? 60 : input.goal === "BUILD_MUSCLE" ? 90 : 75) + (input.experience === "EXPERIENCED" && position < 2 ? 30 : 0)), autoRest: true,
     })) };
   });
   const cardioBase = input.goal === "LOSE_FAT" ? 20 : input.goal === "GENERAL_FITNESS" ? 10 : 5;
@@ -68,8 +68,8 @@ export async function generateAndActivateStarterProgramme(prisma: PrismaClient, 
   return prisma.$transaction(async (tx) => {
     const settings = await tx.appSettings.upsert({ where: { userId }, create: { userId }, update: {}, select: { activeProgramId: true } });
     if (settings.activeProgramId || await tx.workoutProgram.findFirst({ where: { userId }, select: { id: true } })) throw new Error("ONBOARDING_ALREADY_COMPLETED");
-    const rows = await tx.exercise.findMany({ where: { active: true, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { equipment: { select: { type: true } }, muscles: { where: { role: "PRIMARY" }, take: 1, include: { muscle: { select: { slug: true } } } } } });
-    const catalogue: StarterCatalogueExercise[] = rows.map((row) => ({ id: row.id, slug: row.slug, name: row.name, defaultTargetReps: row.defaultTargetReps, loadTrackingType: row.loadTrackingType, loadEntryMode: row.loadEntryMode, equipmentType: row.equipment?.type ?? null, primaryMuscle: row.muscles[0]?.muscle.slug ?? null }));
+    const rows = await tx.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { equipment: { select: { type: true } }, muscles: { where: { role: "PRIMARY" }, take: 1, include: { muscle: { select: { slug: true } } } } } });
+    const catalogue: StarterCatalogueExercise[] = rows.map((row) => ({ defaultRestSeconds: row.defaultRestSeconds, id: row.id, slug: row.slug, name: row.name, defaultTargetReps: row.defaultTargetReps, loadTrackingType: row.loadTrackingType, loadEntryMode: row.loadEntryMode, equipmentType: row.equipment?.type ?? null, primaryMuscle: row.muscles[0]?.muscle.slug ?? null }));
     const plan = generateStarterProgramme(catalogue, input);
     const notice = `Generated starter programme. Optional cardio target: ${plan.recommendedCardioMinutes} minutes per session.${input.hasLimitations ? " Limitations were recorded for coach review; free text was not interpreted automatically." : ""}`;
     const program = await tx.workoutProgram.create({ data: { userId, slug: plan.slug, name: plan.name, notice, status: "DRAFT", versions: { create: { versionNumber: 1, source: "GENERATED", notes: "Deterministic onboarding starter programme", days: { create: plan.days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, position: exercise.position, sets: exercise.sets, targetReps: exercise.targetReps, plannedWeightKg: exercise.plannedWeightKg, plannedLoadValue: exercise.plannedLoadValue, loadTrackingTypeSnapshot: exercise.loadTrackingTypeSnapshot, loadEntryModeSnapshot: exercise.loadEntryModeSnapshot, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } } } }, include: { versions: { select: { id: true, versionNumber: true } } } });

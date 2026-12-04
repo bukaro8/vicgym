@@ -71,6 +71,7 @@ async function installCatalogueRows(prisma: Prisma.TransactionClient) {
         name: item.name,
         equipmentId,
         defaultTargetReps: DEFAULT_TARGET_REPS,
+        instructions: item.instructions, techniqueGuidance: item.techniqueGuidance, defaultRestSeconds: item.defaultRestSeconds ?? 90,
         active: true,
         repMode: item.repMode,
         loadEntryMode: item.loadEntryMode,
@@ -121,6 +122,21 @@ async function installCatalogueRows(prisma: Prisma.TransactionClient) {
         update: { role: MediaRole.REFERENCE, storagePath: media.videoUrl, sourceFilename: `${media.externalId}-video`, altText: `${media.alt.replace(" movement demonstration supplied by ExerciseDB", "")} movement video`, sourceUrl: media.videoUrl, attribution, sortOrder: 0 },
       });
     }
+  }
+
+  for (const item of exerciseSeed) {
+    const id = exerciseIds.get(item.slug);
+    if (!id) continue;
+    if (item.equipmentSlug) await prisma.exerciseRequiredEquipment.create({
+      data: { exerciseId: id, equipmentId: equipmentIds.get(item.equipmentSlug)! },
+    });
+    for (const requirement of item.equipmentRequirements ?? []) {
+      const slug = requirement.includes("incline bench") ? "incline-bench" : requirement.includes("flat weight bench") ? "flat-bench" : null;
+      if (!slug) continue;
+      const bench = await prisma.equipment.findUniqueOrThrow({ where: { slug } });
+      await prisma.exerciseRequiredEquipment.create({ data: { exerciseId: id, equipmentId: bench.id } });
+    }
+    await prisma.$queryRaw`SELECT publish_exercise_revision(${id}::uuid)`;
   }
 
   console.log(

@@ -207,6 +207,7 @@ export type EquipmentWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   exercises?: Prisma.ExerciseListRelationFilter
+  requirements?: Prisma.ExerciseRequiredEquipmentListRelationFilter
   media?: Prisma.ExerciseMediaListRelationFilter
 }
 
@@ -220,6 +221,7 @@ export type EquipmentOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   exercises?: Prisma.ExerciseOrderByRelationAggregateInput
+  requirements?: Prisma.ExerciseRequiredEquipmentOrderByRelationAggregateInput
   media?: Prisma.ExerciseMediaOrderByRelationAggregateInput
 }
 
@@ -236,6 +238,7 @@ export type EquipmentWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Equipment"> | Date | string
   exercises?: Prisma.ExerciseListRelationFilter
+  requirements?: Prisma.ExerciseRequiredEquipmentListRelationFilter
   media?: Prisma.ExerciseMediaListRelationFilter
 }, "id" | "slug">
 
@@ -277,6 +280,7 @@ export type EquipmentCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutEquipmentInput
   media?: Prisma.ExerciseMediaCreateNestedManyWithoutEquipmentInput
 }
 
@@ -290,6 +294,7 @@ export type EquipmentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
   media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -303,6 +308,7 @@ export type EquipmentUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutEquipmentNestedInput
   media?: Prisma.ExerciseMediaUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -316,6 +322,7 @@ export type EquipmentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
   media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -390,6 +397,11 @@ export type EquipmentNullableScalarRelationFilter = {
   isNot?: Prisma.EquipmentWhereInput | null
 }
 
+export type EquipmentScalarRelationFilter = {
+  is?: Prisma.EquipmentWhereInput
+  isNot?: Prisma.EquipmentWhereInput
+}
+
 export type EnumEquipmentTypeFieldUpdateOperationsInput = {
   set?: $Enums.EquipmentType
 }
@@ -426,6 +438,20 @@ export type EquipmentUpdateOneWithoutMediaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutMediaInput, Prisma.EquipmentUpdateWithoutMediaInput>, Prisma.EquipmentUncheckedUpdateWithoutMediaInput>
 }
 
+export type EquipmentCreateNestedOneWithoutRequirementsInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutRequirementsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+}
+
+export type EquipmentUpdateOneRequiredWithoutRequirementsNestedInput = {
+  create?: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  connectOrCreate?: Prisma.EquipmentCreateOrConnectWithoutRequirementsInput
+  upsert?: Prisma.EquipmentUpsertWithoutRequirementsInput
+  connect?: Prisma.EquipmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EquipmentUpdateToOneWithWhereWithoutRequirementsInput, Prisma.EquipmentUpdateWithoutRequirementsInput>, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
+}
+
 export type EquipmentCreateWithoutExercisesInput = {
   id?: string
   slug: string
@@ -435,6 +461,7 @@ export type EquipmentCreateWithoutExercisesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  requirements?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutEquipmentInput
   media?: Prisma.ExerciseMediaCreateNestedManyWithoutEquipmentInput
 }
 
@@ -447,6 +474,7 @@ export type EquipmentUncheckedCreateWithoutExercisesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
   media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
@@ -475,6 +503,7 @@ export type EquipmentUpdateWithoutExercisesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requirements?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutEquipmentNestedInput
   media?: Prisma.ExerciseMediaUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -487,6 +516,7 @@ export type EquipmentUncheckedUpdateWithoutExercisesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
   media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
@@ -500,6 +530,7 @@ export type EquipmentCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentUncheckedCreateWithoutMediaInput = {
@@ -512,6 +543,7 @@ export type EquipmentUncheckedCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutEquipmentInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutEquipmentInput
 }
 
 export type EquipmentCreateOrConnectWithoutMediaInput = {
@@ -540,6 +572,7 @@ export type EquipmentUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutEquipmentNestedInput
 }
 
 export type EquipmentUncheckedUpdateWithoutMediaInput = {
@@ -552,6 +585,75 @@ export type EquipmentUncheckedUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutEquipmentNestedInput
+  requirements?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentCreateWithoutRequirementsInput = {
+  id?: string
+  slug: string
+  name: string
+  type: $Enums.EquipmentType
+  available?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  exercises?: Prisma.ExerciseCreateNestedManyWithoutEquipmentInput
+  media?: Prisma.ExerciseMediaCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentUncheckedCreateWithoutRequirementsInput = {
+  id?: string
+  slug: string
+  name: string
+  type: $Enums.EquipmentType
+  available?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  exercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutEquipmentInput
+  media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutEquipmentInput
+}
+
+export type EquipmentCreateOrConnectWithoutRequirementsInput = {
+  where: Prisma.EquipmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+}
+
+export type EquipmentUpsertWithoutRequirementsInput = {
+  update: Prisma.XOR<Prisma.EquipmentUpdateWithoutRequirementsInput, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
+  create: Prisma.XOR<Prisma.EquipmentCreateWithoutRequirementsInput, Prisma.EquipmentUncheckedCreateWithoutRequirementsInput>
+  where?: Prisma.EquipmentWhereInput
+}
+
+export type EquipmentUpdateToOneWithWhereWithoutRequirementsInput = {
+  where?: Prisma.EquipmentWhereInput
+  data: Prisma.XOR<Prisma.EquipmentUpdateWithoutRequirementsInput, Prisma.EquipmentUncheckedUpdateWithoutRequirementsInput>
+}
+
+export type EquipmentUpdateWithoutRequirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEquipmentTypeFieldUpdateOperationsInput | $Enums.EquipmentType
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exercises?: Prisma.ExerciseUpdateManyWithoutEquipmentNestedInput
+  media?: Prisma.ExerciseMediaUpdateManyWithoutEquipmentNestedInput
+}
+
+export type EquipmentUncheckedUpdateWithoutRequirementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEquipmentTypeFieldUpdateOperationsInput | $Enums.EquipmentType
+  available?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exercises?: Prisma.ExerciseUncheckedUpdateManyWithoutEquipmentNestedInput
+  media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutEquipmentNestedInput
 }
 
 
@@ -561,11 +663,13 @@ export type EquipmentUncheckedUpdateWithoutMediaInput = {
 
 export type EquipmentCountOutputType = {
   exercises: number
+  requirements: number
   media: number
 }
 
 export type EquipmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exercises?: boolean | EquipmentCountOutputTypeCountExercisesArgs
+  requirements?: boolean | EquipmentCountOutputTypeCountRequirementsArgs
   media?: boolean | EquipmentCountOutputTypeCountMediaArgs
 }
 
@@ -589,6 +693,13 @@ export type EquipmentCountOutputTypeCountExercisesArgs<ExtArgs extends runtime.T
 /**
  * EquipmentCountOutputType without action
  */
+export type EquipmentCountOutputTypeCountRequirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExerciseRequiredEquipmentWhereInput
+}
+
+/**
+ * EquipmentCountOutputType without action
+ */
 export type EquipmentCountOutputTypeCountMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExerciseMediaWhereInput
 }
@@ -604,6 +715,7 @@ export type EquipmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   createdAt?: boolean
   updatedAt?: boolean
   exercises?: boolean | Prisma.Equipment$exercisesArgs<ExtArgs>
+  requirements?: boolean | Prisma.Equipment$requirementsArgs<ExtArgs>
   media?: boolean | Prisma.Equipment$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["equipment"]>
@@ -644,6 +756,7 @@ export type EquipmentSelectScalar = {
 export type EquipmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "type" | "available" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["equipment"]>
 export type EquipmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exercises?: boolean | Prisma.Equipment$exercisesArgs<ExtArgs>
+  requirements?: boolean | Prisma.Equipment$requirementsArgs<ExtArgs>
   media?: boolean | Prisma.Equipment$mediaArgs<ExtArgs>
   _count?: boolean | Prisma.EquipmentCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -654,6 +767,7 @@ export type $EquipmentPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "Equipment"
   objects: {
     exercises: Prisma.$ExercisePayload<ExtArgs>[]
+    requirements: Prisma.$ExerciseRequiredEquipmentPayload<ExtArgs>[]
     media: Prisma.$ExerciseMediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1060,6 +1174,7 @@ readonly fields: EquipmentFieldRefs;
 export interface Prisma__EquipmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   exercises<T extends Prisma.Equipment$exercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$exercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requirements<T extends Prisma.Equipment$requirementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$requirementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseRequiredEquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   media<T extends Prisma.Equipment$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Equipment$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1512,6 +1627,30 @@ export type Equipment$exercisesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.ExerciseScalarFieldEnum | Prisma.ExerciseScalarFieldEnum[]
+}
+
+/**
+ * Equipment.requirements
+ */
+export type Equipment$requirementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExerciseRequiredEquipment
+   */
+  select?: Prisma.ExerciseRequiredEquipmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExerciseRequiredEquipment
+   */
+  omit?: Prisma.ExerciseRequiredEquipmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseRequiredEquipmentInclude<ExtArgs> | null
+  where?: Prisma.ExerciseRequiredEquipmentWhereInput
+  orderBy?: Prisma.ExerciseRequiredEquipmentOrderByWithRelationInput | Prisma.ExerciseRequiredEquipmentOrderByWithRelationInput[]
+  cursor?: Prisma.ExerciseRequiredEquipmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExerciseRequiredEquipmentScalarFieldEnum | Prisma.ExerciseRequiredEquipmentScalarFieldEnum[]
 }
 
 /**

@@ -28,6 +28,8 @@ jobs:
       - run: npm run db:migrate:deploy
       - run: npm run catalogue:install
       - run: npm run verify:catalogue
+      - run: npm run verify:revisions
+      - run: npm run verify:revision-migration
       - run: npm run check
       - run: npm run verify:completion
       - run: npm run build

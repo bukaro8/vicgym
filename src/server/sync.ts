@@ -1,3 +1,4 @@
+import { resolvePreparedRevision, preparedExercise } from "@/server/catalogue-revisions";
 import { setEffortSchema } from "@/lib/set-effort";
 import { createHash } from "node:crypto";
 
@@ -64,7 +65,16 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
     if (session.status === "COMPLETED") throw new AcknowledgedOfflineMutationError("Workout was already completed before this extra exercise was saved");
     const exerciseId = String(payload.exerciseId);
     if (session.exerciseSessions.some((item) => item.exerciseId === exerciseId)) throw new Error("Exercise is already part of this workout session");
-    const exercise = await tx.exercise.findFirst({ where: { id: exerciseId, active: true, OR: [{ equipmentId: null }, { equipment: { available: true } }] } });
+    let exercise = await tx.exercise.findFirst({ where: { id: exerciseId, active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] } });
+    let exerciseRevisionId: string | undefined;
+    if (typeof payload.exerciseRevisionId === "string" || !exercise) {
+      const identity = exercise ?? await tx.exercise.findUnique({ where: { id: exerciseId } });
+      if (identity) {
+        const revision = await resolvePreparedRevision(tx, identity.id, session.startedAt, typeof payload.exerciseRevisionId === "string" ? payload.exerciseRevisionId : undefined);
+        exercise = preparedExercise(identity, revision);
+        exerciseRevisionId = revision.id;
+      }
+    }
     if (!exercise) throw new Error("Active catalogue exercise was not found");
     const position = asBoundedInteger(payload.position, "position", 1, 100);
     const expectedPosition = Math.max(0, ...session.exerciseSessions.map((item) => item.position)) + 1;
@@ -84,7 +94,7 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
       if (asBoundedInteger(set.targetReps, "set targetReps", 1, 1000) !== targetReps) throw new Error("Ad-hoc set target reps do not match");
       return { id, setNumber: index + 1, targetReps, actualReps: targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType };
     });
-    await tx.exerciseSession.create({ data: { id: mutation.targetId, workoutSessionId: session.id, exerciseId: exercise.id, position, exerciseNameSnapshot: exercise.name, plannedSets, targetReps, restSeconds, autoRest: payload.autoRest, isAdHoc: true, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, loadMultiplierSnapshot: exercise.loadMultiplier, setLogs: { create: setLogs } } });
+    await tx.exerciseSession.create({ data: { id: mutation.targetId, workoutSessionId: session.id, exerciseId: exercise.id, exerciseRevisionId, position, exerciseNameSnapshot: exercise.name, plannedSets, targetReps, restSeconds, autoRest: payload.autoRest, isAdHoc: true, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, loadMultiplierSnapshot: exercise.loadMultiplier, setLogs: { create: setLogs } } });
     return;
   }
   if (mutation.type === "ADD_SET") {

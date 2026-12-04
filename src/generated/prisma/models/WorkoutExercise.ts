@@ -59,6 +59,7 @@ export type WorkoutExerciseMinAggregateOutputType = {
   autoRest: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  exerciseRevisionId: string | null
 }
 
 export type WorkoutExerciseMaxAggregateOutputType = {
@@ -76,6 +77,7 @@ export type WorkoutExerciseMaxAggregateOutputType = {
   autoRest: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
+  exerciseRevisionId: string | null
 }
 
 export type WorkoutExerciseCountAggregateOutputType = {
@@ -93,6 +95,7 @@ export type WorkoutExerciseCountAggregateOutputType = {
   autoRest: number
   createdAt: number
   updatedAt: number
+  exerciseRevisionId: number
   _all: number
 }
 
@@ -130,6 +133,7 @@ export type WorkoutExerciseMinAggregateInputType = {
   autoRest?: true
   createdAt?: true
   updatedAt?: true
+  exerciseRevisionId?: true
 }
 
 export type WorkoutExerciseMaxAggregateInputType = {
@@ -147,6 +151,7 @@ export type WorkoutExerciseMaxAggregateInputType = {
   autoRest?: true
   createdAt?: true
   updatedAt?: true
+  exerciseRevisionId?: true
 }
 
 export type WorkoutExerciseCountAggregateInputType = {
@@ -164,6 +169,7 @@ export type WorkoutExerciseCountAggregateInputType = {
   autoRest?: true
   createdAt?: true
   updatedAt?: true
+  exerciseRevisionId?: true
   _all?: true
 }
 
@@ -268,6 +274,7 @@ export type WorkoutExerciseGroupByOutputType = {
   autoRest: boolean
   createdAt: Date
   updatedAt: Date
+  exerciseRevisionId: string | null
   _count: WorkoutExerciseCountAggregateOutputType | null
   _avg: WorkoutExerciseAvgAggregateOutputType | null
   _sum: WorkoutExerciseSumAggregateOutputType | null
@@ -308,8 +315,10 @@ export type WorkoutExerciseWhereInput = {
   autoRest?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
+  exerciseRevisionId?: Prisma.UuidNullableFilter<"WorkoutExercise"> | string | null
   workoutDay?: Prisma.XOR<Prisma.WorkoutDayScalarRelationFilter, Prisma.WorkoutDayWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
+  exerciseRevision?: Prisma.XOR<Prisma.ExerciseRevisionNullableScalarRelationFilter, Prisma.ExerciseRevisionWhereInput> | null
 }
 
 export type WorkoutExerciseOrderByWithRelationInput = {
@@ -327,8 +336,10 @@ export type WorkoutExerciseOrderByWithRelationInput = {
   autoRest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exerciseRevisionId?: Prisma.SortOrderInput | Prisma.SortOrder
   workoutDay?: Prisma.WorkoutDayOrderByWithRelationInput
   exercise?: Prisma.ExerciseOrderByWithRelationInput
+  exerciseRevision?: Prisma.ExerciseRevisionOrderByWithRelationInput
 }
 
 export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
@@ -351,8 +362,10 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
   autoRest?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
+  exerciseRevisionId?: Prisma.UuidNullableFilter<"WorkoutExercise"> | string | null
   workoutDay?: Prisma.XOR<Prisma.WorkoutDayScalarRelationFilter, Prisma.WorkoutDayWhereInput>
   exercise?: Prisma.XOR<Prisma.ExerciseScalarRelationFilter, Prisma.ExerciseWhereInput>
+  exerciseRevision?: Prisma.XOR<Prisma.ExerciseRevisionNullableScalarRelationFilter, Prisma.ExerciseRevisionWhereInput> | null
 }, "id" | "workoutDayId_position" | "workoutDayId_exerciseId">
 
 export type WorkoutExerciseOrderByWithAggregationInput = {
@@ -370,6 +383,7 @@ export type WorkoutExerciseOrderByWithAggregationInput = {
   autoRest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exerciseRevisionId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.WorkoutExerciseCountOrderByAggregateInput
   _avg?: Prisma.WorkoutExerciseAvgOrderByAggregateInput
   _max?: Prisma.WorkoutExerciseMaxOrderByAggregateInput
@@ -395,6 +409,7 @@ export type WorkoutExerciseScalarWhereWithAggregatesInput = {
   autoRest?: Prisma.BoolWithAggregatesFilter<"WorkoutExercise"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"WorkoutExercise"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"WorkoutExercise"> | Date | string
+  exerciseRevisionId?: Prisma.UuidNullableWithAggregatesFilter<"WorkoutExercise"> | string | null
 }
 
 export type WorkoutExerciseCreateInput = {
@@ -412,6 +427,7 @@ export type WorkoutExerciseCreateInput = {
   updatedAt?: Date | string
   workoutDay: Prisma.WorkoutDayCreateNestedOneWithoutWorkoutExercisesInput
   exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
+  exerciseRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutWorkoutExercisesInput
 }
 
 export type WorkoutExerciseUncheckedCreateInput = {
@@ -429,6 +445,7 @@ export type WorkoutExerciseUncheckedCreateInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseUpdateInput = {
@@ -446,6 +463,7 @@ export type WorkoutExerciseUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workoutDay?: Prisma.WorkoutDayUpdateOneRequiredWithoutWorkoutExercisesNestedInput
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+  exerciseRevision?: Prisma.ExerciseRevisionUpdateOneWithoutWorkoutExercisesNestedInput
 }
 
 export type WorkoutExerciseUncheckedUpdateInput = {
@@ -463,6 +481,7 @@ export type WorkoutExerciseUncheckedUpdateInput = {
   autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorkoutExerciseCreateManyInput = {
@@ -480,6 +499,7 @@ export type WorkoutExerciseCreateManyInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseUpdateManyMutationInput = {
@@ -512,6 +532,7 @@ export type WorkoutExerciseUncheckedUpdateManyInput = {
   autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorkoutExerciseListRelationFilter = {
@@ -549,6 +570,7 @@ export type WorkoutExerciseCountOrderByAggregateInput = {
   autoRest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exerciseRevisionId?: Prisma.SortOrder
 }
 
 export type WorkoutExerciseAvgOrderByAggregateInput = {
@@ -575,6 +597,7 @@ export type WorkoutExerciseMaxOrderByAggregateInput = {
   autoRest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exerciseRevisionId?: Prisma.SortOrder
 }
 
 export type WorkoutExerciseMinOrderByAggregateInput = {
@@ -592,6 +615,7 @@ export type WorkoutExerciseMinOrderByAggregateInput = {
   autoRest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exerciseRevisionId?: Prisma.SortOrder
 }
 
 export type WorkoutExerciseSumOrderByAggregateInput = {
@@ -695,6 +719,48 @@ export type NullableEnumLoadEntryModeFieldUpdateOperationsInput = {
   set?: $Enums.LoadEntryMode | null
 }
 
+export type WorkoutExerciseCreateNestedManyWithoutExerciseRevisionInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput> | Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput[] | Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput[]
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput | Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput[]
+  createMany?: Prisma.WorkoutExerciseCreateManyExerciseRevisionInputEnvelope
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+}
+
+export type WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseRevisionInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput> | Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput[] | Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput[]
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput | Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput[]
+  createMany?: Prisma.WorkoutExerciseCreateManyExerciseRevisionInputEnvelope
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+}
+
+export type WorkoutExerciseUpdateManyWithoutExerciseRevisionNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput> | Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput[] | Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput[]
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput | Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput[]
+  upsert?: Prisma.WorkoutExerciseUpsertWithWhereUniqueWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpsertWithWhereUniqueWithoutExerciseRevisionInput[]
+  createMany?: Prisma.WorkoutExerciseCreateManyExerciseRevisionInputEnvelope
+  set?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  disconnect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  delete?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  update?: Prisma.WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseRevisionInput[]
+  updateMany?: Prisma.WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput[]
+  deleteMany?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
+}
+
+export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput> | Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput[] | Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput[]
+  connectOrCreate?: Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput | Prisma.WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput[]
+  upsert?: Prisma.WorkoutExerciseUpsertWithWhereUniqueWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpsertWithWhereUniqueWithoutExerciseRevisionInput[]
+  createMany?: Prisma.WorkoutExerciseCreateManyExerciseRevisionInputEnvelope
+  set?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  disconnect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  delete?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  connect?: Prisma.WorkoutExerciseWhereUniqueInput | Prisma.WorkoutExerciseWhereUniqueInput[]
+  update?: Prisma.WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseRevisionInput[]
+  updateMany?: Prisma.WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput | Prisma.WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput[]
+  deleteMany?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
+}
+
 export type WorkoutExerciseCreateWithoutExerciseInput = {
   id?: string
   position: number
@@ -709,6 +775,7 @@ export type WorkoutExerciseCreateWithoutExerciseInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   workoutDay: Prisma.WorkoutDayCreateNestedOneWithoutWorkoutExercisesInput
+  exerciseRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutWorkoutExercisesInput
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutExerciseInput = {
@@ -725,6 +792,7 @@ export type WorkoutExerciseUncheckedCreateWithoutExerciseInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseCreateOrConnectWithoutExerciseInput = {
@@ -771,6 +839,7 @@ export type WorkoutExerciseScalarWhereInput = {
   autoRest?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutExercise"> | Date | string
+  exerciseRevisionId?: Prisma.UuidNullableFilter<"WorkoutExercise"> | string | null
 }
 
 export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
@@ -787,6 +856,7 @@ export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
+  exerciseRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutWorkoutExercisesInput
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutWorkoutDayInput = {
@@ -803,6 +873,7 @@ export type WorkoutExerciseUncheckedCreateWithoutWorkoutDayInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseCreateOrConnectWithoutWorkoutDayInput = {
@@ -831,6 +902,66 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutWorkoutDayInput = {
   data: Prisma.XOR<Prisma.WorkoutExerciseUpdateManyMutationInput, Prisma.WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput>
 }
 
+export type WorkoutExerciseCreateWithoutExerciseRevisionInput = {
+  id?: string
+  position: number
+  sets: number
+  targetReps?: number
+  plannedWeightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: $Enums.LoadEntryMode | null
+  restSeconds: number
+  autoRest?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workoutDay: Prisma.WorkoutDayCreateNestedOneWithoutWorkoutExercisesInput
+  exercise: Prisma.ExerciseCreateNestedOneWithoutWorkoutExercisesInput
+}
+
+export type WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput = {
+  id?: string
+  workoutDayId: string
+  exerciseId: string
+  position: number
+  sets: number
+  targetReps?: number
+  plannedWeightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: $Enums.LoadEntryMode | null
+  restSeconds: number
+  autoRest?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type WorkoutExerciseCreateOrConnectWithoutExerciseRevisionInput = {
+  where: Prisma.WorkoutExerciseWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput>
+}
+
+export type WorkoutExerciseCreateManyExerciseRevisionInputEnvelope = {
+  data: Prisma.WorkoutExerciseCreateManyExerciseRevisionInput | Prisma.WorkoutExerciseCreateManyExerciseRevisionInput[]
+  skipDuplicates?: boolean
+}
+
+export type WorkoutExerciseUpsertWithWhereUniqueWithoutExerciseRevisionInput = {
+  where: Prisma.WorkoutExerciseWhereUniqueInput
+  update: Prisma.XOR<Prisma.WorkoutExerciseUpdateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput>
+  create: Prisma.XOR<Prisma.WorkoutExerciseCreateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput>
+}
+
+export type WorkoutExerciseUpdateWithWhereUniqueWithoutExerciseRevisionInput = {
+  where: Prisma.WorkoutExerciseWhereUniqueInput
+  data: Prisma.XOR<Prisma.WorkoutExerciseUpdateWithoutExerciseRevisionInput, Prisma.WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput>
+}
+
+export type WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput = {
+  where: Prisma.WorkoutExerciseScalarWhereInput
+  data: Prisma.XOR<Prisma.WorkoutExerciseUpdateManyMutationInput, Prisma.WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput>
+}
+
 export type WorkoutExerciseCreateManyExerciseInput = {
   id?: string
   workoutDayId: string
@@ -845,6 +976,7 @@ export type WorkoutExerciseCreateManyExerciseInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseUpdateWithoutExerciseInput = {
@@ -861,6 +993,7 @@ export type WorkoutExerciseUpdateWithoutExerciseInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workoutDay?: Prisma.WorkoutDayUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+  exerciseRevision?: Prisma.ExerciseRevisionUpdateOneWithoutWorkoutExercisesNestedInput
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
@@ -877,6 +1010,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
   autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
@@ -893,6 +1027,7 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
   autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorkoutExerciseCreateManyWorkoutDayInput = {
@@ -909,6 +1044,7 @@ export type WorkoutExerciseCreateManyWorkoutDayInput = {
   autoRest?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  exerciseRevisionId?: string | null
 }
 
 export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
@@ -925,6 +1061,7 @@ export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+  exerciseRevision?: Prisma.ExerciseRevisionUpdateOneWithoutWorkoutExercisesNestedInput
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
@@ -941,10 +1078,80 @@ export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
   autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.IntFieldUpdateOperationsInput | number
+  targetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  plannedWeightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: Prisma.NullableEnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: Prisma.NullableEnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode | null
+  restSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exerciseRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type WorkoutExerciseCreateManyExerciseRevisionInput = {
+  id?: string
+  workoutDayId: string
+  exerciseId: string
+  position: number
+  sets: number
+  targetReps?: number
+  plannedWeightKg?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: $Enums.LoadEntryMode | null
+  restSeconds: number
+  autoRest?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type WorkoutExerciseUpdateWithoutExerciseRevisionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.IntFieldUpdateOperationsInput | number
+  targetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  plannedWeightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: Prisma.NullableEnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: Prisma.NullableEnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode | null
+  restSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workoutDay?: Prisma.WorkoutDayUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+  exercise?: Prisma.ExerciseUpdateOneRequiredWithoutWorkoutExercisesNestedInput
+}
+
+export type WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workoutDayId?: Prisma.StringFieldUpdateOperationsInput | string
+  exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  sets?: Prisma.IntFieldUpdateOperationsInput | number
+  targetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  plannedWeightKg?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  plannedLoadValue?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  loadTrackingTypeSnapshot?: Prisma.NullableEnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType | null
+  loadEntryModeSnapshot?: Prisma.NullableEnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode | null
+  restSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  autoRest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workoutDayId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   sets?: Prisma.IntFieldUpdateOperationsInput | number
@@ -976,8 +1183,10 @@ export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.Inter
   autoRest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exerciseRevisionId?: boolean
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -995,8 +1204,10 @@ export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   autoRest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exerciseRevisionId?: boolean
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1014,8 +1225,10 @@ export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   autoRest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exerciseRevisionId?: boolean
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectScalar = {
@@ -1033,20 +1246,24 @@ export type WorkoutExerciseSelectScalar = {
   autoRest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exerciseRevisionId?: boolean
 }
 
-export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt", ExtArgs["result"]["workoutExercise"]>
+export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["workoutExercise"]>
 export type WorkoutExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }
 export type WorkoutExerciseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }
 export type WorkoutExerciseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
+  exerciseRevision?: boolean | Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>
 }
 
 export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1054,6 +1271,7 @@ export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {
     workoutDay: Prisma.$WorkoutDayPayload<ExtArgs>
     exercise: Prisma.$ExercisePayload<ExtArgs>
+    exerciseRevision: Prisma.$ExerciseRevisionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1070,6 +1288,7 @@ export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.Int
     autoRest: boolean
     createdAt: Date
     updatedAt: Date
+    exerciseRevisionId: string | null
   }, ExtArgs["result"]["workoutExercise"]>
   composites: {}
 }
@@ -1466,6 +1685,7 @@ export interface Prisma__WorkoutExerciseClient<T, Null = never, ExtArgs extends 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   workoutDay<T extends Prisma.WorkoutDayDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutDayDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkoutDayClient<runtime.Types.Result.GetResult<Prisma.$WorkoutDayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   exercise<T extends Prisma.ExerciseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ExerciseDefaultArgs<ExtArgs>>): Prisma.Prisma__ExerciseClient<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  exerciseRevision<T extends Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutExercise$exerciseRevisionArgs<ExtArgs>>): Prisma.Prisma__ExerciseRevisionClient<runtime.Types.Result.GetResult<Prisma.$ExerciseRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1509,6 +1729,7 @@ export interface WorkoutExerciseFieldRefs {
   readonly autoRest: Prisma.FieldRef<"WorkoutExercise", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"WorkoutExercise", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"WorkoutExercise", 'DateTime'>
+  readonly exerciseRevisionId: Prisma.FieldRef<"WorkoutExercise", 'String'>
 }
     
 
@@ -1907,6 +2128,25 @@ export type WorkoutExerciseDeleteManyArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many WorkoutExercises to delete.
    */
   limit?: number
+}
+
+/**
+ * WorkoutExercise.exerciseRevision
+ */
+export type WorkoutExercise$exerciseRevisionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExerciseRevision
+   */
+  select?: Prisma.ExerciseRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExerciseRevision
+   */
+  omit?: Prisma.ExerciseRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseRevisionInclude<ExtArgs> | null
+  where?: Prisma.ExerciseRevisionWhereInput
 }
 
 /**

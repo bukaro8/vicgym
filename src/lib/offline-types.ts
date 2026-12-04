@@ -13,6 +13,7 @@ export type OfflineSet = {
 };
 
 export type OfflineExercise = {
+  exerciseRevisionId?: string | null;
   id: string;
   exerciseId: string;
   slug: string;
@@ -32,6 +33,8 @@ export type OfflineExercise = {
 };
 
 export type OfflineCatalogueExercise = {
+  exerciseRevisionId?: string | null;
+  defaultRestSeconds?: number;
   exerciseId: string;
   slug: string;
   name: string;
