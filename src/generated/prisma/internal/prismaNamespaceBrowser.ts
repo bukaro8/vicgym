@@ -206,6 +206,8 @@ export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof t
 
 
 export const ExerciseScalarFieldEnum = {
+  measurementType: 'measurementType',
+  defaultDurationSeconds: 'defaultDurationSeconds',
   id: 'id',
   slug: 'slug',
   name: 'name',
@@ -315,6 +317,8 @@ export type WorkoutDayScalarFieldEnum = (typeof WorkoutDayScalarFieldEnum)[keyof
 
 
 export const WorkoutExerciseScalarFieldEnum = {
+  measurementType: 'measurementType',
+  targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
   workoutDayId: 'workoutDayId',
   exerciseId: 'exerciseId',
@@ -356,6 +360,8 @@ export type WorkoutSessionScalarFieldEnum = (typeof WorkoutSessionScalarFieldEnu
 
 
 export const ExerciseSessionScalarFieldEnum = {
+  measurementType: 'measurementType',
+  targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
   workoutSessionId: 'workoutSessionId',
   exerciseId: 'exerciseId',
@@ -379,6 +385,9 @@ export type ExerciseSessionScalarFieldEnum = (typeof ExerciseSessionScalarFieldE
 
 
 export const SetLogScalarFieldEnum = {
+  measurementType: 'measurementType',
+  targetDurationSeconds: 'targetDurationSeconds',
+  actualDurationSeconds: 'actualDurationSeconds',
   effort: 'effort',
   id: 'id',
   exerciseSessionId: 'exerciseSessionId',

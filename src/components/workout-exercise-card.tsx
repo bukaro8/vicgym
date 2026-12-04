@@ -1,5 +1,6 @@
 "use client";
 
+import { measurementLabel } from "@/lib/exercise-measurement";
 import Link from "next/link";
 import { ChevronDown, Dumbbell } from "lucide-react";
 import { ExerciseMediaViewer } from "@/components/exercise-media-viewer";
@@ -21,7 +22,7 @@ export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, o
       </Link>
       <div className="min-w-0 flex-1">
         <Link href={details} className="font-semibold leading-tight hover:underline">{exercise.name}</Link>
-        <p className="mt-1 text-xs text-muted-foreground">{exercise.plannedSets} × {exercise.targetReps} · Rest {exercise.restSeconds}s · {exercise.autoRest ? "Auto rest" : "Manual rest"}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{exercise.plannedSets} × {measurementLabel(exercise)} · Rest {exercise.restSeconds}s · {exercise.autoRest ? "Auto rest" : "Manual rest"}</p>
         <p className="mt-1 text-xs font-medium text-primary">{finished ? "Completed" : `${completed}/${exercise.sets.length} sets complete`}{exercise.isAdHoc ? " · Extra exercise" : ""}</p>
       </div>
     </div>

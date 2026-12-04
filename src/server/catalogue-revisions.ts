@@ -26,8 +26,9 @@ export function preparedExercise<T extends { id: string; name: string; loadTrack
   exercise: T, revision: { id: string; snapshot: Prisma.JsonValue },
 ) {
   const snapshot = revision.snapshot as {
+    measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
     name: string; loadTrackingType: T["loadTrackingType"]; loadEntryMode: T["loadEntryMode"]; loadMultiplier: number;
   };
-  return { ...exercise, name: snapshot.name, loadTrackingType: snapshot.loadTrackingType,
+  return { ...exercise, measurementType: snapshot.measurementType ?? "REPETITIONS", defaultDurationSeconds: snapshot.defaultDurationSeconds ?? null, name: snapshot.name, loadTrackingType: snapshot.loadTrackingType,
     loadEntryMode: snapshot.loadEntryMode, loadMultiplier: snapshot.loadMultiplier, exerciseRevisionId: revision.id };
 }

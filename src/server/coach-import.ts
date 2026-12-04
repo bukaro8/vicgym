@@ -1,3 +1,4 @@
+import { measurementLabel } from "@/lib/exercise-measurement";
 import { Prisma, ProgramVersionSource, type PrismaClient } from "@/generated/prisma/client";
 import { z } from "zod";
 
@@ -13,13 +14,15 @@ const typedLoadSchema = z.discriminatedUnion("type", [
 const configuredExerciseSchema = z.object({
   exercise: slugSchema,
   sets: z.number().int().min(1).max(20),
-  targetReps: z.number().int().min(1).max(100),
+  targetReps: z.number().int().min(1).max(100).optional(),
+  targetDurationSeconds: z.number().int().min(1).max(86400).optional(),
   load: typedLoadSchema.nullable().optional(),
   weightKg: z.number().min(0).max(9_999).nullable().optional(),
   restSeconds: z.number().int().min(0).max(3_600),
   autoRest: z.boolean(),
   position: z.number().int().min(1).max(50),
 }).strict().superRefine((value, context) => {
+  if (value.targetReps !== undefined && value.targetDurationSeconds !== undefined) context.addIssue({ code: "custom", message: "Choose reps or duration, never both" });
   if (value.load !== undefined && value.weightKg !== undefined) context.addIssue({ code: "custom", message: "Use load or weightKg, never both." });
   if (value.load === undefined && value.weightKg === undefined) context.addIssue({ code: "custom", message: "Provide load (use null when no external load is planned)." });
 });
@@ -30,12 +33,14 @@ const changeSchema = z.object({
   exercise: slugSchema,
   sets: z.number().int().min(1).max(20).optional(),
   targetReps: z.number().int().min(1).max(100).optional(),
+  targetDurationSeconds: z.number().int().min(1).max(86400).optional(),
   load: typedLoadSchema.nullable().optional(),
   weightKg: z.number().min(0).max(9_999).nullable().optional(),
   restSeconds: z.number().int().min(0).max(3_600).optional(),
   autoRest: z.boolean().optional(),
   position: z.number().int().min(1).max(50).optional(),
 }).strict().superRefine((value, context) => {
+  if (value.targetReps !== undefined && value.targetDurationSeconds !== undefined) context.addIssue({ code: "custom", message: "Choose reps or duration, never both" });
   if (value.load !== undefined && value.weightKg !== undefined) context.addIssue({ code: "custom", message: "Use load or weightKg, never both." });
 });
 
@@ -93,7 +98,7 @@ export type ImportPreview = {
   programName: string;
   baseVersion: number | null;
   nextVersion: number;
-  days: Array<{ slug: string; name: string; rotationOrder: number; exerciseCount: number; exercises: Array<{ slug: string; name: string; position: number; sets: number; targetReps: number; plannedLoad: string; restSeconds: number; autoRest: boolean }> }>;
+  days: Array<{ slug: string; name: string; rotationOrder: number; exerciseCount: number; exercises: Array<{ slug: string; name: string; position: number; sets: number; targetReps: number; measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; plannedLoad: string; restSeconds: number; autoRest: boolean }> }>;
   changes: PreviewItem[];
   changed: PreviewItem[];
   added: PreviewItem[];
@@ -101,16 +106,16 @@ export type ImportPreview = {
   reordered: PreviewItem[];
 };
 
-type PlannedExercise = { exerciseRevisionId?: string | null; exerciseId: string; slug: string; name: string; sets: number; targetReps: number; loadTrackingType: LoadTrackingTypeValue | null; loadEntryMode: LoadEntryModeValue | null; loadValue: number | null; legacyWeightKg: number | null; restSeconds: number; autoRest: boolean; position: number };
+type PlannedExercise = { measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; exerciseRevisionId?: string | null; exerciseId: string; slug: string; name: string; sets: number; targetReps: number; loadTrackingType: LoadTrackingTypeValue | null; loadEntryMode: LoadEntryModeValue | null; loadValue: number | null; legacyWeightKg: number | null; restSeconds: number; autoRest: boolean; position: number };
 type PlannedDay = { slug: string; name: string; rotationOrder: number; exercises: PlannedExercise[] };
 type ResolvedPatch = { kind: "patch"; programId: string; baseVersion: number; days: PlannedDay[]; preview: ImportPreview };
 type ResolvedCreation = { kind: "create"; input: CoachCreationImport; days: PlannedDay[]; preview: ImportPreview };
 type ImportOptions = { personalisedRequestId?: string };
 
 function error(message: string): never { throw new Error(message); }
-function hasConfiguration(change: z.infer<typeof changeSchema>) { return change.sets !== undefined || change.targetReps !== undefined || change.load !== undefined || change.weightKg !== undefined || change.restSeconds !== undefined || change.autoRest !== undefined || change.position !== undefined; }
+function hasConfiguration(change: z.infer<typeof changeSchema>) { return change.targetDurationSeconds !== undefined || change.sets !== undefined || change.targetReps !== undefined || change.load !== undefined || change.weightKg !== undefined || change.restSeconds !== undefined || change.autoRest !== undefined || change.position !== undefined; }
 function buildPreview(program: string, programName: string, kind: "patch" | "create", baseVersion: number | null, nextVersion: number, days: PlannedDay[], items: PreviewItem[]): ImportPreview {
-  return { kind, program, programName, baseVersion, nextVersion, days: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, exerciseCount: day.exercises.length, exercises: day.exercises.map((exercise) => ({ slug: exercise.slug, name: exercise.name, position: exercise.position, sets: exercise.sets, targetReps: exercise.targetReps, plannedLoad: plannedLoadText(exercise), restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) })), changes: items, changed: items.filter((item) => item.kind === "changed"), added: items.filter((item) => item.kind === "added"), removed: items.filter((item) => item.kind === "removed"), reordered: items.filter((item) => item.kind === "reordered") };
+  return { kind, program, programName, baseVersion, nextVersion, days: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, exerciseCount: day.exercises.length, exercises: day.exercises.map((exercise) => ({ slug: exercise.slug, name: exercise.name, position: exercise.position, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, sets: exercise.sets, targetReps: exercise.targetReps, plannedLoad: plannedLoadText(exercise), restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) })), changes: items, changed: items.filter((item) => item.kind === "changed"), added: items.filter((item) => item.kind === "added"), removed: items.filter((item) => item.kind === "removed"), reordered: items.filter((item) => item.kind === "reordered") };
 }
 
 export function parseCoachImport(raw: string): CoachImport {
@@ -138,8 +143,8 @@ export function parseCoachImport(raw: string): CoachImport {
 
 async function catalogueBySlug(db: Db, slugs: string[]) {
   const unique = [...new Set(slugs)];
-  const catalogue = await db.exercise.findMany({ where: { slug: { in: unique }, active: true }, include: { equipment: true } });
-  const available = new Map(catalogue.filter((exercise) => !exercise.equipmentId || exercise.equipment?.available).map((exercise) => [exercise.slug, exercise]));
+  const catalogue = await db.exercise.findMany({ where: { slug: { in: unique }, active: true }, include: { equipment: true, requiredEquipment: { include: { equipment: true } } } });
+  const available = new Map(catalogue.filter((exercise) => (!exercise.equipmentId || exercise.equipment?.available) && !(exercise.requiredEquipment ?? []).some((r) => !r.equipment.available)).map((exercise) => [exercise.slug, exercise]));
   const unknown = unique.filter((slug) => !available.has(slug));
   if (unknown.length) error(`Unknown or unavailable verified VicGym exercise: ${unknown.join(", ")}.`);
   return available;
@@ -167,6 +172,16 @@ export function validateImportedLoad(
   return { loadTrackingType: trackingType, loadEntryMode: entryMode, loadValue: item.load.value, legacyWeightKg: null };
 }
 
+export function importedMeasurement(item: { targetReps?: number; targetDurationSeconds?: number }, exercise: { measurementType?: string; slug?: string }) {
+  const measurementType = exercise.measurementType === "DURATION" ? "DURATION" as const : "REPETITIONS" as const;
+  if (measurementType === "DURATION") {
+    if (item.targetReps !== undefined || !item.targetDurationSeconds) error(`${exercise.slug ?? "Exercise"} requires targetDurationSeconds, not repetitions`);
+    return { measurementType, targetDurationSeconds: item.targetDurationSeconds, targetReps: 12 };
+  }
+  if (item.targetDurationSeconds !== undefined || item.targetReps === undefined) error(`${exercise.slug ?? "Exercise"} requires targetReps, not duration`);
+  return { measurementType, targetDurationSeconds: null, targetReps: item.targetReps };
+}
+
 function plannedLoadText(exercise: PlannedExercise): string {
   return formatLoad(exercise.loadTrackingType, exercise.loadEntryMode, exercise.loadValue, { blank: "load blank", legacyWeightKg: exercise.legacyWeightKg });
 }
@@ -186,10 +201,10 @@ async function resolveCreation(db: Db, userId: string, input: CoachCreationImpor
     rotationOrder: day.rotationOrder,
     exercises: day.exercises.map((item) => {
       const exercise = exercises.get(item.exercise)!;
-      return { exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: item.sets, targetReps: item.targetReps, ...validateImportedLoad(item, exercise), restSeconds: item.restSeconds, autoRest: item.autoRest, position: item.position };
+      return { exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: item.sets, ...importedMeasurement(item, exercise), ...validateImportedLoad(item, exercise), restSeconds: item.restSeconds, autoRest: item.autoRest, position: item.position };
     }).sort((a, b) => a.position - b.position),
   })).sort((a, b) => a.rotationOrder - b.rotationOrder);
-  const items = days.flatMap((day) => day.exercises.map((exercise) => ({ kind: "added" as const, day: day.name, exercise: exercise.name, details: [`Add to ${day.name} at position ${exercise.position}: ${exercise.sets} sets × ${exercise.targetReps} reps, ${plannedLoadText(exercise)}, ${exercise.restSeconds} sec rest, auto rest ${exercise.autoRest ? "on" : "off"}.`] })));
+  const items = days.flatMap((day) => day.exercises.map((exercise) => ({ kind: "added" as const, day: day.name, exercise: exercise.name, details: [`Add to ${day.name} at position ${exercise.position}: ${exercise.sets} sets × ${measurementLabel(exercise)}, ${plannedLoadText(exercise)}, ${exercise.restSeconds} sec rest, auto rest ${exercise.autoRest ? "on" : "off"}.`] })));
   return { kind: "create", input, days, preview: buildPreview(input.program.slug, input.program.name, "create", null, 1, days, items) };
 }
 
@@ -207,7 +222,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
       slug: item.exercise.slug,
       name: item.exercise.name,
       sets: item.sets,
-      targetReps: item.targetReps,
+      measurementType: item.measurementType, targetDurationSeconds: item.targetDurationSeconds, targetReps: item.targetReps,
       loadTrackingType: hasTypedSnapshot ? item.loadTrackingTypeSnapshot as LoadTrackingTypeValue : item.plannedWeightKg === null ? item.exercise.loadTrackingType as LoadTrackingTypeValue : null,
       loadEntryMode: hasTypedSnapshot ? item.loadEntryModeSnapshot as LoadEntryModeValue : item.plannedWeightKg === null ? item.exercise.loadEntryMode as LoadEntryModeValue : null,
       loadValue: item.plannedLoadValue === null ? null : Number(item.plannedLoadValue),
@@ -228,7 +243,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
       if (!day.exercises.length) error("A new workout day must contain at least one exercise.");
       days.set(day.slug, { slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, exercises: day.exercises.map((item) => {
         const exercise = exercises.get(item.exercise)!;
-        return { exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: item.sets, targetReps: item.targetReps, ...validateImportedLoad(item, exercise), restSeconds: item.restSeconds, autoRest: item.autoRest, position: item.position };
+        return { exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: item.sets, ...importedMeasurement(item, exercise), ...validateImportedLoad(item, exercise), restSeconds: item.restSeconds, autoRest: item.autoRest, position: item.position };
       }) });
       addedDays.push({ kind: "added", day: day.name, exercise: "New workout day", details: [`Create ${day.name} [${day.slug}] at rotation ${day.rotationOrder}, with ${day.exercises.length} exercises.`] });
       continue;
@@ -244,8 +259,8 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
       continue;
     }
     if (existingIndex === -1) {
-      if (change.sets === undefined || change.targetReps === undefined || change.restSeconds === undefined || change.autoRest === undefined || change.position === undefined) error(`Adding ${change.exercise} to ${change.day} requires sets, targetReps, restSeconds, autoRest, and position.`);
-      day.exercises.push({ exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: change.sets, targetReps: change.targetReps, ...validateImportedLoad(change, exercise), restSeconds: change.restSeconds, autoRest: change.autoRest, position: change.position });
+      if (change.sets === undefined || (change.targetReps === undefined && change.targetDurationSeconds === undefined) || change.restSeconds === undefined || change.autoRest === undefined || change.position === undefined) error(`Adding ${change.exercise} to ${change.day} requires sets, targetReps, restSeconds, autoRest, and position.`);
+      day.exercises.push({ exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: change.sets, ...importedMeasurement(change, exercise), ...validateImportedLoad(change, exercise), restSeconds: change.restSeconds, autoRest: change.autoRest, position: change.position });
       continue;
     }
     if (!hasConfiguration(change)) error(`Upsert change for ${change.exercise} in ${change.day} has no values to change.`);
@@ -253,7 +268,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
     const updatedLoad = change.load === undefined && change.weightKg === undefined
       ? { loadTrackingType: existing.loadTrackingType, loadEntryMode: existing.loadEntryMode, loadValue: existing.loadValue, legacyWeightKg: existing.legacyWeightKg }
       : validateImportedLoad(change, exercise);
-    day.exercises[existingIndex] = { ...existing, sets: change.sets ?? existing.sets, targetReps: change.targetReps ?? existing.targetReps, ...updatedLoad, restSeconds: change.restSeconds ?? existing.restSeconds, autoRest: change.autoRest ?? existing.autoRest, position: change.position ?? existing.position };
+    day.exercises[existingIndex] = { ...existing, sets: change.sets ?? existing.sets, ...importedMeasurement({ targetReps: (existing.measurementType ?? "REPETITIONS") === "REPETITIONS" ? change.targetReps ?? existing.targetReps : change.targetReps, targetDurationSeconds: existing.measurementType === "DURATION" ? change.targetDurationSeconds ?? existing.targetDurationSeconds ?? undefined : change.targetDurationSeconds }, existing), ...updatedLoad, restSeconds: change.restSeconds ?? existing.restSeconds, autoRest: change.autoRest ?? existing.autoRest, position: change.position ?? existing.position };
   }
   for (const day of days.values()) {
     const positions = new Set<number>();
@@ -264,7 +279,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
   const items: PreviewItem[] = [...addedDays];
   for (const day of days.values()) for (const finalExercise of day.exercises) {
     const previous = before.get(`${day.slug}:${finalExercise.slug}`);
-    if (!previous) { items.push({ kind: "added", day: day.name, exercise: finalExercise.name, details: [`Added to ${day.name} at position ${finalExercise.position}: ${finalExercise.sets} sets × ${finalExercise.targetReps} reps, ${plannedLoadText(finalExercise)}, ${finalExercise.restSeconds} sec rest, auto rest ${finalExercise.autoRest ? "on" : "off"}.`] }); continue; }
+    if (!previous) { items.push({ kind: "added", day: day.name, exercise: finalExercise.name, details: [`Added to ${day.name} at position ${finalExercise.position}: ${finalExercise.sets} sets × ${measurementLabel(finalExercise)}, ${plannedLoadText(finalExercise)}, ${finalExercise.restSeconds} sec rest, auto rest ${finalExercise.autoRest ? "on" : "off"}.`] }); continue; }
     const changes: string[] = [];
     const priorHasTyped = previous.loadTrackingTypeSnapshot !== null && previous.loadEntryModeSnapshot !== null;
     const priorLoad = priorHasTyped
@@ -273,6 +288,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
     const finalLoad = plannedLoadText(finalExercise);
     if (priorLoad !== finalLoad) changes.push(`Load: ${priorLoad} → ${finalLoad}`);
     if (previous.sets !== finalExercise.sets) changes.push(`Sets: ${previous.sets} → ${finalExercise.sets}`);
+    if (previous.targetDurationSeconds !== finalExercise.targetDurationSeconds && finalExercise.measurementType === "DURATION") changes.push(`Duration: ${previous.targetDurationSeconds}s → ${finalExercise.targetDurationSeconds}s`);
     if (previous.targetReps !== finalExercise.targetReps) changes.push(`Target reps: ${previous.targetReps} → ${finalExercise.targetReps}`);
     if (previous.restSeconds !== finalExercise.restSeconds) changes.push(`Rest: ${previous.restSeconds} sec → ${finalExercise.restSeconds} sec`);
     if (previous.autoRest !== finalExercise.autoRest) changes.push(`Auto rest: ${previous.autoRest ? "on" : "off"} → ${finalExercise.autoRest ? "on" : "off"}`);
@@ -289,7 +305,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
 }
 
 async function resolveImport(db: Db, userId: string, input: CoachImport, options: ImportOptions = {}) { return input.schemaVersion === 2 ? resolveCreation(db, userId, input, options) : resolvePatch(db, userId, input); }
-function versionData(days: PlannedDay[]) { return { days: { create: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, exerciseRevisionId: exercise.exerciseRevisionId, position: exercise.position, sets: exercise.sets, targetReps: exercise.targetReps, plannedWeightKg: exercise.legacyWeightKg, plannedLoadValue: exercise.loadValue, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } }; }
+function versionData(days: PlannedDay[]) { return { days: { create: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, exerciseRevisionId: exercise.exerciseRevisionId, position: exercise.position, sets: exercise.sets, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, targetReps: exercise.targetReps, plannedWeightKg: exercise.legacyWeightKg, plannedLoadValue: exercise.loadValue, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } }; }
 
 export async function previewCoachImport(db: Db, userId: string, raw: string, options: ImportOptions = {}): Promise<ImportPreview> { return (await resolveImport(db, userId, parseCoachImport(raw), options)).preview; }
 

@@ -15,6 +15,8 @@ export const libraryInputSchema = z.object({
   active: z.boolean(),
   instructions: z.string().trim().max(5000),
   techniqueGuidance: z.string().trim().max(5000),
+  measurementType: z.enum(["REPETITIONS", "DURATION"]).default("REPETITIONS"),
+  defaultDurationSeconds: z.number().int().min(1).max(86400).nullable().default(null),
   defaultTargetReps: z.number().int().min(1).max(1000),
   defaultRestSeconds: z.number().int().min(0).max(3600),
   primaryMuscleId: z.string().uuid(),
@@ -28,6 +30,7 @@ export const libraryInputSchema = z.object({
   image: mediaChoiceSchema,
   video: mediaChoiceSchema,
 }).strict().superRefine((input, ctx) => {
+  if ((input.measurementType === "DURATION") !== (input.defaultDurationSeconds !== null)) ctx.addIssue({ code: "custom", message: "Duration exercises require default seconds; repetition exercises must leave seconds empty", path: ["defaultDurationSeconds"] });
   const allowed = {
     KILOGRAM: ["TOTAL_LOAD", "PER_DUMBBELL", "STACK_TOTAL"],
     MACHINE_LEVEL: ["STACK_TOTAL"],

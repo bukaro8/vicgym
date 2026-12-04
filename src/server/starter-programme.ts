@@ -5,6 +5,7 @@ import type { SemiPersonalisedInput } from "@/lib/onboarding";
 import { setActiveProgramme } from "@/server/active-programme";
 
 export type StarterCatalogueExercise = {
+  measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   id: string; slug: string; name: string; defaultRestSeconds?: number; defaultTargetReps: number;
   loadTrackingType: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY";
   loadEntryMode: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
@@ -29,9 +30,9 @@ const structures = {
 } as const;
 
 const limitedMuscles: Record<string, string[]> = {
-  UPPER_BODY: ["chest", "triceps", "biceps", "anterior-deltoids", "lateral-deltoids"],
-  LOWER_BODY: ["quadriceps", "glutes", "hamstrings", "calves", "hip-flexors"],
-  BACK: ["lats", "upper-back", "lower-back"], CORE: ["abdominals", "obliques"], OTHER: [],
+  UPPER_BODY: ["chest", "triceps", "biceps", "anterior-deltoids", "lateral-deltoids", "serratus-anterior"],
+  LOWER_BODY: ["quadriceps", "glutes", "hamstrings", "calves", "hip-flexors", "hip-abductors"],
+  BACK: ["trapezius", "lats", "upper-back", "lower-back"], CORE: ["abdominals", "obliques"], OTHER: [],
 };
 
 export function generateStarterProgramme(catalogue: StarterCatalogueExercise[], input: SemiPersonalisedInput) {
@@ -39,12 +40,12 @@ export function generateStarterProgramme(catalogue: StarterCatalogueExercise[], 
   const available = catalogue.filter((exercise) => !exercise.primaryMuscle || !excluded.has(exercise.primaryMuscle));
   const base = ({ 45: 4, 60: 5, 90: 6, 120: 7 } as const)[input.sessionLengthMinutes];
   const desired = Math.min(8, Math.max(3, base + (input.experience === "BEGINNER" ? -1 : input.experience === "EXPERIENCED" ? 1 : 0) + (input.goal === "BUILD_MUSCLE" ? 1 : 0)));
-  const equipmentOrder = input.experience === "BEGINNER" ? ["MACHINE", "BODYWEIGHT", "DUMBBELL", "STEP", "BARBELL"] : input.experience === "EXPERIENCED" ? ["DUMBBELL", "BARBELL", "MACHINE", "BODYWEIGHT", "STEP"] : ["MACHINE", "DUMBBELL", "BODYWEIGHT", "STEP", "BARBELL"];
+  const equipmentOrder = input.experience === "BEGINNER" ? ["MACHINE", "BODYWEIGHT", "DUMBBELL", "STEP", "BARBELL", "PLATFORM", "BENCH", "PLATE", "RACK"] : input.experience === "EXPERIENCED" ? ["DUMBBELL", "BARBELL", "MACHINE", "BODYWEIGHT", "STEP", "PLATFORM", "BENCH", "PLATE", "RACK"] : ["MACHINE", "DUMBBELL", "BODYWEIGHT", "STEP", "BARBELL", "PLATFORM", "BENCH", "PLATE", "RACK"];
   const ranked = [...available].sort((a, b) => equipmentOrder.indexOf(a.equipmentType ?? "BODYWEIGHT") - equipmentOrder.indexOf(b.equipmentType ?? "BODYWEIGHT") || a.slug.localeCompare(b.slug));
   const days = structures[input.trainingDaysPerWeek].map(([slug, name, patternKey], dayIndex) => {
     const picked: StarterCatalogueExercise[] = [];
     for (const muscle of patterns[patternKey]) {
-      const matches = ranked.filter((exercise) => exercise.primaryMuscle === muscle && !picked.some((item) => item.id === exercise.id));
+      const matches = ranked.filter((exercise) => (exercise.primaryMuscle === muscle || (muscle === "upper-back" && exercise.primaryMuscle === "trapezius") || (muscle === "glutes" && exercise.primaryMuscle === "hip-abductors") || (muscle === "chest" && exercise.primaryMuscle === "serratus-anterior")) && !picked.some((item) => item.id === exercise.id));
       const candidate = matches[dayIndex % Math.max(matches.length, 1)] ?? matches[0];
       if (candidate) picked.push(candidate);
       if (picked.length >= desired) break;
@@ -54,7 +55,7 @@ export function generateStarterProgramme(catalogue: StarterCatalogueExercise[], 
     return { slug, name, rotationOrder: dayIndex + 1, exercises: picked.map((exercise, position) => ({
       exerciseId: exercise.id, slug: exercise.slug, name: exercise.name, position: position + 1,
       sets: input.experience === "BEGINNER" ? 2 : (input.experience === "EXPERIENCED" && position < 2) || (input.goal === "BUILD_MUSCLE" && position === 0) ? 4 : 3,
-      targetReps: exercise.defaultTargetReps, plannedWeightKg: null, plannedLoadValue: null,
+      measurementType: exercise.measurementType ?? "REPETITIONS", targetDurationSeconds: exercise.defaultDurationSeconds ?? null, targetReps: exercise.defaultTargetReps, plannedWeightKg: null, plannedLoadValue: null,
       loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode,
       restSeconds: exercise.defaultRestSeconds ?? ((input.goal === "LOSE_FAT" ? 60 : input.goal === "BUILD_MUSCLE" ? 90 : 75) + (input.experience === "EXPERIENCED" && position < 2 ? 30 : 0)), autoRest: true,
     })) };
@@ -69,10 +70,10 @@ export async function generateAndActivateStarterProgramme(prisma: PrismaClient, 
     const settings = await tx.appSettings.upsert({ where: { userId }, create: { userId }, update: {}, select: { activeProgramId: true } });
     if (settings.activeProgramId || await tx.workoutProgram.findFirst({ where: { userId }, select: { id: true } })) throw new Error("ONBOARDING_ALREADY_COMPLETED");
     const rows = await tx.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { equipment: { select: { type: true } }, muscles: { where: { role: "PRIMARY" }, take: 1, include: { muscle: { select: { slug: true } } } } } });
-    const catalogue: StarterCatalogueExercise[] = rows.map((row) => ({ defaultRestSeconds: row.defaultRestSeconds, id: row.id, slug: row.slug, name: row.name, defaultTargetReps: row.defaultTargetReps, loadTrackingType: row.loadTrackingType, loadEntryMode: row.loadEntryMode, equipmentType: row.equipment?.type ?? null, primaryMuscle: row.muscles[0]?.muscle.slug ?? null }));
+    const catalogue: StarterCatalogueExercise[] = rows.map((row) => ({ measurementType: row.measurementType, defaultDurationSeconds: row.defaultDurationSeconds, defaultRestSeconds: row.defaultRestSeconds, id: row.id, slug: row.slug, name: row.name, defaultTargetReps: row.defaultTargetReps, loadTrackingType: row.loadTrackingType, loadEntryMode: row.loadEntryMode, equipmentType: row.equipment?.type ?? null, primaryMuscle: row.muscles[0]?.muscle.slug ?? null }));
     const plan = generateStarterProgramme(catalogue, input);
     const notice = `Generated starter programme. Optional cardio target: ${plan.recommendedCardioMinutes} minutes per session.${input.hasLimitations ? " Limitations were recorded for coach review; free text was not interpreted automatically." : ""}`;
-    const program = await tx.workoutProgram.create({ data: { userId, slug: plan.slug, name: plan.name, notice, status: "DRAFT", versions: { create: { versionNumber: 1, source: "GENERATED", notes: "Deterministic onboarding starter programme", days: { create: plan.days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, position: exercise.position, sets: exercise.sets, targetReps: exercise.targetReps, plannedWeightKg: exercise.plannedWeightKg, plannedLoadValue: exercise.plannedLoadValue, loadTrackingTypeSnapshot: exercise.loadTrackingTypeSnapshot, loadEntryModeSnapshot: exercise.loadEntryModeSnapshot, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } } } }, include: { versions: { select: { id: true, versionNumber: true } } } });
+    const program = await tx.workoutProgram.create({ data: { userId, slug: plan.slug, name: plan.name, notice, status: "DRAFT", versions: { create: { versionNumber: 1, source: "GENERATED", notes: "Deterministic onboarding starter programme", days: { create: plan.days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, position: exercise.position, sets: exercise.sets, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, targetReps: exercise.targetReps, plannedWeightKg: exercise.plannedWeightKg, plannedLoadValue: exercise.plannedLoadValue, loadTrackingTypeSnapshot: exercise.loadTrackingTypeSnapshot, loadEntryModeSnapshot: exercise.loadEntryModeSnapshot, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } } } }, include: { versions: { select: { id: true, versionNumber: true } } } });
     const version = program.versions[0];
     await tx.onboardingProfile.upsert({ where: { userId }, create: { userId, path: "SEMI_PERSONALISED", ...input, limitationsText: input.limitationsText || null, limitationReviewRequired: input.hasLimitations, recommendedCardioMinutes: plan.recommendedCardioMinutes, completedAt: new Date() }, update: { path: "SEMI_PERSONALISED", ...input, limitationsText: input.limitationsText || null, limitationReviewRequired: input.hasLimitations, recommendedCardioMinutes: plan.recommendedCardioMinutes, completedAt: new Date() } });
     await setActiveProgramme(tx, userId, program.id, version.id);

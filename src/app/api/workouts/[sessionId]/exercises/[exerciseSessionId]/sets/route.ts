@@ -18,7 +18,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ ses
     const set = await getPrisma().$transaction(async (tx) => {
       const exercise = await tx.exerciseSession.findFirst({ where: { id: exerciseSessionId, workoutSessionId: sessionId, workoutSession: { userId: user.id, status: "IN_PROGRESS" } }, include: { setLogs: { orderBy: { setNumber: "desc" }, take: 1 } } });
       if (!exercise) throw new Error("EXERCISE_NOT_FOUND");
-      return tx.setLog.create({ data: { exerciseSessionId, setNumber: (exercise.setLogs[0]?.setNumber ?? 0) + 1, targetReps: exercise.targetReps, actualReps: exercise.targetReps, loadTrackingType: exercise.loadTrackingTypeSnapshot } });
+      return tx.setLog.create({ data: { exerciseSessionId, setNumber: (exercise.setLogs[0]?.setNumber ?? 0) + 1, targetReps: exercise.targetReps, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, actualReps: exercise.measurementType === "DURATION" ? null : exercise.targetReps, loadTrackingType: exercise.loadTrackingTypeSnapshot } });
     });
     return NextResponse.json({ set: { ...set, weightKg: null, loadValue: null } }, { status: 201 });
   } catch (error) {

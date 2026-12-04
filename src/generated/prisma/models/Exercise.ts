@@ -27,18 +27,22 @@ export type AggregateExercise = {
 }
 
 export type ExerciseAvgAggregateOutputType = {
+  defaultDurationSeconds: number | null
   defaultRestSeconds: number | null
   defaultTargetReps: number | null
   loadMultiplier: runtime.Decimal | null
 }
 
 export type ExerciseSumAggregateOutputType = {
+  defaultDurationSeconds: number | null
   defaultRestSeconds: number | null
   defaultTargetReps: number | null
   loadMultiplier: runtime.Decimal | null
 }
 
 export type ExerciseMinAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  defaultDurationSeconds: number | null
   id: string | null
   slug: string | null
   name: string | null
@@ -59,6 +63,8 @@ export type ExerciseMinAggregateOutputType = {
 }
 
 export type ExerciseMaxAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  defaultDurationSeconds: number | null
   id: string | null
   slug: string | null
   name: string | null
@@ -79,6 +85,8 @@ export type ExerciseMaxAggregateOutputType = {
 }
 
 export type ExerciseCountAggregateOutputType = {
+  measurementType: number
+  defaultDurationSeconds: number
   id: number
   slug: number
   name: number
@@ -101,18 +109,22 @@ export type ExerciseCountAggregateOutputType = {
 
 
 export type ExerciseAvgAggregateInputType = {
+  defaultDurationSeconds?: true
   defaultRestSeconds?: true
   defaultTargetReps?: true
   loadMultiplier?: true
 }
 
 export type ExerciseSumAggregateInputType = {
+  defaultDurationSeconds?: true
   defaultRestSeconds?: true
   defaultTargetReps?: true
   loadMultiplier?: true
 }
 
 export type ExerciseMinAggregateInputType = {
+  measurementType?: true
+  defaultDurationSeconds?: true
   id?: true
   slug?: true
   name?: true
@@ -133,6 +145,8 @@ export type ExerciseMinAggregateInputType = {
 }
 
 export type ExerciseMaxAggregateInputType = {
+  measurementType?: true
+  defaultDurationSeconds?: true
   id?: true
   slug?: true
   name?: true
@@ -153,6 +167,8 @@ export type ExerciseMaxAggregateInputType = {
 }
 
 export type ExerciseCountAggregateInputType = {
+  measurementType?: true
+  defaultDurationSeconds?: true
   id?: true
   slug?: true
   name?: true
@@ -260,6 +276,8 @@ export type ExerciseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type ExerciseGroupByOutputType = {
+  measurementType: $Enums.MeasurementType
+  defaultDurationSeconds: number | null
   id: string
   slug: string
   name: string
@@ -303,6 +321,8 @@ export type ExerciseWhereInput = {
   AND?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
   OR?: Prisma.ExerciseWhereInput[]
   NOT?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   id?: Prisma.UuidFilter<"Exercise"> | string
   slug?: Prisma.StringFilter<"Exercise"> | string
   name?: Prisma.StringFilter<"Exercise"> | string
@@ -331,6 +351,8 @@ export type ExerciseWhereInput = {
 }
 
 export type ExerciseOrderByWithRelationInput = {
+  measurementType?: Prisma.SortOrder
+  defaultDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -365,6 +387,8 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
   OR?: Prisma.ExerciseWhereInput[]
   NOT?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   name?: Prisma.StringFilter<"Exercise"> | string
   equipmentId?: Prisma.UuidNullableFilter<"Exercise"> | string | null
   instructions?: Prisma.StringNullableFilter<"Exercise"> | string | null
@@ -390,6 +414,8 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "slug" | "currentRevisionId">
 
 export type ExerciseOrderByWithAggregationInput = {
+  measurementType?: Prisma.SortOrder
+  defaultDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -418,6 +444,8 @@ export type ExerciseScalarWhereWithAggregatesInput = {
   AND?: Prisma.ExerciseScalarWhereWithAggregatesInput | Prisma.ExerciseScalarWhereWithAggregatesInput[]
   OR?: Prisma.ExerciseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ExerciseScalarWhereWithAggregatesInput | Prisma.ExerciseScalarWhereWithAggregatesInput[]
+  measurementType?: Prisma.EnumMeasurementTypeWithAggregatesFilter<"Exercise"> | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"Exercise"> | number | null
   id?: Prisma.UuidWithAggregatesFilter<"Exercise"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Exercise"> | string
   name?: Prisma.StringWithAggregatesFilter<"Exercise"> | string
@@ -438,6 +466,8 @@ export type ExerciseScalarWhereWithAggregatesInput = {
 }
 
 export type ExerciseCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -464,6 +494,8 @@ export type ExerciseCreateInput = {
 }
 
 export type ExerciseUncheckedCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -490,6 +522,8 @@ export type ExerciseUncheckedCreateInput = {
 }
 
 export type ExerciseUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -516,6 +550,8 @@ export type ExerciseUpdateInput = {
 }
 
 export type ExerciseUncheckedUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -542,6 +578,8 @@ export type ExerciseUncheckedUpdateInput = {
 }
 
 export type ExerciseCreateManyInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -562,6 +600,8 @@ export type ExerciseCreateManyInput = {
 }
 
 export type ExerciseUpdateManyMutationInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -580,6 +620,8 @@ export type ExerciseUpdateManyMutationInput = {
 }
 
 export type ExerciseUncheckedUpdateManyInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -610,6 +652,8 @@ export type ExerciseOrderByRelationAggregateInput = {
 }
 
 export type ExerciseCountOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -630,12 +674,15 @@ export type ExerciseCountOrderByAggregateInput = {
 }
 
 export type ExerciseAvgOrderByAggregateInput = {
+  defaultDurationSeconds?: Prisma.SortOrder
   defaultRestSeconds?: Prisma.SortOrder
   defaultTargetReps?: Prisma.SortOrder
   loadMultiplier?: Prisma.SortOrder
 }
 
 export type ExerciseMaxOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -656,6 +703,8 @@ export type ExerciseMaxOrderByAggregateInput = {
 }
 
 export type ExerciseMinOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -676,6 +725,7 @@ export type ExerciseMinOrderByAggregateInput = {
 }
 
 export type ExerciseSumOrderByAggregateInput = {
+  defaultDurationSeconds?: Prisma.SortOrder
   defaultRestSeconds?: Prisma.SortOrder
   defaultTargetReps?: Prisma.SortOrder
   loadMultiplier?: Prisma.SortOrder
@@ -731,6 +781,10 @@ export type ExerciseUncheckedUpdateManyWithoutEquipmentNestedInput = {
   update?: Prisma.ExerciseUpdateWithWhereUniqueWithoutEquipmentInput | Prisma.ExerciseUpdateWithWhereUniqueWithoutEquipmentInput[]
   updateMany?: Prisma.ExerciseUpdateManyWithWhereWithoutEquipmentInput | Prisma.ExerciseUpdateManyWithWhereWithoutEquipmentInput[]
   deleteMany?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
+}
+
+export type EnumMeasurementTypeFieldUpdateOperationsInput = {
+  set?: $Enums.MeasurementType
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -880,6 +934,8 @@ export type ExerciseUncheckedUpdateOneWithoutCurrentRevisionNestedInput = {
 }
 
 export type ExerciseCreateWithoutEquipmentInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -905,6 +961,8 @@ export type ExerciseCreateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutEquipmentInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -959,6 +1017,8 @@ export type ExerciseScalarWhereInput = {
   AND?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
   OR?: Prisma.ExerciseScalarWhereInput[]
   NOT?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   id?: Prisma.UuidFilter<"Exercise"> | string
   slug?: Prisma.StringFilter<"Exercise"> | string
   name?: Prisma.StringFilter<"Exercise"> | string
@@ -979,6 +1039,8 @@ export type ExerciseScalarWhereInput = {
 }
 
 export type ExerciseCreateWithoutMusclesInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1004,6 +1066,8 @@ export type ExerciseCreateWithoutMusclesInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutMusclesInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1045,6 +1109,8 @@ export type ExerciseUpdateToOneWithWhereWithoutMusclesInput = {
 }
 
 export type ExerciseUpdateWithoutMusclesInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1070,6 +1136,8 @@ export type ExerciseUpdateWithoutMusclesInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutMusclesInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1095,6 +1163,8 @@ export type ExerciseUncheckedUpdateWithoutMusclesInput = {
 }
 
 export type ExerciseCreateWithoutMediaInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1120,6 +1190,8 @@ export type ExerciseCreateWithoutMediaInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutMediaInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1161,6 +1233,8 @@ export type ExerciseUpdateToOneWithWhereWithoutMediaInput = {
 }
 
 export type ExerciseUpdateWithoutMediaInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1186,6 +1260,8 @@ export type ExerciseUpdateWithoutMediaInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutMediaInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1211,6 +1287,8 @@ export type ExerciseUncheckedUpdateWithoutMediaInput = {
 }
 
 export type ExerciseCreateWithoutWorkoutExercisesInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1236,6 +1314,8 @@ export type ExerciseCreateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutWorkoutExercisesInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1277,6 +1357,8 @@ export type ExerciseUpdateToOneWithWhereWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUpdateWithoutWorkoutExercisesInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1302,6 +1384,8 @@ export type ExerciseUpdateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1327,6 +1411,8 @@ export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseCreateWithoutExerciseSessionsInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1352,6 +1438,8 @@ export type ExerciseCreateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutExerciseSessionsInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1393,6 +1481,8 @@ export type ExerciseUpdateToOneWithWhereWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUpdateWithoutExerciseSessionsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1418,6 +1508,8 @@ export type ExerciseUpdateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutExerciseSessionsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1443,6 +1535,8 @@ export type ExerciseUncheckedUpdateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseCreateWithoutRequiredEquipmentInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1468,6 +1562,8 @@ export type ExerciseCreateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutRequiredEquipmentInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1509,6 +1605,8 @@ export type ExerciseUpdateToOneWithWhereWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUpdateWithoutRequiredEquipmentInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1534,6 +1632,8 @@ export type ExerciseUpdateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutRequiredEquipmentInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1559,6 +1659,8 @@ export type ExerciseUncheckedUpdateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseCreateWithoutRevisionsInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1584,6 +1686,8 @@ export type ExerciseCreateWithoutRevisionsInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutRevisionsInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1614,6 +1718,8 @@ export type ExerciseCreateOrConnectWithoutRevisionsInput = {
 }
 
 export type ExerciseCreateWithoutCurrentRevisionInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1639,6 +1745,8 @@ export type ExerciseCreateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutCurrentRevisionInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1680,6 +1788,8 @@ export type ExerciseUpdateToOneWithWhereWithoutRevisionsInput = {
 }
 
 export type ExerciseUpdateWithoutRevisionsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1705,6 +1815,8 @@ export type ExerciseUpdateWithoutRevisionsInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutRevisionsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1741,6 +1853,8 @@ export type ExerciseUpdateToOneWithWhereWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUpdateWithoutCurrentRevisionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1766,6 +1880,8 @@ export type ExerciseUpdateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutCurrentRevisionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1791,6 +1907,8 @@ export type ExerciseUncheckedUpdateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseCreateManyEquipmentInput = {
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
   id?: string
   slug: string
   name: string
@@ -1810,6 +1928,8 @@ export type ExerciseCreateManyEquipmentInput = {
 }
 
 export type ExerciseUpdateWithoutEquipmentInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1835,6 +1955,8 @@ export type ExerciseUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutEquipmentInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1860,6 +1982,8 @@ export type ExerciseUncheckedUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateManyWithoutEquipmentInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1955,6 +2079,8 @@ export type ExerciseCountOutputTypeCountExerciseSessionsArgs<ExtArgs extends run
 
 
 export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  defaultDurationSeconds?: boolean
   id?: boolean
   slug?: boolean
   name?: boolean
@@ -1984,6 +2110,8 @@ export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  defaultDurationSeconds?: boolean
   id?: boolean
   slug?: boolean
   name?: boolean
@@ -2006,6 +2134,8 @@ export type ExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  defaultDurationSeconds?: boolean
   id?: boolean
   slug?: boolean
   name?: boolean
@@ -2028,6 +2158,8 @@ export type ExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectScalar = {
+  measurementType?: boolean
+  defaultDurationSeconds?: boolean
   id?: boolean
   slug?: boolean
   name?: boolean
@@ -2047,7 +2179,7 @@ export type ExerciseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "equipmentId" | "instructions" | "techniqueGuidance" | "defaultRestSeconds" | "currentRevisionId" | "defaultTargetReps" | "techniqueUrl" | "active" | "repMode" | "loadEntryMode" | "loadTrackingType" | "loadMultiplier" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
+export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"measurementType" | "defaultDurationSeconds" | "id" | "slug" | "name" | "equipmentId" | "instructions" | "techniqueGuidance" | "defaultRestSeconds" | "currentRevisionId" | "defaultTargetReps" | "techniqueUrl" | "active" | "repMode" | "loadEntryMode" | "loadTrackingType" | "loadMultiplier" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
 export type ExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   revisions?: boolean | Prisma.Exercise$revisionsArgs<ExtArgs>
@@ -2081,6 +2213,8 @@ export type $ExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     exerciseSessions: Prisma.$ExerciseSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    measurementType: $Enums.MeasurementType
+    defaultDurationSeconds: number | null
     id: string
     slug: string
     name: string
@@ -2181,8 +2315,8 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Exercises
    * const exercises = await prisma.exercise.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const exerciseWithIdOnly = await prisma.exercise.findMany({ select: { id: true } })
+   * // Only select the `defaultDurationSeconds`
+   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.findMany({ select: { defaultDurationSeconds: true } })
    * 
    */
   findMany<T extends ExerciseFindManyArgs>(args?: Prisma.SelectSubset<T, ExerciseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -2226,9 +2360,9 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Exercises and only return the `id`
-   * const exerciseWithIdOnly = await prisma.exercise.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many Exercises and only return the `defaultDurationSeconds`
+   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.createManyAndReturn({
+   *   select: { defaultDurationSeconds: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -2317,9 +2451,9 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Exercises and only return the `id`
-   * const exerciseWithIdOnly = await prisma.exercise.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more Exercises and only return the `defaultDurationSeconds`
+   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.updateManyAndReturn({
+   *   select: { defaultDurationSeconds: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -2529,6 +2663,8 @@ export interface Prisma__ExerciseClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Exercise model
  */
 export interface ExerciseFieldRefs {
+  readonly measurementType: Prisma.FieldRef<"Exercise", 'MeasurementType'>
+  readonly defaultDurationSeconds: Prisma.FieldRef<"Exercise", 'Int'>
   readonly id: Prisma.FieldRef<"Exercise", 'String'>
   readonly slug: Prisma.FieldRef<"Exercise", 'String'>
   readonly name: Prisma.FieldRef<"Exercise", 'String'>

@@ -10,6 +10,7 @@ import { ExerciseMediaViewer } from "./exercise-media-viewer";
 export type LibraryExercise = {
   id: string; slug: string; name: string; active: boolean; currentRevisionId: string | null;
   instructions: string | null; techniqueGuidance: string | null; techniqueUrl: string | null;
+  measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   defaultTargetReps: number; defaultRestSeconds: number; repMode: LibraryInput["repMode"];
   loadTrackingType: LibraryInput["loadTrackingType"]; loadEntryMode: LibraryInput["loadEntryMode"]; loadMultiplier: string | number;
   muscles: Array<{ muscleId: string; role: string; muscle: { name: string; groupName: string | null } }>;
@@ -25,7 +26,7 @@ const button = "min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold disab
 
 function initialInput(primary: string): LibraryInput {
   return { baseRevisionId: null, slug: "", name: "", active: true, instructions: "", techniqueGuidance: "",
-    defaultTargetReps: 12, defaultRestSeconds: 90, primaryMuscleId: primary, secondaryMuscleIds: [],
+    measurementType: "REPETITIONS", defaultDurationSeconds: null, defaultTargetReps: 12, defaultRestSeconds: 90, primaryMuscleId: primary, secondaryMuscleIds: [],
     equipmentIds: [], repMode: "TOTAL", loadTrackingType: "KILOGRAM", loadEntryMode: "TOTAL_LOAD",
     loadMultiplier: 1, techniqueUrl: "", image: { action: "keep" }, video: { action: "keep" } };
 }
@@ -62,7 +63,7 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
       name: duplicate ? `${exercise.name} (copy)` : exercise.name, active: active ?? (duplicate ? true : exercise.active),
       instructions: exercise.instructions ?? "", techniqueGuidance: exercise.techniqueGuidance ?? "",
       techniqueUrl: exercise.techniqueUrl ?? "", defaultTargetReps: exercise.defaultTargetReps,
-      defaultRestSeconds: exercise.defaultRestSeconds, repMode: exercise.repMode,
+      measurementType: exercise.measurementType ?? "REPETITIONS", defaultDurationSeconds: exercise.defaultDurationSeconds ?? null, defaultRestSeconds: exercise.defaultRestSeconds, repMode: exercise.repMode,
       loadTrackingType: exercise.loadTrackingType, loadEntryMode: exercise.loadEntryMode, loadMultiplier: Number(exercise.loadMultiplier),
       primaryMuscleId: exercise.muscles.find((item) => item.role === "PRIMARY")?.muscleId ?? muscles[0]?.id ?? "",
       secondaryMuscleIds: exercise.muscles.filter((item) => item.role === "SECONDARY").map((item) => item.muscleId),
@@ -106,6 +107,17 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
     } finally { setBusy(false); setUploadProgress(null); uploadAbort.current = null; }
   }
 
+  async function setEquipmentAvailable(item: Equipment) {
+    setBusy(true); setError("");
+    try {
+      const response = await fetch("/api/admin/library/equipment", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: item.id, available: !item.available }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Equipment update failed");
+      router.refresh();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Equipment update failed"); }
+    finally { setBusy(false); }
+  }
+
   const filtered = exercises.filter((exercise) => {
     const image = hasExerciseIllustration(exercise), video = getExerciseVideoMedia(exercise);
     return (!query || `${exercise.name} ${exercise.slug}`.toLowerCase().includes(query.toLowerCase())) &&
@@ -121,6 +133,8 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
 
   return <>
     <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-semibold">Exercise library</h1><button className={button} disabled={busy} onClick={() => edit()}>Create exercise</button></div>
+    <details className="mt-4 rounded-xl border p-3"><summary className="cursor-pointer font-semibold">Equipment availability</summary><p className="mt-2 text-sm text-muted-foreground">Enable equipment only after confirming it is available. Every required item must be available for coaching selection.</p><div className="mt-3 grid gap-2 sm:grid-cols-2">{equipment.map((item) => <label key={item.id} className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={item.available} disabled={busy} onChange={() => void setEquipmentAvailable(item)}/>{item.name}</label>)}</div></details>
+    {error && !draft && <p role="alert" className="mt-3 text-destructive">{error}</p>}
     {notice && <p role="status" className="mt-3 text-primary">{notice}</p>}
     <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <input aria-label="Search exercises" className={control} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or slug" />
@@ -151,10 +165,12 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
             <label className="text-sm">Primary muscle<select className={control} value={draft.primaryMuscleId} onChange={(event) => update("primaryMuscleId", event.target.value)}>{muscles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
             <label className="text-sm sm:col-span-2">Instructions<textarea className={control} rows={4} value={draft.instructions} onChange={(event) => update("instructions", event.target.value)}/></label>
             <label className="text-sm sm:col-span-2">Technique guidance<textarea className={control} rows={3} value={draft.techniqueGuidance} onChange={(event) => update("techniqueGuidance", event.target.value)}/></label>
-            <label className="text-sm">Default repetitions<input type="number" min={1} max={1000} className={control} value={draft.defaultTargetReps} onChange={(event) => update("defaultTargetReps", Number(event.target.value))}/></label>
+            {draft.measurementType !== "DURATION" && <label className="text-sm">Default repetitions<input type="number" min={1} max={1000} className={control} value={draft.defaultTargetReps} onChange={(event) => update("defaultTargetReps", Number(event.target.value))}/></label>}
             <label className="text-sm">Default rest (seconds)<input type="number" min={0} max={3600} className={control} value={draft.defaultRestSeconds} onChange={(event) => update("defaultRestSeconds", Number(event.target.value))}/></label>
             <label className="text-sm">Tracking<select className={control} value={draft.loadTrackingType} onChange={(event) => update("loadTrackingType", event.target.value as LibraryInput["loadTrackingType"])}>{["KILOGRAM", "MACHINE_LEVEL", "BODYWEIGHT", "REPS_ONLY"].map((value) => <option key={value}>{value}</option>)}</select></label>
             <label className="text-sm">Load entry<select className={control} value={draft.loadEntryMode} onChange={(event) => update("loadEntryMode", event.target.value as LibraryInput["loadEntryMode"])}>{["TOTAL_LOAD", "PER_DUMBBELL", "STACK_TOTAL", "BODYWEIGHT", "NONE"].map((value) => <option key={value}>{value}</option>)}</select></label>
+            <label className="text-sm">Measurement<select className={control} value={draft.measurementType} onChange={(event) => { update("measurementType", event.target.value as LibraryInput["measurementType"]); update("defaultDurationSeconds", event.target.value === "DURATION" ? 30 : null); }}><option value="REPETITIONS">Repetitions</option><option value="DURATION">Duration (seconds)</option></select></label>
+            {draft.measurementType === "DURATION" && <label className="text-sm">Default duration (seconds)<input type="number" min={1} max={86400} className={control} value={draft.defaultDurationSeconds ?? 30} onChange={(event) => update("defaultDurationSeconds", Number(event.target.value))}/></label>}
             <label className="text-sm">Repetitions<select className={control} value={draft.repMode} onChange={(event) => update("repMode", event.target.value as LibraryInput["repMode"])}><option value="TOTAL">Total</option><option value="PER_SIDE">Per side</option></select></label>
             <label className="text-sm">Volume multiplier<input type="number" step="0.001" min={0.001} max={10} className={control} value={draft.loadMultiplier} onChange={(event) => update("loadMultiplier", Number(event.target.value))}/></label>
             <p className="text-xs text-muted-foreground sm:col-span-2">Use 2 to count both dumbbells for per-dumbbell volume, or 1 for total-load volume. Published exercises must be duplicated to change load or rep conventions.</p>
@@ -184,8 +200,8 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
             <div><dt className="font-semibold">Primary muscle</dt><dd>{muscles.find((item) => item.id === preview.primaryMuscleId)?.name}</dd></div>
             <div><dt className="font-semibold">Secondary muscles</dt><dd>{muscles.filter((item) => preview.secondaryMuscleIds.includes(item.id)).map((item) => item.name).join(", ") || "None"}</dd></div>
             <div><dt className="font-semibold">Equipment</dt><dd>{equipment.filter((item) => preview.equipmentIds.includes(item.id)).map((item) => item.name).join(", ") || "None"}</dd></div>
-            <div><dt className="font-semibold">Defaults</dt><dd>{preview.defaultTargetReps} reps · {preview.defaultRestSeconds}s rest · {preview.repMode}</dd></div>
-            <div><dt className="font-semibold">Measurement</dt><dd>{preview.loadTrackingType} · {preview.loadEntryMode} · volume × {preview.loadMultiplier}</dd></div>
+            <div><dt className="font-semibold">Defaults</dt><dd>{preview.measurementType === "DURATION" ? `${preview.defaultDurationSeconds}s` : `${preview.defaultTargetReps} reps`} · {preview.defaultRestSeconds}s rest · {preview.repMode}</dd></div>
+            <div><dt className="font-semibold">Measurement</dt><dd>{preview.measurementType === "DURATION" ? `${preview.defaultDurationSeconds}s · ` : ""}{preview.loadTrackingType} · {preview.loadEntryMode} · volume × {preview.loadMultiplier}</dd></div>
             <div><dt className="font-semibold">Instructions</dt><dd className="whitespace-pre-wrap">{preview.instructions || "None"}</dd></div>
             <div><dt className="font-semibold">Technique</dt><dd className="whitespace-pre-wrap">{preview.techniqueGuidance || "None"}</dd></div>
             <div><dt className="font-semibold">YouTube tutorial</dt><dd>{preview.techniqueUrl || "None"}</dd></div>

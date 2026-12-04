@@ -27,6 +27,8 @@ export type AggregateSetLog = {
 }
 
 export type SetLogAvgAggregateOutputType = {
+  targetDurationSeconds: number | null
+  actualDurationSeconds: number | null
   setNumber: number | null
   targetReps: number | null
   actualReps: number | null
@@ -35,6 +37,8 @@ export type SetLogAvgAggregateOutputType = {
 }
 
 export type SetLogSumAggregateOutputType = {
+  targetDurationSeconds: number | null
+  actualDurationSeconds: number | null
   setNumber: number | null
   targetReps: number | null
   actualReps: number | null
@@ -43,6 +47,9 @@ export type SetLogSumAggregateOutputType = {
 }
 
 export type SetLogMinAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  targetDurationSeconds: number | null
+  actualDurationSeconds: number | null
   effort: $Enums.SetEffort | null
   id: string | null
   exerciseSessionId: string | null
@@ -59,6 +66,9 @@ export type SetLogMinAggregateOutputType = {
 }
 
 export type SetLogMaxAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  targetDurationSeconds: number | null
+  actualDurationSeconds: number | null
   effort: $Enums.SetEffort | null
   id: string | null
   exerciseSessionId: string | null
@@ -75,6 +85,9 @@ export type SetLogMaxAggregateOutputType = {
 }
 
 export type SetLogCountAggregateOutputType = {
+  measurementType: number
+  targetDurationSeconds: number
+  actualDurationSeconds: number
   effort: number
   id: number
   exerciseSessionId: number
@@ -93,6 +106,8 @@ export type SetLogCountAggregateOutputType = {
 
 
 export type SetLogAvgAggregateInputType = {
+  targetDurationSeconds?: true
+  actualDurationSeconds?: true
   setNumber?: true
   targetReps?: true
   actualReps?: true
@@ -101,6 +116,8 @@ export type SetLogAvgAggregateInputType = {
 }
 
 export type SetLogSumAggregateInputType = {
+  targetDurationSeconds?: true
+  actualDurationSeconds?: true
   setNumber?: true
   targetReps?: true
   actualReps?: true
@@ -109,6 +126,9 @@ export type SetLogSumAggregateInputType = {
 }
 
 export type SetLogMinAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
+  actualDurationSeconds?: true
   effort?: true
   id?: true
   exerciseSessionId?: true
@@ -125,6 +145,9 @@ export type SetLogMinAggregateInputType = {
 }
 
 export type SetLogMaxAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
+  actualDurationSeconds?: true
   effort?: true
   id?: true
   exerciseSessionId?: true
@@ -141,6 +164,9 @@ export type SetLogMaxAggregateInputType = {
 }
 
 export type SetLogCountAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
+  actualDurationSeconds?: true
   effort?: true
   id?: true
   exerciseSessionId?: true
@@ -244,6 +270,9 @@ export type SetLogGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type SetLogGroupByOutputType = {
+  measurementType: $Enums.MeasurementType
+  targetDurationSeconds: number | null
+  actualDurationSeconds: number | null
   effort: $Enums.SetEffort | null
   id: string
   exerciseSessionId: string
@@ -283,6 +312,9 @@ export type SetLogWhereInput = {
   AND?: Prisma.SetLogWhereInput | Prisma.SetLogWhereInput[]
   OR?: Prisma.SetLogWhereInput[]
   NOT?: Prisma.SetLogWhereInput | Prisma.SetLogWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"SetLog"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
+  actualDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
   effort?: Prisma.EnumSetEffortNullableFilter<"SetLog"> | $Enums.SetEffort | null
   id?: Prisma.UuidFilter<"SetLog"> | string
   exerciseSessionId?: Prisma.UuidFilter<"SetLog"> | string
@@ -301,6 +333,9 @@ export type SetLogWhereInput = {
 }
 
 export type SetLogOrderByWithRelationInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   effort?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseSessionId?: Prisma.SortOrder
@@ -324,6 +359,9 @@ export type SetLogWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.SetLogWhereInput | Prisma.SetLogWhereInput[]
   OR?: Prisma.SetLogWhereInput[]
   NOT?: Prisma.SetLogWhereInput | Prisma.SetLogWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"SetLog"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
+  actualDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
   effort?: Prisma.EnumSetEffortNullableFilter<"SetLog"> | $Enums.SetEffort | null
   exerciseSessionId?: Prisma.UuidFilter<"SetLog"> | string
   setNumber?: Prisma.IntFilter<"SetLog"> | number
@@ -341,6 +379,9 @@ export type SetLogWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "exerciseSessionId_setNumber">
 
 export type SetLogOrderByWithAggregationInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   effort?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseSessionId?: Prisma.SortOrder
@@ -365,6 +406,9 @@ export type SetLogScalarWhereWithAggregatesInput = {
   AND?: Prisma.SetLogScalarWhereWithAggregatesInput | Prisma.SetLogScalarWhereWithAggregatesInput[]
   OR?: Prisma.SetLogScalarWhereWithAggregatesInput[]
   NOT?: Prisma.SetLogScalarWhereWithAggregatesInput | Prisma.SetLogScalarWhereWithAggregatesInput[]
+  measurementType?: Prisma.EnumMeasurementTypeWithAggregatesFilter<"SetLog"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"SetLog"> | number | null
+  actualDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"SetLog"> | number | null
   effort?: Prisma.EnumSetEffortNullableWithAggregatesFilter<"SetLog"> | $Enums.SetEffort | null
   id?: Prisma.UuidWithAggregatesFilter<"SetLog"> | string
   exerciseSessionId?: Prisma.UuidWithAggregatesFilter<"SetLog"> | string
@@ -381,6 +425,9 @@ export type SetLogScalarWhereWithAggregatesInput = {
 }
 
 export type SetLogCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   setNumber: number
@@ -398,6 +445,9 @@ export type SetLogCreateInput = {
 }
 
 export type SetLogUncheckedCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   exerciseSessionId: string
@@ -415,6 +465,9 @@ export type SetLogUncheckedCreateInput = {
 }
 
 export type SetLogUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -432,6 +485,9 @@ export type SetLogUpdateInput = {
 }
 
 export type SetLogUncheckedUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseSessionId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -449,6 +505,9 @@ export type SetLogUncheckedUpdateInput = {
 }
 
 export type SetLogCreateManyInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   exerciseSessionId: string
@@ -465,6 +524,9 @@ export type SetLogCreateManyInput = {
 }
 
 export type SetLogUpdateManyMutationInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -480,6 +542,9 @@ export type SetLogUpdateManyMutationInput = {
 }
 
 export type SetLogUncheckedUpdateManyInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseSessionId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -511,6 +576,9 @@ export type SetLogExerciseSessionIdSetNumberCompoundUniqueInput = {
 }
 
 export type SetLogCountOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrder
   effort?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseSessionId?: Prisma.SortOrder
@@ -527,6 +595,8 @@ export type SetLogCountOrderByAggregateInput = {
 }
 
 export type SetLogAvgOrderByAggregateInput = {
+  targetDurationSeconds?: Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrder
   setNumber?: Prisma.SortOrder
   targetReps?: Prisma.SortOrder
   actualReps?: Prisma.SortOrder
@@ -535,6 +605,9 @@ export type SetLogAvgOrderByAggregateInput = {
 }
 
 export type SetLogMaxOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrder
   effort?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseSessionId?: Prisma.SortOrder
@@ -551,6 +624,9 @@ export type SetLogMaxOrderByAggregateInput = {
 }
 
 export type SetLogMinOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrder
   effort?: Prisma.SortOrder
   id?: Prisma.SortOrder
   exerciseSessionId?: Prisma.SortOrder
@@ -567,6 +643,8 @@ export type SetLogMinOrderByAggregateInput = {
 }
 
 export type SetLogSumOrderByAggregateInput = {
+  targetDurationSeconds?: Prisma.SortOrder
+  actualDurationSeconds?: Prisma.SortOrder
   setNumber?: Prisma.SortOrder
   targetReps?: Prisma.SortOrder
   actualReps?: Prisma.SortOrder
@@ -640,6 +718,9 @@ export type SetLogUpdateOneRequiredWithoutRestPeriodNestedInput = {
 }
 
 export type SetLogCreateWithoutExerciseSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   setNumber: number
@@ -656,6 +737,9 @@ export type SetLogCreateWithoutExerciseSessionInput = {
 }
 
 export type SetLogUncheckedCreateWithoutExerciseSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   setNumber: number
@@ -701,6 +785,9 @@ export type SetLogScalarWhereInput = {
   AND?: Prisma.SetLogScalarWhereInput | Prisma.SetLogScalarWhereInput[]
   OR?: Prisma.SetLogScalarWhereInput[]
   NOT?: Prisma.SetLogScalarWhereInput | Prisma.SetLogScalarWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"SetLog"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
+  actualDurationSeconds?: Prisma.IntNullableFilter<"SetLog"> | number | null
   effort?: Prisma.EnumSetEffortNullableFilter<"SetLog"> | $Enums.SetEffort | null
   id?: Prisma.UuidFilter<"SetLog"> | string
   exerciseSessionId?: Prisma.UuidFilter<"SetLog"> | string
@@ -717,6 +804,9 @@ export type SetLogScalarWhereInput = {
 }
 
 export type SetLogCreateWithoutRestPeriodInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   setNumber: number
@@ -733,6 +823,9 @@ export type SetLogCreateWithoutRestPeriodInput = {
 }
 
 export type SetLogUncheckedCreateWithoutRestPeriodInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   exerciseSessionId: string
@@ -765,6 +858,9 @@ export type SetLogUpdateToOneWithWhereWithoutRestPeriodInput = {
 }
 
 export type SetLogUpdateWithoutRestPeriodInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -781,6 +877,9 @@ export type SetLogUpdateWithoutRestPeriodInput = {
 }
 
 export type SetLogUncheckedUpdateWithoutRestPeriodInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseSessionId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -797,6 +896,9 @@ export type SetLogUncheckedUpdateWithoutRestPeriodInput = {
 }
 
 export type SetLogCreateManyExerciseSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
+  actualDurationSeconds?: number | null
   effort?: $Enums.SetEffort | null
   id?: string
   setNumber: number
@@ -812,6 +914,9 @@ export type SetLogCreateManyExerciseSessionInput = {
 }
 
 export type SetLogUpdateWithoutExerciseSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -828,6 +933,9 @@ export type SetLogUpdateWithoutExerciseSessionInput = {
 }
 
 export type SetLogUncheckedUpdateWithoutExerciseSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -844,6 +952,9 @@ export type SetLogUncheckedUpdateWithoutExerciseSessionInput = {
 }
 
 export type SetLogUncheckedUpdateManyWithoutExerciseSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  actualDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   effort?: Prisma.NullableEnumSetEffortFieldUpdateOperationsInput | $Enums.SetEffort | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   setNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -861,6 +972,9 @@ export type SetLogUncheckedUpdateManyWithoutExerciseSessionInput = {
 
 
 export type SetLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
+  actualDurationSeconds?: boolean
   effort?: boolean
   id?: boolean
   exerciseSessionId?: boolean
@@ -879,6 +993,9 @@ export type SetLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 }, ExtArgs["result"]["setLog"]>
 
 export type SetLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
+  actualDurationSeconds?: boolean
   effort?: boolean
   id?: boolean
   exerciseSessionId?: boolean
@@ -896,6 +1013,9 @@ export type SetLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 }, ExtArgs["result"]["setLog"]>
 
 export type SetLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
+  actualDurationSeconds?: boolean
   effort?: boolean
   id?: boolean
   exerciseSessionId?: boolean
@@ -913,6 +1033,9 @@ export type SetLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 }, ExtArgs["result"]["setLog"]>
 
 export type SetLogSelectScalar = {
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
+  actualDurationSeconds?: boolean
   effort?: boolean
   id?: boolean
   exerciseSessionId?: boolean
@@ -928,7 +1051,7 @@ export type SetLogSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SetLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"effort" | "id" | "exerciseSessionId" | "setNumber" | "targetReps" | "actualReps" | "weightKg" | "loadValue" | "loadTrackingType" | "completedAt" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["setLog"]>
+export type SetLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"measurementType" | "targetDurationSeconds" | "actualDurationSeconds" | "effort" | "id" | "exerciseSessionId" | "setNumber" | "targetReps" | "actualReps" | "weightKg" | "loadValue" | "loadTrackingType" | "completedAt" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["setLog"]>
 export type SetLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   exerciseSession?: boolean | Prisma.ExerciseSessionDefaultArgs<ExtArgs>
   restPeriod?: boolean | Prisma.SetLog$restPeriodArgs<ExtArgs>
@@ -947,6 +1070,9 @@ export type $SetLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     restPeriod: Prisma.$RestPeriodPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    measurementType: $Enums.MeasurementType
+    targetDurationSeconds: number | null
+    actualDurationSeconds: number | null
     effort: $Enums.SetEffort | null
     id: string
     exerciseSessionId: string
@@ -1043,8 +1169,8 @@ export interface SetLogDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * // Get first 10 SetLogs
    * const setLogs = await prisma.setLog.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const setLogWithIdOnly = await prisma.setLog.findMany({ select: { id: true } })
+   * // Only select the `targetDurationSeconds`
+   * const setLogWithTargetDurationSecondsOnly = await prisma.setLog.findMany({ select: { targetDurationSeconds: true } })
    * 
    */
   findMany<T extends SetLogFindManyArgs>(args?: Prisma.SelectSubset<T, SetLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SetLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1088,9 +1214,9 @@ export interface SetLogDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Create many SetLogs and only return the `id`
-   * const setLogWithIdOnly = await prisma.setLog.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many SetLogs and only return the `targetDurationSeconds`
+   * const setLogWithTargetDurationSecondsOnly = await prisma.setLog.createManyAndReturn({
+   *   select: { targetDurationSeconds: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1179,9 +1305,9 @@ export interface SetLogDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    *   ]
    * })
    * 
-   * // Update zero or more SetLogs and only return the `id`
-   * const setLogWithIdOnly = await prisma.setLog.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more SetLogs and only return the `targetDurationSeconds`
+   * const setLogWithTargetDurationSecondsOnly = await prisma.setLog.updateManyAndReturn({
+   *   select: { targetDurationSeconds: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1385,6 +1511,9 @@ export interface Prisma__SetLogClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the SetLog model
  */
 export interface SetLogFieldRefs {
+  readonly measurementType: Prisma.FieldRef<"SetLog", 'MeasurementType'>
+  readonly targetDurationSeconds: Prisma.FieldRef<"SetLog", 'Int'>
+  readonly actualDurationSeconds: Prisma.FieldRef<"SetLog", 'Int'>
   readonly effort: Prisma.FieldRef<"SetLog", 'SetEffort'>
   readonly id: Prisma.FieldRef<"SetLog", 'String'>
   readonly exerciseSessionId: Prisma.FieldRef<"SetLog", 'String'>

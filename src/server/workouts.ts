@@ -39,6 +39,7 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
           where: {
             exerciseId: planned.exerciseId,
             workoutSession: { userId, status: "COMPLETED" },
+            measurementType: planned.measurementType,
             loadTrackingTypeSnapshot: trackingType,
             loadEntryModeSnapshot: entryMode,
           },
@@ -67,6 +68,7 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               exerciseRevisionId: planned.exerciseRevisionId,
               exerciseNameSnapshot: (planned.exerciseRevision?.snapshot as { name?: string } | undefined)?.name ?? planned.exercise.name,
               plannedSets: planned.sets,
+              measurementType: planned.measurementType, targetDurationSeconds: planned.targetDurationSeconds,
               targetReps: planned.targetReps,
               restSeconds: planned.restSeconds,
               autoRest: planned.autoRest,
@@ -76,8 +78,9 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               setLogs: {
                 create: prefilled.map((loadValue, index) => ({
                   setNumber: index + 1,
-                  targetReps: planned.targetReps,
-                  actualReps: planned.targetReps,
+                  measurementType: planned.measurementType, targetDurationSeconds: planned.targetDurationSeconds,
+              targetReps: planned.targetReps,
+                  actualReps: planned.measurementType === "DURATION" ? null : planned.targetReps,
                   weightKg: isLegacy ? (loadValue ?? planned.plannedWeightKg) : null,
                   loadValue: isLegacy ? null : (loadValue ?? planned.plannedLoadValue),
                   loadTrackingType: trackingType,

@@ -48,3 +48,16 @@ describe("visual progress analytics", () => {
     expect(rangeStart("week", new Date("2026-10-04T23:30:00Z"))).toBe("2026-10-05");
   });
 });
+
+it("includes new muscles in the existing visualisation groups", () => {
+  const now = new Date("2026-10-07T12:00:00Z");
+  const result = deriveDashboard([{ status: "COMPLETED", startedAt: now, completedAt: now, cardioStoppedAt: null,
+    exerciseSessions: [{ setLogs: [{ completedAt: now, actualReps: null }], exercise: { muscles: [
+      { role: "PRIMARY", muscle: { slug: "hip-abductors" } },
+      { role: "SECONDARY", muscle: { slug: "trapezius" } },
+      { role: "SECONDARY", muscle: { slug: "serratus-anterior" } },
+    ] } }] }], "month", now);
+  expect(result.muscles.find(m => m.name === "Hips")?.value).toBe(1);
+  expect(result.muscles.find(m => m.name === "Back")?.value).toBe(0.5);
+  expect(result.muscles.find(m => m.name === "Chest")?.value).toBe(0.5);
+});

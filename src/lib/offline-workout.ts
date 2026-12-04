@@ -1,3 +1,4 @@
+import { validateSetMeasurement } from "@/lib/exercise-measurement";
 import { setEffortSchema, type SetEffortValue } from "@/lib/set-effort";
 import { adjustedRemainingMilliseconds, remainingMilliseconds } from "@/lib/rest-timer";
 import { clearOfflineTimer, commitWorkoutChange, findOfflineWorkoutSessionForSet, getOfflineTimer, putOfflineTimer, queueOfflineMutation, queueWorkoutCompletion, updateOfflineWorkout } from "@/lib/offline-db";
@@ -7,18 +8,18 @@ import type { RestTimerDto, TimerAction } from "@/server/rest-timers";
 
 export function offlineTimerDto(timer: OfflineTimer): RestTimerDto { return { id: timer.id, sessionId: timer.sessionId ?? null, setLogId: timer.setLogId, status: timer.status, configuredSeconds: timer.configuredSeconds, startedAt: timer.startedAt, endsAt: timer.endsAt, pausedAt: timer.pausedAt, pausedRemainingMs: timer.pausedRemainingMs, updatedAt: timer.updatedAt, exerciseName: timer.exerciseName, completedSetNumber: timer.completedSetNumber, nextSetId: timer.nextSetId }; }
 
-export async function saveSetLocally(input: { sessionId: string; exerciseSessionId: string; setId: string; actualReps: number; loadValue: number | null; completed: boolean; effort?: SetEffortValue | null; notes?: string | null }): Promise<{ set: OfflineSet; timer: RestTimerDto | null }> {
+export async function saveSetLocally(input: { sessionId: string; exerciseSessionId: string; setId: string; actualReps: number | null; actualDurationSeconds?: number | null; loadValue: number | null; completed: boolean; effort?: SetEffortValue | null; notes?: string | null }): Promise<{ set: OfflineSet; timer: RestTimerDto | null }> {
   const now = new Date().toISOString(); const workout = await updateOfflineWorkout(input.sessionId, (current) => current); const exercise = workout?.exercises.find((item) => item.id === input.exerciseSessionId); const old = exercise?.sets.find((set) => set.id === input.setId);
   if (!exercise || !old) throw new Error("LOCAL_SET_NOT_FOUND");
   if (workout?.status !== "IN_PROGRESS") throw new Error("This workout has already finished.");
-  if (!Number.isInteger(input.actualReps) || input.actualReps < 0 || input.actualReps > 999) throw new Error("Reps must be a whole number from 0 to 999");
+  const measurement = validateSetMeasurement(exercise, input, input.completed);
   if (input.loadValue !== null && (!Number.isFinite(input.loadValue) || input.loadValue < 0 || input.loadValue > 9999)) throw new Error("Load must be a number from 0 to 9999");
   if (exercise.loadTrackingType === "MACHINE_LEVEL" && input.loadValue !== null && !Number.isInteger(input.loadValue)) throw new Error("Machine level must be a whole number");
   const effort = setEffortSchema.parse(input.effort);
-  const newlyCompleted = input.completed && !old.completedAt; const saved: OfflineSet = { ...old, effort: effort === undefined ? old.effort ?? null : effort, actualReps: input.actualReps, loadValue: exercise.loadTrackingType == null ? null : input.loadValue, weightKg: exercise.loadTrackingType == null ? input.loadValue : null, loadTrackingType: exercise.loadTrackingType ?? null, completedAt: input.completed ? (old.completedAt ?? now) : null, notes: input.notes?.trim() || null };
+  const newlyCompleted = input.completed && !old.completedAt; const saved: OfflineSet = { ...old, effort: effort === undefined ? old.effort ?? null : effort, ...measurement, loadValue: exercise.loadTrackingType == null ? null : input.loadValue, weightKg: exercise.loadTrackingType == null ? input.loadValue : null, loadTrackingType: exercise.loadTrackingType ?? null, completedAt: input.completed ? (old.completedAt ?? now) : null, notes: input.notes?.trim() || null };
   const timer: OfflineTimer | null = newlyCompleted && exercise.autoRest && exercise.restSeconds > 0 ? { id: crypto.randomUUID(), sessionId: input.sessionId, setLogId: input.setId, status: "RUNNING", configuredSeconds: exercise.restSeconds, startedAt: now, endsAt: new Date(Date.now() + exercise.restSeconds * 1000).toISOString(), pausedAt: null, pausedRemainingMs: null, exerciseName: exercise.name, completedSetNumber: saved.setNumber, nextSetId: exercise.sets.find((set) => set.setNumber > saved.setNumber && !set.completedAt)?.id ?? null, updatedAt: now } : null;
   await commitWorkoutChange(input.sessionId, (current) => ({ ...current, updatedAt: now, exercises: current.exercises.map((item) => item.id === input.exerciseSessionId ? { ...item, sets: item.sets.map((set) => set.id === input.setId ? saved : set) } : item) }), [
-    { type: "UPSERT_SET", sessionId: input.sessionId, targetId: input.setId, payload: { actualReps: saved.actualReps, loadValue: saved.loadValue, weightKg: saved.weightKg, loadTrackingType: saved.loadTrackingType, completedAt: saved.completedAt, notes: saved.notes ?? null, effort: saved.effort ?? null } },
+    { type: "UPSERT_SET", sessionId: input.sessionId, targetId: input.setId, payload: { actualDurationSeconds: saved.actualDurationSeconds, actualReps: saved.actualReps, loadValue: saved.loadValue, weightKg: saved.weightKg, loadTrackingType: saved.loadTrackingType, completedAt: saved.completedAt, notes: saved.notes ?? null, effort: saved.effort ?? null } },
     ...(timer ? [{ type: "UPSERT_TIMER" as const, sessionId: input.sessionId, targetId: timer.id, payload: { ...timer } }] : []),
   ], timer);
   return { set: saved, timer: timer ? offlineTimerDto(timer) : null };
@@ -28,11 +29,11 @@ export async function addSetLocally(sessionId: string, exerciseSessionId: string
   const now = new Date().toISOString(); const id = crypto.randomUUID(); const workout = await updateOfflineWorkout(sessionId, (current) => current); const exercise = workout?.exercises.find((item) => item.id === exerciseSessionId);
   if (!exercise) throw new Error("LOCAL_EXERCISE_NOT_FOUND");
   if (workout?.status !== "IN_PROGRESS") throw new Error("This workout has already finished.");
-  const created: OfflineSet = { id, setNumber: Math.max(0, ...exercise.sets.map((item) => item.setNumber)) + 1, targetReps: exercise.targetReps, actualReps: exercise.targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType, loadEntryMode: exercise.loadEntryMode, completedAt: null };
+  const created: OfflineSet = { id, setNumber: Math.max(0, ...exercise.sets.map((item) => item.setNumber)) + 1, targetReps: exercise.targetReps, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, actualDurationSeconds: null, actualReps: exercise.measurementType === "DURATION" ? null : exercise.targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType, loadEntryMode: exercise.loadEntryMode, completedAt: null };
   await commitWorkoutChange(sessionId, (current) => {
     if (current.exercises.find((item) => item.id === exerciseSessionId)?.sets.some((set) => set.setNumber === created.setNumber)) throw new Error("Another set was added. Refresh and try again.");
     return { ...current, updatedAt: now, exercises: current.exercises.map((item) => item.id === exerciseSessionId ? { ...item, sets: [...item.sets, created] } : item) };
-  }, [{ type: "ADD_SET", sessionId, targetId: id, payload: { exerciseSessionId, setNumber: created.setNumber, targetReps: created.targetReps, actualReps: created.actualReps, weightKg: null, loadValue: null, loadTrackingType: created.loadTrackingType } }]); return created;
+  }, [{ type: "ADD_SET", sessionId, targetId: id, payload: { exerciseSessionId, setNumber: created.setNumber, targetReps: created.targetReps, targetDurationSeconds: created.targetDurationSeconds, actualDurationSeconds: created.actualDurationSeconds, actualReps: created.actualReps, weightKg: null, loadValue: null, loadTrackingType: created.loadTrackingType } }]); return created;
 }
 
 export const AD_HOC_DEFAULT_SETS = 3;
@@ -47,12 +48,14 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
   const position = Math.max(0, ...workout.exercises.map((item) => item.position)) + 1;
   const sets = Array.from({ length: AD_HOC_DEFAULT_SETS }, (_, index): OfflineSet => ({
     id: crypto.randomUUID(), setNumber: index + 1, targetReps: catalogueExercise.defaultTargetReps,
-    actualReps: catalogueExercise.defaultTargetReps, weightKg: null, loadValue: null,
+    measurementType: catalogueExercise.measurementType, targetDurationSeconds: catalogueExercise.defaultDurationSeconds, actualDurationSeconds: null,
+    actualReps: catalogueExercise.measurementType === "DURATION" ? null : catalogueExercise.defaultTargetReps, weightKg: null, loadValue: null,
     loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
     completedAt: null, notes: null,
   }));
   const created: OfflineExercise = {
     id, exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
+    measurementType: catalogueExercise.measurementType, targetDurationSeconds: catalogueExercise.defaultDurationSeconds,
     position, plannedSets: AD_HOC_DEFAULT_SETS, targetReps: catalogueExercise.defaultTargetReps,
     restSeconds: catalogueExercise.defaultRestSeconds ?? AD_HOC_DEFAULT_REST_SECONDS, autoRest: true, isAdHoc: true,
     loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
@@ -65,7 +68,7 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
     type: "ADD_EXERCISE", sessionId, targetId: id,
     payload: {
       exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, position, plannedSets: created.plannedSets,
-      targetReps: created.targetReps, restSeconds: created.restSeconds, autoRest: created.autoRest,
+      targetDurationSeconds: created.targetDurationSeconds, targetReps: created.targetReps, restSeconds: created.restSeconds, autoRest: created.autoRest,
       sets: sets.map((set) => ({ id: set.id, setNumber: set.setNumber, targetReps: set.targetReps, actualReps: set.actualReps })),
     },
   }]);

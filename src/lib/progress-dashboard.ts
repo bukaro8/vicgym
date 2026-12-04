@@ -18,9 +18,10 @@ export function londonMidnight(day: string): Date {
   const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" }).format(utc));
   return new Date(utc.getTime() - hour * 3_600_000);
 }
-export type DashboardSession = { status: string; startedAt: Date; completedAt: Date | null; cardioStoppedAt: Date | null; exerciseSessions: Array<{ setLogs: Array<{ completedAt: Date | null; actualReps: number | null }>; exercise: { muscles: Array<{ role: string; muscle: { slug: string } }> } }> };
-export type ActivityBucket = { date: string; label: string; sets: number; workouts: number; minutes: number; reps: number };
+export type DashboardSession = { status: string; startedAt: Date; completedAt: Date | null; cardioStoppedAt: Date | null; exerciseSessions: Array<{ setLogs: Array<{ actualDurationSeconds?: number | null; completedAt: Date | null; actualReps: number | null }>; exercise: { muscles: Array<{ role: string; muscle: { slug: string } }> } }> };
+export type ActivityBucket = { workSeconds?: number; date: string; label: string; sets: number; workouts: number; minutes: number; reps: number };
 const muscleGroups: Record<string, string> = {
+  trapezius: "Back", "hip-abductors": "Hips", "serratus-anterior": "Chest",
   chest: "Chest", lats: "Back", "upper-back": "Back", "lower-back": "Back",
   "anterior-deltoids": "Shoulders", "lateral-deltoids": "Shoulders", "posterior-deltoids": "Shoulders",
   biceps: "Arms", triceps: "Arms", forearms: "Arms", abdominals: "Core", obliques: "Core",
@@ -49,6 +50,8 @@ export function deriveDashboard(sessions: DashboardSession[], range: DashboardRa
     bucket.workouts += 1; bucket.minutes += completedWorkoutDurationMinutes(session) ?? 0;
     for (const exercise of session.exerciseSessions) {
       const sets = exercise.setLogs.filter((set) => set.completedAt !== null);
+      const workSeconds = sets.reduce((sum, set) => sum + (set.actualDurationSeconds ?? 0), 0);
+      if (workSeconds) bucket.workSeconds = (bucket.workSeconds ?? 0) + workSeconds;
       bucket.sets += sets.length; bucket.reps += sets.reduce((sum, set) => sum + (set.actualReps ?? 0), 0);
       const contributions = new Map<string, number>();
       for (const relation of exercise.exercise.muscles) {

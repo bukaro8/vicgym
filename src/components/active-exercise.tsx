@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronLeft, ChevronRight, MessageSquareText, Plus, X } from "lucide-react";
+import { ExerciseCountdown } from "@/components/exercise-countdown";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -12,12 +13,12 @@ import { effortValues, effortLabel, type SetEffortValue } from "@/lib/set-effort
 import { isExternalLoad, loadInputLabel, type LoadEntryModeValue, type LoadTrackingTypeValue } from "@/lib/load-tracking";
 import type { RestTimerDto } from "@/server/rest-timers";
 
-type SetRow = { effort?: SetEffortValue | null; id: string; setNumber: number; targetReps: number; actualReps: number | null; weightKg: number | null; loadValue?: number | null; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; completedAt: string | null; notes?: string | null };
+type SetRow = { measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; actualDurationSeconds?: number | null; effort?: SetEffortValue | null; id: string; setNumber: number; targetReps: number; actualReps: number | null; weightKg: number | null; loadValue?: number | null; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; completedAt: string | null; notes?: string | null };
 type EditableSet = SetRow & { repsInput: string; weightInput: string; notesInput: string; dirty: boolean; saving: boolean };
 
 function editableSet(set: SetRow): EditableSet {
   const value = (set.loadTrackingType ?? null) === null ? set.weightKg : (set.loadValue ?? null);
-  return { ...set, loadValue: set.loadValue ?? null, loadTrackingType: set.loadTrackingType ?? null, repsInput: String(set.actualReps ?? set.targetReps), weightInput: value === null ? "" : String(value), notesInput: set.notes ?? "", dirty: false, saving: false };
+  return { ...set, loadValue: set.loadValue ?? null, loadTrackingType: set.loadTrackingType ?? null, repsInput: String(set.measurementType === "DURATION" ? set.actualDurationSeconds ?? set.targetDurationSeconds ?? 30 : set.actualReps ?? set.targetReps), weightInput: value === null ? "" : String(value), notesInput: set.notes ?? "", dirty: false, saving: false };
 }
 
 function compactPrevious(performance: string[] | undefined, setNumber: number): string {
@@ -45,7 +46,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
     setError(""); setSets((current) => current.map((set) => set.id === id ? { ...set, effort, saving: true } : set));
     try {
       await ensureLocalSnapshot();
-      const data = await saveSetLocally({ sessionId, exerciseSessionId, setId: id, actualReps: Number(row.repsInput), loadValue: row.weightInput === "" ? null : Number(row.weightInput), completed: true, notes: row.notesInput, effort });
+      const data = await saveSetLocally({ sessionId, exerciseSessionId, setId: id, actualDurationSeconds: row.measurementType === "DURATION" ? Number(row.repsInput) : null, actualReps: row.measurementType === "DURATION" ? null : Number(row.repsInput), loadValue: row.weightInput === "" ? null : Number(row.weightInput), completed: true, notes: row.notesInput, effort });
       setSets((current) => current.map((set) => set.id === id ? { ...editableSet(data.set), saving: false } : set));
       setRatingSetId(null);
       if (data.timer) window.dispatchEvent(new CustomEvent<{ timer: RestTimerDto }>("vicgym:timer-started", { detail: { timer: data.timer } }));
@@ -58,6 +59,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
     try { await ensureLocalSnapshot(); const set = await addSetLocally(sessionId, exerciseSessionId); setSets((current) => [...current, editableSet(set)]); void syncOfflineMutations(); }
     catch (value) { setError(value instanceof Error ? value.message : "Set could not be added"); } finally { setAdding(false); }
   }
+  const timed = sets[0]?.measurementType === "DURATION";
   const loadLabel = loadInputLabel(loadTrackingType, loadEntryMode);
   const showLoad = isExternalLoad(loadTrackingType) && loadLabel !== null;
   const loadHeading = loadTrackingType === "MACHINE_LEVEL" ? "LEVEL" : loadEntryMode === "PER_DUMBBELL" ? "KG/DB" : "KG";
@@ -69,7 +71,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
 
   return <>
     <div className="mt-3 min-w-0">
-      <div className="grid items-center gap-0.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" style={{ gridTemplateColumns: columns }}><span>Set</span><span>Previous</span>{showLoad && <span title={loadLabel ?? undefined} className="text-center">{loadHeading}</span>}<span className="text-center">Reps</span><span className="text-center">Complete</span></div>
+      <div className="grid items-center gap-0.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" style={{ gridTemplateColumns: columns }}><span>Set</span><span>Previous</span>{showLoad && <span title={loadLabel ?? undefined} className="text-center">{loadHeading}</span>}<span className="text-center">{timed ? "Seconds" : "Reps"}</span><span className="text-center">Complete</span></div>
       <div className="space-y-1.5">{sets.map((set) => {
         const previous = compactPrevious(previousPerformance, set.setNumber);
         return <div key={set.id} className={`rounded-xl border px-1 py-1.5 ${set.completedAt ? "border-primary/25 bg-accent/45" : "bg-background"}`}>
@@ -77,9 +79,10 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
             <div className="flex min-w-0 flex-col items-center gap-0.5"><span className={`text-xs font-semibold tabular-nums ${set.completedAt ? "text-primary" : ""}`}>{set.setNumber}</span><button type="button" aria-label={`Set ${set.setNumber} notes`} title={set.notesInput ? "Edit set notes" : "Add set notes"} aria-expanded={Boolean(notesOpen[set.id])} onClick={() => setNotesOpen((current) => ({ ...current, [set.id]: !current[set.id] }))} className={`grid size-7 place-items-center rounded-md ${set.notesInput ? "text-primary" : "text-muted-foreground"}`}><MessageSquareText className="size-4"/></button></div>
             <span title={previous} className="min-w-0 break-words text-[11px] leading-tight text-muted-foreground">{previous}</span>
             {showLoad && <input aria-label={`Set ${set.setNumber} ${loadLabel?.toLowerCase()}`} inputMode={loadTrackingType === "MACHINE_LEVEL" ? "numeric" : "decimal"} min="0" type="number" step={loadTrackingType === "MACHINE_LEVEL" ? "1" : "0.25"} value={set.weightInput} onChange={(event) => change(set.id, "weightInput", event.target.value)} className={inputClass}/>}
-            <input aria-label={`Set ${set.setNumber} reps`} inputMode="numeric" min="0" type="number" value={set.repsInput} onChange={(event) => change(set.id, "repsInput", event.target.value)} className={inputClass}/>
+            <input aria-label={`Set ${set.setNumber} ${timed ? "seconds" : "reps"}`} inputMode="numeric" min="0" type="number" value={set.repsInput} onChange={(event) => change(set.id, "repsInput", event.target.value)} className={inputClass}/>
             <button type="button" aria-label={set.completedAt ? `Edit set ${set.setNumber} effort` : `Complete set ${set.setNumber}`} title={set.completedAt ? "Review set and effort" : "Complete set"} disabled={set.saving || !set.repsInput} onClick={() => { setError(""); setRatingSetId(set.id); }} className={`grid h-10 w-full place-items-center rounded-lg border text-xs font-semibold disabled:opacity-50 ${set.completedAt ? "border-primary bg-primary text-white" : "border-primary/40 bg-white text-primary"}`}>{set.saving ? "…" : <Check className="size-5"/>}</button>
           </div>
+          {timed && !set.completedAt && <ExerciseCountdown setId={set.id} seconds={set.targetDurationSeconds ?? 30} onRecorded={(value) => change(set.id, "repsInput", String(value))}/>}
           {notesOpen[set.id] && <label className="mt-1.5 block text-xs font-medium text-muted-foreground">Set {set.setNumber} notes<input aria-label={`Set ${set.setNumber} notes input`} value={set.notesInput} onChange={(event) => change(set.id, "notesInput", event.target.value)} maxLength={500} placeholder="Add a brief set note" className="mt-1 h-10 w-full rounded-lg border bg-white px-3 text-sm text-foreground outline-none focus:border-primary"/></label>}
         </div>;
       })}</div>

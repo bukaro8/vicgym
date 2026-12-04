@@ -1,4 +1,5 @@
 export type OfflineSet = {
+  measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; actualDurationSeconds?: number | null;
   effort?: import("@/lib/set-effort").SetEffortValue | null;
   id: string;
   setNumber: number;
@@ -13,6 +14,7 @@ export type OfflineSet = {
 };
 
 export type OfflineExercise = {
+  measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
   id: string;
   exerciseId: string;
@@ -34,6 +36,7 @@ export type OfflineExercise = {
 };
 
 export type OfflineCatalogueExercise = {
+  measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
   defaultRestSeconds?: number;
   exerciseId: string;

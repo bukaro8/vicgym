@@ -65,12 +65,21 @@ enum ProgrammeRequestStatus {
 }
 
 enum EquipmentType {
+  BENCH
+  PLATE
+  RACK
+  PLATFORM
   MACHINE
   DUMBBELL
   BARBELL
   BODYWEIGHT
   CARDIO
   STEP
+}
+
+enum MeasurementType {
+  REPETITIONS
+  DURATION
 }
 
 enum RepMode {
@@ -256,6 +265,9 @@ model Equipment {
 }
 
 model Exercise {
+  measurementType MeasurementType @default(REPETITIONS)
+  defaultDurationSeconds Int?
+
   id                String            @id @default(uuid()) @db.Uuid
   slug              String            @unique
   name              String
@@ -388,6 +400,9 @@ model WorkoutDay {
 }
 
 model WorkoutExercise {
+  measurementType MeasurementType @default(REPETITIONS)
+  targetDurationSeconds Int?
+
   id                       String            @id @default(uuid()) @db.Uuid
   workoutDayId             String            @db.Uuid
   exerciseId               String            @db.Uuid
@@ -439,6 +454,9 @@ model WorkoutSession {
 }
 
 model ExerciseSession {
+  measurementType MeasurementType @default(REPETITIONS)
+  targetDurationSeconds Int?
+
   id                       String            @id @default(uuid()) @db.Uuid
   workoutSessionId         String            @db.Uuid
   exerciseId               String            @db.Uuid
@@ -473,6 +491,10 @@ enum SetEffort {
 }
 
 model SetLog {
+  measurementType MeasurementType @default(REPETITIONS)
+  targetDurationSeconds Int?
+  actualDurationSeconds Int?
+
   effort            SetEffort?
   id                String            @id @default(uuid()) @db.Uuid
   exerciseSessionId String            @db.Uuid

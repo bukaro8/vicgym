@@ -27,6 +27,7 @@ export type AggregateExerciseSession = {
 }
 
 export type ExerciseSessionAvgAggregateOutputType = {
+  targetDurationSeconds: number | null
   position: number | null
   plannedSets: number | null
   targetReps: number | null
@@ -35,6 +36,7 @@ export type ExerciseSessionAvgAggregateOutputType = {
 }
 
 export type ExerciseSessionSumAggregateOutputType = {
+  targetDurationSeconds: number | null
   position: number | null
   plannedSets: number | null
   targetReps: number | null
@@ -43,6 +45,8 @@ export type ExerciseSessionSumAggregateOutputType = {
 }
 
 export type ExerciseSessionMinAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  targetDurationSeconds: number | null
   id: string | null
   workoutSessionId: string | null
   exerciseId: string | null
@@ -63,6 +67,8 @@ export type ExerciseSessionMinAggregateOutputType = {
 }
 
 export type ExerciseSessionMaxAggregateOutputType = {
+  measurementType: $Enums.MeasurementType | null
+  targetDurationSeconds: number | null
   id: string | null
   workoutSessionId: string | null
   exerciseId: string | null
@@ -83,6 +89,8 @@ export type ExerciseSessionMaxAggregateOutputType = {
 }
 
 export type ExerciseSessionCountAggregateOutputType = {
+  measurementType: number
+  targetDurationSeconds: number
   id: number
   workoutSessionId: number
   exerciseId: number
@@ -105,6 +113,7 @@ export type ExerciseSessionCountAggregateOutputType = {
 
 
 export type ExerciseSessionAvgAggregateInputType = {
+  targetDurationSeconds?: true
   position?: true
   plannedSets?: true
   targetReps?: true
@@ -113,6 +122,7 @@ export type ExerciseSessionAvgAggregateInputType = {
 }
 
 export type ExerciseSessionSumAggregateInputType = {
+  targetDurationSeconds?: true
   position?: true
   plannedSets?: true
   targetReps?: true
@@ -121,6 +131,8 @@ export type ExerciseSessionSumAggregateInputType = {
 }
 
 export type ExerciseSessionMinAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
   id?: true
   workoutSessionId?: true
   exerciseId?: true
@@ -141,6 +153,8 @@ export type ExerciseSessionMinAggregateInputType = {
 }
 
 export type ExerciseSessionMaxAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
   id?: true
   workoutSessionId?: true
   exerciseId?: true
@@ -161,6 +175,8 @@ export type ExerciseSessionMaxAggregateInputType = {
 }
 
 export type ExerciseSessionCountAggregateInputType = {
+  measurementType?: true
+  targetDurationSeconds?: true
   id?: true
   workoutSessionId?: true
   exerciseId?: true
@@ -268,6 +284,8 @@ export type ExerciseSessionGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 export type ExerciseSessionGroupByOutputType = {
+  measurementType: $Enums.MeasurementType
+  targetDurationSeconds: number | null
   id: string
   workoutSessionId: string
   exerciseId: string
@@ -311,6 +329,8 @@ export type ExerciseSessionWhereInput = {
   AND?: Prisma.ExerciseSessionWhereInput | Prisma.ExerciseSessionWhereInput[]
   OR?: Prisma.ExerciseSessionWhereInput[]
   NOT?: Prisma.ExerciseSessionWhereInput | Prisma.ExerciseSessionWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"ExerciseSession"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"ExerciseSession"> | number | null
   id?: Prisma.UuidFilter<"ExerciseSession"> | string
   workoutSessionId?: Prisma.UuidFilter<"ExerciseSession"> | string
   exerciseId?: Prisma.UuidFilter<"ExerciseSession"> | string
@@ -335,6 +355,8 @@ export type ExerciseSessionWhereInput = {
 }
 
 export type ExerciseSessionOrderByWithRelationInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   workoutSessionId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
@@ -364,6 +386,8 @@ export type ExerciseSessionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ExerciseSessionWhereInput | Prisma.ExerciseSessionWhereInput[]
   OR?: Prisma.ExerciseSessionWhereInput[]
   NOT?: Prisma.ExerciseSessionWhereInput | Prisma.ExerciseSessionWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"ExerciseSession"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"ExerciseSession"> | number | null
   workoutSessionId?: Prisma.UuidFilter<"ExerciseSession"> | string
   exerciseId?: Prisma.UuidFilter<"ExerciseSession"> | string
   position?: Prisma.IntFilter<"ExerciseSession"> | number
@@ -387,6 +411,8 @@ export type ExerciseSessionWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "workoutSessionId_position">
 
 export type ExerciseSessionOrderByWithAggregationInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   workoutSessionId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
@@ -415,6 +441,8 @@ export type ExerciseSessionScalarWhereWithAggregatesInput = {
   AND?: Prisma.ExerciseSessionScalarWhereWithAggregatesInput | Prisma.ExerciseSessionScalarWhereWithAggregatesInput[]
   OR?: Prisma.ExerciseSessionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ExerciseSessionScalarWhereWithAggregatesInput | Prisma.ExerciseSessionScalarWhereWithAggregatesInput[]
+  measurementType?: Prisma.EnumMeasurementTypeWithAggregatesFilter<"ExerciseSession"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"ExerciseSession"> | number | null
   id?: Prisma.UuidWithAggregatesFilter<"ExerciseSession"> | string
   workoutSessionId?: Prisma.UuidWithAggregatesFilter<"ExerciseSession"> | string
   exerciseId?: Prisma.UuidWithAggregatesFilter<"ExerciseSession"> | string
@@ -435,6 +463,8 @@ export type ExerciseSessionScalarWhereWithAggregatesInput = {
 }
 
 export type ExerciseSessionCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   position: number
   exerciseNameSnapshot: string
@@ -456,6 +486,8 @@ export type ExerciseSessionCreateInput = {
 }
 
 export type ExerciseSessionUncheckedCreateInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   exerciseId: string
@@ -477,6 +509,8 @@ export type ExerciseSessionUncheckedCreateInput = {
 }
 
 export type ExerciseSessionUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -498,6 +532,8 @@ export type ExerciseSessionUpdateInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -519,6 +555,8 @@ export type ExerciseSessionUncheckedUpdateInput = {
 }
 
 export type ExerciseSessionCreateManyInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   exerciseId: string
@@ -539,6 +577,8 @@ export type ExerciseSessionCreateManyInput = {
 }
 
 export type ExerciseSessionUpdateManyMutationInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -556,6 +596,8 @@ export type ExerciseSessionUpdateManyMutationInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateManyInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -591,6 +633,8 @@ export type ExerciseSessionWorkoutSessionIdPositionCompoundUniqueInput = {
 }
 
 export type ExerciseSessionCountOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   workoutSessionId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
@@ -611,6 +655,7 @@ export type ExerciseSessionCountOrderByAggregateInput = {
 }
 
 export type ExerciseSessionAvgOrderByAggregateInput = {
+  targetDurationSeconds?: Prisma.SortOrder
   position?: Prisma.SortOrder
   plannedSets?: Prisma.SortOrder
   targetReps?: Prisma.SortOrder
@@ -619,6 +664,8 @@ export type ExerciseSessionAvgOrderByAggregateInput = {
 }
 
 export type ExerciseSessionMaxOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   workoutSessionId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
@@ -639,6 +686,8 @@ export type ExerciseSessionMaxOrderByAggregateInput = {
 }
 
 export type ExerciseSessionMinOrderByAggregateInput = {
+  measurementType?: Prisma.SortOrder
+  targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
   workoutSessionId?: Prisma.SortOrder
   exerciseId?: Prisma.SortOrder
@@ -659,6 +708,7 @@ export type ExerciseSessionMinOrderByAggregateInput = {
 }
 
 export type ExerciseSessionSumOrderByAggregateInput = {
+  targetDurationSeconds?: Prisma.SortOrder
   position?: Prisma.SortOrder
   plannedSets?: Prisma.SortOrder
   targetReps?: Prisma.SortOrder
@@ -812,6 +862,8 @@ export type ExerciseSessionUncheckedUpdateManyWithoutExerciseRevisionNestedInput
 }
 
 export type ExerciseSessionCreateWithoutExerciseInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   position: number
   exerciseNameSnapshot: string
@@ -832,6 +884,8 @@ export type ExerciseSessionCreateWithoutExerciseInput = {
 }
 
 export type ExerciseSessionUncheckedCreateWithoutExerciseInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   position: number
@@ -881,6 +935,8 @@ export type ExerciseSessionScalarWhereInput = {
   AND?: Prisma.ExerciseSessionScalarWhereInput | Prisma.ExerciseSessionScalarWhereInput[]
   OR?: Prisma.ExerciseSessionScalarWhereInput[]
   NOT?: Prisma.ExerciseSessionScalarWhereInput | Prisma.ExerciseSessionScalarWhereInput[]
+  measurementType?: Prisma.EnumMeasurementTypeFilter<"ExerciseSession"> | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.IntNullableFilter<"ExerciseSession"> | number | null
   id?: Prisma.UuidFilter<"ExerciseSession"> | string
   workoutSessionId?: Prisma.UuidFilter<"ExerciseSession"> | string
   exerciseId?: Prisma.UuidFilter<"ExerciseSession"> | string
@@ -901,6 +957,8 @@ export type ExerciseSessionScalarWhereInput = {
 }
 
 export type ExerciseSessionCreateWithoutWorkoutSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   position: number
   exerciseNameSnapshot: string
@@ -921,6 +979,8 @@ export type ExerciseSessionCreateWithoutWorkoutSessionInput = {
 }
 
 export type ExerciseSessionUncheckedCreateWithoutWorkoutSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   exerciseId: string
   position: number
@@ -967,6 +1027,8 @@ export type ExerciseSessionUpdateManyWithWhereWithoutWorkoutSessionInput = {
 }
 
 export type ExerciseSessionCreateWithoutSetLogsInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   position: number
   exerciseNameSnapshot: string
@@ -987,6 +1049,8 @@ export type ExerciseSessionCreateWithoutSetLogsInput = {
 }
 
 export type ExerciseSessionUncheckedCreateWithoutSetLogsInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   exerciseId: string
@@ -1023,6 +1087,8 @@ export type ExerciseSessionUpdateToOneWithWhereWithoutSetLogsInput = {
 }
 
 export type ExerciseSessionUpdateWithoutSetLogsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1043,6 +1109,8 @@ export type ExerciseSessionUpdateWithoutSetLogsInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateWithoutSetLogsInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1063,6 +1131,8 @@ export type ExerciseSessionUncheckedUpdateWithoutSetLogsInput = {
 }
 
 export type ExerciseSessionCreateWithoutExerciseRevisionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   position: number
   exerciseNameSnapshot: string
@@ -1083,6 +1153,8 @@ export type ExerciseSessionCreateWithoutExerciseRevisionInput = {
 }
 
 export type ExerciseSessionUncheckedCreateWithoutExerciseRevisionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   exerciseId: string
@@ -1129,6 +1201,8 @@ export type ExerciseSessionUpdateManyWithWhereWithoutExerciseRevisionInput = {
 }
 
 export type ExerciseSessionCreateManyExerciseInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   position: number
@@ -1148,6 +1222,8 @@ export type ExerciseSessionCreateManyExerciseInput = {
 }
 
 export type ExerciseSessionUpdateWithoutExerciseInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1168,6 +1244,8 @@ export type ExerciseSessionUpdateWithoutExerciseInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateWithoutExerciseInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1188,6 +1266,8 @@ export type ExerciseSessionUncheckedUpdateWithoutExerciseInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateManyWithoutExerciseInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1207,6 +1287,8 @@ export type ExerciseSessionUncheckedUpdateManyWithoutExerciseInput = {
 }
 
 export type ExerciseSessionCreateManyWorkoutSessionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   exerciseId: string
   position: number
@@ -1226,6 +1308,8 @@ export type ExerciseSessionCreateManyWorkoutSessionInput = {
 }
 
 export type ExerciseSessionUpdateWithoutWorkoutSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1246,6 +1330,8 @@ export type ExerciseSessionUpdateWithoutWorkoutSessionInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateWithoutWorkoutSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1266,6 +1352,8 @@ export type ExerciseSessionUncheckedUpdateWithoutWorkoutSessionInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateManyWithoutWorkoutSessionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1285,6 +1373,8 @@ export type ExerciseSessionUncheckedUpdateManyWithoutWorkoutSessionInput = {
 }
 
 export type ExerciseSessionCreateManyExerciseRevisionInput = {
+  measurementType?: $Enums.MeasurementType
+  targetDurationSeconds?: number | null
   id?: string
   workoutSessionId: string
   exerciseId: string
@@ -1304,6 +1394,8 @@ export type ExerciseSessionCreateManyExerciseRevisionInput = {
 }
 
 export type ExerciseSessionUpdateWithoutExerciseRevisionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   exerciseNameSnapshot?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1324,6 +1416,8 @@ export type ExerciseSessionUpdateWithoutExerciseRevisionInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateWithoutExerciseRevisionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1344,6 +1438,8 @@ export type ExerciseSessionUncheckedUpdateWithoutExerciseRevisionInput = {
 }
 
 export type ExerciseSessionUncheckedUpdateManyWithoutExerciseRevisionInput = {
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workoutSessionId?: Prisma.StringFieldUpdateOperationsInput | string
   exerciseId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1394,6 +1490,8 @@ export type ExerciseSessionCountOutputTypeCountSetLogsArgs<ExtArgs extends runti
 
 
 export type ExerciseSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
   id?: boolean
   workoutSessionId?: boolean
   exerciseId?: boolean
@@ -1419,6 +1517,8 @@ export type ExerciseSessionSelect<ExtArgs extends runtime.Types.Extensions.Inter
 }, ExtArgs["result"]["exerciseSession"]>
 
 export type ExerciseSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
   id?: boolean
   workoutSessionId?: boolean
   exerciseId?: boolean
@@ -1442,6 +1542,8 @@ export type ExerciseSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["exerciseSession"]>
 
 export type ExerciseSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
   id?: boolean
   workoutSessionId?: boolean
   exerciseId?: boolean
@@ -1465,6 +1567,8 @@ export type ExerciseSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["exerciseSession"]>
 
 export type ExerciseSessionSelectScalar = {
+  measurementType?: boolean
+  targetDurationSeconds?: boolean
   id?: boolean
   workoutSessionId?: boolean
   exerciseId?: boolean
@@ -1484,7 +1588,7 @@ export type ExerciseSessionSelectScalar = {
   exerciseRevisionId?: boolean
 }
 
-export type ExerciseSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workoutSessionId" | "exerciseId" | "position" | "exerciseNameSnapshot" | "plannedSets" | "targetReps" | "restSeconds" | "autoRest" | "isAdHoc" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "loadMultiplierSnapshot" | "notes" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["exerciseSession"]>
+export type ExerciseSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"measurementType" | "targetDurationSeconds" | "id" | "workoutSessionId" | "exerciseId" | "position" | "exerciseNameSnapshot" | "plannedSets" | "targetReps" | "restSeconds" | "autoRest" | "isAdHoc" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "loadMultiplierSnapshot" | "notes" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["exerciseSession"]>
 export type ExerciseSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutSession?: boolean | Prisma.WorkoutSessionDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
@@ -1512,6 +1616,8 @@ export type $ExerciseSessionPayload<ExtArgs extends runtime.Types.Extensions.Int
     exerciseRevision: Prisma.$ExerciseRevisionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    measurementType: $Enums.MeasurementType
+    targetDurationSeconds: number | null
     id: string
     workoutSessionId: string
     exerciseId: string
@@ -1612,8 +1718,8 @@ export interface ExerciseSessionDelegate<ExtArgs extends runtime.Types.Extension
    * // Get first 10 ExerciseSessions
    * const exerciseSessions = await prisma.exerciseSession.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const exerciseSessionWithIdOnly = await prisma.exerciseSession.findMany({ select: { id: true } })
+   * // Only select the `targetDurationSeconds`
+   * const exerciseSessionWithTargetDurationSecondsOnly = await prisma.exerciseSession.findMany({ select: { targetDurationSeconds: true } })
    * 
    */
   findMany<T extends ExerciseSessionFindManyArgs>(args?: Prisma.SelectSubset<T, ExerciseSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1657,9 +1763,9 @@ export interface ExerciseSessionDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Create many ExerciseSessions and only return the `id`
-   * const exerciseSessionWithIdOnly = await prisma.exerciseSession.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ExerciseSessions and only return the `targetDurationSeconds`
+   * const exerciseSessionWithTargetDurationSecondsOnly = await prisma.exerciseSession.createManyAndReturn({
+   *   select: { targetDurationSeconds: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1748,9 +1854,9 @@ export interface ExerciseSessionDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Update zero or more ExerciseSessions and only return the `id`
-   * const exerciseSessionWithIdOnly = await prisma.exerciseSession.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ExerciseSessions and only return the `targetDurationSeconds`
+   * const exerciseSessionWithTargetDurationSecondsOnly = await prisma.exerciseSession.updateManyAndReturn({
+   *   select: { targetDurationSeconds: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1956,6 +2062,8 @@ export interface Prisma__ExerciseSessionClient<T, Null = never, ExtArgs extends 
  * Fields of the ExerciseSession model
  */
 export interface ExerciseSessionFieldRefs {
+  readonly measurementType: Prisma.FieldRef<"ExerciseSession", 'MeasurementType'>
+  readonly targetDurationSeconds: Prisma.FieldRef<"ExerciseSession", 'Int'>
   readonly id: Prisma.FieldRef<"ExerciseSession", 'String'>
   readonly workoutSessionId: Prisma.FieldRef<"ExerciseSession", 'String'>
   readonly exerciseId: Prisma.FieldRef<"ExerciseSession", 'String'>

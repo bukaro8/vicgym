@@ -50,3 +50,15 @@ describe("complete workout snapshot", () => {
     await expect(completeWorkoutSnapshot(tx as never, "owner", id(1), snapshot)).rejects.toThrow("missing server sets");
   });
 });
+
+it("completes duration work with seconds and rejects repetition data against the server units", async () => {
+  const { tx, session } = fixture();
+  Object.assign(session.exerciseSessions[0], { measurementType: "DURATION", targetDurationSeconds: 30 });
+  const input = structuredClone(snapshot);
+  Object.assign(input.exercises[0], { measurementType: "DURATION", targetDurationSeconds: 30 });
+  Object.assign(input.exercises[0].sets[0], { actualReps: null, actualDurationSeconds: 27 });
+  await completeWorkoutSnapshot(tx as never, "owner", id(1), input);
+  expect(tx.setLog.update).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ actualReps: null, actualDurationSeconds: 27 }) }));
+  Object.assign(input.exercises[0].sets[0], { actualReps: 12 });
+  await expect(completeWorkoutSnapshot(tx as never, "owner", id(1), input)).rejects.toThrow("Duration sets cannot contain repetitions");
+});

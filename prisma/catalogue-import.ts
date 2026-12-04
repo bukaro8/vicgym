@@ -1,3 +1,4 @@
+import { capabilityMuscles, capabilityEquipment } from "../src/data/catalogue-capabilities";
 import {
   MediaRole,
   MuscleRole,
@@ -150,6 +151,22 @@ const checksum = createHash("sha256").update(JSON.stringify({
 })).digest("hex");
 
 export async function importCatalogue(prisma: ReturnType<typeof getPrisma>, version: string) {
+  if (version === "v2-capabilities-1") return prisma.$transaction(async (tx) => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(83194721)`;
+    const checksum = createHash("sha256").update(JSON.stringify({ capabilityMuscles, capabilityEquipment, legacyBenchTypeUpgrade: 1 })).digest("hex");
+    const previous = await tx.catalogueImport.findUnique({ where: { version } });
+    if (previous) {
+      if (previous.checksum !== checksum) throw new Error("Capability import checksum changed");
+      return { imported: false, version };
+    }
+    for (const item of capabilityMuscles) await tx.muscle.upsert({ where: { slug: item.slug }, create: item, update: {} });
+    for (const item of capabilityEquipment) await tx.equipment.upsert({ where: { slug: item.slug },
+      create: { ...item, notes: "Catalogue capability; confirm physical availability before use", available: false }, update: {} });
+    // Correct only the exact known migration-created bench classification; retain identity and availability.
+    await tx.equipment.updateMany({ where: { slug: { in: ["flat-bench", "incline-bench"] }, type: "STEP", notes: "Weight bench required by catalogue movements" }, data: { type: "BENCH" } });
+    await tx.catalogueImport.create({ data: { version, checksum } });
+    return { imported: true, version };
+  });
   if (version !== catalogueVersion) throw new Error("Unknown catalogue version");
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(83194721)`;

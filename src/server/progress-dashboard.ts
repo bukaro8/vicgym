@@ -8,7 +8,7 @@ export async function getProgressDashboard(db: PrismaClient, userId: string, ran
   const [sessions, profile, thisWeek] = await Promise.all([
     db.workoutSession.findMany({
       where: { userId, status: "COMPLETED", completedAt: { not: null, lte: now, ...(start ? { gte: londonMidnight(start) } : {}) } },
-      select: { status: true, startedAt: true, completedAt: true, cardioStoppedAt: true, exerciseSessions: { select: { exerciseRevision: true, setLogs: { where: { completedAt: { not: null } }, select: { completedAt: true, actualReps: true } }, exercise: { select: { muscles: { select: { role: true, muscle: { select: { slug: true, name: true } } } } } } } } },
+      select: { status: true, startedAt: true, completedAt: true, cardioStoppedAt: true, exerciseSessions: { select: { exerciseRevision: true, setLogs: { where: { completedAt: { not: null } }, select: { completedAt: true, actualReps: true, actualDurationSeconds: true } }, exercise: { select: { muscles: { select: { role: true, muscle: { select: { slug: true, name: true } } } } } } } } },
     }),
     db.onboardingProfile.findUnique({ where: { userId }, select: { trainingDaysPerWeek: true } }),
     db.workoutSession.count({ where: { userId, status: "COMPLETED", completedAt: { gte: weekStart, lte: now } } }),

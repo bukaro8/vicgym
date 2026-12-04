@@ -22,7 +22,7 @@ async function validateInput(tx: Prisma.TransactionClient, actor: AuthenticatedU
     if (!asset) throw new LibraryConflict("Upload not found or belongs to another administrator");
   }
   // Published identities may already exist in an offline catalogue, even before the first server log.
-  if (existing && (existing.loadTrackingType !== input.loadTrackingType || existing.loadEntryMode !== input.loadEntryMode ||
+  if (existing && ((existing.measurementType ?? "REPETITIONS") !== input.measurementType || existing.loadTrackingType !== input.loadTrackingType || existing.loadEntryMode !== input.loadEntryMode ||
     Number(existing.loadMultiplier) !== input.loadMultiplier || existing.repMode !== input.repMode)) {
     const used = await tx.workoutExercise.count({ where: { exerciseId: existing.id } }) + await tx.exerciseSession.count({ where: { exerciseId: existing.id } });
     if (existing.currentRevisionId || used) throw new LibraryConflict("This exercise has been published or used. Duplicate it to change load or rep semantics.");
@@ -71,8 +71,9 @@ export async function publishLibraryExercise(db: PrismaClient, actor: Authentica
     const existing = await validateInput(tx, actor, input);
     const selectedEquipment = await tx.equipment.findMany({ where: { id: { in: input.equipmentIds } } });
     const primaryEquipment = selectedEquipment.find((item) => item.id === existing?.equipmentId) ??
-      selectedEquipment.find((item) => item.type !== "STEP") ?? selectedEquipment[0];
+      selectedEquipment.find((item) => ["MACHINE", "DUMBBELL", "BARBELL", "BODYWEIGHT", "CARDIO"].includes(item.type)) ?? selectedEquipment[0];
     const data = {
+      measurementType: input.measurementType, defaultDurationSeconds: input.defaultDurationSeconds,
       name: input.name, active: input.active, instructions: input.instructions || null,
       techniqueGuidance: input.techniqueGuidance || null, defaultTargetReps: input.defaultTargetReps,
       defaultRestSeconds: input.defaultRestSeconds, repMode: input.repMode,

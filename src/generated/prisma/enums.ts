@@ -97,6 +97,10 @@ export type ProgrammeRequestStatus = (typeof ProgrammeRequestStatus)[keyof typeo
 
 
 export const EquipmentType = {
+  BENCH: 'BENCH',
+  PLATE: 'PLATE',
+  RACK: 'RACK',
+  PLATFORM: 'PLATFORM',
   MACHINE: 'MACHINE',
   DUMBBELL: 'DUMBBELL',
   BARBELL: 'BARBELL',
@@ -106,6 +110,14 @@ export const EquipmentType = {
 } as const
 
 export type EquipmentType = (typeof EquipmentType)[keyof typeof EquipmentType]
+
+
+export const MeasurementType = {
+  REPETITIONS: 'REPETITIONS',
+  DURATION: 'DURATION'
+} as const
+
+export type MeasurementType = (typeof MeasurementType)[keyof typeof MeasurementType]
 
 
 export const RepMode = {

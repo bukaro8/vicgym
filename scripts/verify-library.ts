@@ -64,7 +64,7 @@ async function main() {
     const image = await staged("IMAGE", "a".repeat(64));
     const video = await staged("VIDEO", "b".repeat(64));
     let input: LibraryInput = {
-      baseRevisionId: null, slug: "runtime-press", name: "Runtime press", active: true,
+      measurementType: "REPETITIONS", defaultDurationSeconds: null, baseRevisionId: null, slug: "runtime-press", name: "Runtime press", active: true,
       instructions: "Press smoothly", techniqueGuidance: "Keep stable", defaultTargetReps: 12, defaultRestSeconds: 75,
       primaryMuscleId: muscle.id, secondaryMuscleIds: [secondary.id], equipmentIds: [equipment.id],
       repMode: "TOTAL", loadTrackingType: "KILOGRAM", loadEntryMode: "PER_DUMBBELL", loadMultiplier: 2,
@@ -100,7 +100,7 @@ async function main() {
     media = await db.exerciseMedia.findMany({ where: { exerciseId: first.exerciseId } });
     assert(getExercisePrimaryMedia({ media })); assert.equal(getExerciseVideoMedia({ media }), null);
     for (const old of originalMedia) assert(media.some((item) => item.id === old.id), "Original media rows must survive replacement");
-    const duplicate = await publishLibraryExercise(db, actor, { ...input, exerciseId: undefined, duplicateFromId: first.exerciseId, baseRevisionId: null, slug: "runtime-copy", image: { action: "keep" }, video: { action: "keep" } });
+    const duplicate = await publishLibraryExercise(db, actor, { ...input, exerciseId: undefined, duplicateFromId: first.exerciseId, measurementType: "REPETITIONS", defaultDurationSeconds: null, baseRevisionId: null, slug: "runtime-copy", image: { action: "keep" }, video: { action: "keep" } });
     assert.notEqual(duplicate.exerciseId, first.exerciseId);
     const archive = await publishLibraryExercise(db, actor, { ...input, baseRevisionId: third.revisionId, active: false, image: { action: "keep" }, video: { action: "keep" } });
     assert.equal((await db.exercise.findUniqueOrThrow({ where: { id: first.exerciseId } })).active, false);

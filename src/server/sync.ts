@@ -1,3 +1,4 @@
+import { validateSetMeasurement } from "@/lib/exercise-measurement";
 import { resolvePreparedRevision, preparedExercise } from "@/server/catalogue-revisions";
 import { setEffortSchema } from "@/lib/set-effort";
 import { createHash } from "node:crypto";
@@ -92,9 +93,9 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
       setIds.add(id);
       if (asBoundedInteger(set.setNumber, "setNumber", 1, plannedSets) !== index + 1) throw new Error("Invalid ad-hoc set order");
       if (asBoundedInteger(set.targetReps, "set targetReps", 1, 1000) !== targetReps) throw new Error("Ad-hoc set target reps do not match");
-      return { id, setNumber: index + 1, targetReps, actualReps: targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType };
+      return { id, setNumber: index + 1, targetReps, measurementType: exercise.measurementType, targetDurationSeconds: exercise.measurementType === "DURATION" ? asBoundedInteger(payload.targetDurationSeconds ?? exercise.defaultDurationSeconds, "targetDurationSeconds", 1, 86400) : null, actualReps: exercise.measurementType === "DURATION" ? null : targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType };
     });
-    await tx.exerciseSession.create({ data: { id: mutation.targetId, workoutSessionId: session.id, exerciseId: exercise.id, exerciseRevisionId, position, exerciseNameSnapshot: exercise.name, plannedSets, targetReps, restSeconds, autoRest: payload.autoRest, isAdHoc: true, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, loadMultiplierSnapshot: exercise.loadMultiplier, setLogs: { create: setLogs } } });
+    await tx.exerciseSession.create({ data: { id: mutation.targetId, workoutSessionId: session.id, exerciseId: exercise.id, exerciseRevisionId, measurementType: exercise.measurementType, targetDurationSeconds: exercise.measurementType === "DURATION" ? asBoundedInteger(payload.targetDurationSeconds ?? exercise.defaultDurationSeconds, "targetDurationSeconds", 1, 86400) : null, position, exerciseNameSnapshot: exercise.name, plannedSets, targetReps, restSeconds, autoRest: payload.autoRest, isAdHoc: true, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, loadMultiplierSnapshot: exercise.loadMultiplier, setLogs: { create: setLogs } } });
     return;
   }
   if (mutation.type === "ADD_SET") {
@@ -111,7 +112,7 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
       if (existing.exerciseSessionId !== exerciseSessionId) throw new Error("Set identifier belongs to another exercise session");
       return;
     }
-    await tx.setLog.create({ data: { id: mutation.targetId, exerciseSessionId, setNumber, targetReps, actualReps: asNullableNumber(payload.actualReps, "actualReps"), ...load } });
+    await tx.setLog.create({ data: { id: mutation.targetId, exerciseSessionId, setNumber, targetReps, ...validateSetMeasurement(exercise, { actualReps: asOptionalNullableNumber(payload.actualReps, "actualReps"), actualDurationSeconds: asOptionalNullableNumber(payload.actualDurationSeconds, "actualDurationSeconds") }), measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, ...load } });
     return;
   }
   if (mutation.type === "UPSERT_SET") {
@@ -124,7 +125,7 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
     if (!set) throw new Error("Set was not found");
     const { load, recoveredLegacyField } = validatedSyncLoad(payload, set.exerciseSession);
     if (recoveredLegacyField) console.warn("Recovered legacy offline load field", { mutationId: mutation.id, mutationType: mutation.type, sequence: mutation.sequence, sessionId: mutation.sessionId, expectedLoadType: set.exerciseSession.loadTrackingTypeSnapshot });
-    await tx.setLog.update({ where: { id: set.id }, data: { effort: setEffortSchema.parse(payload.effort), actualReps: asNullableNumber(payload.actualReps, "actualReps"), ...load, completedAt: payload.completedAt === null ? null : asDate(payload.completedAt, "completedAt"), notes: typeof payload.notes === "string" ? payload.notes : null } });
+    await tx.setLog.update({ where: { id: set.id }, data: { effort: setEffortSchema.parse(payload.effort), ...validateSetMeasurement(set.exerciseSession, { actualReps: asOptionalNullableNumber(payload.actualReps, "actualReps"), actualDurationSeconds: asOptionalNullableNumber(payload.actualDurationSeconds, "actualDurationSeconds") }, payload.completedAt != null), ...load, completedAt: payload.completedAt === null ? null : asDate(payload.completedAt, "completedAt"), notes: typeof payload.notes === "string" ? payload.notes : null } });
     return;
   }
   if (mutation.type === "UPSERT_TIMER") {

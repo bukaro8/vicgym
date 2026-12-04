@@ -4,8 +4,8 @@ import type { LoadEntryModeValue, LoadTrackingTypeValue } from "@/lib/load-track
 export const LONDON = "Europe/London";
 export type ProgressPeriod = "4" | "8" | "12" | "all";
 
-export type CompletedSet = { weightKg: number | null; loadValue: number | null; actualReps: number | null };
-export type CompletedExerciseSession = {
+export type CompletedSet = { actualDurationSeconds?: number | null; measurementType?: string; weightKg: number | null; loadValue: number | null; actualReps: number | null };
+export type CompletedExerciseSession = { measurementType?: string;
   exerciseId: string;
   exerciseSlug: string;
   exerciseName: string;
@@ -20,7 +20,7 @@ export type CompletedExerciseSession = {
   sets: CompletedSet[];
 };
 
-export type ExercisePerformance = {
+export type ExercisePerformance = { measurementType?: string; durationSeconds?: number[]; totalDurationSeconds?: number;
   date: string;
   dateLabel: string;
   isAdHoc: boolean;
@@ -70,34 +70,39 @@ export function isWeighted(loadTrackingType: LoadTrackingTypeValue | null, weigh
 }
 
 export function setVolume(set: CompletedSet, loadTrackingType: LoadTrackingTypeValue | null, loadMultiplier: number): number | null {
+  if (set.measurementType === "DURATION" || set.actualDurationSeconds != null) return null;
   if (!isWeighted(loadTrackingType, set.weightKg, set.loadValue) || set.actualReps === null) return null;
   const kilograms = loadTrackingType === "KILOGRAM" ? set.loadValue : set.weightKg;
   return kilograms === null ? null : kilograms * set.actualReps * loadMultiplier;
 }
 
 export function performanceFromSession(session: CompletedExerciseSession): ExercisePerformance {
-  const sets = session.sets.filter((set) => set.actualReps !== null);
+  const timed = session.measurementType === "DURATION";
+  const sets = session.sets.filter((set) => timed ? set.actualDurationSeconds != null : set.actualReps !== null);
   const loadValues = sets.map((set) => session.loadTrackingType === null ? set.weightKg : set.loadValue).filter((value): value is number => value !== null);
   const volumes = sets.map((set) => setVolume(set, session.loadTrackingType, session.loadMultiplier)).filter((value): value is number => value !== null);
   const highestLoadValue = loadValues.length ? Math.max(...loadValues) : null;
   return {
+    measurementType: session.measurementType ?? "REPETITIONS", durationSeconds: timed ? sets.map((set) => set.actualDurationSeconds!) : [], totalDurationSeconds: timed ? sets.reduce((sum, set) => sum + (set.actualDurationSeconds ?? 0), 0) : 0,
     date: londonDate(session.completedAt),
     dateLabel: londonDateLabel(session.completedAt),
     isAdHoc: session.isAdHoc,
     completedSets: sets.length,
-    reps: sets.map((set) => set.actualReps!),
+    reps: timed ? [] : sets.map((set) => set.actualReps!),
     loadTrackingType: session.loadTrackingType,
     loadEntryMode: session.loadEntryMode,
     highestLoadValue,
     highestWeightKg: session.loadTrackingType === "KILOGRAM" || session.loadTrackingType === null ? highestLoadValue : null,
     highestMachineLevel: session.loadTrackingType === "MACHINE_LEVEL" ? highestLoadValue : null,
-    totalReps: sets.reduce((total, set) => total + set.actualReps!, 0),
+    totalReps: sets.reduce((total, set) => total + (set.actualReps ?? 0), 0),
     volumeKgReps: volumes.length ? volumes.reduce((total, value) => total + value, 0) : null,
   };
 }
 
 export function progressChange(current: ExercisePerformance, previous?: ExercisePerformance): string {
   if (!previous) return "insufficient history";
+  if ((current.measurementType ?? "REPETITIONS") !== (previous.measurementType ?? "REPETITIONS")) return "insufficient compatible history";
+  if (current.measurementType === "DURATION") return (current.totalDurationSeconds ?? 0) > (previous.totalDurationSeconds ?? 0) ? "increased total exercise duration" : "same or lower exercise duration";
   if (current.loadTrackingType !== previous.loadTrackingType || current.loadEntryMode !== previous.loadEntryMode) return "insufficient compatible history";
   if (current.highestLoadValue !== null && previous.highestLoadValue !== null) {
     if (current.highestLoadValue > previous.highestLoadValue) return current.loadTrackingType === "MACHINE_LEVEL" ? "machine level increased" : "weight increased";

@@ -20,7 +20,7 @@ export async function listProgrammeRequests(prisma: PrismaClient, filter: Reques
 }
 
 export async function getProgrammeRequest(prisma: PrismaClient, requestId: string) {
-  return prisma.programmeRequest.findUnique({ where: { id: requestId }, include: { createdProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true, days: { orderBy: { rotationOrder: "asc" }, select: { name: true, slug: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } }, user: { select: { id: true, email: true, onboardingProfile: true, settings: { select: { activeProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true } } } } } } } } } });
+  return prisma.programmeRequest.findUnique({ where: { id: requestId }, include: { createdProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true, days: { orderBy: { rotationOrder: "asc" }, select: { name: true, slug: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } }, user: { select: { id: true, email: true, onboardingProfile: true, settings: { select: { activeProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true } } } } } } } } } });
 }
 
 type CoachBriefProfile = {
@@ -63,11 +63,11 @@ export function formatStoredCoachBrief(profile: CoachBriefProfile): string {
   ].join("\n");
 }
 
-type PromptExercise = { name: string; slug: string; loadTrackingType: string; loadEntryMode: string; instructions?: string | null; techniqueGuidance?: string | null; defaultRestSeconds?: number; defaultTargetReps?: number; requiredEquipment?: { equipment: { name: string } }[]; equipment?: { name: string } | null };
+type PromptExercise = { measurementType?: string; defaultDurationSeconds?: number | null; muscles?: Array<{ role: string; muscle: { name: string } }>; name: string; slug: string; loadTrackingType: string; loadEntryMode: string; instructions?: string | null; techniqueGuidance?: string | null; defaultRestSeconds?: number; defaultTargetReps?: number; requiredEquipment?: { equipment: { name: string } }[]; equipment?: { name: string } | null };
 
 export function buildAiProgrammePrompt(profile: CoachBriefProfile, exercises: PromptExercise[]): string {
   const catalogue = exercises.map((exercise) =>
-    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"} | ${catalogueGuidance(exercise)}`,
+    `- ${exercise.name} | exercise: ${exercise.slug} | trackingType: ${exercise.loadTrackingType} | loadEntryMode: ${exercise.loadEntryMode} | primary: ${(exercise.muscles ?? []).filter(m => m.role === "PRIMARY").map(m => m.muscle.name).join(", ") || "not recorded"} | secondary: ${(exercise.muscles ?? []).filter(m => m.role === "SECONDARY").map(m => m.muscle.name).join(", ") || "none recorded"} | equipment: ${exercise.equipment?.name ?? "Bodyweight / no equipment"} | ${catalogueGuidance(exercise)}`,
   );
   const structure = {
     schemaVersion: 2,
@@ -77,7 +77,7 @@ export function buildAiProgrammePrompt(profile: CoachBriefProfile, exercises: Pr
       slug: "workout-day-slug",
       name: "Workout day name",
       rotationOrder: 1,
-      exercises: [{ exercise: exercises[0]?.slug ?? "replace-with-a-listed-exercise", sets: 3, targetReps: 12, load: null, restSeconds: 90, autoRest: true, position: 1 }],
+      exercises: [{ exercise: exercises[0]?.slug ?? "replace-with-a-listed-exercise", sets: 3, ...(exercises[0]?.measurementType === "DURATION" ? { targetDurationSeconds: exercises[0].defaultDurationSeconds ?? 30 } : { targetReps: 12 }), load: null, restSeconds: 90, autoRest: true, position: 1 }],
     }],
   };
 
@@ -104,8 +104,8 @@ export function buildAiProgrammePrompt(profile: CoachBriefProfile, exercises: Pr
     "- Do not include a version number, baseVersion, userId, or owner identifier; VicGym assigns ProgramVersion 1 to the authenticated request owner.",
     "- Use the field name \"exercise\" for an exercise catalogue slug.",
     "- Do NOT use \"exerciseSlug\" anywhere.",
-    "- Every exercise object must contain all seven fields: exercise, sets, targetReps, load, restSeconds, autoRest, position.",
-    "- Every exercise object must contain only those seven fields; VicGym rejects unknown fields.",
+    "- Every exercise object must contain exercise, sets, load, restSeconds, autoRest, position and exactly one target: targetReps for repetition exercises or targetDurationSeconds for duration exercises.",
+    "- Use targetDurationSeconds (1–86400) only for exercises listed as duration; seconds are work, not rest or kg-rep volume. Every exercise object must contain only those seven fields; VicGym rejects unknown fields.",
     "- sets, targetReps, restSeconds, and position must be integers. autoRest must be a JSON boolean.",
     "- Use only exercise slugs supplied in the catalogue above. Do not invent or create catalogue exercises.",
     "- Programme and workout-day slugs must contain only lowercase letters and numbers separated by single hyphens; no spaces, underscores, leading hyphens, or trailing hyphens.",
@@ -168,12 +168,12 @@ export function buildWelcomeEmailPrompt(profile: CoachBriefProfile, programme: W
 
 export async function buildCoachBrief(prisma: PrismaClient, requestId: string) {
   const request = await getProgrammeRequest(prisma, requestId); if (!request) throw new ProgrammeRequestError("Programme request not found"); const profile = request.user.onboardingProfile;
-  const exercises = await prisma.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { requiredEquipment: { include: { equipment: true } }, equipment: { select: { name: true } } } });
+  const exercises = await prisma.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { muscles: { include: { muscle: true } }, requiredEquipment: { include: { equipment: true } }, equipment: { select: { name: true } } } });
   const storedBrief = formatStoredCoachBrief(profile);
   const lines = ["# VicGym personalised programme coach brief", "", "## COACH BRIEF", "", storedBrief, "", "## VALID VICGYM EXERCISES", "", ...exercises.map((exercise) => `- ${exercise.name} [${exercise.slug}] — ${exercise.equipment?.name ?? "Bodyweight / no equipment"}; tracking: ${questionnaireLabel(exercise.loadTrackingType)}; entry: ${questionnaireLabel(exercise.loadEntryMode)}`), "", "## VICGYM PROGRAMME JSON", "", "Return one schemaVersion 2 create-programme JSON object. Use only exercise slugs listed above. Every exercise requires exercise, sets, targetReps, load, restSeconds, autoRest and position. Use null when a safe starting resistance is unknown. Do not use exerciseSlug or legacy weightKg. The server assigns version 1. Do not invent catalogue exercises."];
   let programmeForWelcome: WelcomePromptProgramme | null = request.createdProgram;
   if (!programmeForWelcome && request.status === "COMPLETED" && request.user.settings?.activeProgram?.id) {
-    programmeForWelcome = await prisma.workoutProgram.findFirst({ where: { id: request.user.settings.activeProgram.id, userId: request.user.id }, select: { name: true, activeVersion: { select: { days: { orderBy: { rotationOrder: "asc" }, select: { name: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } });
+    programmeForWelcome = await prisma.workoutProgram.findFirst({ where: { id: request.user.settings.activeProgram.id, userId: request.user.id }, select: { name: true, activeVersion: { select: { days: { orderBy: { rotationOrder: "asc" }, select: { name: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } });
   }
   return { request, exercises, markdown: lines.join("\n"), aiPrompt: buildAiProgrammePrompt(profile, exercises), welcomeEmailPrompt: programmeForWelcome?.activeVersion ? buildWelcomeEmailPrompt(profile, programmeForWelcome) : null };
 }
