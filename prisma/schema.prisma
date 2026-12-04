@@ -515,3 +515,11 @@ model ClientMutation {
   @@id([userId, id])
   @@index([userId, status, createdAt])
 }
+
+
+// Explicit content imports only. Application startup never writes catalogue data.
+model CatalogueImport {
+  version   String   @id
+  checksum  String
+  appliedAt DateTime @default(now())
+}

@@ -27,7 +27,11 @@
     "verify:phase4": "tsx scripts/verify-phase-4.ts",
     "verify:phase6": "tsx scripts/verify-phase-6.ts",
     "verify:completion": "tsx scripts/verify-workout-completion.ts",
-    "verify:programme-lifecycle": "tsx scripts/verify-programme-lifecycle.ts"
+    "verify:programme-lifecycle": "tsx scripts/verify-programme-lifecycle.ts",
+    "catalogue:install": "tsx prisma/catalogue-cli.ts install",
+    "catalogue:import": "tsx prisma/catalogue-cli.ts import",
+    "admin:bootstrap": "tsx prisma/bootstrap-admin.ts",
+    "verify:catalogue": "tsx scripts/verify-catalogue-install.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
@@ -75,6 +79,6 @@
     "deepmerge-ts": "^8.0.0"
   },
   "engines": {
-  "node": ">=22.22.2"
-}
+    "node": ">=22.22.2"
+  }
 }

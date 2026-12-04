@@ -1,3 +1,5 @@
+> V2 Phase 1 operations, backups, fresh installation and safe rollback are documented in [catalogue operations](catalogue-operations.md). Follow the upgrade procedure before deployment.
+
 # Deploying VicGym with Coolify and Resend
 
 VicGym authenticates each user with an expiring, single-use email magic link sent through Resend. After verification it uses an HTTP-only server session cookie. The old Coolify/Traefik HTTP Basic Authentication layer is no longer the application's authentication system and should normally be disabled to avoid presenting users with two login gates.
@@ -15,7 +17,7 @@ Resend API reference: [Send email](https://resend.com/docs/api-reference/emails/
 ## Coolify application
 
 1. Create a standard application from this repository and select the included `Dockerfile` build pack.
-2. Leave the custom start command empty. The image entrypoint applies migrations, seeds the shared catalogue, and starts `node .next/standalone/server.js`.
+2. Leave the custom start command empty. The image entrypoint applies migrations and starts `node .next/standalone/server.js`.
 3. Route the application domain to container port `3000` through Coolify/Traefik.
 4. Enable HTTPS and redirect HTTP to HTTPS.
 5. Do not publish or forward port `3000` directly on the host.
@@ -51,29 +53,13 @@ Following a valid link creates the user on first login, creates that user's sett
 
 ## Multi-user migration and reset
 
-Migration `20260908193000_multi_user_magic_link_auth` intentionally discards the old single-owner personal programme/workout/settings/sync data. It leaves `Equipment`, `Exercise`, `Muscle`, `ExerciseMuscle`, and `ExerciseMedia` intact. A normal redeployment is sufficient: startup runs the migration and reseeds the global catalogue.
+Migration `20260908193000_multi_user_magic_link_auth` intentionally discards the old single-owner personal programme/workout/settings/sync data. It leaves `Equipment`, `Exercise`, `Muscle`, `ExerciseMuscle`, and `ExerciseMedia` intact. For that historical transition, startup runs schema migrations. Catalogue installation and administrator bootstrap are explicit operator commands; see [catalogue operations](catalogue-operations.md).
 
-If a completely fresh production database is preferred, the safest route is to create a new empty PostgreSQL database/service in Coolify, update `DATABASE_URL`, and redeploy. All migrations will run in order and the entrypoint will seed the shared catalogue.
-
-An in-place reset is destructive. Back up first, stop the app to prevent concurrent writes, then run these commands in an administrative PostgreSQL shell connected to the exact VicGym database:
-
-```sql
-DROP SCHEMA public CASCADE;
-CREATE SCHEMA public;
-```
-
-Then start/redeploy the application. Alternatively run these inside the application container after the empty schema exists:
-
-```bash
-npm run db:migrate:deploy
-npm run db:seed
-```
-
-Do not run the reset against a shared PostgreSQL database or another application's schema. The reset deletes all users, sessions, programmes, and workout history as well as catalogue rows; the idempotent seed recreates only the global catalogue.
+For a fresh installation, apply migrations and run `npm run catalogue:install` explicitly. For an existing installation, follow the backup, upgrade and rollback procedure in [catalogue operations](catalogue-operations.md). Never reset a database to upgrade to V2.
 
 ## Startup and standalone runtime
 
-`docker-entrypoint.sh` runs `prisma migrate deploy` and `npm run db:seed` before launching the standalone Next.js server. A failure prevents the app from starting. The seed is safe on every deployment and never creates users or personal programmes.
+`docker-entrypoint.sh` runs `prisma migrate deploy` before launching the standalone Next.js server. A migration failure prevents startup. Catalogue imports and administrator bootstrap run explicitly; see [catalogue operations](catalogue-operations.md).
 
 The build's post-build step copies `public` and `.next/static` into `.next/standalone`, so PWA icons, exercise media, styles, and JavaScript are available to the minimal runtime. Do not configure `next start`; leave Coolify's start command blank so the Docker command remains:
 
@@ -83,7 +69,7 @@ node .next/standalone/server.js
 
 ## First deployment check
 
-1. Confirm startup logs show all migrations applied and the shared catalogue seed completed.
+1. Confirm startup logs show all migrations applied; on a fresh installation, explicitly run `npm run catalogue:install` before onboarding.
 2. Open `/api/health` and confirm HTTP `200`.
 3. Open `/login` in a private browser window.
 4. Request a link for an allowlisted email and confirm it appears in the Resend dashboard.

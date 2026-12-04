@@ -141,3 +141,8 @@ export type RestPeriod = Prisma.RestPeriodModel
  * 
  */
 export type ClientMutation = Prisma.ClientMutationModel
+/**
+ * Model CatalogueImport
+ * 
+ */
+export type CatalogueImport = Prisma.CatalogueImportModel

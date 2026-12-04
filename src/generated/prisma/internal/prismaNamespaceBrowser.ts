@@ -70,7 +70,8 @@ export const ModelName = {
   ExerciseSession: 'ExerciseSession',
   SetLog: 'SetLog',
   RestPeriod: 'RestPeriod',
-  ClientMutation: 'ClientMutation'
+  ClientMutation: 'ClientMutation',
+  CatalogueImport: 'CatalogueImport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,6 +421,15 @@ export const ClientMutationScalarFieldEnum = {
 } as const
 
 export type ClientMutationScalarFieldEnum = (typeof ClientMutationScalarFieldEnum)[keyof typeof ClientMutationScalarFieldEnum]
+
+
+export const CatalogueImportScalarFieldEnum = {
+  version: 'version',
+  checksum: 'checksum',
+  appliedAt: 'appliedAt'
+} as const
+
+export type CatalogueImportScalarFieldEnum = (typeof CatalogueImportScalarFieldEnum)[keyof typeof CatalogueImportScalarFieldEnum]
 
 
 export const SortOrder = {

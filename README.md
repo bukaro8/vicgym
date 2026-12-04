@@ -811,3 +811,5 @@ docs/                    Focused deployment, JSON, equipment, and ExerciseDB ref
 - Separate machine levels from kilograms everywhere.
 - Local-first active-workout writes with visible synchronization state.
 - No fabricated workout history, health assumptions, or automatic coaching claims.
+
+Catalogue installation is now explicit. See [V2 catalogue operations](docs/catalogue-operations.md) for installation, administrator bootstrap, backup and rollback procedures.

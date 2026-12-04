@@ -416,7 +416,8 @@ export const ModelName = {
   ExerciseSession: 'ExerciseSession',
   SetLog: 'SetLog',
   RestPeriod: 'RestPeriod',
-  ClientMutation: 'ClientMutation'
+  ClientMutation: 'ClientMutation',
+  CatalogueImport: 'CatalogueImport'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -432,7 +433,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1916,6 +1917,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CatalogueImport: {
+      payload: Prisma.$CatalogueImportPayload<ExtArgs>
+      fields: Prisma.CatalogueImportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CatalogueImportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CatalogueImportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        findFirst: {
+          args: Prisma.CatalogueImportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CatalogueImportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        findMany: {
+          args: Prisma.CatalogueImportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>[]
+        }
+        create: {
+          args: Prisma.CatalogueImportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        createMany: {
+          args: Prisma.CatalogueImportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CatalogueImportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>[]
+        }
+        delete: {
+          args: Prisma.CatalogueImportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        update: {
+          args: Prisma.CatalogueImportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        deleteMany: {
+          args: Prisma.CatalogueImportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CatalogueImportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CatalogueImportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>[]
+        }
+        upsert: {
+          args: Prisma.CatalogueImportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueImportPayload>
+        }
+        aggregate: {
+          args: Prisma.CatalogueImportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCatalogueImport>
+        }
+        groupBy: {
+          args: Prisma.CatalogueImportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueImportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CatalogueImportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueImportCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2286,6 +2361,15 @@ export const ClientMutationScalarFieldEnum = {
 } as const
 
 export type ClientMutationScalarFieldEnum = (typeof ClientMutationScalarFieldEnum)[keyof typeof ClientMutationScalarFieldEnum]
+
+
+export const CatalogueImportScalarFieldEnum = {
+  version: 'version',
+  checksum: 'checksum',
+  appliedAt: 'appliedAt'
+} as const
+
+export type CatalogueImportScalarFieldEnum = (typeof CatalogueImportScalarFieldEnum)[keyof typeof CatalogueImportScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2682,14 +2766,14 @@ export type ListEnumWorkoutSessionStatusFieldRefInput<$PrismaModel> = FieldRefIn
  * Reference to a field of type 'SetEffort'
  */
 export type EnumSetEffortFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SetEffort'>
-
+    
 
 
 /**
  * Reference to a field of type 'SetEffort[]'
  */
 export type ListEnumSetEffortFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SetEffort[]'>
-
+    
 
 
 /**
@@ -2918,6 +3002,7 @@ export type GlobalOmitConfig = {
   setLog?: Prisma.SetLogOmit
   restPeriod?: Prisma.RestPeriodOmit
   clientMutation?: Prisma.ClientMutationOmit
+  catalogueImport?: Prisma.CatalogueImportOmit
 }
 
 /* Types for Logging */
@@ -2980,3 +3065,4 @@ export type PrismaAction =
  * `PrismaClient` proxy available in interactive transactions.
  */
 export type TransactionClient = Omit<DefaultPrismaClient, runtime.ITXClientDenyList>
+

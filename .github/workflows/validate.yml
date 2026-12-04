@@ -26,7 +26,8 @@ jobs:
       - run: npm run db:generate
       - run: npm run db:validate
       - run: npm run db:migrate:deploy
-      - run: npm run db:seed
+      - run: npm run catalogue:install
+      - run: npm run verify:catalogue
       - run: npm run check
       - run: npm run verify:completion
       - run: npm run build

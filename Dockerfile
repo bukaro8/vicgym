@@ -28,6 +28,7 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=builder /app/package.json /app/package-lock.json /app/prisma.config.ts ./
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
+# Explicit catalogue import and admin bootstrap CLIs remain available for operators.
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/src/data ./src/data
 COPY --from=builder /app/src/generated ./src/generated
