@@ -8,21 +8,25 @@ const control =
 const button =
   "inline-flex min-h-11 items-center justify-center rounded-xl border bg-background px-4 py-2 text-sm font-semibold disabled:opacity-50";
 export function ExternalAiCoaching({
-  trainees,
+  trainees, initialTraineeId="", initialMode="create",
 }: {
+  initialTraineeId?:string; initialMode?:"create"|"review";
   trainees: Array<{ id: string; email: string }>;
 }) {
   const router = useRouter(),
     generation = useRef(0);
-  const [traineeId, setTraineeId] = useState(""),
+  const [traineeId, setTraineeId] = useState(initialTraineeId),
     [context, setContext] = useState<{
       context: unknown;
       prompt: string;
+      baseVersionId?:string|null;
+      readiness?:{readyForGeneration:boolean;requiredMissing:string[];otherMissing:string[]};
     } | null>(null),
     [json, setJson] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [mode,setMode]=useState<"create"|"review">(initialMode);
   const [preview, setPreview] = useState<{
     name: string;
     exerciseCount: number;
@@ -43,7 +47,7 @@ export function ExternalAiCoaching({
     const version = generation.current;
     try {
       const r = await fetch(
-        `/api/admin/ai-coaching?${new URLSearchParams({ traineeId })}`,
+        `/api/admin/ai-coaching?${new URLSearchParams({ traineeId,mode })}`,
         { cache: "no-store" },
       );
       const result = await r.json();
@@ -64,7 +68,7 @@ export function ExternalAiCoaching({
       const r = await fetch("/api/admin/ai-coaching", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, traineeId, json }),
+        body: JSON.stringify({ action, traineeId, json,mode,baseVersionId:context?.baseVersionId??null }),
       });
       const result = await r.json();
       if (!r.ok) throw new Error(result.error);
@@ -155,6 +159,8 @@ export function ExternalAiCoaching({
           ))}
         </select>
       </label>
+      <label className="block text-sm font-medium">Coaching workflow<select aria-label="Coaching workflow" className={control+" mt-2"} disabled={busy} value={mode} onChange={e=>{setMode(e.target.value as "create"|"review");select(traineeId);}}><option value="create">Create a personalised programme</option><option value="review">Review and optimise the existing programme</option></select></label>
+      {traineeId&&<Link className="inline-flex min-h-11 items-center text-sm font-semibold text-primary" href={`/admin/users/${traineeId}?tab=profile`}>Manage coaching profile →</Link>}
       {error && (
         <p
           role="alert"
@@ -187,7 +193,9 @@ export function ExternalAiCoaching({
         {context && (
           <>
             <div className="flex flex-wrap gap-2">
-              <button className={button} onClick={() => void copy()}>
+              {context.readiness&&!context.readiness.readyForGeneration&&<p role="alert" className="w-full text-sm text-destructive">Complete the coaching profile before generation: {context.readiness.requiredMissing.join("; ")}</p>}
+              {!!context.readiness?.otherMissing.length&&<p className="w-full text-sm text-muted-foreground">Other information not recorded: {context.readiness.otherMissing.join("; ")}</p>}
+              <button className={button} disabled={context.readiness?.readyForGeneration===false} onClick={() => void copy()}>
                 Copy prompt
               </button>
               <button className={button} onClick={download}>
@@ -213,7 +221,7 @@ export function ExternalAiCoaching({
         <h2 className="text-xl font-semibold">2. Validate the AI response</h2>
         <p className="text-sm text-muted-foreground">
           Paste the returned JSON or choose a JSON file up to 1 MB. Use the
-          schema from this workflow; existing Coach Review JSON imports remain
+          schema from this workflow; export fresh review context before validating changes to an existing programme; existing Coach Review JSON imports remain
           available in Coach Review.
         </p>
         <input
@@ -238,7 +246,7 @@ export function ExternalAiCoaching({
         />
         <button
           className={button}
-          disabled={!traineeId || busy || !json.trim()}
+          disabled={!traineeId || busy || !json.trim() || (mode==="review"&&!context?.baseVersionId)}
           onClick={() => void submit("validate")}
         >
           Validate proposal

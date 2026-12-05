@@ -1,3 +1,5 @@
+import {getCoachingProfile,saveCoachingProfile} from "../src/server/coaching-profile";
+import {emptyCoachingProfile} from "../src/lib/coaching-profile";
 import {
   exportAiCoachingContext,
   importAiCoachingDraft,
@@ -201,6 +203,7 @@ async function main() {
       before,
       "Additive migration must preserve all existing version/slot/measurement fields",
     );
+    for(const n of migrations.filter(n=>n>migration)) await control.query(await readFile(`prisma/migrations/${n}/migration.sql`,"utf8"));
     const draft = await createProgrammeDraft(db, actor, {
       programId: program.id,
     });
@@ -593,6 +596,15 @@ async function main() {
       !JSON.stringify(context.context).includes(second.email),
       "Structured context must not export trainee email",
     );
+    assert.equal(context.context.profileSource,"missing profile row; no personal data inferred");
+    assert.equal(context.readiness.readyForGeneration,false);
+    assert.equal(context.context.profile.goal,null);
+    assert.deepEqual((await getCoachingProfile(db,actor,second.id)).value,emptyCoachingProfile);
+    await saveCoachingProfile(db,actor,second.id,{...emptyCoachingProfile,goal:"BUILD_MUSCLE",experience:"EXPERIENCED",trainingDaysPerWeek:4,sessionLengthMinutes:75,limitationsStatus:"NONE",adminCoachingNotes:"Keep established capacity"},null);
+    const stored=await db.onboardingProfile.findUniqueOrThrow({where:{userId:second.id}});
+    assert.equal(stored.completedAt,null,"Admin capture must not complete onboarding");
+    assert.equal(stored.coachingUpdatedById,actor.id);
+    await assert.rejects(()=>saveCoachingProfile(db,actor,second.id,emptyCoachingProfile,null),/changed/);
     const proposal = JSON.stringify({
       schemaVersion: 1,
       operation: "programme-draft",
@@ -651,8 +663,25 @@ async function main() {
       counts,
       "External AI import must create only a draft",
     );
+    const reviewContext=await exportAiCoachingContext(db,actor,second.id,"review");
+    assert(reviewContext.context.weeklyReview?.report.includes("RECENT COMPARABLE HISTORY"));
+    assert(!reviewContext.context.weeklyReview?.report.includes("VICGYM_IMPORT"),"Unified review uses one output schema");
+    const reviewProposal=JSON.parse(proposal); reviewProposal.programme.slug=current.slug;
+    const reviewOptions={mode:"review" as const,baseVersionId:freshResult.versionId};
+    const reviewDraft=await importAiCoachingDraft(db,actor,second.id,JSON.stringify(reviewProposal),reviewOptions);
+    const reviewStored=await db.programmeDraft.findUniqueOrThrow({where:{id:reviewDraft.draftId}});
+    assert.equal(reviewStored.programId,current.id); assert.equal(reviewStored.baseVersionId,freshResult.versionId);assert.equal(reviewStored.activate,false);
+    assert.equal((await importAiCoachingDraft(db,actor,second.id,JSON.stringify(reviewProposal),reviewOptions)).draftId,reviewDraft.draftId);
+    await assert.rejects(()=>importAiCoachingDraft(db,actor,second.id,JSON.stringify(reviewProposal),{mode:"review",baseVersionId:randomUUID()}),/changed/);
+    const profileInput=(await getCoachingProfile(db,actor,second.id)).value;
+    await saveCoachingProfile(db,actor,second.id,{...profileInput,excludedExerciseIds:[machine.id]},stored.updatedAt.toISOString());
+    await assert.rejects(()=>importAiCoachingDraft(db,actor,second.id,proposal),/unknown, archived/);
+    await assert.rejects(()=>previewProgrammeDraft(db,actor,reviewDraft.draftId,reviewStored.revision,false),/restrictions/);
+    const restricted=await exportAiCoachingContext(db,actor,second.id);
+    assert(!restricted.context.catalogue.some(e=>e.exerciseId===machine.id));
+    assert.deepEqual([await db.workoutProgram.count(),await db.programVersion.count(),await db.workoutSession.count()],counts,"Profile and review drafts must preserve programme versions, assignments and history");
     console.log(
-      "Verified populated additive migration; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
+      "Verified populated additive migrations, missing-profile capture, optimistic coaching edits, restricted catalogue filtering, same-programme review drafts and stale-base rejection; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
     );
   } finally {
     await db.$disconnect();

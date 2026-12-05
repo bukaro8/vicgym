@@ -93,3 +93,13 @@ describe("external coaching workflow", () => {
     );
   });
 });
+
+it("shows missing information before allowing generation and preserves review base",async()=>{
+ const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>({prompt:"Incomplete",context:{},readiness:{readyForGeneration:false,requiredMissing:["Experience level"],otherMissing:[]},baseVersionId:"v-current"})});vi.stubGlobal("fetch",fetcher);
+ render(<ExternalAiCoaching trainees={trainees} initialTraineeId="one" initialMode="review"/>);
+ expect(screen.getByLabelText("Coaching workflow")).toHaveValue("review");
+ fireEvent.click(screen.getByRole("button",{name:"Generate coaching prompt"}));
+ expect(await screen.findByRole("alert")).toHaveTextContent("Experience level");expect(screen.getByRole("button",{name:"Copy prompt"})).toBeDisabled();
+ expect(fetcher.mock.calls[0][0]).toContain("mode=review");
+ expect(screen.getByRole("link",{name:"Manage coaching profile →"})).toHaveAttribute("href","/admin/users/one?tab=profile");
+});

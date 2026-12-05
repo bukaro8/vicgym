@@ -183,6 +183,16 @@ model User {
 }
 
 model OnboardingProfile {
+  trainingObjectives String?
+  preferredTrainingDays Int[] @default([])
+  exerciseRestrictions String?
+  excludedExerciseIds String[] @default([]) @db.Uuid
+  equipmentRestricted Boolean @default(false)
+  availableEquipmentIds String[] @default([]) @db.Uuid
+  adminCoachingNotes String?
+  limitationsConfirmed Boolean @default(false)
+  coachingReviewedAt DateTime?
+  coachingUpdatedById String? @db.Uuid
   userId                   String              @id @db.Uuid
   path                     OnboardingPath
   goal                     TrainingGoal?

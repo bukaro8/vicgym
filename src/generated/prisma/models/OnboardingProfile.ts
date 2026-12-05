@@ -27,6 +27,7 @@ export type AggregateOnboardingProfile = {
 }
 
 export type OnboardingProfileAvgAggregateOutputType = {
+  preferredTrainingDays: number | null
   trainingDaysPerWeek: number | null
   sessionLengthMinutes: number | null
   age: number | null
@@ -37,6 +38,7 @@ export type OnboardingProfileAvgAggregateOutputType = {
 }
 
 export type OnboardingProfileSumAggregateOutputType = {
+  preferredTrainingDays: number[]
   trainingDaysPerWeek: number | null
   sessionLengthMinutes: number | null
   age: number | null
@@ -47,6 +49,13 @@ export type OnboardingProfileSumAggregateOutputType = {
 }
 
 export type OnboardingProfileMinAggregateOutputType = {
+  trainingObjectives: string | null
+  exerciseRestrictions: string | null
+  equipmentRestricted: boolean | null
+  adminCoachingNotes: string | null
+  limitationsConfirmed: boolean | null
+  coachingReviewedAt: Date | null
+  coachingUpdatedById: string | null
   userId: string | null
   path: $Enums.OnboardingPath | null
   goal: $Enums.TrainingGoal | null
@@ -72,6 +81,13 @@ export type OnboardingProfileMinAggregateOutputType = {
 }
 
 export type OnboardingProfileMaxAggregateOutputType = {
+  trainingObjectives: string | null
+  exerciseRestrictions: string | null
+  equipmentRestricted: boolean | null
+  adminCoachingNotes: string | null
+  limitationsConfirmed: boolean | null
+  coachingReviewedAt: Date | null
+  coachingUpdatedById: string | null
   userId: string | null
   path: $Enums.OnboardingPath | null
   goal: $Enums.TrainingGoal | null
@@ -97,6 +113,16 @@ export type OnboardingProfileMaxAggregateOutputType = {
 }
 
 export type OnboardingProfileCountAggregateOutputType = {
+  trainingObjectives: number
+  preferredTrainingDays: number
+  exerciseRestrictions: number
+  excludedExerciseIds: number
+  equipmentRestricted: number
+  availableEquipmentIds: number
+  adminCoachingNotes: number
+  limitationsConfirmed: number
+  coachingReviewedAt: number
+  coachingUpdatedById: number
   userId: number
   path: number
   goal: number
@@ -125,6 +151,7 @@ export type OnboardingProfileCountAggregateOutputType = {
 
 
 export type OnboardingProfileAvgAggregateInputType = {
+  preferredTrainingDays?: true
   trainingDaysPerWeek?: true
   sessionLengthMinutes?: true
   age?: true
@@ -135,6 +162,7 @@ export type OnboardingProfileAvgAggregateInputType = {
 }
 
 export type OnboardingProfileSumAggregateInputType = {
+  preferredTrainingDays?: true
   trainingDaysPerWeek?: true
   sessionLengthMinutes?: true
   age?: true
@@ -145,6 +173,13 @@ export type OnboardingProfileSumAggregateInputType = {
 }
 
 export type OnboardingProfileMinAggregateInputType = {
+  trainingObjectives?: true
+  exerciseRestrictions?: true
+  equipmentRestricted?: true
+  adminCoachingNotes?: true
+  limitationsConfirmed?: true
+  coachingReviewedAt?: true
+  coachingUpdatedById?: true
   userId?: true
   path?: true
   goal?: true
@@ -170,6 +205,13 @@ export type OnboardingProfileMinAggregateInputType = {
 }
 
 export type OnboardingProfileMaxAggregateInputType = {
+  trainingObjectives?: true
+  exerciseRestrictions?: true
+  equipmentRestricted?: true
+  adminCoachingNotes?: true
+  limitationsConfirmed?: true
+  coachingReviewedAt?: true
+  coachingUpdatedById?: true
   userId?: true
   path?: true
   goal?: true
@@ -195,6 +237,16 @@ export type OnboardingProfileMaxAggregateInputType = {
 }
 
 export type OnboardingProfileCountAggregateInputType = {
+  trainingObjectives?: true
+  preferredTrainingDays?: true
+  exerciseRestrictions?: true
+  excludedExerciseIds?: true
+  equipmentRestricted?: true
+  availableEquipmentIds?: true
+  adminCoachingNotes?: true
+  limitationsConfirmed?: true
+  coachingReviewedAt?: true
+  coachingUpdatedById?: true
   userId?: true
   path?: true
   goal?: true
@@ -308,6 +360,16 @@ export type OnboardingProfileGroupByArgs<ExtArgs extends runtime.Types.Extension
 }
 
 export type OnboardingProfileGroupByOutputType = {
+  trainingObjectives: string | null
+  preferredTrainingDays: number[]
+  exerciseRestrictions: string | null
+  excludedExerciseIds: string[]
+  equipmentRestricted: boolean
+  availableEquipmentIds: string[]
+  adminCoachingNotes: string | null
+  limitationsConfirmed: boolean
+  coachingReviewedAt: Date | null
+  coachingUpdatedById: string | null
   userId: string
   path: $Enums.OnboardingPath
   goal: $Enums.TrainingGoal | null
@@ -357,6 +419,16 @@ export type OnboardingProfileWhereInput = {
   AND?: Prisma.OnboardingProfileWhereInput | Prisma.OnboardingProfileWhereInput[]
   OR?: Prisma.OnboardingProfileWhereInput[]
   NOT?: Prisma.OnboardingProfileWhereInput | Prisma.OnboardingProfileWhereInput[]
+  trainingObjectives?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  preferredTrainingDays?: Prisma.IntNullableListFilter<"OnboardingProfile">
+  exerciseRestrictions?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  excludedExerciseIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  equipmentRestricted?: Prisma.BoolFilter<"OnboardingProfile"> | boolean
+  availableEquipmentIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  adminCoachingNotes?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  limitationsConfirmed?: Prisma.BoolFilter<"OnboardingProfile"> | boolean
+  coachingReviewedAt?: Prisma.DateTimeNullableFilter<"OnboardingProfile"> | Date | string | null
+  coachingUpdatedById?: Prisma.UuidNullableFilter<"OnboardingProfile"> | string | null
   userId?: Prisma.UuidFilter<"OnboardingProfile"> | string
   path?: Prisma.EnumOnboardingPathFilter<"OnboardingProfile"> | $Enums.OnboardingPath
   goal?: Prisma.EnumTrainingGoalNullableFilter<"OnboardingProfile"> | $Enums.TrainingGoal | null
@@ -384,6 +456,16 @@ export type OnboardingProfileWhereInput = {
 }
 
 export type OnboardingProfileOrderByWithRelationInput = {
+  trainingObjectives?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredTrainingDays?: Prisma.SortOrder
+  exerciseRestrictions?: Prisma.SortOrderInput | Prisma.SortOrder
+  excludedExerciseIds?: Prisma.SortOrder
+  equipmentRestricted?: Prisma.SortOrder
+  availableEquipmentIds?: Prisma.SortOrder
+  adminCoachingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  limitationsConfirmed?: Prisma.SortOrder
+  coachingReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachingUpdatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   path?: Prisma.SortOrder
   goal?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -415,6 +497,16 @@ export type OnboardingProfileWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.OnboardingProfileWhereInput | Prisma.OnboardingProfileWhereInput[]
   OR?: Prisma.OnboardingProfileWhereInput[]
   NOT?: Prisma.OnboardingProfileWhereInput | Prisma.OnboardingProfileWhereInput[]
+  trainingObjectives?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  preferredTrainingDays?: Prisma.IntNullableListFilter<"OnboardingProfile">
+  exerciseRestrictions?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  excludedExerciseIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  equipmentRestricted?: Prisma.BoolFilter<"OnboardingProfile"> | boolean
+  availableEquipmentIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  adminCoachingNotes?: Prisma.StringNullableFilter<"OnboardingProfile"> | string | null
+  limitationsConfirmed?: Prisma.BoolFilter<"OnboardingProfile"> | boolean
+  coachingReviewedAt?: Prisma.DateTimeNullableFilter<"OnboardingProfile"> | Date | string | null
+  coachingUpdatedById?: Prisma.UuidNullableFilter<"OnboardingProfile"> | string | null
   path?: Prisma.EnumOnboardingPathFilter<"OnboardingProfile"> | $Enums.OnboardingPath
   goal?: Prisma.EnumTrainingGoalNullableFilter<"OnboardingProfile"> | $Enums.TrainingGoal | null
   trainingDaysPerWeek?: Prisma.IntNullableFilter<"OnboardingProfile"> | number | null
@@ -441,6 +533,16 @@ export type OnboardingProfileWhereUniqueInput = Prisma.AtLeast<{
 }, "userId">
 
 export type OnboardingProfileOrderByWithAggregationInput = {
+  trainingObjectives?: Prisma.SortOrderInput | Prisma.SortOrder
+  preferredTrainingDays?: Prisma.SortOrder
+  exerciseRestrictions?: Prisma.SortOrderInput | Prisma.SortOrder
+  excludedExerciseIds?: Prisma.SortOrder
+  equipmentRestricted?: Prisma.SortOrder
+  availableEquipmentIds?: Prisma.SortOrder
+  adminCoachingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  limitationsConfirmed?: Prisma.SortOrder
+  coachingReviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachingUpdatedById?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   path?: Prisma.SortOrder
   goal?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -475,6 +577,16 @@ export type OnboardingProfileScalarWhereWithAggregatesInput = {
   AND?: Prisma.OnboardingProfileScalarWhereWithAggregatesInput | Prisma.OnboardingProfileScalarWhereWithAggregatesInput[]
   OR?: Prisma.OnboardingProfileScalarWhereWithAggregatesInput[]
   NOT?: Prisma.OnboardingProfileScalarWhereWithAggregatesInput | Prisma.OnboardingProfileScalarWhereWithAggregatesInput[]
+  trainingObjectives?: Prisma.StringNullableWithAggregatesFilter<"OnboardingProfile"> | string | null
+  preferredTrainingDays?: Prisma.IntNullableListFilter<"OnboardingProfile">
+  exerciseRestrictions?: Prisma.StringNullableWithAggregatesFilter<"OnboardingProfile"> | string | null
+  excludedExerciseIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  equipmentRestricted?: Prisma.BoolWithAggregatesFilter<"OnboardingProfile"> | boolean
+  availableEquipmentIds?: Prisma.StringNullableListFilter<"OnboardingProfile">
+  adminCoachingNotes?: Prisma.StringNullableWithAggregatesFilter<"OnboardingProfile"> | string | null
+  limitationsConfirmed?: Prisma.BoolWithAggregatesFilter<"OnboardingProfile"> | boolean
+  coachingReviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OnboardingProfile"> | Date | string | null
+  coachingUpdatedById?: Prisma.UuidNullableWithAggregatesFilter<"OnboardingProfile"> | string | null
   userId?: Prisma.UuidWithAggregatesFilter<"OnboardingProfile"> | string
   path?: Prisma.EnumOnboardingPathWithAggregatesFilter<"OnboardingProfile"> | $Enums.OnboardingPath
   goal?: Prisma.EnumTrainingGoalNullableWithAggregatesFilter<"OnboardingProfile"> | $Enums.TrainingGoal | null
@@ -501,6 +613,16 @@ export type OnboardingProfileScalarWhereWithAggregatesInput = {
 }
 
 export type OnboardingProfileCreateInput = {
+  trainingObjectives?: string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileCreatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileCreateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileCreateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: string | null
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: Date | string | null
+  coachingUpdatedById?: string | null
   path: $Enums.OnboardingPath
   goal?: $Enums.TrainingGoal | null
   trainingDaysPerWeek?: number | null
@@ -527,6 +649,16 @@ export type OnboardingProfileCreateInput = {
 }
 
 export type OnboardingProfileUncheckedCreateInput = {
+  trainingObjectives?: string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileCreatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileCreateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileCreateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: string | null
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: Date | string | null
+  coachingUpdatedById?: string | null
   userId: string
   path: $Enums.OnboardingPath
   goal?: $Enums.TrainingGoal | null
@@ -553,6 +685,16 @@ export type OnboardingProfileUncheckedCreateInput = {
 }
 
 export type OnboardingProfileUpdateInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
   trainingDaysPerWeek?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -579,6 +721,16 @@ export type OnboardingProfileUpdateInput = {
 }
 
 export type OnboardingProfileUncheckedUpdateInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
@@ -605,6 +757,16 @@ export type OnboardingProfileUncheckedUpdateInput = {
 }
 
 export type OnboardingProfileCreateManyInput = {
+  trainingObjectives?: string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileCreatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileCreateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileCreateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: string | null
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: Date | string | null
+  coachingUpdatedById?: string | null
   userId: string
   path: $Enums.OnboardingPath
   goal?: $Enums.TrainingGoal | null
@@ -631,6 +793,16 @@ export type OnboardingProfileCreateManyInput = {
 }
 
 export type OnboardingProfileUpdateManyMutationInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
   trainingDaysPerWeek?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -656,6 +828,16 @@ export type OnboardingProfileUpdateManyMutationInput = {
 }
 
 export type OnboardingProfileUncheckedUpdateManyInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
@@ -686,6 +868,22 @@ export type OnboardingProfileNullableScalarRelationFilter = {
   isNot?: Prisma.OnboardingProfileWhereInput | null
 }
 
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type EnumLimitationAreaNullableListFilter<$PrismaModel = never> = {
   equals?: $Enums.LimitationArea[] | Prisma.ListEnumLimitationAreaFieldRefInput<$PrismaModel> | null
   has?: $Enums.LimitationArea | Prisma.EnumLimitationAreaFieldRefInput<$PrismaModel> | null
@@ -695,6 +893,16 @@ export type EnumLimitationAreaNullableListFilter<$PrismaModel = never> = {
 }
 
 export type OnboardingProfileCountOrderByAggregateInput = {
+  trainingObjectives?: Prisma.SortOrder
+  preferredTrainingDays?: Prisma.SortOrder
+  exerciseRestrictions?: Prisma.SortOrder
+  excludedExerciseIds?: Prisma.SortOrder
+  equipmentRestricted?: Prisma.SortOrder
+  availableEquipmentIds?: Prisma.SortOrder
+  adminCoachingNotes?: Prisma.SortOrder
+  limitationsConfirmed?: Prisma.SortOrder
+  coachingReviewedAt?: Prisma.SortOrder
+  coachingUpdatedById?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   path?: Prisma.SortOrder
   goal?: Prisma.SortOrder
@@ -721,6 +929,7 @@ export type OnboardingProfileCountOrderByAggregateInput = {
 }
 
 export type OnboardingProfileAvgOrderByAggregateInput = {
+  preferredTrainingDays?: Prisma.SortOrder
   trainingDaysPerWeek?: Prisma.SortOrder
   sessionLengthMinutes?: Prisma.SortOrder
   age?: Prisma.SortOrder
@@ -731,6 +940,13 @@ export type OnboardingProfileAvgOrderByAggregateInput = {
 }
 
 export type OnboardingProfileMaxOrderByAggregateInput = {
+  trainingObjectives?: Prisma.SortOrder
+  exerciseRestrictions?: Prisma.SortOrder
+  equipmentRestricted?: Prisma.SortOrder
+  adminCoachingNotes?: Prisma.SortOrder
+  limitationsConfirmed?: Prisma.SortOrder
+  coachingReviewedAt?: Prisma.SortOrder
+  coachingUpdatedById?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   path?: Prisma.SortOrder
   goal?: Prisma.SortOrder
@@ -756,6 +972,13 @@ export type OnboardingProfileMaxOrderByAggregateInput = {
 }
 
 export type OnboardingProfileMinOrderByAggregateInput = {
+  trainingObjectives?: Prisma.SortOrder
+  exerciseRestrictions?: Prisma.SortOrder
+  equipmentRestricted?: Prisma.SortOrder
+  adminCoachingNotes?: Prisma.SortOrder
+  limitationsConfirmed?: Prisma.SortOrder
+  coachingReviewedAt?: Prisma.SortOrder
+  coachingUpdatedById?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   path?: Prisma.SortOrder
   goal?: Prisma.SortOrder
@@ -781,6 +1004,7 @@ export type OnboardingProfileMinOrderByAggregateInput = {
 }
 
 export type OnboardingProfileSumOrderByAggregateInput = {
+  preferredTrainingDays?: Prisma.SortOrder
   trainingDaysPerWeek?: Prisma.SortOrder
   sessionLengthMinutes?: Prisma.SortOrder
   age?: Prisma.SortOrder
@@ -822,8 +1046,39 @@ export type OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OnboardingProfileUpdateToOneWithWhereWithoutUserInput, Prisma.OnboardingProfileUpdateWithoutUserInput>, Prisma.OnboardingProfileUncheckedUpdateWithoutUserInput>
 }
 
+export type OnboardingProfileCreatepreferredTrainingDaysInput = {
+  set: number[]
+}
+
+export type OnboardingProfileCreateexcludedExerciseIdsInput = {
+  set: string[]
+}
+
+export type OnboardingProfileCreateavailableEquipmentIdsInput = {
+  set: string[]
+}
+
 export type OnboardingProfileCreatelimitationAreasInput = {
   set: $Enums.LimitationArea[]
+}
+
+export type OnboardingProfileUpdatepreferredTrainingDaysInput = {
+  set?: number[]
+  push?: number | number[]
+}
+
+export type OnboardingProfileUpdateexcludedExerciseIdsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type OnboardingProfileUpdateavailableEquipmentIdsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type EnumOnboardingPathFieldUpdateOperationsInput = {
@@ -867,11 +1122,17 @@ export type OnboardingProfileUpdatelimitationAreasInput = {
   push?: $Enums.LimitationArea | $Enums.LimitationArea[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type OnboardingProfileCreateWithoutUserInput = {
+  trainingObjectives?: string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileCreatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileCreateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileCreateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: string | null
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: Date | string | null
+  coachingUpdatedById?: string | null
   path: $Enums.OnboardingPath
   goal?: $Enums.TrainingGoal | null
   trainingDaysPerWeek?: number | null
@@ -897,6 +1158,16 @@ export type OnboardingProfileCreateWithoutUserInput = {
 }
 
 export type OnboardingProfileUncheckedCreateWithoutUserInput = {
+  trainingObjectives?: string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileCreatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileCreateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileCreateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: string | null
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: Date | string | null
+  coachingUpdatedById?: string | null
   path: $Enums.OnboardingPath
   goal?: $Enums.TrainingGoal | null
   trainingDaysPerWeek?: number | null
@@ -938,6 +1209,16 @@ export type OnboardingProfileUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type OnboardingProfileUpdateWithoutUserInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
   trainingDaysPerWeek?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -963,6 +1244,16 @@ export type OnboardingProfileUpdateWithoutUserInput = {
 }
 
 export type OnboardingProfileUncheckedUpdateWithoutUserInput = {
+  trainingObjectives?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTrainingDays?: Prisma.OnboardingProfileUpdatepreferredTrainingDaysInput | number[]
+  exerciseRestrictions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  excludedExerciseIds?: Prisma.OnboardingProfileUpdateexcludedExerciseIdsInput | string[]
+  equipmentRestricted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  availableEquipmentIds?: Prisma.OnboardingProfileUpdateavailableEquipmentIdsInput | string[]
+  adminCoachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  limitationsConfirmed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  coachingReviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  coachingUpdatedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   path?: Prisma.EnumOnboardingPathFieldUpdateOperationsInput | $Enums.OnboardingPath
   goal?: Prisma.NullableEnumTrainingGoalFieldUpdateOperationsInput | $Enums.TrainingGoal | null
   trainingDaysPerWeek?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -990,6 +1281,16 @@ export type OnboardingProfileUncheckedUpdateWithoutUserInput = {
 
 
 export type OnboardingProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingObjectives?: boolean
+  preferredTrainingDays?: boolean
+  exerciseRestrictions?: boolean
+  excludedExerciseIds?: boolean
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: boolean
+  adminCoachingNotes?: boolean
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: boolean
+  coachingUpdatedById?: boolean
   userId?: boolean
   path?: boolean
   goal?: boolean
@@ -1017,6 +1318,16 @@ export type OnboardingProfileSelect<ExtArgs extends runtime.Types.Extensions.Int
 }, ExtArgs["result"]["onboardingProfile"]>
 
 export type OnboardingProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingObjectives?: boolean
+  preferredTrainingDays?: boolean
+  exerciseRestrictions?: boolean
+  excludedExerciseIds?: boolean
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: boolean
+  adminCoachingNotes?: boolean
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: boolean
+  coachingUpdatedById?: boolean
   userId?: boolean
   path?: boolean
   goal?: boolean
@@ -1044,6 +1355,16 @@ export type OnboardingProfileSelectCreateManyAndReturn<ExtArgs extends runtime.T
 }, ExtArgs["result"]["onboardingProfile"]>
 
 export type OnboardingProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingObjectives?: boolean
+  preferredTrainingDays?: boolean
+  exerciseRestrictions?: boolean
+  excludedExerciseIds?: boolean
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: boolean
+  adminCoachingNotes?: boolean
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: boolean
+  coachingUpdatedById?: boolean
   userId?: boolean
   path?: boolean
   goal?: boolean
@@ -1071,6 +1392,16 @@ export type OnboardingProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 }, ExtArgs["result"]["onboardingProfile"]>
 
 export type OnboardingProfileSelectScalar = {
+  trainingObjectives?: boolean
+  preferredTrainingDays?: boolean
+  exerciseRestrictions?: boolean
+  excludedExerciseIds?: boolean
+  equipmentRestricted?: boolean
+  availableEquipmentIds?: boolean
+  adminCoachingNotes?: boolean
+  limitationsConfirmed?: boolean
+  coachingReviewedAt?: boolean
+  coachingUpdatedById?: boolean
   userId?: boolean
   path?: boolean
   goal?: boolean
@@ -1096,7 +1427,7 @@ export type OnboardingProfileSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OnboardingProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "path" | "goal" | "trainingDaysPerWeek" | "experience" | "sessionLengthMinutes" | "cardioPreference" | "age" | "heightCm" | "weightKg" | "outsideGymActivity" | "averageDailySteps" | "hasLimitations" | "limitationAreas" | "limitationsText" | "trainingPreferences" | "personalPriorities" | "additionalNotes" | "limitationReviewRequired" | "recommendedCardioMinutes" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["onboardingProfile"]>
+export type OnboardingProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"trainingObjectives" | "preferredTrainingDays" | "exerciseRestrictions" | "excludedExerciseIds" | "equipmentRestricted" | "availableEquipmentIds" | "adminCoachingNotes" | "limitationsConfirmed" | "coachingReviewedAt" | "coachingUpdatedById" | "userId" | "path" | "goal" | "trainingDaysPerWeek" | "experience" | "sessionLengthMinutes" | "cardioPreference" | "age" | "heightCm" | "weightKg" | "outsideGymActivity" | "averageDailySteps" | "hasLimitations" | "limitationAreas" | "limitationsText" | "trainingPreferences" | "personalPriorities" | "additionalNotes" | "limitationReviewRequired" | "recommendedCardioMinutes" | "completedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["onboardingProfile"]>
 export type OnboardingProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -1113,6 +1444,16 @@ export type $OnboardingProfilePayload<ExtArgs extends runtime.Types.Extensions.I
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    trainingObjectives: string | null
+    preferredTrainingDays: number[]
+    exerciseRestrictions: string | null
+    excludedExerciseIds: string[]
+    equipmentRestricted: boolean
+    availableEquipmentIds: string[]
+    adminCoachingNotes: string | null
+    limitationsConfirmed: boolean
+    coachingReviewedAt: Date | null
+    coachingUpdatedById: string | null
     userId: string
     path: $Enums.OnboardingPath
     goal: $Enums.TrainingGoal | null
@@ -1219,8 +1560,8 @@ export interface OnboardingProfileDelegate<ExtArgs extends runtime.Types.Extensi
    * // Get first 10 OnboardingProfiles
    * const onboardingProfiles = await prisma.onboardingProfile.findMany({ take: 10 })
    * 
-   * // Only select the `userId`
-   * const onboardingProfileWithUserIdOnly = await prisma.onboardingProfile.findMany({ select: { userId: true } })
+   * // Only select the `trainingObjectives`
+   * const onboardingProfileWithTrainingObjectivesOnly = await prisma.onboardingProfile.findMany({ select: { trainingObjectives: true } })
    * 
    */
   findMany<T extends OnboardingProfileFindManyArgs>(args?: Prisma.SelectSubset<T, OnboardingProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OnboardingProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1264,9 +1605,9 @@ export interface OnboardingProfileDelegate<ExtArgs extends runtime.Types.Extensi
    *   ]
    * })
    * 
-   * // Create many OnboardingProfiles and only return the `userId`
-   * const onboardingProfileWithUserIdOnly = await prisma.onboardingProfile.createManyAndReturn({
-   *   select: { userId: true },
+   * // Create many OnboardingProfiles and only return the `trainingObjectives`
+   * const onboardingProfileWithTrainingObjectivesOnly = await prisma.onboardingProfile.createManyAndReturn({
+   *   select: { trainingObjectives: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1355,9 +1696,9 @@ export interface OnboardingProfileDelegate<ExtArgs extends runtime.Types.Extensi
    *   ]
    * })
    * 
-   * // Update zero or more OnboardingProfiles and only return the `userId`
-   * const onboardingProfileWithUserIdOnly = await prisma.onboardingProfile.updateManyAndReturn({
-   *   select: { userId: true },
+   * // Update zero or more OnboardingProfiles and only return the `trainingObjectives`
+   * const onboardingProfileWithTrainingObjectivesOnly = await prisma.onboardingProfile.updateManyAndReturn({
+   *   select: { trainingObjectives: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1560,6 +1901,16 @@ export interface Prisma__OnboardingProfileClient<T, Null = never, ExtArgs extend
  * Fields of the OnboardingProfile model
  */
 export interface OnboardingProfileFieldRefs {
+  readonly trainingObjectives: Prisma.FieldRef<"OnboardingProfile", 'String'>
+  readonly preferredTrainingDays: Prisma.FieldRef<"OnboardingProfile", 'Int[]'>
+  readonly exerciseRestrictions: Prisma.FieldRef<"OnboardingProfile", 'String'>
+  readonly excludedExerciseIds: Prisma.FieldRef<"OnboardingProfile", 'String[]'>
+  readonly equipmentRestricted: Prisma.FieldRef<"OnboardingProfile", 'Boolean'>
+  readonly availableEquipmentIds: Prisma.FieldRef<"OnboardingProfile", 'String[]'>
+  readonly adminCoachingNotes: Prisma.FieldRef<"OnboardingProfile", 'String'>
+  readonly limitationsConfirmed: Prisma.FieldRef<"OnboardingProfile", 'Boolean'>
+  readonly coachingReviewedAt: Prisma.FieldRef<"OnboardingProfile", 'DateTime'>
+  readonly coachingUpdatedById: Prisma.FieldRef<"OnboardingProfile", 'String'>
   readonly userId: Prisma.FieldRef<"OnboardingProfile", 'String'>
   readonly path: Prisma.FieldRef<"OnboardingProfile", 'OnboardingPath'>
   readonly goal: Prisma.FieldRef<"OnboardingProfile", 'TrainingGoal'>

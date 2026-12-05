@@ -1,0 +1,12 @@
+import {beforeEach,it,expect,vi} from 'vitest';
+const mocks=vi.hoisted(()=>({auth:vi.fn(),get:vi.fn(),save:vi.fn()}));
+vi.mock('@/server/auth',async original=>({...await original<typeof import('@/server/auth')>(),requireAdminUser:mocks.auth}));
+vi.mock('@/lib/prisma',()=>({getPrisma:()=>({})}));
+vi.mock('@/server/coaching-profile',()=>({getCoachingProfile:mocks.get,saveCoachingProfile:mocks.save}));
+import {GET,PUT} from './route';
+import {AdminRequiredError} from '@/server/auth';
+const id='11111111-1111-4111-8111-111111111111',url=`http://localhost/api/admin/users/${id}/coaching-profile`,context={params:Promise.resolve({userId:id})};
+const req=(origin='http://localhost',body:unknown={profile:{},updatedAt:null})=>new Request(url,{method:'PUT',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+beforeEach(()=>{vi.clearAllMocks();mocks.auth.mockResolvedValue({id,role:'ADMIN'});});
+it('denies non-admin reads and writes before profile access',async()=>{mocks.auth.mockRejectedValue(new AdminRequiredError('Administrator access required'));expect((await GET(new Request(url),context)).status).toBe(403);expect((await PUT(req(),context)).status).toBe(403);expect(mocks.get).not.toHaveBeenCalled();expect(mocks.save).not.toHaveBeenCalled();});
+it('enforces origin, bounded bodies, optimistic version shape and no-store',async()=>{expect((await PUT(req('https://other.invalid'),context)).status).toBe(403);expect((await PUT(req('http://localhost',{profile:{},updatedAt:'invalid'}),context)).status).toBe(400);expect((await PUT(req('http://localhost',{profile:'x'.repeat(100001),updatedAt:null}),context)).status).toBe(413);mocks.save.mockResolvedValue({updatedAt:new Date().toISOString()});const r=await PUT(req(),context);expect(r.status).toBe(200);expect(r.headers.get('cache-control')).toBe('no-store');expect(mocks.save).toHaveBeenCalledOnce();});

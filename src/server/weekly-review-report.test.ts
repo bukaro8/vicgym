@@ -36,12 +36,13 @@ describe("weekly review coaching identifiers", () => {
   it("exports effort for individual completed sets in sequence, without guessing missing ratings", async () => {
     const prisma = prismaFor(null);
     vi.mocked(prisma.exerciseSession.findMany).mockResolvedValue([]);
-    const sets = ["EASY", "MODERATE", "HARD", null].map((effort, index) => ({ setNumber: index + 1, targetReps: 12, actualReps: 12, weightKg: null, loadValue: 12, effort, notes: null, completedAt: new Date("2026-08-25T10:10:00Z"), restPeriod: null }));
+    const sets = ["EASY", "MODERATE", "HARD", null, null].map((effort, index) => ({ setNumber: index + 1, targetReps: 12, actualReps: index===4?null:12, weightKg: null, loadValue: 12, effort, notes: null, completedAt: new Date("2026-08-25T10:10:00Z"), restPeriod: null }));
     vi.mocked(prisma.workoutSession.findMany).mockResolvedValue([{
       id: "session", status: "COMPLETED", startedAt: new Date("2026-08-25T10:00:00Z"), completedAt: new Date("2026-08-25T10:20:00Z"), workoutDayNameSnapshot: "Upper A", workoutDay: { slug: "upper-a" }, programVersion: { versionNumber: 3 }, cardioPlanned: false,
       exerciseSessions: [{ id: "exercise-session", exerciseId: "chest", exerciseNameSnapshot: "Chest Press", targetReps: 12, plannedSets: 4, restSeconds: 60, notes: null, loadTrackingTypeSnapshot: "MACHINE_LEVEL", loadEntryModeSnapshot: "STACK_TOTAL", loadMultiplierSnapshot: 1, exercise: { slug: "chest-press", muscles: [] }, setLogs: sets }],
     }] as never);
     const { report } = await getWeeklyReview(prisma, "user-1", "2026-08-24");
+    expect(report).toContain("- Set 5: L12 × unknown reps");
     expect(report).toContain("- Set 1: L12 × 12 · Effort: Easy\n- Set 2: L12 × 12 · Effort: Moderate\n- Set 3: L12 × 12 · Effort: Hard\n- Set 4: L12 × 12\n");
   });
   it("uses the exact active programme, version, workout days, and available exercise slugs", async () => {
@@ -88,4 +89,14 @@ describe("weekly review coaching identifiers", () => {
     expect(review.report).not.toContain('"baseVersion"');
     expect(review.report).not.toContain("```json");
   });
+});
+
+it("excludes unreliable duration evidence, uses timer targets and never counts timed work as kg-reps",async()=>{
+ const db=prismaFor(null);vi.mocked(db.exerciseSession.findMany).mockResolvedValue([]);
+ vi.mocked(db.workoutSession.findMany).mockResolvedValue([{
+ id:"late",startedAt:new Date("2026-08-24T10:00:00Z"),completedAt:new Date("2026-08-26T10:00:00Z"),workoutDayNameSnapshot:"Hold",workoutDay:{slug:"hold"},programVersion:{versionNumber:1},cardioPlanned:false,
+ exerciseSessions:[{id:"es",exerciseId:"hold",exerciseNameSnapshot:"Loaded hold",measurementType:"DURATION",targetDurationSeconds:30,plannedSets:1,restSeconds:60,exercise:{slug:"hold",muscles:[]},loadTrackingTypeSnapshot:"KILOGRAM",loadEntryModeSnapshot:"TOTAL",loadMultiplierSnapshot:1,setLogs:[{setNumber:1,measurementType:"DURATION",actualReps:12,actualDurationSeconds:30,loadValue:20,weightKg:null,completedAt:new Date("2026-08-26T09:00:00Z"),restPeriod:{status:"COMPLETED",configuredSeconds:60,startedAt:new Date("2026-08-24T10:00:00Z"),completedAt:new Date("2026-08-26T10:00:00Z"),adjustments:[{seconds:15}]}}]}]
+ }] as never);
+ const {report}=await getWeeklyReview(db,"u","2026-08-24",{includeCatalogue:false,includeImportInstructions:false});
+ expect(report).toContain("uncertain sessions excluded: 1");expect(report).toContain("average adjusted timer target 75 sec");expect(report).not.toContain("average elapsed");expect(report).toContain("Logged external-load volume: not available");expect(report).not.toContain("VICGYM_IMPORT");expect(db.exercise.findMany).not.toHaveBeenCalled();
 });

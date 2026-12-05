@@ -128,6 +128,16 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 
 export const OnboardingProfileScalarFieldEnum = {
+  trainingObjectives: 'trainingObjectives',
+  preferredTrainingDays: 'preferredTrainingDays',
+  exerciseRestrictions: 'exerciseRestrictions',
+  excludedExerciseIds: 'excludedExerciseIds',
+  equipmentRestricted: 'equipmentRestricted',
+  availableEquipmentIds: 'availableEquipmentIds',
+  adminCoachingNotes: 'adminCoachingNotes',
+  limitationsConfirmed: 'limitationsConfirmed',
+  coachingReviewedAt: 'coachingReviewedAt',
+  coachingUpdatedById: 'coachingUpdatedById',
   userId: 'userId',
   path: 'path',
   goal: 'goal',

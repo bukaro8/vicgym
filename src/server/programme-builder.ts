@@ -1,3 +1,4 @@
+import { permitsCoachingExercise } from "@/lib/coaching-profile";
 import { randomUUID, createHash } from "node:crypto";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { assertAdminUser, type AuthenticatedUser } from "@/lib/authorization";
@@ -427,6 +428,7 @@ async function resolveDraft(
   const existing = base?.days.flatMap((d) => d.workoutExercises) ?? [];
   const sourceSlots = source?.days.flatMap((d) => d.workoutExercises) ?? [];
   const data = await builderCatalogue(tx, doc);
+  const coachingProfile=await tx.onboardingProfile.findUnique({where:{userId:draft.traineeId}});
   const warnings: string[] = [];
   for (const day of doc.days)
     for (const slot of day.exercises) {
@@ -442,6 +444,7 @@ async function resolveDraft(
         throw new LibraryConflict(
           `${day.name}: exercise revision does not belong to its identity`,
         );
+      if(!permitsCoachingExercise(coachingProfile,identity.id,[...new Set([...identity.requiredEquipment.map(r=>r.equipmentId),...(identity.equipmentId?[identity.equipmentId]:[])])]))throw new LibraryConflict(`${day.name}: ${identity.name} conflicts with this trainee's equipment or exercise restrictions`);
       const retained = existing.some((e) => sameTuple(slot, e));
       const legacy =
         slot.loadTrackingType === null &&

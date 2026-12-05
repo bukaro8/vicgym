@@ -150,3 +150,7 @@ describe("external AI proposal contract", () => {
     expect(p).toContain("never a publication");
   });
 });
+
+it("differentiates an optimisation draft from a new programme and preserves demonstrated capacity",()=>{
+ const prompt=buildExternalAiPrompt({},"review");expect(prompt).toContain("Preserve its programme slug");expect(prompt).not.toContain("Create an independent programme");expect(prompt).toContain("actual completed sets");expect(prompt).toContain("CURRENT eligible");expect(prompt).toContain("Justify significant changes");
+});

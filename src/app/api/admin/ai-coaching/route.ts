@@ -15,6 +15,8 @@ const command = z
   .object({
     action: z.enum(["validate", "import"]),
     traineeId: z.string().uuid(),
+    mode:z.enum(["create","review"]).optional(),
+    baseVersionId:z.string().uuid().nullable().optional(),
     json: z.string().min(2).max(1_000_000),
   })
   .strict();
@@ -27,7 +29,7 @@ export async function GET(request: Request) {
       .uuid()
       .parse(new URL(request.url).searchParams.get("traineeId"));
     return NextResponse.json(
-      await exportAiCoachingContext(getPrisma(), actor, id),
+      await exportAiCoachingContext(getPrisma(), actor, id, z.enum(["create","review"]).parse(new URL(request.url).searchParams.get("mode")??"create")),
       { headers },
     );
   } catch (e) {
@@ -80,10 +82,11 @@ export async function POST(request: Request) {
                 actor,
                 body.traineeId,
                 body.json,
+                {mode:body.mode,baseVersionId:body.baseVersionId},
               ),
             ),
           }
-        : await importAiCoachingDraft(db, actor, body.traineeId, body.json),
+        : await importAiCoachingDraft(db, actor, body.traineeId, body.json,{mode:body.mode,baseVersionId:body.baseVersionId}),
       { headers },
     );
   } catch (e) {

@@ -2,7 +2,8 @@ import { measurementLabel } from "@/lib/exercise-measurement";
 import { effortLabel, type SetEffortValue } from "@/lib/set-effort";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { formatLoad, jsonLoadType, type LoadEntryModeValue, type LoadTrackingTypeValue } from "@/lib/load-tracking";
-import { completedWorkoutDurationMinutes } from "@/lib/workout-duration";
+import { coachingWorkoutDuration, restTimerTarget } from "@/lib/coaching-duration";
+import { coachingProfileReadiness, limitationsKnown, permitsCoachingExercise } from "@/lib/coaching-profile";
 import { getActiveProgramme } from "@/server/active-programme";
 import { coachReviewGuidance } from "@/server/coach-review-guidance";
 import { revisionMuscles, catalogueGuidance } from "@/lib/exercise-revisions";
@@ -55,6 +56,7 @@ function comparePerformance(current: ReportSet[], previous: ReportSet[] | undefi
   if (!previous?.length || !current.length) return "insufficient history";
   if (current[0].loadTrackingType !== previous[0].loadTrackingType || current[0].loadEntryMode !== previous[0].loadEntryMode) return "insufficient compatible history";
   if ((current[0].measurementType ?? "REPETITIONS") !== (previous[0].measurementType ?? "REPETITIONS")) return "insufficient compatible history";
+  if ([...current,...previous].some(s=>(s.measurementType==="DURATION"?s.actualDurationSeconds==null:s.actualReps==null)||(s.loadTrackingType==="KILOGRAM"||s.loadTrackingType==="MACHINE_LEVEL"?s.loadValue==null:s.loadTrackingType===null?s.weightKg==null:false))) return "insufficient recorded performance data";
   if (current[0].measurementType === "DURATION") return current.reduce((sum, s) => sum + (s.actualDurationSeconds ?? 0), 0) > previous.reduce((sum, s) => sum + (s.actualDurationSeconds ?? 0), 0) ? "increased exercise duration" : "same or lower exercise duration";
   const sumReps = (sets: ReportSet[]) => sets.reduce((total, set) => total + (set.actualReps ?? 0), 0);
   const maxLoad = (sets: ReportSet[]) => Math.max(...sets.map((set) => (set.loadTrackingType === null ? set.weightKg : set.loadValue) ?? 0));
@@ -67,7 +69,7 @@ function comparePerformance(current: ReportSet[], previous: ReportSet[] | undefi
 }
 
 function reportLoad(set: ReportSet): string { return formatLoad(set.loadTrackingType, set.loadEntryMode, set.loadValue, { blank: "not entered", legacyWeightKg: set.weightKg }); }
-export async function getWeeklyReview(prisma: PrismaClient, userId: string, requestedWeek?: string): Promise<WeeklyReview> {
+export async function getWeeklyReview(prisma: PrismaClient, userId: string, requestedWeek?: string, options: { includeCatalogue?: boolean; includeImportInstructions?: boolean } = {}): Promise<WeeklyReview> {
   const range = londonWeekRange(requestedWeek);
   const sessions = await prisma.workoutSession.findMany({
     where: { userId, status: "COMPLETED", completedAt: { gte: range.start, lt: range.end } },
@@ -79,12 +81,13 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     },
   });
   const activeProgram = await getActiveProgramme(prisma, userId);
-  const profile = await prisma.onboardingProfile.findUnique({ where: { userId }, select: { goal: true, sessionLengthMinutes: true, trainingPreferences: true, hasLimitations: true, limitationsText: true, personalPriorities: true, additionalNotes: true } });
-  const availableExercises = await prisma.exercise.findMany({
-    where: { active: true, requiredEquipment: { none: { equipment: { available: false } } } },
+  const profile = await prisma.onboardingProfile.findUnique({ where: { userId } });
+  const catalogue = options.includeCatalogue === false ? [] : await prisma.exercise.findMany({
+    where: { active: true, deletedAt: null, mergedIntoId: null, requiredEquipment: { none: { equipment: { available: false } } } },
     orderBy: [{ equipment: { type: "asc" } }, { name: "asc" }],
-    include: { requiredEquipment: { include: { equipment: true } }, equipment: { select: { available: true, type: true, name: true } }, muscles: { include: { muscle: true } } },
+    include: { requiredEquipment: { include: { equipment: true } }, equipment: { select: { id: true, available: true, type: true, name: true } }, muscles: { include: { muscle: true } } },
   });
+  const availableExercises=catalogue.filter(e=>permitsCoachingExercise(profile,e.id,[...new Set([...(e.requiredEquipment??[]).map(r=>r.equipmentId),...(e.equipment?.id?[e.equipment.id]:[])])]));
   const currentVersion = activeProgram?.activeVersion ?? null;
   const versions = activeProgram && currentVersion ? await prisma.programVersion.findMany({ where: { programId: activeProgram.id, program: { userId }, versionNumber: { lte: currentVersion.versionNumber } }, orderBy: { versionNumber: "desc" }, take: 3, include: { days: { orderBy: { rotationOrder: "asc" }, include: { workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true } } } } } }) : [];
   const lines = ["# VicGym weekly review", "", "## CURRENT PROGRAMME"];
@@ -101,7 +104,9 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     lines.push("", "Recent programme composition (up to 3 versions; creation is not training exposure):");
     for (const version of versions) lines.push(`- Version ${version.versionNumber} · ${localDate(version.createdAt)}: ${version.days.map((day) => `${day.slug} [${day.workoutExercises.map((item) => item.exercise.slug).join(", ")}]`).join("; ")}${version.notes ? ` · Notes: ${version.notes}` : ""}`);
   }
-  if (profile) lines.push("", "Stored coaching context (user answers; preserve existing coaching constraints):", `Goal: ${profile.goal ?? "not recorded"} · Session length: ${profile.sessionLengthMinutes ?? "not recorded"} minutes`, `Preferences: ${profile.trainingPreferences ?? "not recorded"}`, `Limitations: ${profile.limitationsText ?? (profile.hasLimitations ? "Reported; details not recorded" : "None reported")}`, `Priorities: ${profile.personalPriorities ?? "not recorded"}`, `Notes: ${profile.additionalNotes ?? "not recorded"}`);
+  if (profile) lines.push("", "Stored coaching context (user answers; preserve existing coaching constraints):", `Goal: ${profile.goal ?? "not recorded"} · Session length: ${profile.sessionLengthMinutes ?? "not recorded"} minutes`, `Preferences: ${profile.trainingPreferences ?? "not recorded"}`, `Limitations: ${profile.limitationsText ?? (profile.hasLimitations ? "Reported; details not recorded" : limitationsKnown(profile) ? "None reported" : "Not confirmed")}`, `Priorities: ${profile.personalPriorities ?? "not recorded"}`, `Notes: ${profile.additionalNotes ?? "not recorded"}`);
+  lines.push(`Missing required profile information: ${coachingProfileReadiness(profile).requiredMissing.join("; ") || "none"}`);
+  if(profile) lines.push(`Objectives: ${profile.trainingObjectives??"not recorded"}`, `Experience: ${profile.experience??"not recorded"} · Frequency: ${profile.trainingDaysPerWeek??"unknown"} days/week · Preferred days (0=Monday): ${JSON.stringify(profile.preferredTrainingDays??[])}`, `Exercise restrictions: ${profile.exerciseRestrictions??"not recorded"}`, `Excluded exercise IDs: ${(profile.excludedExerciseIds??[]).join(", ")||"none recorded"}`, `Equipment scope: ${profile.equipmentRestricted?"only selected equipment IDs: "+profile.availableEquipmentIds.join(", "):"available gym equipment"}`, `Administrator coaching notes: ${profile.adminCoachingNotes??"not recorded"}`);
   lines.push("", "## WEEK", `${range.startDate} to ${addDays(range.endDate, -1)}`, `Timezone: ${LONDON}`, "", "## TRAINING");
 
   const historyCache = new Map<string, ReportSet[]>();
@@ -114,13 +119,15 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     previous.set(key, item.setLogs.map((set) => ({ measurementType: set.measurementType, actualDurationSeconds: set.actualDurationSeconds, setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort })));
   }
 
-  let completedSets = 0; let totalMinutes = 0; let cardioSeconds = 0; let volume = 0; let incomplete = 0; let skippedExercises = 0; let skippedRests = 0; let completedRests = 0; let completedRestSeconds = 0; let adjustedRestSeconds = 0;
+  let completedSets = 0; let totalSeconds = 0; let uncertainDurations = 0; let cardioSeconds = 0; let volume = 0; let incomplete = 0; let skippedExercises = 0; let skippedRests = 0; let completedRests = 0; let completedRestSeconds = 0; let knownRestTargets = 0; let adjustedRestSeconds = 0;
   const primaryTotals = new Map<string, number>(); const secondaryTotals = new Map<string, number>();
   if (!sessions.length) lines.push("No completed workouts in this week.");
 
   for (const session of sessions) {
     lines.push("", `### ${session.workoutDayNameSnapshot} [${session.workoutDay.slug}]`, `Completed: ${localDate(session.completedAt!)} · Programme version ${session.programVersion.versionNumber}`);
-    const minutes = completedWorkoutDurationMinutes(session); if (minutes) totalMinutes += minutes;
+    const duration = coachingWorkoutDuration(session);
+    if(duration.reliableSeconds!==null) totalSeconds+=duration.reliableSeconds; else uncertainDurations++;
+    lines.push(duration.reason ? `Session duration uncertain: ${duration.reason}; logged span ${duration.spanSeconds??"unknown"} seconds (excluded from time total).` : `Recorded session span: ${Math.round(duration.reliableSeconds!/60)} min (includes rests/cardio; not measured active exercise time).`);
     if (session.cardioPlanned) { cardioSeconds += session.cardioDurationSeconds; lines.push(`Cardio: ${session.cardioDurationSeconds ? `${Math.floor(session.cardioDurationSeconds / 60)} min ${session.cardioDurationSeconds % 60} sec` : "planned but not recorded"}`); }
     for (const item of session.exerciseSessions) {
       const sets: ReportSet[] = item.setLogs.filter((set) => set.completedAt).map((set) => ({ measurementType: set.measurementType, actualDurationSeconds: set.actualDurationSeconds, setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort }));
@@ -130,8 +137,8 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
       lines.push("", `${exercise.name} [${exercise.slug}]${item.isAdHoc ? " · Extra/ad-hoc exercise" : ""}`, `Target: ${measurementLabel(item)}`, `Configured rest: ${exercise.restSeconds} sec`, `Primary muscle: ${primary.join(", ") || "—"}`, `Secondary muscles: ${secondary.join(", ") || "—"}`);
       if (sets.length) {
         for (const set of sets) {
-          lines.push(`- Set ${set.setNumber}: ${reportLoad(set)} × ${set.measurementType === "DURATION" ? `${set.actualDurationSeconds ?? 0}s work` : set.actualReps ?? set.targetReps}${set.effort ? ` · Effort: ${effortLabel[set.effort]}` : ""}${set.notes ? ` · Note: ${set.notes}` : ""}`);
-          completedSets += 1; const kilograms = set.loadTrackingType === "KILOGRAM" ? set.loadValue : set.loadTrackingType === null ? set.weightKg : null; if (kilograms !== null && set.actualReps !== null) volume += kilograms * set.actualReps * Number(item.loadMultiplierSnapshot ?? 1);
+          lines.push(`- Set ${set.setNumber}: ${reportLoad(set)} × ${set.measurementType === "DURATION" ? `${set.actualDurationSeconds ?? "unknown"}s work` : set.actualReps ?? "unknown reps"}${set.effort ? ` · Effort: ${effortLabel[set.effort]}` : ""}${set.notes ? ` · Note: ${set.notes}` : ""}`);
+          completedSets += 1; const kilograms = set.loadTrackingType === "KILOGRAM" ? set.loadValue : set.loadTrackingType === null ? set.weightKg : null; if (set.measurementType !== "DURATION" && set.actualDurationSeconds == null && kilograms !== null && set.actualReps !== null) volume += kilograms * set.actualReps * Number(item.loadMultiplierSnapshot ?? 1);
           primary.forEach((muscle) => primaryTotals.set(muscle, (primaryTotals.get(muscle) ?? 0) + 1)); secondary.forEach((muscle) => secondaryTotals.set(muscle, (secondaryTotals.get(muscle) ?? 0) + 1));
         }
       } else lines.push("- No completed sets recorded.");
@@ -139,17 +146,19 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
       lines.push(`Progression: ${exercise.progression}`);
       for (const set of item.setLogs) {
         if (set.restPeriod?.status === "SKIPPED") skippedRests += 1;
-        if (set.restPeriod?.status === "COMPLETED" && set.restPeriod.completedAt) {
-          completedRests += 1;
-          completedRestSeconds += Math.max(0, Math.round((set.restPeriod.completedAt.getTime() - set.restPeriod.startedAt.getTime()) / 1000));
+        if(set.restPeriod){
+          const target=restTimerTarget(set.restPeriod);
+          adjustedRestSeconds+=target.adjustmentSeconds;
+          if(set.restPeriod.status==="COMPLETED"){
+            completedRests++;
+            if(target.targetSeconds!==null){completedRestSeconds+=target.targetSeconds;knownRestTargets++;}
+          }
         }
-        const adjustments = Array.isArray(set.restPeriod?.adjustments) ? set.restPeriod.adjustments : [];
-        for (const adjustment of adjustments) if (typeof adjustment === "object" && adjustment && "seconds" in adjustment && typeof adjustment.seconds === "number") adjustedRestSeconds += adjustment.seconds;
       }
     }
   }
-  lines.push("", "## SUMMARY", `Workouts completed: ${sessions.length}`, `Completed working sets: ${completedSets}`, `Recorded training time: ${totalMinutes} min`, `Cardio time: ${Math.floor(cardioSeconds / 60)} min ${cardioSeconds % 60} sec`, `Logged external-load volume: ${volume ? `${volume.toFixed(1)} kg-reps` : "not available"}`, `Incomplete / missed planned sets: ${incomplete}`, `Skipped exercises: ${skippedExercises}`, `Direct working sets by primary muscle: ${[...primaryTotals.entries()].map(([name, count]) => `${name} ${count}`).join(", ") || "none"}`, `Secondary-muscle involvement sets: ${[...secondaryTotals.entries()].map(([name, count]) => `${name} ${count}`).join(", ") || "none"}`);
-  if (skippedRests || completedRests || adjustedRestSeconds) lines.push("", "## REST INFORMATION", `Completed rest periods: ${completedRests}${completedRests ? ` · average elapsed ${Math.round(completedRestSeconds / completedRests)} sec` : ""}`, `Skipped rest periods: ${skippedRests}`, `Net manual rest adjustment: ${adjustedRestSeconds >= 0 ? "+" : ""}${adjustedRestSeconds} sec`);
+  lines.push("", "## SUMMARY", `Workouts completed: ${sessions.length}`, `Completed working sets: ${completedSets}`, `Reliable logged session spans: ${Math.round(totalSeconds/60)} min · uncertain sessions excluded: ${uncertainDurations} (heuristic: span >6h or activity gap >1h). Includes rests/cardio; not measured active training time.`, `Cardio time: ${Math.floor(cardioSeconds / 60)} min ${cardioSeconds % 60} sec`, `Logged external-load volume: ${volume ? `${volume.toFixed(1)} kg-reps` : "not available"}`, `Incomplete / missed planned sets: ${incomplete}`, `Skipped exercises: ${skippedExercises}`, `Direct working sets by primary muscle: ${[...primaryTotals.entries()].map(([name, count]) => `${name} ${count}`).join(", ") || "none"}`, `Secondary-muscle involvement sets: ${[...secondaryTotals.entries()].map(([name, count]) => `${name} ${count}`).join(", ") || "none"}`);
+  if (skippedRests || completedRests || adjustedRestSeconds) lines.push("", "## REST INFORMATION", `Completed rest periods: ${completedRests}${knownRestTargets ? ` · average adjusted timer target ${Math.round(completedRestSeconds / knownRestTargets)} sec (${knownRestTargets} known targets)` : ""}`, `Skipped rest periods: ${skippedRests}`, `Net manual rest adjustment: ${adjustedRestSeconds >= 0 ? "+" : ""}${adjustedRestSeconds} sec`, "Timer targets are not measured actual recovery time. Completion acknowledgements may be delayed/offline; wall-clock acknowledgement spans are excluded.");
   lines.push("", "## RECENT COMPARABLE HISTORY", "Up to 3 completed exposures per exercise/load type/entry mode from this week and the preceding 12 weeks. Missing ratings/loads/reps remain unknown; current-week exposures may also appear above.");
   const recent = new Map<string, typeof history>();
   for (const item of history) { const key = `${item.exerciseId}:${item.measurementType ?? "REPETITIONS"}:${item.loadTrackingTypeSnapshot}:${item.loadEntryModeSnapshot}`; recent.set(key, [...(recent.get(key) ?? []), item].slice(-3)); }
@@ -165,8 +174,8 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     categories.set(category, [...(categories.get(category) ?? []), exercise.slug]);
   }
   lines.push("For DURATION exercises use targetDurationSeconds (1–86400) instead of targetReps. Exercise seconds are separate from restSeconds and kg-rep volume. Keep the listed load convention.");
-  lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode} · ${catalogueGuidance(exercise)}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
-  if (activeProgram && currentVersion) {
+  if(options.includeCatalogue!==false) lines.push("", "## VALID VICGYM EXERCISES", "Use only these currently available exercise slugs:", ...[...categories.entries()].map(([category, slugs]) => `- ${category}: ${slugs.join(", ")}`), "", ...availableExercises.filter((exercise) => !exercise.equipment || exercise.equipment.available).map((exercise) => `- ${exercise.slug}: ${exercise.name} · primary ${(exercise.muscles ?? []).filter((relation) => relation.role === "PRIMARY").map((relation) => relation.muscle.name).join(", ") || "not recorded"} · ${exercise.equipment?.name ?? "no equipment"} · ${exercise.loadTrackingType}/${exercise.loadEntryMode} · ${catalogueGuidance(exercise)} · ID ${exercise.id} · current revision ${exercise.currentRevisionId}`), "", coachReviewGuidance, "", "## VICGYM COACH RESPONSE");
+  if (options.includeImportInstructions!==false && activeProgram && currentVersion) {
     const exampleDay = currentVersion.days[0];
     const exampleItem = exampleDay?.workoutExercises[0];
     const exampleExercise = exampleItem?.exercise.slug ?? availableExercises.find((exercise) => !exercise.equipment || exercise.equipment.available)?.slug;
@@ -176,7 +185,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     const exampleLoad = exampleType && exampleValue !== null ? { type: exampleType, value: exampleValue } : null;
     lines.push("After reviewing this week, provide your normal coaching assessment.", "", "If programme changes are recommended, finish your response with a section named VICGYM_IMPORT containing one valid JSON code block.", "Use only the programme, workout-day and exercise slugs listed in this report. Copy program and baseVersion exactly. Do not invent identifiers. Only include items that need changing. If no changes are required, return changes: [].", "", "```json", JSON.stringify({ schemaVersion: 1, program: activeProgram.slug, baseVersion: currentVersion.versionNumber, changes: [] }, null, 2), "```", "", "Supported change shape:", "```json", JSON.stringify({ action: "upsert", day: exampleDay.slug, exercise: exampleExercise, sets: 3, ...(exampleItem.measurementType === "DURATION" ? { targetDurationSeconds: exampleItem.targetDurationSeconds ?? 30 } : { targetReps: 12 }), load: exampleLoad, restSeconds: 120, autoRest: true, position: 1 }, null, 2), "```", "", "Use load.type machineLevel for selector levels and kg for kilogram exercises. Do not use weightKg for machine-level exercises.", "", "Removal:", "```json", JSON.stringify({ action: "remove", day: exampleDay.slug, exercise: exampleExercise }, null, 2), "```");
     lines.push("", 'To add a workout day, include a change with action "add-day" and a day object containing slug, name, rotationOrder and exercises. This is the only exception to using existing day slugs: choose a new lowercase hyphenated slug and an unused rotationOrder from 1–20. Include at least one exercise with exercise, sets, targetReps (or targetDurationSeconds for a duration exercise), load (null if unknown), restSeconds, autoRest and unique position. Use only listed catalogue exercise slugs. Configure the new day entirely inside add-day. Do not use schemaVersion 2 for additions to this programme.');
-  } else {
+  } else if(options.includeImportInstructions!==false) {
     lines.push("No active programme is currently confirmed, so programme changes cannot be imported. You may provide a coaching assessment only.");
   }
   return { weekStart: range.startDate, weekEnd: range.endDate, report: lines.join("\n"), isEmpty: !sessions.length, completedSessions: sessions.length, workingSets: completedSets, programSlug: activeProgram?.slug ?? null, versionNumber: currentVersion?.versionNumber ?? null };

@@ -2808,6 +2808,16 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 
 
 export const OnboardingProfileScalarFieldEnum = {
+  trainingObjectives: 'trainingObjectives',
+  preferredTrainingDays: 'preferredTrainingDays',
+  exerciseRestrictions: 'exerciseRestrictions',
+  excludedExerciseIds: 'excludedExerciseIds',
+  equipmentRestricted: 'equipmentRestricted',
+  availableEquipmentIds: 'availableEquipmentIds',
+  adminCoachingNotes: 'adminCoachingNotes',
+  limitationsConfirmed: 'limitationsConfirmed',
+  coachingReviewedAt: 'coachingReviewedAt',
+  coachingUpdatedById: 'coachingUpdatedById',
   userId: 'userId',
   path: 'path',
   goal: 'goal',
@@ -3430,6 +3440,20 @@ export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$P
 
 
 /**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+
+
+
+/**
  * Reference to a field of type 'OnboardingPath'
  */
 export type EnumOnboardingPathFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OnboardingPath'>
@@ -3454,20 +3478,6 @@ export type EnumTrainingGoalFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'TrainingGoal[]'
  */
 export type ListEnumTrainingGoalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TrainingGoal[]'>
-    
-
-
-/**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 

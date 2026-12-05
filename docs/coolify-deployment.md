@@ -87,3 +87,7 @@ Phase 3 uploads go directly to Cloudinary. Configure CLOUDINARY_CLOUD_NAME, CLOU
 ## Visual programme builder
 
 See [Visual programme builder](visual-programme-builder.md) for migration `20261205170000_visual_programme_builder`, backup and restore rehearsal, additive rollback compatibility and acceptance tests. Startup remains migration-only. No new environment variables, media storage or catalogue reseeding are required.
+
+## Phase 6.1 — unified AI coaching
+
+Apply `20261205190000_unified_coaching_profile` through normal migration-only startup after a verified host-local backup and isolated restore/migration rehearsal. This adds profile columns only and does not reseed, infer personal answers or change assignments/workouts. No environment variables change. See [unified AI coaching](unified-ai-coaching.md) for profile administration, duration evidence limits, compatibility and rollback. Retain the additive columns on application rollback; older code will not enforce the new coaching restrictions.
