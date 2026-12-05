@@ -42,6 +42,6 @@ describe("administrator user management list", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Delete user and data" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/admin/users/user-1", expect.objectContaining({ method: "DELETE", body: JSON.stringify({ confirmation: "DELETE_USER" }) })));
-    expect(screen.queryByText("user@example.com")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("user@example.com")).not.toBeInTheDocument());
   });
 });

@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   detectDuplicateExercises,
   sameMeasurement,
+  movementClassification,
   type DuplicateExercise,
 } from "./catalogue-duplicates";
 const base: DuplicateExercise = {
@@ -19,6 +20,17 @@ const base: DuplicateExercise = {
   loadMultiplier: 2,
 };
 describe("catalogue duplicate evidence", () => {
+  it("recognises narrow push-ups without matching the row substring", () => {
+    expect(movementClassification({ name: "Narrow Push-Ups" }).pattern).toBe(
+      "push-up",
+    );
+    expect(
+      movementClassification({ name: "Kneeled Narrow Push-Ups" }).pattern,
+    ).toBe("push-up");
+    expect(
+      movementClassification({ name: "Barbell Bent Over Rows" }).pattern,
+    ).toBe("row");
+  });
   it("finds equivalent alternative names with compatible equipment and measurements", () => {
     const pairs = detectDuplicateExercises([
       base,

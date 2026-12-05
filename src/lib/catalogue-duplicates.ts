@@ -88,7 +88,7 @@ export function movementClassification(
             ? "deadlift"
             : /squat/.test(name)
               ? "squat"
-              : /row/.test(name)
+              : /\brows?\b/.test(name)
                 ? "row"
                 : /reverse.*fly|rear.*fly/.test(name)
                   ? "rear-fly"
@@ -261,6 +261,7 @@ export function detectDuplicateExercises(
         continue;
       const reasons: string[] = [];
       if (exact) reasons.push("Equivalent name or alternative name");
+      else if (score >= 0.5) reasons.push("Similar exercise names");
       if (sharedMedia)
         reasons.push(
           "Identical uploaded media checksum (supporting evidence only)",
