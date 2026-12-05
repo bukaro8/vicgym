@@ -1,3 +1,7 @@
+import {
+  exportAiCoachingContext,
+  importAiCoachingDraft,
+} from "../src/server/ai-coaching";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
@@ -583,6 +587,69 @@ async function main() {
       (await db.appSettings.findUniqueOrThrow({ where: { userId: second.id } }))
         .activeProgramId,
       current.id,
+    );
+    const context = await exportAiCoachingContext(db, actor, second.id);
+    assert(
+      !JSON.stringify(context.context).includes(second.email),
+      "Structured context must not export trainee email",
+    );
+    const proposal = JSON.stringify({
+      schemaVersion: 1,
+      operation: "programme-draft",
+      programme: { name: "AI proposal", slug: "external-ai-proposal" },
+      days: [
+        {
+          slug: "upper",
+          name: "Upper",
+          exercises: [
+            {
+              exerciseId: machine.id,
+              exerciseRevisionId: machine.revisionId,
+              measurementType: "REPETITIONS",
+              sets: 3,
+              targetReps: 12,
+              load: { type: "machineLevel", value: 8 },
+              restSeconds: 60,
+              autoRest: true,
+            },
+          ],
+        },
+      ],
+    });
+    const counts = [
+      await db.workoutProgram.count(),
+      await db.programVersion.count(),
+      await db.workoutSession.count(),
+    ];
+    const imported = await importAiCoachingDraft(
+      db,
+      actor,
+      second.id,
+      proposal,
+    );
+    const repeated = await importAiCoachingDraft(
+      db,
+      actor,
+      second.id,
+      proposal,
+    );
+    assert.equal(imported.draftId, repeated.draftId);
+    assert(repeated.reused);
+    const importedDraft = await db.programmeDraft.findUniqueOrThrow({
+      where: { id: imported.draftId },
+    });
+    assert.equal(importedDraft.authorId, actor.id);
+    assert.equal(importedDraft.traineeId, second.id);
+    assert.equal(importedDraft.publishedAt, null);
+    assert.equal(importedDraft.activate, false);
+    assert.deepEqual(
+      [
+        await db.workoutProgram.count(),
+        await db.programVersion.count(),
+        await db.workoutSession.count(),
+      ],
+      counts,
+      "External AI import must create only a draft",
     );
     console.log(
       "Verified populated additive migration; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
