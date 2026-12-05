@@ -35,6 +35,8 @@
     "verify:revisions": "tsx scripts/verify-exercise-revisions.ts",
     "verify:revision-migration": "tsx scripts/verify-revision-migration.ts",
     "verify:library": "tsx scripts/verify-library.ts",
+    "verify:bulk-import": "tsx scripts/verify-bulk-import.ts",
+    "verify:bulk-browser": "tsx scripts/verify-bulk-browser.ts",
     "verify:browser-images": "tsx scripts/verify-browser-images.ts",
     "media:cleanup": "tsx scripts/cloudinary-cleanup.ts"
   },
@@ -42,6 +44,7 @@
     "@base-ui/react": "^1.7.0",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
+    "@zip.js/zip.js": "^2.25.1",
     "class-variance-authority": "^0.7.1",
     "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",

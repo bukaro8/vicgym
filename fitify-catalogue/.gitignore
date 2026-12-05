@@ -1,0 +1,11 @@
+data/.inventory-progress.json
+videos/*.part
+videos/*.mp4
+.venv/
+
+# Local media and resume state
+thumbnails/
+packages/*.zip
+packages/*.part
+data/.thumbnail-progress.json
+scripts/__pycache__/

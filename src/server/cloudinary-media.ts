@@ -50,7 +50,7 @@ export async function beginCloudinaryUpload(db: PrismaClient, actor: Authenticat
     context: `vicgym_upload=${upload.id}`,
   };
   const signature = cloudinary.utils.api_sign_request(params, config.secret);
-  return { uploadId: upload.id, url: `https://api.cloudinary.com/v1_1/${config.cloud}/${resourceType}/upload`, fields: { ...params, signature, api_key: config.key } };
+  return { uploadId: upload.id, recover: Boolean(existing), url: `https://api.cloudinary.com/v1_1/${config.cloud}/${resourceType}/upload`, fields: { ...params, signature, api_key: config.key } };
 }
 
 /** Retrieve authenticated provider metadata. The browser's claimed URL, dimensions and signature are never trusted. */
@@ -66,6 +66,7 @@ export async function finishCloudinaryUpload(db: PrismaClient, actor: Authentica
   try { result = await cloudinary.api.resource(upload.publicId, { resource_type: resourceType, context: true, timeout: 10000 }); }
   catch (error) {
     if ((error as { http_code?: number }).http_code === 404) return { pending: true };
+    if ((error as { http_code?: number }).http_code === 429 || (error as { http_code?: number }).http_code === 420) throw new MediaValidationError("Cloudinary API rate limit reached. Pause and retry after your account limit resets; completed uploads are retained.");
     throw new MediaValidationError("Cloudinary verification is temporarily unavailable. Retry verification.");
   }
   const format = upload.kind === "IMAGE" ? "webp" : "mp4";
@@ -76,8 +77,8 @@ export async function finishCloudinaryUpload(db: PrismaClient, actor: Authentica
   if (upload.kind === "IMAGE") {
     if (result.width > 1280 || result.height > 1280 || result.width * result.height > 25_000_000 || result.bytes > 10_000_000) throw new MediaValidationError("Image did not meet upload limits");
   } else {
-    if (result.width > 1280 || result.height > 720 || !Number.isFinite(result.duration) || result.duration < 5 || result.duration > 10.3 ||
-      result.bytes > 3_000_000 || result.video?.codec !== "h264" || result.audio?.codec) throw new MediaValidationError("Video must be silent H.264, 5–10 seconds and at most 720p. Try a shorter source.");
+    if (result.width > 1280 || result.height > 720 || !Number.isFinite(result.duration) || result.duration < 0.5 || result.duration > 10.3 ||
+      result.bytes > 3_000_000 || result.video?.codec !== "h264" || result.audio?.codec) throw new MediaValidationError("Video must be silent H.264, 0.5–10 seconds and at most 720p. Try a shorter source.");
   }
   // Build a versioned original URL: the original already has the fixed incoming optimisation applied.
   const storagePath = `https://res.cloudinary.com/${config.cloud}/${resourceType}/upload/v${result.version}/${upload.publicId}.${format}`;

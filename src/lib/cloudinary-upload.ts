@@ -51,8 +51,10 @@ export async function uploadCloudinary(file: File, kind: "IMAGE" | "VIDEO", sign
   const begin = await command("begin", { kind, checksum, filename: file.name.slice(0, 200) }, signal);
   if (begin.asset) return begin.asset;
   // On retry, recover a completed provider upload before sending bytes again.
-  const recovered = await command("finish", { uploadId: begin.uploadId }, signal);
-  if (recovered.asset) return recovered.asset;
+  if (begin.recover !== false) {
+    const recovered = await command("finish", { uploadId: begin.uploadId }, signal);
+    if (recovered.asset) return recovered.asset;
+  }
   await directUpload(begin.url, begin.fields, blob, signal, progress);
   progress({ stage: "processing" });
   for (let attempt = 0; attempt < 12; attempt++) {

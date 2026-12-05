@@ -7,4 +7,5 @@ npm-debug.log*
 !.env.example
 coverage
 gym-pictures
+fitify-catalogue
 README.md

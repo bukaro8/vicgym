@@ -304,6 +304,8 @@ export type CatalogueAssetWhereInput = {
   height?: Prisma.IntFilter<"CatalogueAsset"> | number
   durationSeconds?: Prisma.FloatNullableFilter<"CatalogueAsset"> | number | null
   createdAt?: Prisma.DateTimeFilter<"CatalogueAsset"> | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemListRelationFilter
+  bulkVideos?: Prisma.BulkExerciseImportItemListRelationFilter
 }
 
 export type CatalogueAssetOrderByWithRelationInput = {
@@ -321,6 +323,8 @@ export type CatalogueAssetOrderByWithRelationInput = {
   height?: Prisma.SortOrder
   durationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  bulkImages?: Prisma.BulkExerciseImportItemOrderByRelationAggregateInput
+  bulkVideos?: Prisma.BulkExerciseImportItemOrderByRelationAggregateInput
 }
 
 export type CatalogueAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -341,6 +345,8 @@ export type CatalogueAssetWhereUniqueInput = Prisma.AtLeast<{
   height?: Prisma.IntFilter<"CatalogueAsset"> | number
   durationSeconds?: Prisma.FloatNullableFilter<"CatalogueAsset"> | number | null
   createdAt?: Prisma.DateTimeFilter<"CatalogueAsset"> | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemListRelationFilter
+  bulkVideos?: Prisma.BulkExerciseImportItemListRelationFilter
 }, "id" | "cloudinaryPublicId" | "cloudinaryAssetId" | "storagePath">
 
 export type CatalogueAssetOrderByWithAggregationInput = {
@@ -400,6 +406,8 @@ export type CatalogueAssetCreateInput = {
   height: number
   durationSeconds?: number | null
   createdAt?: Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemCreateNestedManyWithoutImageAssetInput
+  bulkVideos?: Prisma.BulkExerciseImportItemCreateNestedManyWithoutVideoAssetInput
 }
 
 export type CatalogueAssetUncheckedCreateInput = {
@@ -417,6 +425,8 @@ export type CatalogueAssetUncheckedCreateInput = {
   height: number
   durationSeconds?: number | null
   createdAt?: Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUncheckedCreateNestedManyWithoutImageAssetInput
+  bulkVideos?: Prisma.BulkExerciseImportItemUncheckedCreateNestedManyWithoutVideoAssetInput
 }
 
 export type CatalogueAssetUpdateInput = {
@@ -434,6 +444,8 @@ export type CatalogueAssetUpdateInput = {
   height?: Prisma.IntFieldUpdateOperationsInput | number
   durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUpdateManyWithoutImageAssetNestedInput
+  bulkVideos?: Prisma.BulkExerciseImportItemUpdateManyWithoutVideoAssetNestedInput
 }
 
 export type CatalogueAssetUncheckedUpdateInput = {
@@ -451,6 +463,8 @@ export type CatalogueAssetUncheckedUpdateInput = {
   height?: Prisma.IntFieldUpdateOperationsInput | number
   durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUncheckedUpdateManyWithoutImageAssetNestedInput
+  bulkVideos?: Prisma.BulkExerciseImportItemUncheckedUpdateManyWithoutVideoAssetNestedInput
 }
 
 export type CatalogueAssetCreateManyInput = {
@@ -571,6 +585,11 @@ export type CatalogueAssetSumOrderByAggregateInput = {
   durationSeconds?: Prisma.SortOrder
 }
 
+export type CatalogueAssetNullableScalarRelationFilter = {
+  is?: Prisma.CatalogueAssetWhereInput | null
+  isNot?: Prisma.CatalogueAssetWhereInput | null
+}
+
 export type NullableFloatFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -579,6 +598,252 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type CatalogueAssetCreateNestedOneWithoutBulkImagesInput = {
+  create?: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkImagesInput>
+  connectOrCreate?: Prisma.CatalogueAssetCreateOrConnectWithoutBulkImagesInput
+  connect?: Prisma.CatalogueAssetWhereUniqueInput
+}
+
+export type CatalogueAssetCreateNestedOneWithoutBulkVideosInput = {
+  create?: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkVideosInput>
+  connectOrCreate?: Prisma.CatalogueAssetCreateOrConnectWithoutBulkVideosInput
+  connect?: Prisma.CatalogueAssetWhereUniqueInput
+}
+
+export type CatalogueAssetUpdateOneWithoutBulkImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkImagesInput>
+  connectOrCreate?: Prisma.CatalogueAssetCreateOrConnectWithoutBulkImagesInput
+  upsert?: Prisma.CatalogueAssetUpsertWithoutBulkImagesInput
+  disconnect?: Prisma.CatalogueAssetWhereInput | boolean
+  delete?: Prisma.CatalogueAssetWhereInput | boolean
+  connect?: Prisma.CatalogueAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CatalogueAssetUpdateToOneWithWhereWithoutBulkImagesInput, Prisma.CatalogueAssetUpdateWithoutBulkImagesInput>, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkImagesInput>
+}
+
+export type CatalogueAssetUpdateOneWithoutBulkVideosNestedInput = {
+  create?: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkVideosInput>
+  connectOrCreate?: Prisma.CatalogueAssetCreateOrConnectWithoutBulkVideosInput
+  upsert?: Prisma.CatalogueAssetUpsertWithoutBulkVideosInput
+  disconnect?: Prisma.CatalogueAssetWhereInput | boolean
+  delete?: Prisma.CatalogueAssetWhereInput | boolean
+  connect?: Prisma.CatalogueAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CatalogueAssetUpdateToOneWithWhereWithoutBulkVideosInput, Prisma.CatalogueAssetUpdateWithoutBulkVideosInput>, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkVideosInput>
+}
+
+export type CatalogueAssetCreateWithoutBulkImagesInput = {
+  cloudinaryPublicId?: string | null
+  cloudinaryAssetId?: string | null
+  cloudinaryVersion?: number | null
+  checksum?: string | null
+  id?: string
+  ownerId: string
+  kind: $Enums.MediaKind
+  storagePath: string
+  sourceFilename: string
+  byteSize: number
+  width: number
+  height: number
+  durationSeconds?: number | null
+  createdAt?: Date | string
+  bulkVideos?: Prisma.BulkExerciseImportItemCreateNestedManyWithoutVideoAssetInput
+}
+
+export type CatalogueAssetUncheckedCreateWithoutBulkImagesInput = {
+  cloudinaryPublicId?: string | null
+  cloudinaryAssetId?: string | null
+  cloudinaryVersion?: number | null
+  checksum?: string | null
+  id?: string
+  ownerId: string
+  kind: $Enums.MediaKind
+  storagePath: string
+  sourceFilename: string
+  byteSize: number
+  width: number
+  height: number
+  durationSeconds?: number | null
+  createdAt?: Date | string
+  bulkVideos?: Prisma.BulkExerciseImportItemUncheckedCreateNestedManyWithoutVideoAssetInput
+}
+
+export type CatalogueAssetCreateOrConnectWithoutBulkImagesInput = {
+  where: Prisma.CatalogueAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkImagesInput>
+}
+
+export type CatalogueAssetCreateWithoutBulkVideosInput = {
+  cloudinaryPublicId?: string | null
+  cloudinaryAssetId?: string | null
+  cloudinaryVersion?: number | null
+  checksum?: string | null
+  id?: string
+  ownerId: string
+  kind: $Enums.MediaKind
+  storagePath: string
+  sourceFilename: string
+  byteSize: number
+  width: number
+  height: number
+  durationSeconds?: number | null
+  createdAt?: Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemCreateNestedManyWithoutImageAssetInput
+}
+
+export type CatalogueAssetUncheckedCreateWithoutBulkVideosInput = {
+  cloudinaryPublicId?: string | null
+  cloudinaryAssetId?: string | null
+  cloudinaryVersion?: number | null
+  checksum?: string | null
+  id?: string
+  ownerId: string
+  kind: $Enums.MediaKind
+  storagePath: string
+  sourceFilename: string
+  byteSize: number
+  width: number
+  height: number
+  durationSeconds?: number | null
+  createdAt?: Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUncheckedCreateNestedManyWithoutImageAssetInput
+}
+
+export type CatalogueAssetCreateOrConnectWithoutBulkVideosInput = {
+  where: Prisma.CatalogueAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkVideosInput>
+}
+
+export type CatalogueAssetUpsertWithoutBulkImagesInput = {
+  update: Prisma.XOR<Prisma.CatalogueAssetUpdateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkImagesInput>
+  create: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkImagesInput>
+  where?: Prisma.CatalogueAssetWhereInput
+}
+
+export type CatalogueAssetUpdateToOneWithWhereWithoutBulkImagesInput = {
+  where?: Prisma.CatalogueAssetWhereInput
+  data: Prisma.XOR<Prisma.CatalogueAssetUpdateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkImagesInput>
+}
+
+export type CatalogueAssetUpdateWithoutBulkImagesInput = {
+  cloudinaryPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceFilename?: Prisma.StringFieldUpdateOperationsInput | string
+  byteSize?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.IntFieldUpdateOperationsInput | number
+  height?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkVideos?: Prisma.BulkExerciseImportItemUpdateManyWithoutVideoAssetNestedInput
+}
+
+export type CatalogueAssetUncheckedUpdateWithoutBulkImagesInput = {
+  cloudinaryPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceFilename?: Prisma.StringFieldUpdateOperationsInput | string
+  byteSize?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.IntFieldUpdateOperationsInput | number
+  height?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkVideos?: Prisma.BulkExerciseImportItemUncheckedUpdateManyWithoutVideoAssetNestedInput
+}
+
+export type CatalogueAssetUpsertWithoutBulkVideosInput = {
+  update: Prisma.XOR<Prisma.CatalogueAssetUpdateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkVideosInput>
+  create: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkVideosInput>
+  where?: Prisma.CatalogueAssetWhereInput
+}
+
+export type CatalogueAssetUpdateToOneWithWhereWithoutBulkVideosInput = {
+  where?: Prisma.CatalogueAssetWhereInput
+  data: Prisma.XOR<Prisma.CatalogueAssetUpdateWithoutBulkVideosInput, Prisma.CatalogueAssetUncheckedUpdateWithoutBulkVideosInput>
+}
+
+export type CatalogueAssetUpdateWithoutBulkVideosInput = {
+  cloudinaryPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceFilename?: Prisma.StringFieldUpdateOperationsInput | string
+  byteSize?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.IntFieldUpdateOperationsInput | number
+  height?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUpdateManyWithoutImageAssetNestedInput
+}
+
+export type CatalogueAssetUncheckedUpdateWithoutBulkVideosInput = {
+  cloudinaryPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cloudinaryVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.EnumMediaKindFieldUpdateOperationsInput | $Enums.MediaKind
+  storagePath?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceFilename?: Prisma.StringFieldUpdateOperationsInput | string
+  byteSize?: Prisma.IntFieldUpdateOperationsInput | number
+  width?: Prisma.IntFieldUpdateOperationsInput | number
+  height?: Prisma.IntFieldUpdateOperationsInput | number
+  durationSeconds?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bulkImages?: Prisma.BulkExerciseImportItemUncheckedUpdateManyWithoutImageAssetNestedInput
+}
+
+
+/**
+ * Count Type CatalogueAssetCountOutputType
+ */
+
+export type CatalogueAssetCountOutputType = {
+  bulkImages: number
+  bulkVideos: number
+}
+
+export type CatalogueAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bulkImages?: boolean | CatalogueAssetCountOutputTypeCountBulkImagesArgs
+  bulkVideos?: boolean | CatalogueAssetCountOutputTypeCountBulkVideosArgs
+}
+
+/**
+ * CatalogueAssetCountOutputType without action
+ */
+export type CatalogueAssetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CatalogueAssetCountOutputType
+   */
+  select?: Prisma.CatalogueAssetCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CatalogueAssetCountOutputType without action
+ */
+export type CatalogueAssetCountOutputTypeCountBulkImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BulkExerciseImportItemWhereInput
+}
+
+/**
+ * CatalogueAssetCountOutputType without action
+ */
+export type CatalogueAssetCountOutputTypeCountBulkVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BulkExerciseImportItemWhereInput
+}
 
 
 export type CatalogueAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -596,6 +861,9 @@ export type CatalogueAssetSelect<ExtArgs extends runtime.Types.Extensions.Intern
   height?: boolean
   durationSeconds?: boolean
   createdAt?: boolean
+  bulkImages?: boolean | Prisma.CatalogueAsset$bulkImagesArgs<ExtArgs>
+  bulkVideos?: boolean | Prisma.CatalogueAsset$bulkVideosArgs<ExtArgs>
+  _count?: boolean | Prisma.CatalogueAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["catalogueAsset"]>
 
 export type CatalogueAssetSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -650,10 +918,20 @@ export type CatalogueAssetSelectScalar = {
 }
 
 export type CatalogueAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"cloudinaryPublicId" | "cloudinaryAssetId" | "cloudinaryVersion" | "checksum" | "id" | "ownerId" | "kind" | "storagePath" | "sourceFilename" | "byteSize" | "width" | "height" | "durationSeconds" | "createdAt", ExtArgs["result"]["catalogueAsset"]>
+export type CatalogueAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  bulkImages?: boolean | Prisma.CatalogueAsset$bulkImagesArgs<ExtArgs>
+  bulkVideos?: boolean | Prisma.CatalogueAsset$bulkVideosArgs<ExtArgs>
+  _count?: boolean | Prisma.CatalogueAssetCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type CatalogueAssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CatalogueAssetIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $CatalogueAssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CatalogueAsset"
-  objects: {}
+  objects: {
+    bulkImages: Prisma.$BulkExerciseImportItemPayload<ExtArgs>[]
+    bulkVideos: Prisma.$BulkExerciseImportItemPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     cloudinaryPublicId: string | null
     cloudinaryAssetId: string | null
@@ -1063,6 +1341,8 @@ readonly fields: CatalogueAssetFieldRefs;
  */
 export interface Prisma__CatalogueAssetClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  bulkImages<T extends Prisma.CatalogueAsset$bulkImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CatalogueAsset$bulkImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BulkExerciseImportItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bulkVideos<T extends Prisma.CatalogueAsset$bulkVideosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CatalogueAsset$bulkVideosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BulkExerciseImportItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1123,6 +1403,10 @@ export type CatalogueAssetFindUniqueArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * Filter, which CatalogueAsset to fetch.
    */
   where: Prisma.CatalogueAssetWhereUniqueInput
@@ -1141,6 +1425,10 @@ export type CatalogueAssetFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * Filter, which CatalogueAsset to fetch.
    */
   where: Prisma.CatalogueAssetWhereUniqueInput
@@ -1158,6 +1446,10 @@ export type CatalogueAssetFindFirstArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the CatalogueAsset
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
   /**
    * Filter, which CatalogueAsset to fetch.
    */
@@ -1207,6 +1499,10 @@ export type CatalogueAssetFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * Filter, which CatalogueAsset to fetch.
    */
   where?: Prisma.CatalogueAssetWhereInput
@@ -1254,6 +1550,10 @@ export type CatalogueAssetFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the CatalogueAsset
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
   /**
    * Filter, which CatalogueAssets to fetch.
    */
@@ -1303,6 +1603,10 @@ export type CatalogueAssetCreateArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * The data needed to create a CatalogueAsset.
    */
   data: Prisma.XOR<Prisma.CatalogueAssetCreateInput, Prisma.CatalogueAssetUncheckedCreateInput>
@@ -1350,6 +1654,10 @@ export type CatalogueAssetUpdateArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the CatalogueAsset
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
   /**
    * The data needed to update a CatalogueAsset.
    */
@@ -1417,6 +1725,10 @@ export type CatalogueAssetUpsertArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * The filter to search for the CatalogueAsset to update in case it exists.
    */
   where: Prisma.CatalogueAssetWhereUniqueInput
@@ -1443,6 +1755,10 @@ export type CatalogueAssetDeleteArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
+  /**
    * Filter which CatalogueAsset to delete.
    */
   where: Prisma.CatalogueAssetWhereUniqueInput
@@ -1463,6 +1779,54 @@ export type CatalogueAssetDeleteManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * CatalogueAsset.bulkImages
+ */
+export type CatalogueAsset$bulkImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BulkExerciseImportItem
+   */
+  select?: Prisma.BulkExerciseImportItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BulkExerciseImportItem
+   */
+  omit?: Prisma.BulkExerciseImportItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BulkExerciseImportItemInclude<ExtArgs> | null
+  where?: Prisma.BulkExerciseImportItemWhereInput
+  orderBy?: Prisma.BulkExerciseImportItemOrderByWithRelationInput | Prisma.BulkExerciseImportItemOrderByWithRelationInput[]
+  cursor?: Prisma.BulkExerciseImportItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BulkExerciseImportItemScalarFieldEnum | Prisma.BulkExerciseImportItemScalarFieldEnum[]
+}
+
+/**
+ * CatalogueAsset.bulkVideos
+ */
+export type CatalogueAsset$bulkVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BulkExerciseImportItem
+   */
+  select?: Prisma.BulkExerciseImportItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BulkExerciseImportItem
+   */
+  omit?: Prisma.BulkExerciseImportItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BulkExerciseImportItemInclude<ExtArgs> | null
+  where?: Prisma.BulkExerciseImportItemWhereInput
+  orderBy?: Prisma.BulkExerciseImportItemOrderByWithRelationInput | Prisma.BulkExerciseImportItemOrderByWithRelationInput[]
+  cursor?: Prisma.BulkExerciseImportItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BulkExerciseImportItemScalarFieldEnum | Prisma.BulkExerciseImportItemScalarFieldEnum[]
+}
+
+/**
  * CatalogueAsset without action
  */
 export type CatalogueAssetDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1474,4 +1838,8 @@ export type CatalogueAssetDefaultArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the CatalogueAsset
    */
   omit?: Prisma.CatalogueAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogueAssetInclude<ExtArgs> | null
 }

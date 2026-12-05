@@ -75,7 +75,10 @@ export const ModelName = {
   ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
   ExerciseRevision: 'ExerciseRevision',
   CatalogueAsset: 'CatalogueAsset',
-  CatalogueUpload: 'CatalogueUpload'
+  CatalogueUpload: 'CatalogueUpload',
+  BulkExerciseImport: 'BulkExerciseImport',
+  BulkExerciseImportItem: 'BulkExerciseImportItem',
+  BulkExerciseSource: 'BulkExerciseSource'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -505,6 +508,50 @@ export const CatalogueUploadScalarFieldEnum = {
 } as const
 
 export type CatalogueUploadScalarFieldEnum = (typeof CatalogueUploadScalarFieldEnum)[keyof typeof CatalogueUploadScalarFieldEnum]
+
+
+export const BulkExerciseImportScalarFieldEnum = {
+  id: 'id',
+  packageHash: 'packageHash',
+  name: 'name',
+  source: 'source',
+  ownerId: 'ownerId',
+  manifest: 'manifest',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BulkExerciseImportScalarFieldEnum = (typeof BulkExerciseImportScalarFieldEnum)[keyof typeof BulkExerciseImportScalarFieldEnum]
+
+
+export const BulkExerciseImportItemScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  sourceId: 'sourceId',
+  status: 'status',
+  approved: 'approved',
+  preview: 'preview',
+  imageAssetId: 'imageAssetId',
+  videoAssetId: 'videoAssetId',
+  result: 'result',
+  error: 'error',
+  attempts: 'attempts',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BulkExerciseImportItemScalarFieldEnum = (typeof BulkExerciseImportItemScalarFieldEnum)[keyof typeof BulkExerciseImportItemScalarFieldEnum]
+
+
+export const BulkExerciseSourceScalarFieldEnum = {
+  source: 'source',
+  sourceId: 'sourceId',
+  exerciseId: 'exerciseId',
+  revisionId: 'revisionId',
+  contentHash: 'contentHash',
+  importedAt: 'importedAt'
+} as const
+
+export type BulkExerciseSourceScalarFieldEnum = (typeof BulkExerciseSourceScalarFieldEnum)[keyof typeof BulkExerciseSourceScalarFieldEnum]
 
 
 export const SortOrder = {

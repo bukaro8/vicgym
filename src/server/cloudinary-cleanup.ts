@@ -23,6 +23,9 @@ export async function cleanupCloudinaryUploads(db: PrismaClient, apply: boolean)
         if (await tx.exerciseMedia.count({ where: { provider: "vicgym-upload", externalId: upload.assetId } })) {
           results.push({ id: upload.id, status: "referenced-retained" }); return;
         }
+        if (await tx.bulkExerciseImportItem.count({ where: { OR: [{ imageAssetId: upload.assetId }, { videoAssetId: upload.assetId }] } })) {
+          results.push({ id: upload.id, status: "import-staged-retained" }); return;
+        }
       }
       if (!apply) { results.push({ id: upload.id, status: "eligible-dry-run" }); return; }
       cloudinaryConfig();

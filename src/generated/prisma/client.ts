@@ -166,3 +166,18 @@ export type CatalogueAsset = Prisma.CatalogueAssetModel
  * 
  */
 export type CatalogueUpload = Prisma.CatalogueUploadModel
+/**
+ * Model BulkExerciseImport
+ *
+ */
+export type BulkExerciseImport = Prisma.BulkExerciseImportModel
+/**
+ * Model BulkExerciseImportItem
+ *
+ */
+export type BulkExerciseImportItem = Prisma.BulkExerciseImportItemModel
+/**
+ * Model BulkExerciseSource
+ *
+ */
+export type BulkExerciseSource = Prisma.BulkExerciseSourceModel

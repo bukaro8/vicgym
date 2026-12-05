@@ -34,7 +34,7 @@ Cloudinary receives only the preprocessed image, not the 25–50 MB original. A 
 
 ## Gemini MP4 handling
 
-The browser accepts MP4 originals up to 100,000,000 bytes and checks the MP4 container header. Cloudinary performs actual decoding/validation. Incoming processing trims from the beginning to at most ten seconds, removes audio, encodes H.264 MP4 and limits dimensions to 1280×720 while preserving aspect ratio. A 1200 kbit/s video bitrate targets approximately 1.5 MB for ten seconds plus container overhead. Sources of five to ten seconds keep their duration. Shorter clips are rejected at verification. Stored results must be silent H.264, 5–10 seconds, within the resolution cap and below a 3 MB safety ceiling. The 2 MB target is practical, not an absolute guarantee.
+The browser accepts MP4 originals up to 100,000,000 bytes and checks the MP4 container header. Cloudinary performs actual decoding/validation. Incoming processing trims from the beginning to at most ten seconds, removes audio, encodes H.264 MP4 and limits dimensions to 1280×720 while preserving aspect ratio. A 1200 kbit/s video bitrate targets approximately 1.5 MB for ten seconds plus container overhead. Sources up to ten seconds keep their duration. Short looping demonstrations (including Fitify clips) are accepted from 0.5 seconds. Stored results must be silent H.264, 0.5–10.3 seconds, within the resolution cap and below a 3 MB safety ceiling. The 2 MB target is practical, not an absolute guarantee.
 
 The optimised clip becomes the stored Cloudinary original. The large Gemini source is not retained alongside it. The canonical versioned URL serves the reusable processed MP4 directly through the CDN; playback does not request repeated transformations. Retain source originals separately if future editing is needed. No live Gemini clip was supplied for account-level validation in this environment.
 
@@ -92,3 +92,7 @@ Official implementation references:
 - [Plan limits](https://cloudinary.com/pricing/compare-plans)
 
 Final local checks passed: Prisma validation, ESLint, TypeScript, 324 tests, PostgreSQL library/revision/migration/offline completion regressions, and the production build with Webpack. The build retains the existing Serwist/Browserslist warning. Browser validation used real Chrome and generated originals, while Cloudinary verification/transcoding responses used SDK fixtures because account credentials were absent. No real Cloudinary account upload or Gemini-specific transcoding was executed, and production data was not accessed.
+
+## Bulk catalogue packages
+
+The library also provides ZIP package preview, selective approval, direct uploads and resumable revision publication. See [Bulk exercise imports](bulk-exercise-import.md) for package format, history, safety, deployment and the prepared Fitify package.

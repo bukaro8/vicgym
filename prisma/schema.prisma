@@ -584,6 +584,8 @@ model ExerciseRevision {
 }
 
 model CatalogueAsset {
+  bulkImages BulkExerciseImportItem[] @relation("BulkImage")
+  bulkVideos BulkExerciseImportItem[] @relation("BulkVideo")
   cloudinaryPublicId String? @unique
   cloudinaryAssetId String? @unique
   cloudinaryVersion Int?
@@ -611,4 +613,48 @@ model CatalogueUpload {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([ownerId, kind, checksum])
+}
+
+// Package metadata/checkpoints only; media goes browser -> Cloudinary.
+model BulkExerciseImport {
+  id String @id @default(uuid()) @db.Uuid
+  packageHash String @unique
+  name String
+  source String
+  ownerId String @db.Uuid
+  manifest Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  items BulkExerciseImportItem[]
+}
+
+model BulkExerciseImportItem {
+  id String @id @default(uuid()) @db.Uuid
+  batchId String @db.Uuid
+  sourceId String
+  status String @default("READY")
+  approved Boolean @default(false)
+  preview Json
+  imageAssetId String? @db.Uuid
+  videoAssetId String? @db.Uuid
+  result Json?
+  error String?
+  attempts Int @default(0)
+  updatedAt DateTime @updatedAt
+  batch BulkExerciseImport @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  imageAsset CatalogueAsset? @relation("BulkImage", fields: [imageAssetId], references: [id], onDelete: Restrict)
+  videoAsset CatalogueAsset? @relation("BulkVideo", fields: [videoAssetId], references: [id], onDelete: Restrict)
+  @@unique([batchId, sourceId])
+  @@index([batchId, status])
+}
+
+// Cross-package identity and content checkpoint. Updates must explicitly pin the mapped exercise.
+model BulkExerciseSource {
+  source String
+  sourceId String
+  exerciseId String @db.Uuid
+  revisionId String @db.Uuid
+  contentHash String
+  importedAt DateTime @default(now())
+  @@id([source, sourceId])
 }

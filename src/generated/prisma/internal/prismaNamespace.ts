@@ -421,7 +421,10 @@ export const ModelName = {
   ExerciseRequiredEquipment: 'ExerciseRequiredEquipment',
   ExerciseRevision: 'ExerciseRevision',
   CatalogueAsset: 'CatalogueAsset',
-  CatalogueUpload: 'CatalogueUpload'
+  CatalogueUpload: 'CatalogueUpload',
+  BulkExerciseImport: 'BulkExerciseImport',
+  BulkExerciseImportItem: 'BulkExerciseImportItem',
+  BulkExerciseSource: 'BulkExerciseSource'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -437,7 +440,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2291,6 +2294,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    BulkExerciseImport: {
+      payload: Prisma.$BulkExerciseImportPayload<ExtArgs>
+      fields: Prisma.BulkExerciseImportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BulkExerciseImportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BulkExerciseImportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        findFirst: {
+          args: Prisma.BulkExerciseImportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BulkExerciseImportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        findMany: {
+          args: Prisma.BulkExerciseImportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>[]
+        }
+        create: {
+          args: Prisma.BulkExerciseImportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        createMany: {
+          args: Prisma.BulkExerciseImportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BulkExerciseImportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>[]
+        }
+        delete: {
+          args: Prisma.BulkExerciseImportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        update: {
+          args: Prisma.BulkExerciseImportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        deleteMany: {
+          args: Prisma.BulkExerciseImportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BulkExerciseImportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BulkExerciseImportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>[]
+        }
+        upsert: {
+          args: Prisma.BulkExerciseImportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportPayload>
+        }
+        aggregate: {
+          args: Prisma.BulkExerciseImportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBulkExerciseImport>
+        }
+        groupBy: {
+          args: Prisma.BulkExerciseImportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseImportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BulkExerciseImportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseImportCountAggregateOutputType> | number
+        }
+      }
+    }
+    BulkExerciseImportItem: {
+      payload: Prisma.$BulkExerciseImportItemPayload<ExtArgs>
+      fields: Prisma.BulkExerciseImportItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BulkExerciseImportItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BulkExerciseImportItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        findFirst: {
+          args: Prisma.BulkExerciseImportItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BulkExerciseImportItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        findMany: {
+          args: Prisma.BulkExerciseImportItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>[]
+        }
+        create: {
+          args: Prisma.BulkExerciseImportItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        createMany: {
+          args: Prisma.BulkExerciseImportItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BulkExerciseImportItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>[]
+        }
+        delete: {
+          args: Prisma.BulkExerciseImportItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        update: {
+          args: Prisma.BulkExerciseImportItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.BulkExerciseImportItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BulkExerciseImportItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BulkExerciseImportItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.BulkExerciseImportItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseImportItemPayload>
+        }
+        aggregate: {
+          args: Prisma.BulkExerciseImportItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBulkExerciseImportItem>
+        }
+        groupBy: {
+          args: Prisma.BulkExerciseImportItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseImportItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BulkExerciseImportItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseImportItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    BulkExerciseSource: {
+      payload: Prisma.$BulkExerciseSourcePayload<ExtArgs>
+      fields: Prisma.BulkExerciseSourceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BulkExerciseSourceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BulkExerciseSourceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        findFirst: {
+          args: Prisma.BulkExerciseSourceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BulkExerciseSourceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        findMany: {
+          args: Prisma.BulkExerciseSourceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>[]
+        }
+        create: {
+          args: Prisma.BulkExerciseSourceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        createMany: {
+          args: Prisma.BulkExerciseSourceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BulkExerciseSourceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>[]
+        }
+        delete: {
+          args: Prisma.BulkExerciseSourceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        update: {
+          args: Prisma.BulkExerciseSourceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        deleteMany: {
+          args: Prisma.BulkExerciseSourceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BulkExerciseSourceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BulkExerciseSourceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>[]
+        }
+        upsert: {
+          args: Prisma.BulkExerciseSourceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BulkExerciseSourcePayload>
+        }
+        aggregate: {
+          args: Prisma.BulkExerciseSourceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBulkExerciseSource>
+        }
+        groupBy: {
+          args: Prisma.BulkExerciseSourceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseSourceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BulkExerciseSourceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BulkExerciseSourceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2741,6 +2966,50 @@ export const CatalogueUploadScalarFieldEnum = {
 } as const
 
 export type CatalogueUploadScalarFieldEnum = (typeof CatalogueUploadScalarFieldEnum)[keyof typeof CatalogueUploadScalarFieldEnum]
+
+
+export const BulkExerciseImportScalarFieldEnum = {
+  id: 'id',
+  packageHash: 'packageHash',
+  name: 'name',
+  source: 'source',
+  ownerId: 'ownerId',
+  manifest: 'manifest',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BulkExerciseImportScalarFieldEnum = (typeof BulkExerciseImportScalarFieldEnum)[keyof typeof BulkExerciseImportScalarFieldEnum]
+
+
+export const BulkExerciseImportItemScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  sourceId: 'sourceId',
+  status: 'status',
+  approved: 'approved',
+  preview: 'preview',
+  imageAssetId: 'imageAssetId',
+  videoAssetId: 'videoAssetId',
+  result: 'result',
+  error: 'error',
+  attempts: 'attempts',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BulkExerciseImportItemScalarFieldEnum = (typeof BulkExerciseImportItemScalarFieldEnum)[keyof typeof BulkExerciseImportItemScalarFieldEnum]
+
+
+export const BulkExerciseSourceScalarFieldEnum = {
+  source: 'source',
+  sourceId: 'sourceId',
+  exerciseId: 'exerciseId',
+  revisionId: 'revisionId',
+  contentHash: 'contentHash',
+  importedAt: 'importedAt'
+} as const
+
+export type BulkExerciseSourceScalarFieldEnum = (typeof BulkExerciseSourceScalarFieldEnum)[keyof typeof BulkExerciseSourceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3399,6 +3668,9 @@ export type GlobalOmitConfig = {
   exerciseRevision?: Prisma.ExerciseRevisionOmit
   catalogueAsset?: Prisma.CatalogueAssetOmit
   catalogueUpload?: Prisma.CatalogueUploadOmit
+  bulkExerciseImport?: Prisma.BulkExerciseImportOmit
+  bulkExerciseImportItem?: Prisma.BulkExerciseImportItemOmit
+  bulkExerciseSource?: Prisma.BulkExerciseSourceOmit
 }
 
 /* Types for Logging */

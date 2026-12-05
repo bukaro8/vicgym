@@ -32,6 +32,13 @@ describe("direct upload recovery", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ uploadId: "ticket" }) }).mockResolvedValueOnce({ ok: true, json: async () => ({ asset }) }));
     expect(await uploadCloudinary(file, "VIDEO", new AbortController().signal, vi.fn())).toEqual(asset);
   });
+  it("avoids an unnecessary provider metadata lookup for a new upload intent", async () => {
+    const fetch = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ uploadId: "ticket", recover: false, url: "https://api.cloudinary.com/upload", fields: {} }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ asset }) });
+    vi.stubGlobal("fetch", fetch);
+    expect(await uploadCloudinary(file, "VIDEO", new AbortController().signal, vi.fn())).toEqual(asset);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
   it("reports interrupted and corrupted uploads without replacing published media", async () => {
     for (const mode of ["interrupted", "corrupted"]) {
       FakeXHR.mode = mode;
