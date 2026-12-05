@@ -39,6 +39,7 @@ export async function previewBulkImport(db: PrismaClient, actor: AuthenticatedUs
     const issues: string[] = [], warnings: string[] = [];
     const existing = record.input.exerciseId ? exercises.find((e) => e.id === record.input.exerciseId) : null;
     const slugMatch = exercises.find((e) => e.slug === record.input.slug);
+    if (existing?.deletedAt || existing?.mergedIntoId) issues.push("Exercise was removed or merged; prepare an update for the preferred identity");
     if (record.input.exerciseId && !existing) issues.push("Existing exercise ID not found; identities cannot be remapped automatically");
     if (existing && (existing.slug !== record.input.slug || existing.currentRevisionId !== record.input.baseRevisionId)) issues.push("Existing identity or revision changed since this package was prepared");
     if (!existing && slugMatch) issues.push(`Slug is already used by ${slugMatch.name}; reconcile before importing`);

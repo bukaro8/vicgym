@@ -32,6 +32,7 @@ jobs:
       - run: npm run verify:revision-migration
       - run: npm run verify:library
       - run: npm run verify:bulk-import
+      - run: npm run verify:catalogue-management
       - run: npm run check
       - run: npm run verify:completion
       - run: npm run build

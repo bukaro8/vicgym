@@ -78,7 +78,9 @@ export const ModelName = {
   CatalogueUpload: 'CatalogueUpload',
   BulkExerciseImport: 'BulkExerciseImport',
   BulkExerciseImportItem: 'BulkExerciseImportItem',
-  BulkExerciseSource: 'BulkExerciseSource'
+  BulkExerciseSource: 'BulkExerciseSource',
+  CatalogueOperation: 'CatalogueOperation',
+  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -209,6 +211,11 @@ export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof t
 
 
 export const ExerciseScalarFieldEnum = {
+  aliases: 'aliases',
+  movementPattern: 'movementPattern',
+  variationTags: 'variationTags',
+  deletedAt: 'deletedAt',
+  mergedIntoId: 'mergedIntoId',
   measurementType: 'measurementType',
   defaultDurationSeconds: 'defaultDurationSeconds',
   id: 'id',
@@ -552,6 +559,31 @@ export const BulkExerciseSourceScalarFieldEnum = {
 } as const
 
 export type BulkExerciseSourceScalarFieldEnum = (typeof BulkExerciseSourceScalarFieldEnum)[keyof typeof BulkExerciseSourceScalarFieldEnum]
+
+
+export const CatalogueOperationScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  input: 'input',
+  preview: 'preview',
+  result: 'result',
+  createdAt: 'createdAt',
+  appliedAt: 'appliedAt'
+} as const
+
+export type CatalogueOperationScalarFieldEnum = (typeof CatalogueOperationScalarFieldEnum)[keyof typeof CatalogueOperationScalarFieldEnum]
+
+
+export const ExerciseDuplicateDismissalScalarFieldEnum = {
+  pairKey: 'pairKey',
+  fingerprint: 'fingerprint',
+  ownerId: 'ownerId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type ExerciseDuplicateDismissalScalarFieldEnum = (typeof ExerciseDuplicateDismissalScalarFieldEnum)[keyof typeof ExerciseDuplicateDismissalScalarFieldEnum]
 
 
 export const SortOrder = {

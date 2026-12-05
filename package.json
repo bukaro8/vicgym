@@ -36,6 +36,8 @@
     "verify:revision-migration": "tsx scripts/verify-revision-migration.ts",
     "verify:library": "tsx scripts/verify-library.ts",
     "verify:bulk-import": "tsx scripts/verify-bulk-import.ts",
+    "verify:catalogue-management": "tsx scripts/verify-catalogue-management.ts",
+    "catalogue:analyse-duplicates": "tsx scripts/analyse-catalogue-duplicates.ts",
     "verify:bulk-browser": "tsx scripts/verify-bulk-browser.ts",
     "verify:browser-images": "tsx scripts/verify-browser-images.ts",
     "media:cleanup": "tsx scripts/cloudinary-cleanup.ts"

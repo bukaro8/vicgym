@@ -11,6 +11,7 @@ async function validateInput(tx: Prisma.TransactionClient, actor: AuthenticatedU
   if (input.duplicateFromId && !await tx.exercise.findUnique({ where: { id: input.duplicateFromId } })) throw new LibraryConflict("Source exercise no longer exists");
   const existing = input.exerciseId ? await tx.exercise.findUnique({ where: { id: input.exerciseId } }) : null;
   if (input.exerciseId && !existing) throw new LibraryConflict("Exercise no longer exists");
+  if (existing?.deletedAt || existing?.mergedIntoId) throw new LibraryConflict("This identity was removed or merged; edit the preferred exercise instead");
   if (existing && (existing.slug !== input.slug || existing.currentRevisionId !== input.baseRevisionId)) throw new LibraryConflict("Exercise changed. Reload before publishing. Existing slugs cannot be changed.");
   if (!existing && await tx.exercise.findUnique({ where: { slug: input.slug } })) throw new LibraryConflict("This slug already exists");
   const muscleIds = [input.primaryMuscleId, ...input.secondaryMuscleIds];
@@ -78,6 +79,8 @@ export async function publishLibraryExerciseInTransaction(tx: Prisma.Transaction
   const primaryEquipment = selectedEquipment.find((item) => item.id === existing?.equipmentId) ??
     selectedEquipment.find((item) => ["MACHINE", "DUMBBELL", "BARBELL", "BODYWEIGHT", "CARDIO"].includes(item.type)) ?? selectedEquipment[0];
   const data = {
+    aliases: input.aliases ?? existing?.aliases ?? [], movementPattern: input.movementPattern === undefined ? existing?.movementPattern : input.movementPattern || null,
+    variationTags: input.variationTags ?? existing?.variationTags ?? [],
     measurementType: input.measurementType, defaultDurationSeconds: input.defaultDurationSeconds,
     name: input.name, active: input.active, instructions: input.instructions || null,
     techniqueGuidance: input.techniqueGuidance || null, defaultTargetReps: input.defaultTargetReps,

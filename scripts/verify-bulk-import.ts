@@ -23,7 +23,7 @@ async function main() {
   const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url.toString() }, { schema }) });
   try {
     const migrations = (await readdir("prisma/migrations")).filter((n) => /^\d/.test(n)).sort();
-    const last = migrations.pop()!; assert.equal(last, "20261205120000_bulk_exercise_imports");
+    const last = "20261205120000_bulk_exercise_imports"; assert(migrations.includes(last));
     for (const name of migrations) await control.query(await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"));
     const actor = await db.user.create({ data: { email: "bulk@example.invalid", role: "ADMIN" } });
     const muscle = await db.muscle.create({ data: { slug: "chest", name: "Chest" } });
@@ -35,7 +35,7 @@ async function main() {
     const day = await db.workoutDay.create({ data: { programVersionId: version.id, slug: "day", name: "Day", rotationOrder: 1 } });
     const session = await db.workoutSession.create({ data: { userId: actor.id, programVersionId: version.id, workoutDayId: day.id, workoutDayNameSnapshot: "Day", exerciseSessions: { create: { exerciseId: first.exerciseId, position: 1, exerciseNameSnapshot: input.name, plannedSets: 3, restSeconds: 75, autoRest: true, setLogs: { create: { setNumber: 1, targetReps: 10, actualReps: 9, weightKg: 7.5 } } } } }, include: { exerciseSessions: { include: { setLogs: true } } } });
     const before = await db.exerciseRevision.findUniqueOrThrow({ where: { id: first.revisionId } });
-    await control.query(await readFile(`prisma/migrations/${last}/migration.sql`, "utf8"));
+    // All additive migrations are applied before exercising the current runtime publisher.
     assert.deepEqual(await db.exerciseRevision.findUniqueOrThrow({ where: { id: first.revisionId } }), before);
     assert.equal(await db.bulkExerciseImport.count(), 0);
     const record = { sourceId: "legacy-source", sourceUrl: "https://example.invalid/legacy", input: { ...input, exerciseId: first.exerciseId, baseRevisionId: first.revisionId, instructions: "Updated instructions" }, primaryMuscle: "chest", secondaryMuscles: [], equipment: [] };

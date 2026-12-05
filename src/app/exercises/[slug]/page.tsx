@@ -1,7 +1,7 @@
 import type { RoutePageProps } from "@/lib/page-props";
 import { ArrowLeft, BarChart3, Dumbbell, ExternalLink, Repeat2 } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { OfflineAwareLink } from "@/components/offline-aware-link";
 import { AppShell } from "@/components/app-shell";
@@ -12,6 +12,7 @@ import { getExercisePrimaryMedia, getExerciseReferenceMedia, getExerciseVideoMed
 import { loadInputLabel } from "@/lib/load-tracking";
 import { getPrisma } from "@/lib/prisma";
 import { requireCurrentUser } from "@/server/auth";
+import { preferredExercise } from "@/server/exercise-redirects";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,11 @@ export default async function ExerciseDetailPage({ params, searchParams }: Route
     },
   });
   if (!exercise) notFound();
+  if (exercise.mergedIntoId && !returnSession) {
+    const preferred = await preferredExercise(getPrisma(), exercise.id);
+    redirect(`/exercises/${preferred.slug}`);
+  }
+  if (exercise.deletedAt && !returnSession) notFound();
 
   const primaryMuscle = exercise.muscles.find((relationship) => relationship.role === "PRIMARY")?.muscle;
   const secondaryMuscles = exercise.muscles.filter((relationship) => relationship.role === "SECONDARY").map((relationship) => relationship.muscle);

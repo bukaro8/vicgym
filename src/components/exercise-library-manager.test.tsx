@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import userEvent from "@testing-library/user-event";
 import { ExerciseLibraryManager, type LibraryExercise } from "./exercise-library-manager";
 
 const refresh = vi.hoisted(() => vi.fn());
@@ -26,6 +27,18 @@ function setup() {
 }
 
 describe("exercise library administration", () => {
+  it("allows typing multiple alternative names and variation tags before preview", async () => {
+    setup(); const user=userEvent.setup();
+    await user.click(screen.getByRole("button",{name:"Edit"}));
+    const dialog=within(screen.getByRole("dialog"));
+    await user.type(dialog.getByLabelText("Alternative names (one per line)"),"DB press{Enter}Dumbbell press");
+    await user.type(dialog.getByLabelText("Variation tags (comma separated)"),"incline, neutral");
+    await user.click(dialog.getByRole("button",{name:"Preview revision"}));
+    await waitFor(()=>expect(fetch).toHaveBeenCalledOnce());
+    const body=JSON.parse(vi.mocked(fetch).mock.calls[0][1]!.body as string);
+    expect(body.input.aliases).toEqual(["DB press","Dumbbell press"]);
+    expect(body.input.variationTags).toEqual(["incline","neutral"]);
+  });
   it("filters search, status, equipment and missing media", () => {
     setup();
     fireEvent.change(screen.getByLabelText("Search exercises"), { target: { value: "absent" } });

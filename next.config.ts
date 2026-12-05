@@ -4,7 +4,7 @@ import { withSerwist } from "@serwist/turbopack";
 const nextConfig: NextConfig = {
   output: "standalone",
   // Licensed collection packages and local media are never part of the runtime image.
-  outputFileTracingExcludes: { "/*": ["./fitify-catalogue/**/*"] },
+  outputFileTracingExcludes: { "/*": ["./fitify-catalogue/**/*", "./.local/**/*"] },
   poweredByHeader: false,
   images: { remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }] },
   async headers() {

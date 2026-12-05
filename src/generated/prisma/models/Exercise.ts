@@ -41,6 +41,9 @@ export type ExerciseSumAggregateOutputType = {
 }
 
 export type ExerciseMinAggregateOutputType = {
+  movementPattern: string | null
+  deletedAt: Date | null
+  mergedIntoId: string | null
   measurementType: $Enums.MeasurementType | null
   defaultDurationSeconds: number | null
   id: string | null
@@ -63,6 +66,9 @@ export type ExerciseMinAggregateOutputType = {
 }
 
 export type ExerciseMaxAggregateOutputType = {
+  movementPattern: string | null
+  deletedAt: Date | null
+  mergedIntoId: string | null
   measurementType: $Enums.MeasurementType | null
   defaultDurationSeconds: number | null
   id: string | null
@@ -85,6 +91,11 @@ export type ExerciseMaxAggregateOutputType = {
 }
 
 export type ExerciseCountAggregateOutputType = {
+  aliases: number
+  movementPattern: number
+  variationTags: number
+  deletedAt: number
+  mergedIntoId: number
   measurementType: number
   defaultDurationSeconds: number
   id: number
@@ -123,6 +134,9 @@ export type ExerciseSumAggregateInputType = {
 }
 
 export type ExerciseMinAggregateInputType = {
+  movementPattern?: true
+  deletedAt?: true
+  mergedIntoId?: true
   measurementType?: true
   defaultDurationSeconds?: true
   id?: true
@@ -145,6 +159,9 @@ export type ExerciseMinAggregateInputType = {
 }
 
 export type ExerciseMaxAggregateInputType = {
+  movementPattern?: true
+  deletedAt?: true
+  mergedIntoId?: true
   measurementType?: true
   defaultDurationSeconds?: true
   id?: true
@@ -167,6 +184,11 @@ export type ExerciseMaxAggregateInputType = {
 }
 
 export type ExerciseCountAggregateInputType = {
+  aliases?: true
+  movementPattern?: true
+  variationTags?: true
+  deletedAt?: true
+  mergedIntoId?: true
   measurementType?: true
   defaultDurationSeconds?: true
   id?: true
@@ -276,6 +298,11 @@ export type ExerciseGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 export type ExerciseGroupByOutputType = {
+  aliases: string[]
+  movementPattern: string | null
+  variationTags: string[]
+  deletedAt: Date | null
+  mergedIntoId: string | null
   measurementType: $Enums.MeasurementType
   defaultDurationSeconds: number | null
   id: string
@@ -321,6 +348,11 @@ export type ExerciseWhereInput = {
   AND?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
   OR?: Prisma.ExerciseWhereInput[]
   NOT?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
+  aliases?: Prisma.StringNullableListFilter<"Exercise">
+  movementPattern?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  variationTags?: Prisma.StringNullableListFilter<"Exercise">
+  deletedAt?: Prisma.DateTimeNullableFilter<"Exercise"> | Date | string | null
+  mergedIntoId?: Prisma.UuidNullableFilter<"Exercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   id?: Prisma.UuidFilter<"Exercise"> | string
@@ -340,6 +372,8 @@ export type ExerciseWhereInput = {
   loadMultiplier?: Prisma.DecimalFilter<"Exercise"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Exercise"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Exercise"> | Date | string
+  mergedInto?: Prisma.XOR<Prisma.ExerciseNullableScalarRelationFilter, Prisma.ExerciseWhereInput> | null
+  mergedExercises?: Prisma.ExerciseListRelationFilter
   currentRevision?: Prisma.XOR<Prisma.ExerciseRevisionNullableScalarRelationFilter, Prisma.ExerciseRevisionWhereInput> | null
   revisions?: Prisma.ExerciseRevisionListRelationFilter
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentListRelationFilter
@@ -351,6 +385,11 @@ export type ExerciseWhereInput = {
 }
 
 export type ExerciseOrderByWithRelationInput = {
+  aliases?: Prisma.SortOrder
+  movementPattern?: Prisma.SortOrderInput | Prisma.SortOrder
+  variationTags?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mergedIntoId?: Prisma.SortOrderInput | Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   defaultDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -370,6 +409,8 @@ export type ExerciseOrderByWithRelationInput = {
   loadMultiplier?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  mergedInto?: Prisma.ExerciseOrderByWithRelationInput
+  mergedExercises?: Prisma.ExerciseOrderByRelationAggregateInput
   currentRevision?: Prisma.ExerciseRevisionOrderByWithRelationInput
   revisions?: Prisma.ExerciseRevisionOrderByRelationAggregateInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentOrderByRelationAggregateInput
@@ -387,6 +428,11 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
   OR?: Prisma.ExerciseWhereInput[]
   NOT?: Prisma.ExerciseWhereInput | Prisma.ExerciseWhereInput[]
+  aliases?: Prisma.StringNullableListFilter<"Exercise">
+  movementPattern?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  variationTags?: Prisma.StringNullableListFilter<"Exercise">
+  deletedAt?: Prisma.DateTimeNullableFilter<"Exercise"> | Date | string | null
+  mergedIntoId?: Prisma.UuidNullableFilter<"Exercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   name?: Prisma.StringFilter<"Exercise"> | string
@@ -403,6 +449,8 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
   loadMultiplier?: Prisma.DecimalFilter<"Exercise"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"Exercise"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Exercise"> | Date | string
+  mergedInto?: Prisma.XOR<Prisma.ExerciseNullableScalarRelationFilter, Prisma.ExerciseWhereInput> | null
+  mergedExercises?: Prisma.ExerciseListRelationFilter
   currentRevision?: Prisma.XOR<Prisma.ExerciseRevisionNullableScalarRelationFilter, Prisma.ExerciseRevisionWhereInput> | null
   revisions?: Prisma.ExerciseRevisionListRelationFilter
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentListRelationFilter
@@ -414,6 +462,11 @@ export type ExerciseWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "slug" | "currentRevisionId">
 
 export type ExerciseOrderByWithAggregationInput = {
+  aliases?: Prisma.SortOrder
+  movementPattern?: Prisma.SortOrderInput | Prisma.SortOrder
+  variationTags?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mergedIntoId?: Prisma.SortOrderInput | Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   defaultDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -444,6 +497,11 @@ export type ExerciseScalarWhereWithAggregatesInput = {
   AND?: Prisma.ExerciseScalarWhereWithAggregatesInput | Prisma.ExerciseScalarWhereWithAggregatesInput[]
   OR?: Prisma.ExerciseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ExerciseScalarWhereWithAggregatesInput | Prisma.ExerciseScalarWhereWithAggregatesInput[]
+  aliases?: Prisma.StringNullableListFilter<"Exercise">
+  movementPattern?: Prisma.StringNullableWithAggregatesFilter<"Exercise"> | string | null
+  variationTags?: Prisma.StringNullableListFilter<"Exercise">
+  deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Exercise"> | Date | string | null
+  mergedIntoId?: Prisma.UuidNullableWithAggregatesFilter<"Exercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeWithAggregatesFilter<"Exercise"> | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"Exercise"> | number | null
   id?: Prisma.UuidWithAggregatesFilter<"Exercise"> | string
@@ -466,6 +524,10 @@ export type ExerciseScalarWhereWithAggregatesInput = {
 }
 
 export type ExerciseCreateInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -483,6 +545,8 @@ export type ExerciseCreateInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
@@ -494,6 +558,11 @@ export type ExerciseCreateInput = {
 }
 
 export type ExerciseUncheckedCreateInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -513,6 +582,7 @@ export type ExerciseUncheckedCreateInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -522,6 +592,10 @@ export type ExerciseUncheckedCreateInput = {
 }
 
 export type ExerciseUpdateInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -539,6 +613,8 @@ export type ExerciseUpdateInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -550,6 +626,11 @@ export type ExerciseUpdateInput = {
 }
 
 export type ExerciseUncheckedUpdateInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -569,6 +650,7 @@ export type ExerciseUncheckedUpdateInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -578,6 +660,11 @@ export type ExerciseUncheckedUpdateInput = {
 }
 
 export type ExerciseCreateManyInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -600,6 +687,10 @@ export type ExerciseCreateManyInput = {
 }
 
 export type ExerciseUpdateManyMutationInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -620,6 +711,11 @@ export type ExerciseUpdateManyMutationInput = {
 }
 
 export type ExerciseUncheckedUpdateManyInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -651,7 +747,25 @@ export type ExerciseOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type ExerciseNullableScalarRelationFilter = {
+  is?: Prisma.ExerciseWhereInput | null
+  isNot?: Prisma.ExerciseWhereInput | null
+}
+
 export type ExerciseCountOrderByAggregateInput = {
+  aliases?: Prisma.SortOrder
+  movementPattern?: Prisma.SortOrder
+  variationTags?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  mergedIntoId?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -681,6 +795,9 @@ export type ExerciseAvgOrderByAggregateInput = {
 }
 
 export type ExerciseMaxOrderByAggregateInput = {
+  movementPattern?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  mergedIntoId?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -703,6 +820,9 @@ export type ExerciseMaxOrderByAggregateInput = {
 }
 
 export type ExerciseMinOrderByAggregateInput = {
+  movementPattern?: Prisma.SortOrder
+  deletedAt?: Prisma.SortOrder
+  mergedIntoId?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   defaultDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -734,11 +854,6 @@ export type ExerciseSumOrderByAggregateInput = {
 export type ExerciseScalarRelationFilter = {
   is?: Prisma.ExerciseWhereInput
   isNot?: Prisma.ExerciseWhereInput
-}
-
-export type ExerciseNullableScalarRelationFilter = {
-  is?: Prisma.ExerciseWhereInput | null
-  isNot?: Prisma.ExerciseWhereInput | null
 }
 
 export type ExerciseCreateNestedManyWithoutEquipmentInput = {
@@ -783,6 +898,44 @@ export type ExerciseUncheckedUpdateManyWithoutEquipmentNestedInput = {
   deleteMany?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
 }
 
+export type ExerciseCreatealiasesInput = {
+  set: string[]
+}
+
+export type ExerciseCreatevariationTagsInput = {
+  set: string[]
+}
+
+export type ExerciseCreateNestedOneWithoutMergedExercisesInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedCreateWithoutMergedExercisesInput>
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedExercisesInput
+  connect?: Prisma.ExerciseWhereUniqueInput
+}
+
+export type ExerciseCreateNestedManyWithoutMergedIntoInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput> | Prisma.ExerciseCreateWithoutMergedIntoInput[] | Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput[]
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput | Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput[]
+  createMany?: Prisma.ExerciseCreateManyMergedIntoInputEnvelope
+  connect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+}
+
+export type ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput> | Prisma.ExerciseCreateWithoutMergedIntoInput[] | Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput[]
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput | Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput[]
+  createMany?: Prisma.ExerciseCreateManyMergedIntoInputEnvelope
+  connect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+}
+
+export type ExerciseUpdatealiasesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type ExerciseUpdatevariationTagsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 export type EnumMeasurementTypeFieldUpdateOperationsInput = {
   set?: $Enums.MeasurementType
 }
@@ -813,6 +966,44 @@ export type DecimalFieldUpdateOperationsInput = {
   decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
   multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type ExerciseUpdateOneWithoutMergedExercisesNestedInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedCreateWithoutMergedExercisesInput>
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedExercisesInput
+  upsert?: Prisma.ExerciseUpsertWithoutMergedExercisesInput
+  disconnect?: Prisma.ExerciseWhereInput | boolean
+  delete?: Prisma.ExerciseWhereInput | boolean
+  connect?: Prisma.ExerciseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ExerciseUpdateToOneWithWhereWithoutMergedExercisesInput, Prisma.ExerciseUpdateWithoutMergedExercisesInput>, Prisma.ExerciseUncheckedUpdateWithoutMergedExercisesInput>
+}
+
+export type ExerciseUpdateManyWithoutMergedIntoNestedInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput> | Prisma.ExerciseCreateWithoutMergedIntoInput[] | Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput[]
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput | Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput[]
+  upsert?: Prisma.ExerciseUpsertWithWhereUniqueWithoutMergedIntoInput | Prisma.ExerciseUpsertWithWhereUniqueWithoutMergedIntoInput[]
+  createMany?: Prisma.ExerciseCreateManyMergedIntoInputEnvelope
+  set?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  disconnect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  delete?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  connect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  update?: Prisma.ExerciseUpdateWithWhereUniqueWithoutMergedIntoInput | Prisma.ExerciseUpdateWithWhereUniqueWithoutMergedIntoInput[]
+  updateMany?: Prisma.ExerciseUpdateManyWithWhereWithoutMergedIntoInput | Prisma.ExerciseUpdateManyWithWhereWithoutMergedIntoInput[]
+  deleteMany?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
+}
+
+export type ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput = {
+  create?: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput> | Prisma.ExerciseCreateWithoutMergedIntoInput[] | Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput[]
+  connectOrCreate?: Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput | Prisma.ExerciseCreateOrConnectWithoutMergedIntoInput[]
+  upsert?: Prisma.ExerciseUpsertWithWhereUniqueWithoutMergedIntoInput | Prisma.ExerciseUpsertWithWhereUniqueWithoutMergedIntoInput[]
+  createMany?: Prisma.ExerciseCreateManyMergedIntoInputEnvelope
+  set?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  disconnect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  delete?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  connect?: Prisma.ExerciseWhereUniqueInput | Prisma.ExerciseWhereUniqueInput[]
+  update?: Prisma.ExerciseUpdateWithWhereUniqueWithoutMergedIntoInput | Prisma.ExerciseUpdateWithWhereUniqueWithoutMergedIntoInput[]
+  updateMany?: Prisma.ExerciseUpdateManyWithWhereWithoutMergedIntoInput | Prisma.ExerciseUpdateManyWithWhereWithoutMergedIntoInput[]
+  deleteMany?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
 }
 
 export type ExerciseCreateNestedOneWithoutMusclesInput = {
@@ -934,6 +1125,10 @@ export type ExerciseUncheckedUpdateOneWithoutCurrentRevisionNestedInput = {
 }
 
 export type ExerciseCreateWithoutEquipmentInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -951,6 +1146,8 @@ export type ExerciseCreateWithoutEquipmentInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
@@ -961,6 +1158,11 @@ export type ExerciseCreateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutEquipmentInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -979,6 +1181,7 @@ export type ExerciseUncheckedCreateWithoutEquipmentInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -1017,6 +1220,11 @@ export type ExerciseScalarWhereInput = {
   AND?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
   OR?: Prisma.ExerciseScalarWhereInput[]
   NOT?: Prisma.ExerciseScalarWhereInput | Prisma.ExerciseScalarWhereInput[]
+  aliases?: Prisma.StringNullableListFilter<"Exercise">
+  movementPattern?: Prisma.StringNullableFilter<"Exercise"> | string | null
+  variationTags?: Prisma.StringNullableListFilter<"Exercise">
+  deletedAt?: Prisma.DateTimeNullableFilter<"Exercise"> | Date | string | null
+  mergedIntoId?: Prisma.UuidNullableFilter<"Exercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"Exercise"> | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.IntNullableFilter<"Exercise"> | number | null
   id?: Prisma.UuidFilter<"Exercise"> | string
@@ -1038,7 +1246,11 @@ export type ExerciseScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Exercise"> | Date | string
 }
 
-export type ExerciseCreateWithoutMusclesInput = {
+export type ExerciseCreateWithoutMergedExercisesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1056,16 +1268,23 @@ export type ExerciseCreateWithoutMusclesInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
   equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
+  muscles?: Prisma.ExerciseMuscleCreateNestedManyWithoutExerciseInput
   media?: Prisma.ExerciseMediaCreateNestedManyWithoutExerciseInput
   workoutExercises?: Prisma.WorkoutExerciseCreateNestedManyWithoutExerciseInput
   exerciseSessions?: Prisma.ExerciseSessionCreateNestedManyWithoutExerciseInput
 }
 
-export type ExerciseUncheckedCreateWithoutMusclesInput = {
+export type ExerciseUncheckedCreateWithoutMergedExercisesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1085,6 +1304,247 @@ export type ExerciseUncheckedCreateWithoutMusclesInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
+  muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
+  media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutExerciseInput
+  workoutExercises?: Prisma.WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
+  exerciseSessions?: Prisma.ExerciseSessionUncheckedCreateNestedManyWithoutExerciseInput
+}
+
+export type ExerciseCreateOrConnectWithoutMergedExercisesInput = {
+  where: Prisma.ExerciseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedCreateWithoutMergedExercisesInput>
+}
+
+export type ExerciseCreateWithoutMergedIntoInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
+  id?: string
+  slug: string
+  name: string
+  instructions?: string | null
+  techniqueGuidance?: string | null
+  defaultRestSeconds?: number
+  defaultTargetReps?: number
+  techniqueUrl?: string | null
+  active?: boolean
+  repMode?: $Enums.RepMode
+  loadEntryMode?: $Enums.LoadEntryMode
+  loadTrackingType?: $Enums.LoadTrackingType
+  loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
+  currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
+  revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
+  equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
+  muscles?: Prisma.ExerciseMuscleCreateNestedManyWithoutExerciseInput
+  media?: Prisma.ExerciseMediaCreateNestedManyWithoutExerciseInput
+  workoutExercises?: Prisma.WorkoutExerciseCreateNestedManyWithoutExerciseInput
+  exerciseSessions?: Prisma.ExerciseSessionCreateNestedManyWithoutExerciseInput
+}
+
+export type ExerciseUncheckedCreateWithoutMergedIntoInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
+  id?: string
+  slug: string
+  name: string
+  equipmentId?: string | null
+  instructions?: string | null
+  techniqueGuidance?: string | null
+  defaultRestSeconds?: number
+  currentRevisionId?: string | null
+  defaultTargetReps?: number
+  techniqueUrl?: string | null
+  active?: boolean
+  repMode?: $Enums.RepMode
+  loadEntryMode?: $Enums.LoadEntryMode
+  loadTrackingType?: $Enums.LoadTrackingType
+  loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
+  revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
+  muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
+  media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutExerciseInput
+  workoutExercises?: Prisma.WorkoutExerciseUncheckedCreateNestedManyWithoutExerciseInput
+  exerciseSessions?: Prisma.ExerciseSessionUncheckedCreateNestedManyWithoutExerciseInput
+}
+
+export type ExerciseCreateOrConnectWithoutMergedIntoInput = {
+  where: Prisma.ExerciseWhereUniqueInput
+  create: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput>
+}
+
+export type ExerciseCreateManyMergedIntoInputEnvelope = {
+  data: Prisma.ExerciseCreateManyMergedIntoInput | Prisma.ExerciseCreateManyMergedIntoInput[]
+  skipDuplicates?: boolean
+}
+
+export type ExerciseUpsertWithoutMergedExercisesInput = {
+  update: Prisma.XOR<Prisma.ExerciseUpdateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedUpdateWithoutMergedExercisesInput>
+  create: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedCreateWithoutMergedExercisesInput>
+  where?: Prisma.ExerciseWhereInput
+}
+
+export type ExerciseUpdateToOneWithWhereWithoutMergedExercisesInput = {
+  where?: Prisma.ExerciseWhereInput
+  data: Prisma.XOR<Prisma.ExerciseUpdateWithoutMergedExercisesInput, Prisma.ExerciseUncheckedUpdateWithoutMergedExercisesInput>
+}
+
+export type ExerciseUpdateWithoutMergedExercisesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultTargetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  techniqueUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  repMode?: Prisma.EnumRepModeFieldUpdateOperationsInput | $Enums.RepMode
+  loadEntryMode?: Prisma.EnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode
+  loadTrackingType?: Prisma.EnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType
+  loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
+  revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
+  equipment?: Prisma.EquipmentUpdateOneWithoutExercisesNestedInput
+  muscles?: Prisma.ExerciseMuscleUpdateManyWithoutExerciseNestedInput
+  media?: Prisma.ExerciseMediaUpdateManyWithoutExerciseNestedInput
+  workoutExercises?: Prisma.WorkoutExerciseUpdateManyWithoutExerciseNestedInput
+  exerciseSessions?: Prisma.ExerciseSessionUpdateManyWithoutExerciseNestedInput
+}
+
+export type ExerciseUncheckedUpdateWithoutMergedExercisesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  currentRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultTargetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  techniqueUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  repMode?: Prisma.EnumRepModeFieldUpdateOperationsInput | $Enums.RepMode
+  loadEntryMode?: Prisma.EnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode
+  loadTrackingType?: Prisma.EnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType
+  loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
+  muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
+  media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutExerciseNestedInput
+  workoutExercises?: Prisma.WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
+  exerciseSessions?: Prisma.ExerciseSessionUncheckedUpdateManyWithoutExerciseNestedInput
+}
+
+export type ExerciseUpsertWithWhereUniqueWithoutMergedIntoInput = {
+  where: Prisma.ExerciseWhereUniqueInput
+  update: Prisma.XOR<Prisma.ExerciseUpdateWithoutMergedIntoInput, Prisma.ExerciseUncheckedUpdateWithoutMergedIntoInput>
+  create: Prisma.XOR<Prisma.ExerciseCreateWithoutMergedIntoInput, Prisma.ExerciseUncheckedCreateWithoutMergedIntoInput>
+}
+
+export type ExerciseUpdateWithWhereUniqueWithoutMergedIntoInput = {
+  where: Prisma.ExerciseWhereUniqueInput
+  data: Prisma.XOR<Prisma.ExerciseUpdateWithoutMergedIntoInput, Prisma.ExerciseUncheckedUpdateWithoutMergedIntoInput>
+}
+
+export type ExerciseUpdateManyWithWhereWithoutMergedIntoInput = {
+  where: Prisma.ExerciseScalarWhereInput
+  data: Prisma.XOR<Prisma.ExerciseUpdateManyMutationInput, Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoInput>
+}
+
+export type ExerciseCreateWithoutMusclesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
+  id?: string
+  slug: string
+  name: string
+  instructions?: string | null
+  techniqueGuidance?: string | null
+  defaultRestSeconds?: number
+  defaultTargetReps?: number
+  techniqueUrl?: string | null
+  active?: boolean
+  repMode?: $Enums.RepMode
+  loadEntryMode?: $Enums.LoadEntryMode
+  loadTrackingType?: $Enums.LoadTrackingType
+  loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
+  currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
+  revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
+  equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
+  media?: Prisma.ExerciseMediaCreateNestedManyWithoutExerciseInput
+  workoutExercises?: Prisma.WorkoutExerciseCreateNestedManyWithoutExerciseInput
+  exerciseSessions?: Prisma.ExerciseSessionCreateNestedManyWithoutExerciseInput
+}
+
+export type ExerciseUncheckedCreateWithoutMusclesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
+  id?: string
+  slug: string
+  name: string
+  equipmentId?: string | null
+  instructions?: string | null
+  techniqueGuidance?: string | null
+  defaultRestSeconds?: number
+  currentRevisionId?: string | null
+  defaultTargetReps?: number
+  techniqueUrl?: string | null
+  active?: boolean
+  repMode?: $Enums.RepMode
+  loadEntryMode?: $Enums.LoadEntryMode
+  loadTrackingType?: $Enums.LoadTrackingType
+  loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutExerciseInput
@@ -1109,6 +1569,10 @@ export type ExerciseUpdateToOneWithWhereWithoutMusclesInput = {
 }
 
 export type ExerciseUpdateWithoutMusclesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1126,6 +1590,8 @@ export type ExerciseUpdateWithoutMusclesInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -1136,6 +1602,11 @@ export type ExerciseUpdateWithoutMusclesInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutMusclesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1155,6 +1626,7 @@ export type ExerciseUncheckedUpdateWithoutMusclesInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1163,6 +1635,10 @@ export type ExerciseUncheckedUpdateWithoutMusclesInput = {
 }
 
 export type ExerciseCreateWithoutMediaInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1180,6 +1656,8 @@ export type ExerciseCreateWithoutMediaInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
@@ -1190,6 +1668,11 @@ export type ExerciseCreateWithoutMediaInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutMediaInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1209,6 +1692,7 @@ export type ExerciseUncheckedCreateWithoutMediaInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -1233,6 +1717,10 @@ export type ExerciseUpdateToOneWithWhereWithoutMediaInput = {
 }
 
 export type ExerciseUpdateWithoutMediaInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1250,6 +1738,8 @@ export type ExerciseUpdateWithoutMediaInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -1260,6 +1750,11 @@ export type ExerciseUpdateWithoutMediaInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutMediaInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1279,6 +1774,7 @@ export type ExerciseUncheckedUpdateWithoutMediaInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1287,6 +1783,10 @@ export type ExerciseUncheckedUpdateWithoutMediaInput = {
 }
 
 export type ExerciseCreateWithoutWorkoutExercisesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1304,6 +1804,8 @@ export type ExerciseCreateWithoutWorkoutExercisesInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
@@ -1314,6 +1816,11 @@ export type ExerciseCreateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutWorkoutExercisesInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1333,6 +1840,7 @@ export type ExerciseUncheckedCreateWithoutWorkoutExercisesInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -1357,6 +1865,10 @@ export type ExerciseUpdateToOneWithWhereWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUpdateWithoutWorkoutExercisesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1374,6 +1886,8 @@ export type ExerciseUpdateWithoutWorkoutExercisesInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -1384,6 +1898,11 @@ export type ExerciseUpdateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1403,6 +1922,7 @@ export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1411,6 +1931,10 @@ export type ExerciseUncheckedUpdateWithoutWorkoutExercisesInput = {
 }
 
 export type ExerciseCreateWithoutExerciseSessionsInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1428,6 +1952,8 @@ export type ExerciseCreateWithoutExerciseSessionsInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
@@ -1438,6 +1964,11 @@ export type ExerciseCreateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutExerciseSessionsInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1457,6 +1988,7 @@ export type ExerciseUncheckedCreateWithoutExerciseSessionsInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -1481,6 +2013,10 @@ export type ExerciseUpdateToOneWithWhereWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUpdateWithoutExerciseSessionsInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1498,6 +2034,8 @@ export type ExerciseUpdateWithoutExerciseSessionsInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -1508,6 +2046,11 @@ export type ExerciseUpdateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutExerciseSessionsInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1527,6 +2070,7 @@ export type ExerciseUncheckedUpdateWithoutExerciseSessionsInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1535,6 +2079,10 @@ export type ExerciseUncheckedUpdateWithoutExerciseSessionsInput = {
 }
 
 export type ExerciseCreateWithoutRequiredEquipmentInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1552,6 +2100,8 @@ export type ExerciseCreateWithoutRequiredEquipmentInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
@@ -1562,6 +2112,11 @@ export type ExerciseCreateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutRequiredEquipmentInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1581,6 +2136,7 @@ export type ExerciseUncheckedCreateWithoutRequiredEquipmentInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
   media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutExerciseInput
@@ -1605,6 +2161,10 @@ export type ExerciseUpdateToOneWithWhereWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUpdateWithoutRequiredEquipmentInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1622,6 +2182,8 @@ export type ExerciseUpdateWithoutRequiredEquipmentInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   equipment?: Prisma.EquipmentUpdateOneWithoutExercisesNestedInput
@@ -1632,6 +2194,11 @@ export type ExerciseUpdateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutRequiredEquipmentInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1651,6 +2218,7 @@ export type ExerciseUncheckedUpdateWithoutRequiredEquipmentInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
   media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1659,6 +2227,10 @@ export type ExerciseUncheckedUpdateWithoutRequiredEquipmentInput = {
 }
 
 export type ExerciseCreateWithoutRevisionsInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1676,6 +2248,8 @@ export type ExerciseCreateWithoutRevisionsInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   currentRevision?: Prisma.ExerciseRevisionCreateNestedOneWithoutCurrentForInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
   equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
@@ -1686,6 +2260,11 @@ export type ExerciseCreateWithoutRevisionsInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutRevisionsInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1705,6 +2284,7 @@ export type ExerciseUncheckedCreateWithoutRevisionsInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
   media?: Prisma.ExerciseMediaUncheckedCreateNestedManyWithoutExerciseInput
@@ -1718,6 +2298,10 @@ export type ExerciseCreateOrConnectWithoutRevisionsInput = {
 }
 
 export type ExerciseCreateWithoutCurrentRevisionInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1735,6 +2319,8 @@ export type ExerciseCreateWithoutCurrentRevisionInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedInto?: Prisma.ExerciseCreateNestedOneWithoutMergedExercisesInput
+  mergedExercises?: Prisma.ExerciseCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentCreateNestedManyWithoutExerciseInput
   equipment?: Prisma.EquipmentCreateNestedOneWithoutExercisesInput
@@ -1745,6 +2331,11 @@ export type ExerciseCreateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUncheckedCreateWithoutCurrentRevisionInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1763,6 +2354,7 @@ export type ExerciseUncheckedCreateWithoutCurrentRevisionInput = {
   loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedCreateNestedManyWithoutMergedIntoInput
   revisions?: Prisma.ExerciseRevisionUncheckedCreateNestedManyWithoutExerciseInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedCreateNestedManyWithoutExerciseInput
   muscles?: Prisma.ExerciseMuscleUncheckedCreateNestedManyWithoutExerciseInput
@@ -1788,6 +2380,10 @@ export type ExerciseUpdateToOneWithWhereWithoutRevisionsInput = {
 }
 
 export type ExerciseUpdateWithoutRevisionsInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1805,6 +2401,8 @@ export type ExerciseUpdateWithoutRevisionsInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
   equipment?: Prisma.EquipmentUpdateOneWithoutExercisesNestedInput
@@ -1815,6 +2413,11 @@ export type ExerciseUpdateWithoutRevisionsInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutRevisionsInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1834,6 +2437,7 @@ export type ExerciseUncheckedUpdateWithoutRevisionsInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
   media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1853,6 +2457,10 @@ export type ExerciseUpdateToOneWithWhereWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUpdateWithoutCurrentRevisionInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1870,6 +2478,8 @@ export type ExerciseUpdateWithoutCurrentRevisionInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
   equipment?: Prisma.EquipmentUpdateOneWithoutExercisesNestedInput
@@ -1880,6 +2490,11 @@ export type ExerciseUpdateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutCurrentRevisionInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1898,6 +2513,7 @@ export type ExerciseUncheckedUpdateWithoutCurrentRevisionInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1907,6 +2523,11 @@ export type ExerciseUncheckedUpdateWithoutCurrentRevisionInput = {
 }
 
 export type ExerciseCreateManyEquipmentInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  mergedIntoId?: string | null
   measurementType?: $Enums.MeasurementType
   defaultDurationSeconds?: number | null
   id?: string
@@ -1928,6 +2549,10 @@ export type ExerciseCreateManyEquipmentInput = {
 }
 
 export type ExerciseUpdateWithoutEquipmentInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1945,6 +2570,8 @@ export type ExerciseUpdateWithoutEquipmentInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedInto?: Prisma.ExerciseUpdateOneWithoutMergedExercisesNestedInput
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
   currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
   revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
@@ -1955,6 +2582,11 @@ export type ExerciseUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateWithoutEquipmentInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1973,6 +2605,7 @@ export type ExerciseUncheckedUpdateWithoutEquipmentInput = {
   loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
   revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
   requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
   muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
@@ -1982,11 +2615,134 @@ export type ExerciseUncheckedUpdateWithoutEquipmentInput = {
 }
 
 export type ExerciseUncheckedUpdateManyWithoutEquipmentInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mergedIntoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  currentRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultTargetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  techniqueUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  repMode?: Prisma.EnumRepModeFieldUpdateOperationsInput | $Enums.RepMode
+  loadEntryMode?: Prisma.EnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode
+  loadTrackingType?: Prisma.EnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType
+  loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ExerciseCreateManyMergedIntoInput = {
+  aliases?: Prisma.ExerciseCreatealiasesInput | string[]
+  movementPattern?: string | null
+  variationTags?: Prisma.ExerciseCreatevariationTagsInput | string[]
+  deletedAt?: Date | string | null
+  measurementType?: $Enums.MeasurementType
+  defaultDurationSeconds?: number | null
+  id?: string
+  slug: string
+  name: string
+  equipmentId?: string | null
+  instructions?: string | null
+  techniqueGuidance?: string | null
+  defaultRestSeconds?: number
+  currentRevisionId?: string | null
+  defaultTargetReps?: number
+  techniqueUrl?: string | null
+  active?: boolean
+  repMode?: $Enums.RepMode
+  loadEntryMode?: $Enums.LoadEntryMode
+  loadTrackingType?: $Enums.LoadTrackingType
+  loadMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ExerciseUpdateWithoutMergedIntoInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultTargetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  techniqueUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  repMode?: Prisma.EnumRepModeFieldUpdateOperationsInput | $Enums.RepMode
+  loadEntryMode?: Prisma.EnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode
+  loadTrackingType?: Prisma.EnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType
+  loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUpdateManyWithoutMergedIntoNestedInput
+  currentRevision?: Prisma.ExerciseRevisionUpdateOneWithoutCurrentForNestedInput
+  revisions?: Prisma.ExerciseRevisionUpdateManyWithoutExerciseNestedInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUpdateManyWithoutExerciseNestedInput
+  equipment?: Prisma.EquipmentUpdateOneWithoutExercisesNestedInput
+  muscles?: Prisma.ExerciseMuscleUpdateManyWithoutExerciseNestedInput
+  media?: Prisma.ExerciseMediaUpdateManyWithoutExerciseNestedInput
+  workoutExercises?: Prisma.WorkoutExerciseUpdateManyWithoutExerciseNestedInput
+  exerciseSessions?: Prisma.ExerciseSessionUpdateManyWithoutExerciseNestedInput
+}
+
+export type ExerciseUncheckedUpdateWithoutMergedIntoInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
+  currentRevisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultTargetReps?: Prisma.IntFieldUpdateOperationsInput | number
+  techniqueUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  repMode?: Prisma.EnumRepModeFieldUpdateOperationsInput | $Enums.RepMode
+  loadEntryMode?: Prisma.EnumLoadEntryModeFieldUpdateOperationsInput | $Enums.LoadEntryMode
+  loadTrackingType?: Prisma.EnumLoadTrackingTypeFieldUpdateOperationsInput | $Enums.LoadTrackingType
+  loadMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  mergedExercises?: Prisma.ExerciseUncheckedUpdateManyWithoutMergedIntoNestedInput
+  revisions?: Prisma.ExerciseRevisionUncheckedUpdateManyWithoutExerciseNestedInput
+  requiredEquipment?: Prisma.ExerciseRequiredEquipmentUncheckedUpdateManyWithoutExerciseNestedInput
+  muscles?: Prisma.ExerciseMuscleUncheckedUpdateManyWithoutExerciseNestedInput
+  media?: Prisma.ExerciseMediaUncheckedUpdateManyWithoutExerciseNestedInput
+  workoutExercises?: Prisma.WorkoutExerciseUncheckedUpdateManyWithoutExerciseNestedInput
+  exerciseSessions?: Prisma.ExerciseSessionUncheckedUpdateManyWithoutExerciseNestedInput
+}
+
+export type ExerciseUncheckedUpdateManyWithoutMergedIntoInput = {
+  aliases?: Prisma.ExerciseUpdatealiasesInput | string[]
+  movementPattern?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  variationTags?: Prisma.ExerciseUpdatevariationTagsInput | string[]
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
+  defaultDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  equipmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   techniqueGuidance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultRestSeconds?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2008,6 +2764,7 @@ export type ExerciseUncheckedUpdateManyWithoutEquipmentInput = {
  */
 
 export type ExerciseCountOutputType = {
+  mergedExercises: number
   revisions: number
   requiredEquipment: number
   muscles: number
@@ -2017,6 +2774,7 @@ export type ExerciseCountOutputType = {
 }
 
 export type ExerciseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mergedExercises?: boolean | ExerciseCountOutputTypeCountMergedExercisesArgs
   revisions?: boolean | ExerciseCountOutputTypeCountRevisionsArgs
   requiredEquipment?: boolean | ExerciseCountOutputTypeCountRequiredEquipmentArgs
   muscles?: boolean | ExerciseCountOutputTypeCountMusclesArgs
@@ -2033,6 +2791,13 @@ export type ExerciseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the ExerciseCountOutputType
    */
   select?: Prisma.ExerciseCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ExerciseCountOutputType without action
+ */
+export type ExerciseCountOutputTypeCountMergedExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExerciseWhereInput
 }
 
 /**
@@ -2079,6 +2844,11 @@ export type ExerciseCountOutputTypeCountExerciseSessionsArgs<ExtArgs extends run
 
 
 export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  aliases?: boolean
+  movementPattern?: boolean
+  variationTags?: boolean
+  deletedAt?: boolean
+  mergedIntoId?: boolean
   measurementType?: boolean
   defaultDurationSeconds?: boolean
   id?: boolean
@@ -2098,6 +2868,8 @@ export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   loadMultiplier?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
+  mergedExercises?: boolean | Prisma.Exercise$mergedExercisesArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   revisions?: boolean | Prisma.Exercise$revisionsArgs<ExtArgs>
   requiredEquipment?: boolean | Prisma.Exercise$requiredEquipmentArgs<ExtArgs>
@@ -2110,6 +2882,11 @@ export type ExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  aliases?: boolean
+  movementPattern?: boolean
+  variationTags?: boolean
+  deletedAt?: boolean
+  mergedIntoId?: boolean
   measurementType?: boolean
   defaultDurationSeconds?: boolean
   id?: boolean
@@ -2129,11 +2906,17 @@ export type ExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   loadMultiplier?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   equipment?: boolean | Prisma.Exercise$equipmentArgs<ExtArgs>
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  aliases?: boolean
+  movementPattern?: boolean
+  variationTags?: boolean
+  deletedAt?: boolean
+  mergedIntoId?: boolean
   measurementType?: boolean
   defaultDurationSeconds?: boolean
   id?: boolean
@@ -2153,11 +2936,17 @@ export type ExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   loadMultiplier?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   equipment?: boolean | Prisma.Exercise$equipmentArgs<ExtArgs>
 }, ExtArgs["result"]["exercise"]>
 
 export type ExerciseSelectScalar = {
+  aliases?: boolean
+  movementPattern?: boolean
+  variationTags?: boolean
+  deletedAt?: boolean
+  mergedIntoId?: boolean
   measurementType?: boolean
   defaultDurationSeconds?: boolean
   id?: boolean
@@ -2179,8 +2968,10 @@ export type ExerciseSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"measurementType" | "defaultDurationSeconds" | "id" | "slug" | "name" | "equipmentId" | "instructions" | "techniqueGuidance" | "defaultRestSeconds" | "currentRevisionId" | "defaultTargetReps" | "techniqueUrl" | "active" | "repMode" | "loadEntryMode" | "loadTrackingType" | "loadMultiplier" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
+export type ExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"aliases" | "movementPattern" | "variationTags" | "deletedAt" | "mergedIntoId" | "measurementType" | "defaultDurationSeconds" | "id" | "slug" | "name" | "equipmentId" | "instructions" | "techniqueGuidance" | "defaultRestSeconds" | "currentRevisionId" | "defaultTargetReps" | "techniqueUrl" | "active" | "repMode" | "loadEntryMode" | "loadTrackingType" | "loadMultiplier" | "createdAt" | "updatedAt", ExtArgs["result"]["exercise"]>
 export type ExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
+  mergedExercises?: boolean | Prisma.Exercise$mergedExercisesArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   revisions?: boolean | Prisma.Exercise$revisionsArgs<ExtArgs>
   requiredEquipment?: boolean | Prisma.Exercise$requiredEquipmentArgs<ExtArgs>
@@ -2192,10 +2983,12 @@ export type ExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.ExerciseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ExerciseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   equipment?: boolean | Prisma.Exercise$equipmentArgs<ExtArgs>
 }
 export type ExerciseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  mergedInto?: boolean | Prisma.Exercise$mergedIntoArgs<ExtArgs>
   currentRevision?: boolean | Prisma.Exercise$currentRevisionArgs<ExtArgs>
   equipment?: boolean | Prisma.Exercise$equipmentArgs<ExtArgs>
 }
@@ -2203,6 +2996,8 @@ export type ExerciseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $ExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Exercise"
   objects: {
+    mergedInto: Prisma.$ExercisePayload<ExtArgs> | null
+    mergedExercises: Prisma.$ExercisePayload<ExtArgs>[]
     currentRevision: Prisma.$ExerciseRevisionPayload<ExtArgs> | null
     revisions: Prisma.$ExerciseRevisionPayload<ExtArgs>[]
     requiredEquipment: Prisma.$ExerciseRequiredEquipmentPayload<ExtArgs>[]
@@ -2213,6 +3008,11 @@ export type $ExercisePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     exerciseSessions: Prisma.$ExerciseSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    aliases: string[]
+    movementPattern: string | null
+    variationTags: string[]
+    deletedAt: Date | null
+    mergedIntoId: string | null
     measurementType: $Enums.MeasurementType
     defaultDurationSeconds: number | null
     id: string
@@ -2315,8 +3115,8 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * // Get first 10 Exercises
    * const exercises = await prisma.exercise.findMany({ take: 10 })
    * 
-   * // Only select the `defaultDurationSeconds`
-   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.findMany({ select: { defaultDurationSeconds: true } })
+   * // Only select the `aliases`
+   * const exerciseWithAliasesOnly = await prisma.exercise.findMany({ select: { aliases: true } })
    * 
    */
   findMany<T extends ExerciseFindManyArgs>(args?: Prisma.SelectSubset<T, ExerciseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -2360,9 +3160,9 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Create many Exercises and only return the `defaultDurationSeconds`
-   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.createManyAndReturn({
-   *   select: { defaultDurationSeconds: true },
+   * // Create many Exercises and only return the `aliases`
+   * const exerciseWithAliasesOnly = await prisma.exercise.createManyAndReturn({
+   *   select: { aliases: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -2451,9 +3251,9 @@ export interface ExerciseDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    *   ]
    * })
    * 
-   * // Update zero or more Exercises and only return the `defaultDurationSeconds`
-   * const exerciseWithDefaultDurationSecondsOnly = await prisma.exercise.updateManyAndReturn({
-   *   select: { defaultDurationSeconds: true },
+   * // Update zero or more Exercises and only return the `aliases`
+   * const exerciseWithAliasesOnly = await prisma.exercise.updateManyAndReturn({
+   *   select: { aliases: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -2626,6 +3426,8 @@ readonly fields: ExerciseFieldRefs;
  */
 export interface Prisma__ExerciseClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  mergedInto<T extends Prisma.Exercise$mergedIntoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exercise$mergedIntoArgs<ExtArgs>>): Prisma.Prisma__ExerciseClient<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  mergedExercises<T extends Prisma.Exercise$mergedExercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exercise$mergedExercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   currentRevision<T extends Prisma.Exercise$currentRevisionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exercise$currentRevisionArgs<ExtArgs>>): Prisma.Prisma__ExerciseRevisionClient<runtime.Types.Result.GetResult<Prisma.$ExerciseRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   revisions<T extends Prisma.Exercise$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exercise$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requiredEquipment<T extends Prisma.Exercise$requiredEquipmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Exercise$requiredEquipmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExerciseRequiredEquipmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2663,6 +3465,11 @@ export interface Prisma__ExerciseClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Exercise model
  */
 export interface ExerciseFieldRefs {
+  readonly aliases: Prisma.FieldRef<"Exercise", 'String[]'>
+  readonly movementPattern: Prisma.FieldRef<"Exercise", 'String'>
+  readonly variationTags: Prisma.FieldRef<"Exercise", 'String[]'>
+  readonly deletedAt: Prisma.FieldRef<"Exercise", 'DateTime'>
+  readonly mergedIntoId: Prisma.FieldRef<"Exercise", 'String'>
   readonly measurementType: Prisma.FieldRef<"Exercise", 'MeasurementType'>
   readonly defaultDurationSeconds: Prisma.FieldRef<"Exercise", 'Int'>
   readonly id: Prisma.FieldRef<"Exercise", 'String'>
@@ -3080,6 +3887,49 @@ export type ExerciseDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Exercises to delete.
    */
   limit?: number
+}
+
+/**
+ * Exercise.mergedInto
+ */
+export type Exercise$mergedIntoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Exercise
+   */
+  select?: Prisma.ExerciseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Exercise
+   */
+  omit?: Prisma.ExerciseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseInclude<ExtArgs> | null
+  where?: Prisma.ExerciseWhereInput
+}
+
+/**
+ * Exercise.mergedExercises
+ */
+export type Exercise$mergedExercisesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Exercise
+   */
+  select?: Prisma.ExerciseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Exercise
+   */
+  omit?: Prisma.ExerciseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExerciseInclude<ExtArgs> | null
+  where?: Prisma.ExerciseWhereInput
+  orderBy?: Prisma.ExerciseOrderByWithRelationInput | Prisma.ExerciseOrderByWithRelationInput[]
+  cursor?: Prisma.ExerciseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExerciseScalarFieldEnum | Prisma.ExerciseScalarFieldEnum[]
 }
 
 /**

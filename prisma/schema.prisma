@@ -265,6 +265,13 @@ model Equipment {
 }
 
 model Exercise {
+  aliases String[] @default([])
+  movementPattern String?
+  variationTags String[] @default([])
+  deletedAt DateTime?
+  mergedIntoId String? @db.Uuid
+  mergedInto Exercise? @relation("MergedExercises", fields: [mergedIntoId], references: [id], onDelete: Restrict)
+  mergedExercises Exercise[] @relation("MergedExercises")
   measurementType MeasurementType @default(REPETITIONS)
   defaultDurationSeconds Int?
 
@@ -295,6 +302,7 @@ model Exercise {
   exerciseSessions  ExerciseSession[]
 
   @@index([equipmentId])
+  @@index([mergedIntoId])
 }
 
 model Muscle {
@@ -657,4 +665,23 @@ model BulkExerciseSource {
   contentHash String
   importedAt DateTime @default(now())
   @@id([source, sourceId])
+}
+
+model CatalogueOperation {
+  id String @id @default(uuid()) @db.Uuid
+  ownerId String @db.Uuid
+  kind String
+  input Json
+  preview Json
+  result Json?
+  createdAt DateTime @default(now())
+  appliedAt DateTime?
+}
+
+model ExerciseDuplicateDismissal {
+  pairKey String @id
+  fingerprint String
+  ownerId String @db.Uuid
+  reason String
+  createdAt DateTime @default(now())
 }

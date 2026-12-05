@@ -424,7 +424,9 @@ export const ModelName = {
   CatalogueUpload: 'CatalogueUpload',
   BulkExerciseImport: 'BulkExerciseImport',
   BulkExerciseImportItem: 'BulkExerciseImportItem',
-  BulkExerciseSource: 'BulkExerciseSource'
+  BulkExerciseSource: 'BulkExerciseSource',
+  CatalogueOperation: 'CatalogueOperation',
+  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -440,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource" | "catalogueOperation" | "exerciseDuplicateDismissal"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2516,6 +2518,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CatalogueOperation: {
+      payload: Prisma.$CatalogueOperationPayload<ExtArgs>
+      fields: Prisma.CatalogueOperationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CatalogueOperationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CatalogueOperationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        findFirst: {
+          args: Prisma.CatalogueOperationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CatalogueOperationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        findMany: {
+          args: Prisma.CatalogueOperationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>[]
+        }
+        create: {
+          args: Prisma.CatalogueOperationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        createMany: {
+          args: Prisma.CatalogueOperationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CatalogueOperationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>[]
+        }
+        delete: {
+          args: Prisma.CatalogueOperationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        update: {
+          args: Prisma.CatalogueOperationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CatalogueOperationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CatalogueOperationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CatalogueOperationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CatalogueOperationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CatalogueOperationPayload>
+        }
+        aggregate: {
+          args: Prisma.CatalogueOperationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCatalogueOperation>
+        }
+        groupBy: {
+          args: Prisma.CatalogueOperationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueOperationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CatalogueOperationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CatalogueOperationCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExerciseDuplicateDismissal: {
+      payload: Prisma.$ExerciseDuplicateDismissalPayload<ExtArgs>
+      fields: Prisma.ExerciseDuplicateDismissalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExerciseDuplicateDismissalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExerciseDuplicateDismissalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        findFirst: {
+          args: Prisma.ExerciseDuplicateDismissalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExerciseDuplicateDismissalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        findMany: {
+          args: Prisma.ExerciseDuplicateDismissalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>[]
+        }
+        create: {
+          args: Prisma.ExerciseDuplicateDismissalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        createMany: {
+          args: Prisma.ExerciseDuplicateDismissalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExerciseDuplicateDismissalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>[]
+        }
+        delete: {
+          args: Prisma.ExerciseDuplicateDismissalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        update: {
+          args: Prisma.ExerciseDuplicateDismissalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExerciseDuplicateDismissalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExerciseDuplicateDismissalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExerciseDuplicateDismissalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExerciseDuplicateDismissalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExerciseDuplicateDismissalPayload>
+        }
+        aggregate: {
+          args: Prisma.ExerciseDuplicateDismissalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExerciseDuplicateDismissal>
+        }
+        groupBy: {
+          args: Prisma.ExerciseDuplicateDismissalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseDuplicateDismissalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExerciseDuplicateDismissalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExerciseDuplicateDismissalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2667,6 +2817,11 @@ export type EquipmentScalarFieldEnum = (typeof EquipmentScalarFieldEnum)[keyof t
 
 
 export const ExerciseScalarFieldEnum = {
+  aliases: 'aliases',
+  movementPattern: 'movementPattern',
+  variationTags: 'variationTags',
+  deletedAt: 'deletedAt',
+  mergedIntoId: 'mergedIntoId',
   measurementType: 'measurementType',
   defaultDurationSeconds: 'defaultDurationSeconds',
   id: 'id',
@@ -3010,6 +3165,31 @@ export const BulkExerciseSourceScalarFieldEnum = {
 } as const
 
 export type BulkExerciseSourceScalarFieldEnum = (typeof BulkExerciseSourceScalarFieldEnum)[keyof typeof BulkExerciseSourceScalarFieldEnum]
+
+
+export const CatalogueOperationScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  kind: 'kind',
+  input: 'input',
+  preview: 'preview',
+  result: 'result',
+  createdAt: 'createdAt',
+  appliedAt: 'appliedAt'
+} as const
+
+export type CatalogueOperationScalarFieldEnum = (typeof CatalogueOperationScalarFieldEnum)[keyof typeof CatalogueOperationScalarFieldEnum]
+
+
+export const ExerciseDuplicateDismissalScalarFieldEnum = {
+  pairKey: 'pairKey',
+  fingerprint: 'fingerprint',
+  ownerId: 'ownerId',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type ExerciseDuplicateDismissalScalarFieldEnum = (typeof ExerciseDuplicateDismissalScalarFieldEnum)[keyof typeof ExerciseDuplicateDismissalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3671,6 +3851,8 @@ export type GlobalOmitConfig = {
   bulkExerciseImport?: Prisma.BulkExerciseImportOmit
   bulkExerciseImportItem?: Prisma.BulkExerciseImportItemOmit
   bulkExerciseSource?: Prisma.BulkExerciseSourceOmit
+  catalogueOperation?: Prisma.CatalogueOperationOmit
+  exerciseDuplicateDismissal?: Prisma.ExerciseDuplicateDismissalOmit
 }
 
 /* Types for Logging */

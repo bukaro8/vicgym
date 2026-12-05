@@ -157,3 +157,13 @@ export type BulkExerciseImportItem = Prisma.BulkExerciseImportItemModel
  *
  */
 export type BulkExerciseSource = Prisma.BulkExerciseSourceModel
+/**
+ * Model CatalogueOperation
+ *
+ */
+export type CatalogueOperation = Prisma.CatalogueOperationModel
+/**
+ * Model ExerciseDuplicateDismissal
+ *
+ */
+export type ExerciseDuplicateDismissal = Prisma.ExerciseDuplicateDismissalModel

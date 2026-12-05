@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { uploadCloudinary, type UploadProgress } from "@/lib/cloudinary-upload";
 import type { LibraryInput, MediaChoice } from "@/lib/library-input";
-import { getExercisePrimaryMedia, getExerciseVideoMedia, hasExerciseIllustration, type ExerciseDisplayMedia } from "@/lib/exercise-media";
+import { getExercisePrimaryMedia, getExerciseVideoMedia, type ExerciseDisplayMedia } from "@/lib/exercise-media";
+import { CatalogueBrowser } from "./catalogue-browser";
 import { ExerciseMediaViewer } from "./exercise-media-viewer";
 
 export type LibraryExercise = {
   id: string; slug: string; name: string; active: boolean; currentRevisionId: string | null;
+  aliases?: string[]; movementPattern?: string | null; variationTags?: string[]; mergedIntoId?: string | null; deletedAt?: string | null;
   instructions: string | null; techniqueGuidance: string | null; techniqueUrl: string | null;
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   defaultTargetReps: number; defaultRestSeconds: number; repMode: LibraryInput["repMode"];
@@ -25,22 +27,19 @@ const control = "min-h-11 w-full rounded-xl border bg-background px-3 py-2 text-
 const button = "min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold disabled:opacity-50";
 
 function initialInput(primary: string): LibraryInput {
-  return { baseRevisionId: null, slug: "", name: "", active: true, instructions: "", techniqueGuidance: "",
+  return { baseRevisionId: null, slug: "", name: "", aliases: [], movementPattern: "", variationTags: [], active: true, instructions: "", techniqueGuidance: "",
     measurementType: "REPETITIONS", defaultDurationSeconds: null, defaultTargetReps: 12, defaultRestSeconds: 90, primaryMuscleId: primary, secondaryMuscleIds: [],
     equipmentIds: [], repMode: "TOTAL", loadTrackingType: "KILOGRAM", loadEntryMode: "TOTAL_LOAD",
     loadMultiplier: 1, techniqueUrl: "", image: { action: "keep" }, video: { action: "keep" } };
 }
 
-export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
-  exercises: LibraryExercise[]; muscles: Muscle[]; equipment: Equipment[];
+export function ExerciseLibraryManager({ exercises, muscles, equipment, ownerId }: {
+  exercises: LibraryExercise[]; muscles: Muscle[]; equipment: Equipment[]; ownerId?: string;
 }) {
   const router = useRouter();
-  const [query, setQuery] = useState("");
-  const [group, setGroup] = useState("");
-  const [equipmentId, setEquipmentId] = useState("");
-  const [status, setStatus] = useState("all");
-  const [missing, setMissing] = useState("");
   const [draft, setDraft] = useState<LibraryInput | null>(null);
+  const [aliasText, setAliasText] = useState("");
+  const [variationText, setVariationText] = useState("");
   const [source, setSource] = useState<LibraryExercise | null>(null);
   const [imageUpload, setImageUpload] = useState<Uploaded | null>(null);
   const [videoUpload, setVideoUpload] = useState<Uploaded | null>(null);
@@ -54,12 +53,14 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
   const [notice, setNotice] = useState("");
 
   function edit(exercise?: LibraryExercise, duplicate = false, active?: boolean) {
+    setAliasText((exercise?.aliases ?? []).join("\n")); setVariationText((exercise?.variationTags ?? []).join(", "));
     setError(""); setNotice(""); setPreview(null); setImageUpload(null); setVideoUpload(null);
     setSource(exercise ?? null); setRetryFile(null);
     setDraft(exercise ? {
       ...initialInput(muscles[0]?.id ?? ""),
       exerciseId: duplicate ? undefined : exercise.id, duplicateFromId: duplicate ? exercise.id : undefined,
       baseRevisionId: duplicate ? null : exercise.currentRevisionId, slug: duplicate ? `${exercise.slug}-copy` : exercise.slug,
+      aliases: exercise.aliases ?? [], movementPattern: exercise.movementPattern ?? "", variationTags: exercise.variationTags ?? [],
       name: duplicate ? `${exercise.name} (copy)` : exercise.name, active: active ?? (duplicate ? true : exercise.active),
       instructions: exercise.instructions ?? "", techniqueGuidance: exercise.techniqueGuidance ?? "",
       techniqueUrl: exercise.techniqueUrl ?? "", defaultTargetReps: exercise.defaultTargetReps,
@@ -118,14 +119,6 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
     finally { setBusy(false); }
   }
 
-  const filtered = exercises.filter((exercise) => {
-    const image = hasExerciseIllustration(exercise), video = getExerciseVideoMedia(exercise);
-    return (!query || `${exercise.name} ${exercise.slug}`.toLowerCase().includes(query.toLowerCase())) &&
-      (!group || exercise.muscles.some((item) => item.muscle.groupName === group || item.muscleId === group)) &&
-      (!equipmentId || exercise.requiredEquipment.some((item) => item.equipmentId === equipmentId)) &&
-      (status === "all" || exercise.active === (status === "active")) &&
-      (missing !== "image" || !image) && (missing !== "video" || !video);
-  });
   const image = draft?.image.action === "remove" ? null : imageUpload && draft?.image.action === "replace" ?
     { storagePath: imageUpload.storagePath, altText: draft.image.alt, provider: "vicgym-upload" } : source ? getExercisePrimaryMedia(source) : null;
   const videoPath = draft?.video.action === "remove" ? null : videoUpload && draft?.video.action === "replace" ?
@@ -136,23 +129,7 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
     <details className="mt-4 rounded-xl border p-3"><summary className="cursor-pointer font-semibold">Equipment availability</summary><p className="mt-2 text-sm text-muted-foreground">Enable equipment only after confirming it is available. Every required item must be available for coaching selection.</p><div className="mt-3 grid gap-2 sm:grid-cols-2">{equipment.map((item) => <label key={item.id} className="flex min-h-11 items-center gap-2"><input type="checkbox" checked={item.available} disabled={busy} onChange={() => void setEquipmentAvailable(item)}/>{item.name}</label>)}</div></details>
     {error && !draft && <p role="alert" className="mt-3 text-destructive">{error}</p>}
     {notice && <p role="status" className="mt-3 text-primary">{notice}</p>}
-    <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-      <input aria-label="Search exercises" className={control} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search name or slug" />
-      <select aria-label="Filter by muscle" className={control} value={group} onChange={(event) => setGroup(event.target.value)}><option value="">All muscles</option>
-        {[...new Set(muscles.map((item) => item.groupName).filter(Boolean))].map((name) => <option key={name!} value={name!}>{name}</option>)}
-        {muscles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-      <select aria-label="Filter by equipment" className={control} value={equipmentId} onChange={(event) => setEquipmentId(event.target.value)}><option value="">All equipment</option>{equipment.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-      <select aria-label="Filter by status" className={control} value={status} onChange={(event) => setStatus(event.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="archived">Archived</option></select>
-      <select aria-label="Filter missing media" className={control} value={missing} onChange={(event) => setMissing(event.target.value)}><option value="">All media</option><option value="image">Missing illustration</option><option value="video">Missing video</option></select>
-    </div>
-    <p className="mt-3 text-sm text-muted-foreground">{filtered.length} exercises</p>
-    <div className="mt-3 grid gap-3 sm:grid-cols-2">
-      {filtered.map((exercise) => <article key={exercise.id} className="rounded-2xl border bg-card p-4">
-        <div className="flex justify-between gap-3"><h2 className="font-semibold">{exercise.name}</h2><span className="text-sm">{exercise.active ? "Active" : "Archived"}</span></div>
-        <p className="mt-2 text-sm text-muted-foreground">{hasExerciseIllustration(exercise) ? "Illustration available" : "Illustration missing"} · {getExerciseVideoMedia(exercise) ? "Video available" : "Video missing"}</p>
-        <div className="mt-3 flex flex-wrap gap-2"><button className={button} disabled={busy} onClick={() => edit(exercise)}>Edit</button><button className={button} disabled={busy} onClick={() => edit(exercise, true)}>Duplicate</button><button className={button} disabled={busy} onClick={() => edit(exercise, false, !exercise.active)}>{exercise.active ? "Archive" : "Reactivate"}</button></div>
-      </article>)}
-    </div>
+    <CatalogueBrowser exercises={exercises} muscles={muscles} equipment={equipment} ownerId={ownerId} busy={busy} onEdit={edit}/>
     {draft && <EditorDialog busy={busy} onClose={() => setDraft(null)}>
       <div className="mx-auto max-w-4xl">
         <div className="flex items-center justify-between gap-4"><h2 className="text-2xl font-semibold">{draft.exerciseId ? "Edit exercise" : "Create exercise"}</h2><button className={button} disabled={busy} onClick={() => setDraft(null)}>Close draft</button></div>
@@ -160,6 +137,9 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
         <form className="mt-5 space-y-5" onSubmit={(event) => { event.preventDefault(); void send("preview"); }}>
           <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm">Name<input className={control} required value={draft.name} onChange={(event) => update("name", event.target.value)}/></label>
+            <label className="text-sm sm:col-span-2">Alternative names (one per line)<textarea className={control} value={aliasText} onChange={(event) => { setAliasText(event.target.value); update("aliases", event.target.value.split("\n").map((v) => v.trim()).filter(Boolean)); }}/></label>
+            <label className="text-sm">Movement pattern<input className={control} value={draft.movementPattern ?? ""} onChange={(event) => update("movementPattern", event.target.value)}/></label>
+            <label className="text-sm">Variation tags (comma separated)<input className={control} value={variationText} onChange={(event) => { setVariationText(event.target.value); update("variationTags", event.target.value.split(",").map((v) => v.trim()).filter(Boolean)); }}/></label>
             <label className="text-sm">Slug<input className={control} required disabled={Boolean(draft.exerciseId)} value={draft.slug} onChange={(event) => update("slug", event.target.value)}/></label>
             <label className="text-sm">Status<select className={control} value={String(draft.active)} onChange={(event) => update("active", event.target.value === "true")}><option value="true">Active</option><option value="false">Archived</option></select></label>
             <label className="text-sm">Primary muscle<select className={control} value={draft.primaryMuscleId} onChange={(event) => update("primaryMuscleId", event.target.value)}>{muscles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
@@ -196,6 +176,8 @@ export function ExerciseLibraryManager({ exercises, muscles, equipment }: {
         {preview && <section aria-label="Revision preview" className="mt-6 rounded-2xl border bg-card p-5">
           <h3 className="text-lg font-semibold">Publish {preview.name}?</h3>
           <dl className="mt-3 grid gap-2 text-sm">
+            <div><dt className="font-semibold">Alternative names</dt><dd>{preview.aliases?.join(", ") || "None"}</dd></div>
+            <div><dt className="font-semibold">Movement and variations</dt><dd>{preview.movementPattern || "Not classified"} · {preview.variationTags?.join(", ") || "No tags"}</dd></div>
             <div><dt className="font-semibold">Status</dt><dd>{source?.active === preview.active ? "" : "Change to "}{preview.active ? "Active" : "Archived"}</dd></div>
             <div><dt className="font-semibold">Primary muscle</dt><dd>{muscles.find((item) => item.id === preview.primaryMuscleId)?.name}</dd></div>
             <div><dt className="font-semibold">Secondary muscles</dt><dd>{muscles.filter((item) => preview.secondaryMuscleIds.includes(item.id)).map((item) => item.name).join(", ") || "None"}</dd></div>
@@ -222,7 +204,7 @@ function Selection({ title, items, value, onChange, disabled }: { title: string;
 function MediaUpload({ title, kind, busy, choice, upload, onFile, onChange }: { title: string; kind: "IMAGE" | "VIDEO"; busy: boolean; choice: MediaChoice; upload: Uploaded | null; onFile: (file?: File) => void; onChange: (choice: MediaChoice) => void }) {
   return <fieldset disabled={busy} className="rounded-2xl border p-4"><legend className="px-1 font-semibold">{title}</legend>
     <input type="file" aria-label={`Upload ${title}`} accept={kind === "IMAGE" ? "image/png,image/jpeg,image/webp" : "video/mp4"} onChange={(event) => onFile(event.target.files?.[0])} className="min-h-11 max-w-full text-sm"/>
-    <p className="text-xs text-muted-foreground">{kind === "IMAGE" ? "PNG, JPEG or WebP originals up to 50 MB and 25 megapixels. Resized to 1280 pixels before upload." : "Gemini MP4 up to 100 MB. Cloudinary stores a silent 5–10 second H.264 clip, up to 720p."}</p>
+    <p className="text-xs text-muted-foreground">{kind === "IMAGE" ? "PNG, JPEG or WebP originals up to 50 MB and 25 megapixels. Resized to 1280 pixels before upload." : "MP4 up to 100 MB. Cloudinary stores a silent H.264 clip from 0.5 to 10 seconds, up to 720p."}</p>
     {upload && <p className="mt-2 text-sm">{(upload.byteSize / 1024 / 1024).toFixed(2)} MB{upload.durationSeconds ? ` · ${upload.durationSeconds.toFixed(1)}s` : ""}</p>}
     {choice.action === "replace" && <label className="mt-2 block text-sm">Description<input className={control} value={choice.alt} onChange={(event) => onChange({ ...choice, alt: event.target.value })}/></label>}
     <div className="mt-3 flex gap-2"><button type="button" className={button} onClick={() => onChange({ action: "remove" })}>Remove</button><button type="button" className={button} onClick={() => onChange({ action: "keep" })}>Keep existing</button></div>

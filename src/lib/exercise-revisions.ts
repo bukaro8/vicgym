@@ -14,6 +14,7 @@ export function revisionMuscles(
 
 export function catalogueGuidance(exercise: {
   instructions?: string | null;
+  aliases?: string[];
   techniqueGuidance?: string | null;
   measurementType?: string; defaultDurationSeconds?: number | null;
   defaultRestSeconds?: number;
@@ -21,6 +22,7 @@ export function catalogueGuidance(exercise: {
   requiredEquipment?: Array<{ equipment: { name: string } }>;
 }) {
   return [
+    exercise.aliases?.length ? `alternative names: ${exercise.aliases.join(", ")}` : "",
     exercise.requiredEquipment?.length ? `requires ${exercise.requiredEquipment.map((item) => item.equipment.name).join(" and ")}` : "",
     exercise.instructions ? `instructions: ${exercise.instructions}` : "",
     exercise.techniqueGuidance ? `technique: ${exercise.techniqueGuidance}` : "",

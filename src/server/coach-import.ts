@@ -1,3 +1,4 @@
+import { preferredExercise } from "./exercise-redirects";
 import { measurementLabel } from "@/lib/exercise-measurement";
 import { Prisma, ProgramVersionSource, type PrismaClient } from "@/generated/prisma/client";
 import { z } from "zod";
@@ -143,8 +144,10 @@ export function parseCoachImport(raw: string): CoachImport {
 
 async function catalogueBySlug(db: Db, slugs: string[]) {
   const unique = [...new Set(slugs)];
-  const catalogue = await db.exercise.findMany({ where: { slug: { in: unique }, active: true }, include: { equipment: true, requiredEquipment: { include: { equipment: true } } } });
-  const available = new Map(catalogue.filter((exercise) => (!exercise.equipmentId || exercise.equipment?.available) && !(exercise.requiredEquipment ?? []).some((r) => !r.equipment.available)).map((exercise) => [exercise.slug, exercise]));
+  const catalogue = await db.exercise.findMany({ where: { slug: { in: unique }, deletedAt: null, OR: [{ active: true }, { mergedIntoId: { not: null } }] }, include: { equipment: true, requiredEquipment: { include: { equipment: true } } } });
+  const resolved = await Promise.all(catalogue.map(async (exercise) => ({ requestedSlug: exercise.slug, exercise: exercise.mergedIntoId ? await preferredExercise(db, exercise.id) : exercise })));
+  const available = new Map(resolved.filter(({ exercise }) => exercise.active !== false && !exercise.deletedAt).map(({ requestedSlug, exercise }) => [requestedSlug, exercise] as const).filter(([, exercise]) => (!exercise.equipmentId || exercise.equipment?.available) && !(exercise.requiredEquipment ?? []).some((r) => !r.equipment.available)));
+
   const unknown = unique.filter((slug) => !available.has(slug));
   if (unknown.length) error(`Unknown or unavailable verified VicGym exercise: ${unknown.join(", ")}.`);
   return available;
@@ -204,6 +207,7 @@ async function resolveCreation(db: Db, userId: string, input: CoachCreationImpor
       return { exerciseId: exercise.id, exerciseRevisionId: exercise.currentRevisionId, slug: exercise.slug, name: exercise.name, sets: item.sets, ...importedMeasurement(item, exercise), ...validateImportedLoad(item, exercise), restSeconds: item.restSeconds, autoRest: item.autoRest, position: item.position };
     }).sort((a, b) => a.position - b.position),
   })).sort((a, b) => a.rotationOrder - b.rotationOrder);
+  for (const day of days) if (new Set(day.exercises.map((e) => e.exerciseId)).size !== day.exercises.length) error(`Duplicate preferred exercise identity in ${day.slug}; choose one slot.`);
   const items = days.flatMap((day) => day.exercises.map((exercise) => ({ kind: "added" as const, day: day.name, exercise: exercise.name, details: [`Add to ${day.name} at position ${exercise.position}: ${exercise.sets} sets × ${measurementLabel(exercise)}, ${plannedLoadText(exercise)}, ${exercise.restSeconds} sec rest, auto rest ${exercise.autoRest ? "on" : "off"}.`] })));
   return { kind: "create", input, days, preview: buildPreview(input.program.slug, input.program.name, "create", null, 1, days, items) };
 }
@@ -271,6 +275,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
     day.exercises[existingIndex] = { ...existing, sets: change.sets ?? existing.sets, ...importedMeasurement({ targetReps: (existing.measurementType ?? "REPETITIONS") === "REPETITIONS" ? change.targetReps ?? existing.targetReps : change.targetReps, targetDurationSeconds: existing.measurementType === "DURATION" ? change.targetDurationSeconds ?? existing.targetDurationSeconds ?? undefined : change.targetDurationSeconds }, existing), ...updatedLoad, restSeconds: change.restSeconds ?? existing.restSeconds, autoRest: change.autoRest ?? existing.autoRest, position: change.position ?? existing.position };
   }
   for (const day of days.values()) {
+    if (new Set(day.exercises.map((e) => e.exerciseId)).size !== day.exercises.length) error(`Duplicate preferred exercise identity in ${day.slug}; choose one slot.`);
     const positions = new Set<number>();
     for (const exercise of day.exercises) { if (positions.has(exercise.position)) error(`Duplicate final position ${exercise.position} in ${day.slug}. Reorder changes must leave unique positions.`); positions.add(exercise.position); }
     day.exercises.sort((a, b) => a.position - b.position);
