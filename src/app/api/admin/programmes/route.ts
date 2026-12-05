@@ -40,6 +40,7 @@ const command = z.discriminatedUnion("action", [
       id,
       revision,
       activate: z.boolean(),
+      expectedActiveVersionId:id.optional(),
     })
     .strict(),
   z
@@ -128,6 +129,7 @@ export async function POST(request: Request) {
           body.id,
           body.revision,
           body.activate,
+          body.expectedActiveVersionId,
         );
         break;
       case "publish":

@@ -1,4 +1,4 @@
-import { completedWorkoutDurationMinutes } from "@/lib/workout-duration";
+import {coachingWorkoutDuration,summariseCoachingDurations} from "@/lib/coaching-duration";
 
 export type DashboardRange = "week" | "month" | "6months" | "all";
 export const dashboardRanges = [{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "6months", label: "6 months" }, { value: "all", label: "All" }] as const;
@@ -44,10 +44,13 @@ export function deriveDashboard(sessions: DashboardSession[], range: DashboardRa
     buckets.set(day, { date: day, label: unit === "week" ? `Week of ${label}` : label, sets: 0, workouts: 0, minutes: 0, reps: 0 });
     if (unit === "year") { date.setUTCFullYear(date.getUTCFullYear() + 1); day = date.toISOString().slice(0, 10); } else if (unit === "month") { date.setUTCMonth(date.getUTCMonth() + 1); day = date.toISOString().slice(0, 10); } else day = shiftDay(day, unit === "week" ? 7 : 1);
   }
+  const bucketSeconds=new Map<string,number>();
   const muscles = new Map(muscleGroupNames.map((name) => [name, 0]));
   for (const session of completed) {
     const bucket = buckets.get(key(localDay(session.completedAt!)))!;
-    bucket.workouts += 1; bucket.minutes += completedWorkoutDurationMinutes(session) ?? 0;
+    bucket.workouts += 1;
+    const seconds=coachingWorkoutDuration(session).reliableSeconds;
+    if(seconds!==null)bucketSeconds.set(bucket.date,(bucketSeconds.get(bucket.date)??0)+seconds);
     for (const exercise of session.exerciseSessions) {
       const sets = exercise.setLogs.filter((set) => set.completedAt !== null);
       const workSeconds = sets.reduce((sum, set) => sum + (set.actualDurationSeconds ?? 0), 0);
@@ -62,6 +65,7 @@ export function deriveDashboard(sessions: DashboardSession[], range: DashboardRa
       for (const [group, weight] of contributions) muscles.set(group, (muscles.get(group) ?? 0) + sets.length * weight);
     }
   }
-  const activity = [...buckets.values()];
-  return { range, unit, activity, muscles: [...muscles].map(([name, value]) => ({ name, value })), totals: { workouts: completed.length, sets: activity.reduce((sum, item) => sum + item.sets, 0), minutes: activity.reduce((sum, item) => sum + item.minutes, 0) } };
+  const activity = [...buckets.values()].map(bucket=>({...bucket,minutes:Math.round((bucketSeconds.get(bucket.date)??0)/60)}));
+  const duration=summariseCoachingDurations(completed);
+  return { range, unit, activity, excludedDurationSessions:duration.excludedDurationSessions, muscles: [...muscles].map(([name, value]) => ({ name, value })), totals: { workouts: completed.length, sets: activity.reduce((sum, item) => sum + item.sets, 0), minutes: duration.minutes } };
 }

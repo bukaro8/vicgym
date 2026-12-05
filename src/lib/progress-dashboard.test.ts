@@ -61,3 +61,10 @@ it("includes new muscles in the existing visualisation groups", () => {
   expect(result.muscles.find(m => m.name === "Back")?.value).toBe(0.5);
   expect(result.muscles.find(m => m.name === "Chest")?.value).toBe(0.5);
 });
+
+it("excludes unreliable durations without losing completed workout or set counts",()=>{
+ const normal=workout(),unreliable={...workout(),startedAt:new Date("2026-10-01T09:00:00Z")};
+ const missing={...workout(),exerciseSessions:[]};
+ const result=deriveDashboard([normal,unreliable,missing],"month",now);
+ expect(result.totals).toEqual({workouts:3,sets:2,minutes:30});expect(result.excludedDurationSessions).toBe(2);expect(result.activity.reduce((n,b)=>n+b.minutes,0)).toBe(30);
+});

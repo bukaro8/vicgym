@@ -1,11 +1,12 @@
 import { revisionMuscles } from "@/lib/exercise-revisions";
 import type { Prisma } from "@/generated/prisma/client";
 import type { PrismaClient } from "@/generated/prisma/client";
-import { completedWorkoutDurationMinutes } from "@/lib/workout-duration";
+import {summariseCoachingDurations} from "@/lib/coaching-duration";
 import { performanceFromSession, periodStart, progressChange, setVolume, type CompletedExerciseSession, type ProgressPeriod, weeklyBuckets } from "@/server/progress-calculations";
 
 export type ProgressOverview = {
   period: ProgressPeriod;
+  excludedDurationSessions:number;
   totals: { workouts: number; sets: number; minutes: number; volumeKgReps: number | null };
   weekly: Array<{ weekStart: string; workouts: number; sets: number }>;
   primaryMuscles: Array<{ name: string; sets: number }>;
@@ -43,7 +44,8 @@ export async function getProgressOverview(prisma: PrismaClient, userId: string, 
     include: { exerciseSessions: { include: { exerciseRevision: true, setLogs: { where: { completedAt: { not: null } } }, exercise: { include: { muscles: { include: { muscle: true } } } } } } },
   });
   const raw = sessions.flatMap((session) => session.exerciseSessions.map((item) => toCompletedExerciseSession({ ...item, workoutSession: session })).filter((item): item is CompletedExerciseSession => item !== null));
-  const totals = { workouts: sessions.length, sets: raw.reduce((total, item) => total + item.sets.length, 0), minutes: sessions.reduce((total, session) => total + (completedWorkoutDurationMinutes(session) ?? 0), 0), volumeKgReps: null as number | null };
+  const duration=summariseCoachingDurations(sessions);
+  const totals = { workouts: sessions.length, sets: raw.reduce((total, item) => total + item.sets.length, 0), minutes: duration.minutes, volumeKgReps: null as number | null };
   const volumes = raw.map(totalVolume).filter((value): value is number => value !== null); totals.volumeKgReps = volumes.length ? volumes.reduce((total, value) => total + value, 0) : null;
   const primary = new Map<string, number>(); const secondary = new Map<string, number>();
   for (const item of raw) for (let index = 0; index < item.sets.length; index += 1) { item.primaryMuscles.forEach((name) => primary.set(name, (primary.get(name) ?? 0) + 1)); item.secondaryMuscles.forEach((name) => secondary.set(name, (secondary.get(name) ?? 0) + 1)); }
@@ -54,7 +56,7 @@ export async function getProgressOverview(prisma: PrismaClient, userId: string, 
     const ordered = [...history].sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime()); const current = performanceFromSession(ordered[0]); const previous = ordered[1] ? performanceFromSession(ordered[1]) : null;
     return { slug: ordered[0].exerciseSlug, name: ordered[0].exerciseName, change: progressChange(current, previous ?? undefined), current, previous };
   }).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 8);
-  return { period, totals, weekly, primaryMuscles: [...primary.entries()].map(([name, sets]) => ({ name, sets })).sort((a, b) => b.sets - a.sets), secondaryMuscles: [...secondary.entries()].map(([name, sets]) => ({ name, sets })).sort((a, b) => b.sets - a.sets), highlights, hasActivity: sessions.length > 0 };
+  return { period, excludedDurationSessions:duration.excludedDurationSessions, totals, weekly, primaryMuscles: [...primary.entries()].map(([name, sets]) => ({ name, sets })).sort((a, b) => b.sets - a.sets), secondaryMuscles: [...secondary.entries()].map(([name, sets]) => ({ name, sets })).sort((a, b) => b.sets - a.sets), highlights, hasActivity: sessions.length > 0 };
 }
 
 export async function getExerciseHistory(prisma: PrismaClient, userId: string, slug: string) {

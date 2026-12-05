@@ -1,4 +1,5 @@
 import "server-only";
+import {limitationsKnown,type StoredCoachingProfile} from "@/lib/coaching-profile";
 
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { AuthenticatedUser } from "@/server/auth";
@@ -23,7 +24,7 @@ export async function getProgrammeRequest(prisma: PrismaClient, requestId: strin
   return prisma.programmeRequest.findUnique({ where: { id: requestId }, include: { createdProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true, days: { orderBy: { rotationOrder: "asc" }, select: { name: true, slug: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } }, user: { select: { id: true, email: true, onboardingProfile: true, settings: { select: { activeProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true } } } } } } } } } });
 }
 
-type CoachBriefProfile = {
+type CoachBriefProfile = StoredCoachingProfile & {
   goal?: string | null;
   trainingDaysPerWeek?: number | null;
   sessionLengthMinutes?: number | null;
@@ -35,7 +36,7 @@ type CoachBriefProfile = {
   outsideGymActivity?: string | null;
   averageDailySteps?: number | null;
   trainingPreferences?: string | null;
-  hasLimitations?: boolean | null;
+  hasLimitations?: boolean;
   limitationsText?: string | null;
   personalPriorities?: string | null;
   additionalNotes?: string | null;
@@ -44,9 +45,15 @@ type CoachBriefProfile = {
 export function formatStoredCoachBrief(profile: CoachBriefProfile): string {
   const frequency = profile?.trainingDaysPerWeek ? `${profile.trainingDaysPerWeek} days per week` : "Not provided";
   const session = profile?.sessionLengthMinutes ? `${profile.sessionLengthMinutes} minutes` : "Not provided";
-  const limitations = profile?.limitationsText ?? (profile?.hasLimitations ? "Reported; no details provided" : "None reported");
+  const limitations = profile?.limitationsText?.trim() || (limitationsKnown(profile)?profile?.hasLimitations?"Reported; no details provided":"None reported":"Not confirmed");
   return [
     `Goal: ${questionnaireLabel(profile?.goal)}`,
+    `Training objectives: ${profile?.trainingObjectives?.trim()||"Not provided"}`,
+    `Preferred training days: ${profile?.preferredTrainingDays?.length?profile.preferredTrainingDays.map(i=>["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i]).join(", "):"Not provided"}`,
+    `Exercise restrictions: ${profile?.exerciseRestrictions?.trim()||"Not provided"}`,
+    `Excluded exercise identities: ${profile?.excludedExerciseIds?.join(", ")||"None recorded"}`,
+    `Equipment: ${profile?.equipmentRestricted?profile.availableEquipmentIds?.join(", ")||"Equipment-free exercises only":"Available gym equipment"}`,
+    `Administrator coaching notes: ${profile?.adminCoachingNotes?.trim()||"Not provided"}`,
     `Training frequency: ${frequency}`,
     `Session length: ${session}`,
     `Experience: ${questionnaireLabel(profile?.experience)}`,
@@ -59,7 +66,7 @@ export function formatStoredCoachBrief(profile: CoachBriefProfile): string {
     `Training preferences: ${profile?.trainingPreferences ?? "Not provided"}`,
     `Limitations: ${limitations}`,
     `Personal priorities: ${profile?.personalPriorities ?? "Not provided"}`,
-    `Additional notes: ${profile?.additionalNotes ?? "None"}`,
+    `${profile?.coachingReviewedAt?"Original onboarding notes (reference only; current saved coaching settings take precedence)":"Additional notes"}: ${profile?.additionalNotes ?? "None"}`,
   ].join("\n");
 }
 

@@ -110,3 +110,9 @@ describe("administrator programme request processing", () => {
     expect(prompt).toContain("email body text only"); expect(prompt).toContain("first 1–2 weeks"); expect(prompt).toContain("If current steps are known"); expect(prompt).toContain("actual workout performance");
   });
 });
+
+it("renders saved coaching settings and separates original onboarding notes",()=>{
+ const brief=formatStoredCoachBrief({trainingObjectives:"Strength and balance",preferredTrainingDays:[1,4],trainingPreferences:"Heavy compounds",exerciseRestrictions:"Avoid overhead pressing",adminCoachingNotes:"Preserve established volume",coachingReviewedAt:new Date(),limitationsConfirmed:true,hasLimitations:false,limitationsText:"",additionalNotes:"Original intake"});
+ for(const text of ["Strength and balance","Tuesday, Friday","Heavy compounds","Avoid overhead pressing","Preserve established volume","Limitations: None reported","current saved coaching settings take precedence"])expect(brief).toContain(text);
+ expect(formatStoredCoachBrief(null)).toContain("Limitations: Not confirmed");
+});

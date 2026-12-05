@@ -19,3 +19,10 @@ export function restTimerTarget(rest: {
     const adjustmentSeconds = adjustments.reduce((n, a) => n + (a && typeof a === "object" && typeof a.seconds === "number" && Number.isFinite(a.seconds) ? a.seconds : 0), 0);
     return { adjustmentSeconds, targetSeconds: typeof rest.configuredSeconds === "number" && Number.isFinite(rest.configuredSeconds) ? Math.max(0, rest.configuredSeconds + adjustmentSeconds) : null };
 }
+export const coachingDurationNote="Logged session spans include rest and cardio. Sessions with missing timestamps, a span over 6h or an activity gap over 1h are excluded; active exercise time is not inferred.";
+export function summariseCoachingDurations(sessions:WorkoutDurationInput[]){
+ let reliableSeconds=0,excludedDurationSessions=0;
+ for(const session of sessions){const result=coachingWorkoutDuration(session);if(result.reliableSeconds===null)excludedDurationSessions++;else reliableSeconds+=result.reliableSeconds;}
+ return {reliableSeconds,minutes:Math.round(reliableSeconds/60),excludedDurationSessions};
+}
+export function coachingDurationLabel(input:WorkoutDurationInput){const duration=coachingWorkoutDuration(input);return duration.reliableSeconds===null?"Duration unavailable (unreliable timestamps)":`${Math.round(duration.reliableSeconds/60)} min logged session span`;}

@@ -1,3 +1,4 @@
+import {programmePublicationDetails} from "@/lib/programme-changes";
 import { permitsCoachingExercise } from "@/lib/coaching-profile";
 import { randomUUID, createHash } from "node:crypto";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
@@ -554,7 +555,7 @@ async function resolveDraft(
     )
     .digest("hex");
   const oldDoc = base
-    ? versionDocument(base, program?.name ?? doc.name, doc.slug)
+    ? versionDocument(base, base.nameSnapshot ?? program?.name ?? doc.name, doc.slug)
     : null;
   const changes = {
     addedDays: doc.days
@@ -583,6 +584,7 @@ async function resolveDraft(
       warnings: [...new Set(warnings)],
       changes,
       analysis: analyseProgramme(doc, data.profiles, data.catalogue),
+      details:programmePublicationDetails(oldDoc,doc,Object.fromEntries(data.catalogue.map(e=>[e.id,e.name]))),
       state,
     },
   };
@@ -593,10 +595,16 @@ export async function previewProgrammeDraft(
   id: string,
   revision: number,
   activate: boolean,
+  expectedActiveVersionId?:string,
 ) {
   assertAdminUser(actor);
   return db.$transaction(async (tx) => {
     const draft = await ownedDraft(tx, actor, id);
+    if(expectedActiveVersionId){
+      if(!draft.traineeId)throw new LibraryConflict("Assign this draft before previewing a programme review");
+      const settings=await tx.appSettings.findUnique({where:{userId:draft.traineeId??""},select:{activeProgramId:true,activeProgram:{select:{activeVersionId:true}}}});
+      if(draft.baseVersionId!==expectedActiveVersionId||settings?.activeProgramId!==draft.programId||settings?.activeProgram?.activeVersionId!==expectedActiveVersionId)throw new LibraryConflict("The active programme changed. Export fresh review context.");
+    }
     if (draft.revision !== revision)
       throw new LibraryConflict("Save or reload this draft before previewing");
     const { preview } = await resolveDraft(tx, draft, activate);
@@ -610,7 +618,7 @@ export async function previewProgrammeDraft(
       },
     });
     return { ...preview, token };
-  });
+  },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:30000});
 }
 async function completePendingRequest(
   tx: Prisma.TransactionClient,

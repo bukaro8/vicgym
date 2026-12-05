@@ -1,4 +1,6 @@
 "use client";
+import {ProgrammePublicationDetails} from "./programme-publication-details";
+import type {ProgrammePublicationDetails as Details} from "@/lib/programme-changes";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -27,6 +29,8 @@ export function ExternalAiCoaching({
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   const [mode,setMode]=useState<"create"|"review">(initialMode);
+  const [activate,setActivate]=useState(false),[confirmed,setConfirmed]=useState(false),[publication,setPublication]=useState<{id:string;token:string;revision:number;versionNumber:number;summary:string;warnings:string[];details:Details}|null>(null);
+  function clearPublication(){setPublication(null);setConfirmed(false);}
   const [preview, setPreview] = useState<{
     name: string;
     exerciseCount: number;
@@ -34,6 +38,8 @@ export function ExternalAiCoaching({
   } | null>(null);
   function select(id: string) {
     generation.current++;
+    clearPublication();
+    setActivate(false);
     setTraineeId(id);
     setContext(null);
     setJson("");
@@ -42,6 +48,8 @@ export function ExternalAiCoaching({
     setNotice("");
   }
   async function exportContext() {
+    clearPublication();
+    setPreview(null);
     setBusy(true);
     setError("");
     const version = generation.current;
@@ -59,7 +67,8 @@ export function ExternalAiCoaching({
       setBusy(false);
     }
   }
-  async function submit(action: "validate" | "import") {
+  async function submit(action: "validate" | "import", forPublication=false) {
+    clearPublication();
     setBusy(true);
     setError("");
     try {
@@ -72,8 +81,13 @@ export function ExternalAiCoaching({
       });
       const result = await r.json();
       if (!r.ok) throw new Error(result.error);
-      if (action === "import")
-        router.push(`/admin/programmes/${result.draftId}`);
+      if (action === "import"){
+        if(forPublication){
+          const r=await fetch("/api/admin/programmes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"preview",id:result.draftId,revision:result.revision,activate,...(mode==="review"?{expectedActiveVersionId:context?.baseVersionId}:{})})});
+          const preview=await r.json();if(!r.ok)throw new Error(preview.error);
+          setPublication({...preview,id:result.draftId});
+        }else router.push(`/admin/programmes/${result.draftId}`);
+      }
       else setPreview(result);
     } catch (e) {
       setPreview(null);
@@ -84,6 +98,7 @@ export function ExternalAiCoaching({
   }
   async function file(file?: File) {
     if (!file) return;
+    clearPublication();
     setPreview(null);
     setError("");
     if (file.size > MAX_AI_JSON_BYTES) {
@@ -97,6 +112,16 @@ export function ExternalAiCoaching({
     } catch {
       setError("The selected file could not be read. Paste its JSON instead.");
     }
+  }
+  async function publish(){
+    if(!publication||!confirmed)return;
+    setBusy(true);setError("");
+    try{
+      const r=await fetch("/api/admin/programmes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"publish",id:publication.id,revision:publication.revision,token:publication.token,confirmation:"PUBLISH_PROGRAMME"})});
+      const result=await r.json();if(!r.ok)throw new Error(result.error);
+      setNotice(`Published immutable programme version ${result.versionNumber??publication.versionNumber}${activate?" and assigned it for future workouts":" without changing the current assignment"}. Existing workouts are unchanged.`);
+      clearPublication();setPreview(null);setContext(null);setJson("");router.refresh();
+    }catch(e){clearPublication();setError(e instanceof Error?e.message:"Publication failed. Preview again.");}finally{setBusy(false);}
   }
   async function copy() {
     try {
@@ -240,6 +265,7 @@ export function ExternalAiCoaching({
           value={json}
           onChange={(e) => {
             setJson(e.target.value);
+            clearPublication();
             setPreview(null);
           }}
           placeholder="Paste the complete programme JSON"
@@ -269,9 +295,10 @@ export function ExternalAiCoaching({
               ))}
             </ul>
             <p className="text-sm">
-              Open the draft to edit prescriptions, review analysis, approve and
-              assign. Importing alone does not publish or activate it.
+              Preview the complete proposal below and approve it here, or optionally open the visual builder. Importing alone never publishes or assigns.
             </p>
+            <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={activate} disabled={busy} onChange={e=>{setActivate(e.target.checked);clearPublication();}}/>Assign this version to the trainee after approval</label>
+            <button className={button+" bg-primary text-primary-foreground"} disabled={busy} onClick={()=>void submit("import",true)}>Preview publication</button>
             <button
               className={button + " bg-primary text-primary-foreground"}
               disabled={busy}
@@ -282,6 +309,7 @@ export function ExternalAiCoaching({
           </div>
         )}
       </section>
+      {publication&&<section aria-label="AI publication preview" className="space-y-4 rounded-2xl border bg-card p-5"><h2 className="text-xl font-semibold">Review version {publication.versionNumber}</h2><p className="text-sm">{publication.summary}</p>{publication.warnings.map(w=><p key={w} className="text-sm text-amber-800">{w}</p>)}<ProgrammePublicationDetails details={publication.details}/><label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/>I reviewed all changes, the trainee and the assignment choice.</label><button className={button+" bg-primary text-primary-foreground"} disabled={busy||!confirmed} onClick={()=>void publish()}>Approve and publish programme</button></section>}
     </div>
   );
 }

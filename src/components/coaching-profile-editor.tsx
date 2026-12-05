@@ -1,4 +1,5 @@
 "use client";
+import {useRouter} from "next/navigation";
 import { useEffect, useState } from "react";
 import { coachingProfileSchema, emptyCoachingProfile, type CoachingProfileInput } from "@/lib/coaching-profile";
 import { trainingGoals, trainingExperiences, limitationAreas } from "@/lib/onboarding";
@@ -17,6 +18,7 @@ export function CoachingProfileEditor({ userId, equipment, exercises }: {
     }>;
 }) {
     const [value, setValue] = useState<CoachingProfileInput>(emptyCoachingProfile), [updatedAt, setUpdatedAt] = useState<string | null>(null), [loaded, setLoaded] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(""), [notice, setNotice] = useState("");
+    const router=useRouter();
     const endpoint = `/api/admin/users/${userId}/coaching-profile`;
     useEffect(() => { let ignore = false; fetch(endpoint, { cache: "no-store" }).then(async (r) => { const body = await r.json(); if (!r.ok)
         throw new Error(body.error); if (!ignore) {
@@ -36,6 +38,7 @@ export function CoachingProfileEditor({ userId, equipment, exercises }: {
         if (!r.ok)
             throw new Error(body.error);
         setUpdatedAt(body.updatedAt);
+        router.refresh();
         setNotice(body.readiness.readyForGeneration ? "Coaching profile saved. Ready for programme generation." : "Profile saved. Still needed: " + body.readiness.requiredMissing.join("; "));
     }
     catch (e) {

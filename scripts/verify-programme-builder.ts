@@ -680,8 +680,36 @@ async function main() {
     const restricted=await exportAiCoachingContext(db,actor,second.id);
     assert(!restricted.context.catalogue.some(e=>e.exerciseId===machine.id));
     assert.deepEqual([await db.workoutProgram.count(),await db.programVersion.count(),await db.workoutSession.count()],counts,"Profile and review drafts must preserve programme versions, assignments and history");
+    const latestProfile=await getCoachingProfile(db,actor,second.id);
+    await saveCoachingProfile(db,actor,second.id,{...latestProfile.value,excludedExerciseIds:[]},latestProfile.updatedAt);
+    const baseline=await db.programVersion.findUniqueOrThrow({where:{id:freshResult.versionId},include:{days:{include:{workoutExercises:true}}}});
+    const historyBefore=await control.query(`SELECT jsonb_build_object('sessions',(SELECT jsonb_agg(to_jsonb(w) ORDER BY id) FROM "WorkoutSession" w),'exercises',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM "ExerciseSession" e),'sets',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM "SetLog" s)) snapshot`);
+    const structure={...reviewProposal,programme:{...reviewProposal.programme,name:"AI restructured strength",notes:"Preserve capacity; justified structure fixture"},weeklySchedule:["recovery-strength",null,"all",null,"all",null,null],days:[
+      {slug:"recovery-strength",name:"New recovery strength",exercises:[{exerciseId:hold.id,exerciseRevisionId:hold.revisionId,measurementType:"DURATION",sets:2,targetDurationSeconds:45,load:null,restSeconds:60,autoRest:true}]},
+      {dayId:freshDay.id,slug:"all",name:"Renamed full body",exercises:[{...reviewProposal.days[0].exercises[0],sets:4,restSeconds:75,targetRpe:8,progressionTarget:"Known selector increment only",coachingNotes:"Maintain technique"},{exerciseId:pressNow.id,exerciseRevisionId:pressNow.revisionId,measurementType:"REPETITIONS",sets:3,targetReps:10,load:null,restSeconds:90,autoRest:false}]}
+    ]};
+    const complete=await importAiCoachingDraft(db,actor,second.id,JSON.stringify(structure),reviewOptions);
+    const completeDoc=(await db.programmeDraft.findUniqueOrThrow({where:{id:complete.draftId}})).document as BuilderDocument;
+    assert.equal(completeDoc.days[1].key,freshDay.id,"Renames preserve the existing day key and slug");
+    await assert.rejects(()=>previewProgrammeDraft(db,actor,complete.draftId,complete.revision,true,randomUUID()),/active programme changed/);
+    const completePreview=await previewProgrammeDraft(db,actor,complete.draftId,complete.revision,true,freshResult.versionId);
+    for(const category of ["Programme renamed","Day renamed","Added day","Day reordered","Exercise reordered","Changed in","Removed from","Weekly schedule"])assert(completePreview.details.changes.some(c=>c.includes(category)),`Preview must include ${category}`);
+    await assert.rejects(()=>publishProgrammeDraft(db,actor,complete.draftId,complete.revision,randomUUID()),/fresh publication preview/);
+    const publishedComplete=await publishProgrammeDraft(db,actor,complete.draftId,complete.revision,completePreview.token);
+    assert.equal(publishedComplete.programId,current.id);
+    const restructured=await db.programVersion.findUniqueOrThrow({where:{id:publishedComplete.versionId},include:{days:{orderBy:{rotationOrder:"asc"},include:{workoutExercises:{orderBy:{position:"asc"}}}}}});
+    assert.equal(restructured.nameSnapshot,"AI restructured strength");assert.deepEqual(restructured.weeklySchedule,structure.weeklySchedule);
+    assert.equal(restructured.days[1].slug,"all");assert.equal(restructured.days[1].name,"Renamed full body");assert.equal(restructured.days[1].workoutExercises[0].sets,4);
+    assert.deepEqual(await db.programVersion.findUniqueOrThrow({where:{id:freshResult.versionId},include:{days:{include:{workoutExercises:true}}}}),baseline,"Published source version is immutable");
+    assert.deepEqual((await control.query(`SELECT jsonb_build_object('sessions',(SELECT jsonb_agg(to_jsonb(w) ORDER BY id) FROM "WorkoutSession" w),'exercises',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM "ExerciseSession" e),'sets',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM "SetLog" s)) snapshot`)).rows,historyBefore.rows,"Publication must preserve active and historical workouts exactly");
+    const removeDayProposal={...structure,weeklySchedule:null,days:[{...structure.days[1],dayId:restructured.days[1].id}]};
+    const removed=await importAiCoachingDraft(db,actor,second.id,JSON.stringify(removeDayProposal),{mode:"review",baseVersionId:publishedComplete.versionId});
+    const removedPreview=await previewProgrammeDraft(db,actor,removed.draftId,removed.revision,false,publishedComplete.versionId);
+    assert(removedPreview.details.changes.some(c=>c.includes("Removed day")));
+    await publishProgrammeDraft(db,actor,removed.draftId,removed.revision,removedPreview.token);
+    await assert.rejects(()=>importAiCoachingDraft(db,actor,second.id,JSON.stringify(removeDayProposal),{mode:"review",baseVersionId:publishedComplete.versionId}),/newer programme version/);
     console.log(
-      "Verified populated additive migrations, missing-profile capture, optimistic coaching edits, restricted catalogue filtering, same-programme review drafts and stale-base rejection; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
+      "Verified complete AI restructuring/publication, day identity preservation, all-change previews, removal/reordering, stale approval rejection and exact immutable workout preservation; populated additive migrations, missing-profile capture, optimistic coaching edits, restricted catalogue filtering, same-programme review drafts and stale-base rejection; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
     );
   } finally {
     await db.$disconnect();

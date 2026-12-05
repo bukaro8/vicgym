@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
 const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push,refresh:vi.fn() }) }));
 import { ExternalAiCoaching } from "./external-ai-coaching";
 const trainees = [
   { id: "one", email: "one@example.invalid" },
@@ -102,4 +102,16 @@ it("shows missing information before allowing generation and preserves review ba
  expect(await screen.findByRole("alert")).toHaveTextContent("Experience level");expect(screen.getByRole("button",{name:"Copy prompt"})).toBeDisabled();
  expect(fetcher.mock.calls[0][0]).toContain("mode=review");
  expect(screen.getByRole("link",{name:"Manage coaching profile →"})).toHaveAttribute("href","/admin/users/one?tab=profile");
+});
+
+it("previews all changes and requires explicit approval before direct publication",async()=>{
+ const details={changes:["Day renamed [upper]: Upper → Upper strength"],programme:{name:"Revised strength",slug:"strength",notes:"Keep capacity",weeklySchedule:null,days:[{slug:"upper",name:"Upper strength",exercises:["Press · 4 × 10 reps · 90s rest"]}]}};
+ const fetcher=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>({name:"Revised strength",exerciseCount:1,days:[{name:"Upper strength",exercises:1}]})}).mockResolvedValueOnce({ok:true,json:async()=>({draftId:"draft",revision:2})}).mockResolvedValueOnce({ok:true,json:async()=>({token:"receipt",revision:2,versionNumber:3,summary:"Publish without switching assignment",warnings:[],details})}).mockResolvedValueOnce({ok:true,json:async()=>({versionNumber:3})});vi.stubGlobal("fetch",fetcher);
+ render(<ExternalAiCoaching trainees={trainees} initialTraineeId="one"/>);
+ fireEvent.change(screen.getByLabelText("AI programme JSON"),{target:{value:"{}"}});fireEvent.click(screen.getByRole("button",{name:"Validate proposal"}));
+ fireEvent.click(await screen.findByRole("button",{name:"Preview publication"}));
+ expect(await screen.findByText("Day renamed [upper]: Upper → Upper strength")).toBeInTheDocument();
+ expect(screen.getByRole("button",{name:"Approve and publish programme"})).toBeDisabled();expect(fetcher).toHaveBeenCalledTimes(3);
+ fireEvent.click(screen.getByLabelText("I reviewed all changes, the trainee and the assignment choice."));fireEvent.click(screen.getByRole("button",{name:"Approve and publish programme"}));
+ await screen.findByText(/Published immutable programme version 3/);expect(JSON.parse(fetcher.mock.calls[3][1].body)).toEqual({action:"publish",id:"draft",revision:2,token:"receipt",confirmation:"PUBLISH_PROGRAMME"});expect(push).not.toHaveBeenCalled();
 });

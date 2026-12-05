@@ -1,4 +1,6 @@
 "use client";
+import { ProgrammePublicationDetails } from "./programme-publication-details";
+import type {ProgrammePublicationDetails as Details} from "@/lib/programme-changes";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, GripVertical, Plus, Save } from "lucide-react";
@@ -13,7 +15,7 @@ import {
   type BuilderSlot,
   type BuilderProfile,
 } from "@/lib/programme-builder";
-import { loadInputLabel, formatLoad } from "@/lib/load-tracking";
+import { loadInputLabel } from "@/lib/load-tracking";
 import { ProgrammeExercisePicker } from "./programme-exercise-picker";
 import { ProgrammeAnalysis } from "./programme-analysis";
 import { programmeCommand } from "./programme-manager";
@@ -32,6 +34,7 @@ export type BuilderInitial = {
   archived: boolean;
 };
 type PublicationPreview = {
+  details?:Details;
   token: string;
   revision: number;
   versionNumber: number;
@@ -763,42 +766,7 @@ export function ProgrammeBuilder({
               {w}
             </p>
           ))}
-          <div className="grid gap-3 md:grid-cols-2">
-            {doc.days.map((d) => (
-              <div key={d.key} className="rounded-xl border p-3">
-                <h3 className="font-semibold">{d.name}</h3>
-                <ol className="mt-2 space-y-2 text-sm">
-                  {d.exercises.map((s) => (
-                    <li key={s.key}>
-                      <strong>
-                        {profileForSlot(s, profiles, catalogue)?.name}
-                      </strong>{" "}
-                      · {s.sets} ×{" "}
-                      {s.measurementType === "DURATION"
-                        ? `${s.targetDurationSeconds}s`
-                        : `${s.targetReps} reps`}{" "}
-                      ·{" "}
-                      {formatLoad(
-                        s.loadTrackingType,
-                        s.loadEntryMode,
-                        s.loadValue,
-                        {
-                          legacyWeightKg: s.legacyWeightKg,
-                          blank: "Load not set",
-                        },
-                      )}{" "}
-                      · {s.restSeconds}s rest
-                      {s.targetRpe !== null ? ` · RPE ${s.targetRpe}` : ""}
-                      {s.progressionTarget && (
-                        <p>Progression: {s.progressionTarget}</p>
-                      )}
-                      {s.coachingNotes && <p>Coaching: {s.coachingNotes}</p>}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
+          <ProgrammePublicationDetails details={preview.details}/>
           <label className="flex min-h-11 items-center gap-2 text-sm">
             <input
               type="checkbox"

@@ -154,3 +154,20 @@ describe("external AI proposal contract", () => {
 it("differentiates an optimisation draft from a new programme and preserves demonstrated capacity",()=>{
  const prompt=buildExternalAiPrompt({},"review");expect(prompt).toContain("Preserve its programme slug");expect(prompt).not.toContain("Create an independent programme");expect(prompt).toContain("actual completed sets");expect(prompt).toContain("CURRENT eligible");expect(prompt).toContain("Justify significant changes");
 });
+
+it("preserves day identities through renaming/reordering and treats schedule omission compatibly",()=>{
+ const initial=parseAiProgramme(JSON.stringify(proposal()),[profile]);
+ const input=proposal();input.days[0].name="Renamed upper";
+ const result=parseAiProgramme(JSON.stringify(input),[profile],initial);
+ expect(result.days[0].key).toBe(initial.days[0].key);expect(result.days[0].slug).toBe(initial.days[0].slug);expect(result.days[0].name).toBe("Renamed upper");
+ const withId={...input,days:input.days.map(d=>({...d,dayId:initial.days[0].key}))};
+ expect(parseAiProgramme(JSON.stringify(withId),[profile],initial).days[0].key).toBe(initial.days[0].key);
+ expect(()=>parseAiProgramme(JSON.stringify({...withId,days:[{...withId.days[0],slug:"changed-identity"}]}),[profile],initial)).toThrow(/preserve its slug/);
+ const {weeklySchedule:ignoredSchedule,...legacy}=input;void ignoredSchedule;
+ const scheduled={...initial,weeklySchedule:[initial.days[0].key,null,null,null,null,null,null]};
+ expect(parseAiProgramme(JSON.stringify(legacy),[profile],scheduled).weeklySchedule).toBeNull();
+ const replacing={...legacy,days:[{...input.days[0],slug:"replacement"}]};
+ expect(parseAiProgramme(JSON.stringify(replacing),[profile],scheduled).weeklySchedule).toBeNull();
+ expect(()=>parseAiProgramme(JSON.stringify({...replacing,weeklySchedule:["upper",null,null,null,null,null,null]}),[profile],scheduled)).toThrow(/listed workout-day slug/);
+ expect(parseAiProgramme(JSON.stringify({...replacing,weeklySchedule:null}),[profile],scheduled).weeklySchedule).toBeNull();
+});

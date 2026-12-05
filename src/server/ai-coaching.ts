@@ -2,7 +2,7 @@ import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { assertAdminUser, type AuthenticatedUser } from "@/lib/authorization";
 import { aiProgrammeJsonSchema, buildExternalAiPrompt, parseAiProgramme, canonicalAiDraft, } from "@/lib/ai-programme";
 import { builderDocumentSchema, type BuilderDocument, } from "@/lib/programme-builder";
-import { builderCatalogue } from "./programme-builder";
+import { builderCatalogue, versionDocument } from "./programme-builder";
 import { getActiveProgramme } from "./active-programme";
 import { revisionMuscles } from "@/lib/exercise-revisions";
 import { LibraryConflict } from "./exercise-library";
@@ -111,13 +111,14 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
         existingProgrammes: programmes,
         currentProgramme: program?.activeVersion
             ? {
-                name: program.name,
+                name: program.activeVersion.nameSnapshot??program.name,
                 slug: program.slug,
                 version: program.activeVersion.versionNumber,
                 baseVersionId: program.activeVersion.id,
                 notes: program.activeVersion.notes,
                 weeklySchedule: program.activeVersion.weeklySchedule,
                 days: program.activeVersion.days.map((d) => ({
+                    dayId:d.id,
                     slug: d.slug,
                     name: d.name,
                     exercises: d.workoutExercises.map((e) => ({
@@ -196,11 +197,11 @@ export async function validateAiCoachingProgramme(db: Db, actor: AuthenticatedUs
     const readiness = coachingProfileReadiness(profile);
     if (!readiness.readyForGeneration)
         throw new LibraryConflict("Complete the coaching profile before importing: " + readiness.requiredMissing.join("; "));
-    const document = parseAiProgramme(raw, eligibleCatalogue(data, profile));
+    const active=options.mode==="review"?await reviewBase(db,userId,options.baseVersionId):null;
+    const document = parseAiProgramme(raw, eligibleCatalogue(data, profile),active?.activeVersion?versionDocument(active.activeVersion,active.activeVersion.nameSnapshot??active.name,active.slug):undefined);
     if (options.mode === "review") {
-        const active = await reviewBase(db, userId, options.baseVersionId);
-        if (document.slug !== active.slug)
-            throw new LibraryConflict("programme.slug: preserve the current programme slug for a review: " + active.slug);
+        if (document.slug !== active!.slug)
+            throw new LibraryConflict("programme.slug: preserve the current programme slug for a review: " + active!.slug);
         return document;
     }
     if (await db.workoutProgram.findUnique({
@@ -242,7 +243,7 @@ export async function importAiCoachingDraft(db: PrismaClient, actor: Authenticat
                 canonicalAiDraft(parsed.data) === canonicalAiDraft(document));
         });
         if (identical)
-            return { draftId: identical.id, reused: true };
+            return { draftId: identical.id, revision:identical.revision, reused: true };
         const draft = await tx.programmeDraft.create({
             data: {
                 authorId: actor.id,
@@ -254,7 +255,7 @@ export async function importAiCoachingDraft(db: PrismaClient, actor: Authenticat
                 document: document as unknown as Prisma.InputJsonValue,
             },
         });
-        return { draftId: draft.id, reused: false };
+        return { draftId: draft.id, revision:draft.revision, reused: false };
     }, {
         isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
         timeout: 30000,
