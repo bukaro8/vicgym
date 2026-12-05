@@ -23,6 +23,23 @@ export const beginUploadSchema = z.object({
 }).strict();
 const finishSchema = z.object({ uploadId: z.string().uuid() }).strict();
 
+type ProcessedVideo = {
+  width: number; height: number; bytes: number; duration?: unknown; codec?: unknown;
+  video_metadata?: { duration?: unknown; video?: { codec?: unknown }; audio?: unknown } | null;
+};
+
+/** The Admin API nests stream details in video_metadata, unlike the upload response. */
+export function validateCloudinaryVideo(result: ProcessedVideo) {
+  const duration = result.duration ?? result.video_metadata?.duration;
+  const codec = result.video_metadata?.video?.codec ?? result.codec;
+  const audio = result.video_metadata?.audio;
+  // An explicit empty audio object confirms silence; omitted metadata does not.
+  const silent = audio !== null && typeof audio === "object" && !Array.isArray(audio) && Object.keys(audio).length === 0;
+  if (result.width > 1280 || result.height > 720 || typeof duration !== "number" || !Number.isFinite(duration) || duration < 0.5 || duration > 10.3 ||
+    result.bytes > 3_000_000 || codec !== "h264" || !silent) throw new MediaValidationError("Video must be silent H.264, 0.5–10 seconds and at most 720p. Try a shorter source.");
+  return duration;
+}
+
 /** Parameters are fixed server-side. Neither transformation nor destination can be chosen by the browser. */
 export async function beginCloudinaryUpload(db: PrismaClient, actor: AuthenticatedUser, raw: unknown) {
   assertAdminUser(actor);
@@ -63,7 +80,7 @@ export async function finishCloudinaryUpload(db: PrismaClient, actor: Authentica
   const config = cloudinaryConfig();
   const resourceType = upload.kind === "IMAGE" ? "image" : "video";
   let result;
-  try { result = await cloudinary.api.resource(upload.publicId, { resource_type: resourceType, context: true, timeout: 10000 }); }
+  try { result = await cloudinary.api.resource(upload.publicId, { resource_type: resourceType, context: true, media_metadata: true, timeout: 10000 }); }
   catch (error) {
     if ((error as { http_code?: number }).http_code === 404) return { pending: true };
     if ((error as { http_code?: number }).http_code === 429 || (error as { http_code?: number }).http_code === 420) throw new MediaValidationError("Cloudinary API rate limit reached. Pause and retry after your account limit resets; completed uploads are retained.");
@@ -74,11 +91,11 @@ export async function finishCloudinaryUpload(db: PrismaClient, actor: Authentica
     result.context?.custom?.vicgym_upload !== upload.id || !result.asset_id || !Number.isInteger(result.version) ||
     result.format !== format || !Number.isFinite(result.bytes) || result.bytes <= 0 ||
     !Number.isInteger(result.width) || !Number.isInteger(result.height) || result.width < 1 || result.height < 1) throw new MediaValidationError("Cloudinary metadata did not match this upload");
+  let durationSeconds: number | null = null;
   if (upload.kind === "IMAGE") {
     if (result.width > 1280 || result.height > 1280 || result.width * result.height > 25_000_000 || result.bytes > 10_000_000) throw new MediaValidationError("Image did not meet upload limits");
   } else {
-    if (result.width > 1280 || result.height > 720 || !Number.isFinite(result.duration) || result.duration < 0.5 || result.duration > 10.3 ||
-      result.bytes > 3_000_000 || result.video?.codec !== "h264" || result.audio?.codec) throw new MediaValidationError("Video must be silent H.264, 0.5–10 seconds and at most 720p. Try a shorter source.");
+    durationSeconds = validateCloudinaryVideo(result);
   }
   // Build a versioned original URL: the original already has the fixed incoming optimisation applied.
   const storagePath = `https://res.cloudinary.com/${config.cloud}/${resourceType}/upload/v${result.version}/${upload.publicId}.${format}`;
@@ -88,7 +105,7 @@ export async function finishCloudinaryUpload(db: PrismaClient, actor: Authentica
     if (current.assetId) return { asset: await tx.catalogueAsset.findUniqueOrThrow({ where: { id: current.assetId } }) };
     const asset = await tx.catalogueAsset.create({ data: {
       ownerId: actor.id, kind: upload.kind, storagePath, sourceFilename: upload.sourceFilename,
-      byteSize: result.bytes, width: result.width, height: result.height, durationSeconds: upload.kind === "VIDEO" ? result.duration : null,
+      byteSize: result.bytes, width: result.width, height: result.height, durationSeconds,
       cloudinaryPublicId: upload.publicId, cloudinaryAssetId: result.asset_id, cloudinaryVersion: result.version, checksum: upload.checksum,
     } });
     await tx.catalogueUpload.update({ where: { id: upload.id }, data: { assetId: asset.id } });

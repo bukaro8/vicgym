@@ -22,6 +22,8 @@ The browser first preprocesses/checks the file and computes a SHA-256 fingerprin
 
 After Cloudinary responds, a small server request retrieves authenticated provider metadata through the SDK Admin API. It verifies public ID, context nonce, kind, format, dimensions, size, video codec/audio/duration and version. Client-supplied delivery URLs or metadata are never accepted as proof. Only then does it create/reuse a CatalogueAsset and return a canonical versioned CDN URL. Repeated verification is idempotent and publication requires asset ownership. Sign/verify endpoints require an authenticated administrator and matching Origin.
 
+Verification requests `media_metadata: true`. For videos, duration comes from `duration` (or `video_metadata.duration`), codec from `video_metadata.video.codec` (or the root `codec`), and audio from `video_metadata.audio`. An explicit empty audio object confirms a silent clip; missing audio metadata is rejected. This follows the actual Admin API response structure, which differs from the upload response. Previously staged assets and upload IDs remain reusable after verifier fixes; no re-upload or checkpoint reset is needed.
+
 Cloudinary's synchronous incoming processing keeps transfer progress accurate and then shows an indeterminate processing/verification state. No fabricated percentage is shown for provider encoding. Interrupted uploads are recovered by verifying the same public ID before retrying transfer. A concurrent duplicate upload cannot overwrite that ID. Cancellation aborts the browser request; provider processing may still finish, so an upload intent is retained for recovery or cleanup. A rejection or incomplete processing leaves the current exercise media untouched.
 
 ## Large image handling

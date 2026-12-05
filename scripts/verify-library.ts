@@ -53,7 +53,7 @@ async function main() {
         public_id: row.publicId, asset_id: randomUUID(), resource_type: kind === "IMAGE" ? "image" : "video", type: "upload",
         context: { custom: { vicgym_upload: row.id } }, version: 1234, format: kind === "IMAGE" ? "webp" : "mp4",
         bytes: kind === "IMAGE" ? 200000 : 1500000, width: 1280, height: 720,
-        ...(kind === "VIDEO" ? { duration: 8, video: { codec: "h264" }, audio: {} } : {}),
+        ...(kind === "VIDEO" ? { duration: 8, codec: "h264", video_metadata: { duration: 8, video: { codec: "h264" }, audio: {} } } : {}),
       });
       const finished = await finishCloudinaryUpload(db, actor, { uploadId: row.id });
       assert(finished.asset);
