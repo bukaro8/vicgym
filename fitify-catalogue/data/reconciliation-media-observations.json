@@ -1,0 +1,4981 @@
+{
+  "schemaVersion": 1,
+  "evidence": "sampled local video setup frames; selected multi-position checks",
+  "observations": [
+    {
+      "fitifyId": "bo031_plank_jacks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "10e836675efd965a105eb83a4d5d912728806068ef88c835131e20dc3b408b43",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo161_bird_dog",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bad7c2f53d09254f1bb1ecea53cf737bd17c6837e03e94ff1495af17e010f93d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb017_clean_and_jerk",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Six positions show a floor-to-front-rack clean, without an overhead jerk; source title is retained and misleading identifier is recorded as provenance.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "df484223d15fb1211321a56be287b0b9420231fac305ad6e2fd80e2327792362",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb018_barbell_snatch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "23887631f1d0672dc505ffdfc2ddc08a3736883af7a159b036d1e7377c584452",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo040_plank_and_rear_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2e2d230f4d63aa9b2966f169d41bc30f2e2d6b5f44b40cc0efe80e2f7a2c8fb7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo077_bridge_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9687af8f9fa5ebc23eedbd1270b0d1c4bb7ea41d6f432b41fbf08544507a9e29",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo188_twisted_mountain_climbers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "af818f1727c43e9b268d7d38e82dfc15a9bd7c9e770cdc42a5400d70a638ac7a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo216_table_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "95f40c1b9cfefb8c3b850d9007b95f9be60829a03c0170f8e6458389bebb7fe4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo217_jumping_jacks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1a536c59c9ea94a5a776d733314e9fd490ce1a928b274f1f62d7eadf9240e314",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo225_hindu_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1cbd2ad4f828f57d14f48e0da6add256b9b3295109ca4142e273607e43049c0e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo226_shoulder_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2e3b4e2ddbae1b136cc26d632bc0bfcfc802b2de8d85e5dbb15962409de74486",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db202_dumbbell_thruster",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7d00e86aee012adfde1c89e4ce024a7e208c5a342510fb03a21af08080182449",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo002_mountain_climbers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "fb1b87db5b1e16a63e81aa6475ca953c9cbb1a85a055ec761d3d6743e1ce840e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo029_butt_kickers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "75286b500aafc88c923a135daee834b6fa02c4f3a971c8dd41c9eb1f713d5bc1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo030_plank_ins",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "753b3bb98b6757b5eb522188162f1937e56202df8becd18d194d8b9b9908850b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo065_shoulder_tap_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "96460b8b8f3d9b6bb2503f4bba0cf556850ce9d34671d9971f707c96eacc71d3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo066_jump_planks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3749d8fceec10663a142ca8036bf1f3ce5b51b0a267d43fd9b3ee0fe71324196",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo111_plank_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b9978256932a631ac8f11605ff596d18ae93e95c7ea85784b46f6ec214882c32",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo178_roof_kickback",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "17008ea33b3ac05bbf80447fb2fcd88b29dcc66ba03e538914594b9b942fe63d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo224_grasshopper_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1b1f5ee55bc929a2c88b15b187b804b8a56e7dfde7b0fce2f9f7747bfceb47ba",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo231_one_leg_push_up",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b852f371614b2120090c74e2bad00e80e01277b7d1f21c9e88c238a14bbd9887",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo232_spiderman_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5a90e542117915bd8456763590a0d05927cb5fa653ab41eebcdab3efeb3001e6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo350_mountain_runner",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c3536f57c9eb4431f7260e191ff97bb76d8bf17f4fbd130fa3acd759011ab700",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db036_one_arm_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "279e335a86981942fe182fb18dd8a89cf02ff8c062a09ec66d5e0271b59e9704",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db037_single_dumbbell_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "378269c8c826ee26dc0a52b33e55fed27eafc3faa0cf9964ae91fc278df17950",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db200_dumbbell_hang_clean",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "699efa728f639a9cd867ed836c2ab66d3b5ba6e07f3b9c6992da358506c442d0",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db235_dumbbell_plank_rows",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d06178d6588c211b1cb4b767048edbac029b0a5c89757121908018d20a7e7361",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb003_overhead_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5cd15bb5c293769b964a213ef5e7b7700f8021816c0c6772afbf97eefa183898",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo016_rear_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "89e61fc53cb13283f4cd969b173f94945dbc04e2b4cd36c61c8739a817a46595",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo017_diagonal_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b1fdbd932c81510ae0b72fedc83e3cfff5283c9d6721185c14bc2900abc18a98",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo018_one_calf_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c09af2f886bb9869d97cf4a5bcc9575fbd7b68cb6359916a055f9353bff383b3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo025_jump_rope",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6e2f1e35ce6adbeeb805ee0938c5330b094d9d604d4fec031a54ce9fd5b515aa",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo050_plow_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "57eff310b7f99956af8975f45100a9486cf277a8d2f60a02e1c930a63686562b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo075_burpees",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "79c0f55ace15d3b1224bf0c3e1de437dce12e579b265ed8d13118d7ea0f6c95e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo076_push_up_burpees",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d1a2661df5c011658977e9eea60a6eee0d665d21f5b9756b632942d9b7ba3688",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo078_running_burpees",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9275afc48c608855ac920186c92476755e107ee7a7d5726d631cdd21ab72697f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo094_front_neck_resistance",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "66bb04131c4bd63f64f5cc2a398d4aad9ebcc7f1a1b35c725e5adbae28eccbc5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo099_rollouts",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cba8f875c2d199cc5ca73db2d95705eaebcac6fa538070711ef969ed4a4f882c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo119_warrior_2",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1ac5eccc87902d0cdc708db9e79694c3078be8fb8aecdcafb28c7a11991e2bf0",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo124_squat_and_reach",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "121ac3599319d5deaf1ebef5065f9a7005234277ff454500265a49fabe9bd860",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo138_swimmer",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c94a0d69129a11f13c8b5e966146a3723de6e7cd7587a8ab7d7476da3e5382a4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo148_standing_torso_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "817883db38f3db376c0455b047353d6e40d05bf65e2f0fdb6f100ccae3e8677f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo179_heisman_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b37321f53ec5fd0757898c5c0f9da8f3fc52af47b0f39d912a22137e4bd568a4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo183_walking_plank",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Hands walk forward and return while feet remain planted; this is not a forearm up/down plank or lateral travel.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2431181b8e9b50c87922310b5681d23159d48abbc76e78a40d0e20637db85f36",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo185_cross_country_run",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "270302232518073cd7788f22263c918a02283f6c4bdd6f7515038e2a90012d80",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo198_step_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8a8beee861cb7ce8ba439207d71f0332f240e00b719e5498f488bf4af0c6d997",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo204_arm_raise_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7f3a852335a130f87f380d2317d1d5bddd8ef369d3168c685926cb1d9433b9c7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo205_one_arm_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c4e6f5b3f014b18f8e311191e4cde9c79610077eeb5529bc849c87b6ed09551b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo206_one_leg_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "68cb6e728c90635868d079d4f04179d8e24556cd13fe8116618d7559ba28bcd1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo207_two_point_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1e295bc8230204c74b09c8b06a291a266f5432acea4f1acf8ccedbbd8f078337",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo208_one_elbow_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "507afaefa139d0edb39e3aeeff42bb90656d3d0500a1ca8c62cf08b758ef8ba0",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo229_shoulder_tap_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "02e9de9000a512fd286f2544b8ad23cad772b74587d9ab6b73149c2670072daf",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo230_arm_clap_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7d267c13f30d54afbba38328d8d18f95ef033d08ae85a133957d2e0da8a61afa",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo310_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3edc70c0c550090403f611c10b70e5bf8fc6fa319cdcbf3427d4a8b5d4c2d505",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo316_reverse_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b84fce944b8615aa37faca3201758a9f786d83b7996269665cf5b4b3007eaeb8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo318_elbow_to_the_knee",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "aadcfbf9ff93c736b7c34be42d50c9f4529f518790c17a212d157037c2861a2b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo366_jacks_and_burpees",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f09406eeff23647c97b82c93fad75d834bb5c6694c33e99d97ca579147f10466",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db014_single_leg_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0460407f60c4c7314f5bd66f644f47900459787b8c2e60f983d69b380e644353",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db038_romanian_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d2a5cfa619ad74dd4595f8a7d488df0188d7787cdf8129f40478ffcb205c03f3",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db061_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "35f1abdf2fa635dd910431cdf6433271098f4c1f1fc22d59b9e68ed7e96f1a23",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db201_single_arm_hang_clean",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "85f051ad39eee5469d726ba464420b4fe9ce453c9a90c2c6d9dd89738d6b1ea2",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db216_dumbbell_woodchoppers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "aef62f91a32517cbf5203a24a59bb6098a04d684b92b9bb7afa9fea62b51ab17",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db218_single_arm_dumbbell_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7993e7d629f87191872cccee78eb6a952275fa9e62540388cb8d7d1e99340e7f",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db221_alternating_dumbbell_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3c0b96382d3e3b1b54d9268f9f492f139fa1129d0daf7177db5da0f7b2d74989",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db228_box_squat_dumbbell",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b419bb6825c61e9588b9ac0da828180a71c8a7d8b995fd3e21f99c39d9b0591a",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb025_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "462262a3adcc8a7c52c38f5ac84874f8cf6f5a13b451476f414ea38bad46f84f",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb026_sumo_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8549064ce32a9c2f59aa531250dc833f0f25c3c439397e9faeb64ed70a6e2dc4",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo006_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a3fb614f4bb39b86c3f8267f37c8114850b46327b367c9840a043e18858628f8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo007_toe_balancing_lunge",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f18cbd5f3e9e732ba5ae224cafe97595be3185714d940f23f56fa93a302d3e41",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo019_calf_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f5fc2e2c79a16b3ad4df841be1ba3ca1d4fc55ed3494c1040bdfe0cb55bfe3a7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo023_one_leg_jumps",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c5d9974f7ff081175012e472228152a6d919d53a3b8f1178d80fc241471b348f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo024_side_to_side_jumps",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2e7569d3ad3f4a0c456794d2dc50338a57c64eef79e18b4cd97ce526aeab6289",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo026_one_leg_rope_jump",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ca952883badaf7f326251b319934d85c4e9f010b790e82e1d2c98cfd57cf08f5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo035_hundred_pike",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5714160febb44242dab0d7bccca885a9aef6605da53c99132c9ad26cd1e7a367",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo036_the_hundred",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6050e474f84cd5b59bfefe4046e17a7b210af9400ce26c2b34cb5c2a44f57a77",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo039_single_leg_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e93d7a58ff3eca07b9848587f8c2afcd4d3fa78fc4061483959ad8821adf110c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo041_back_plank_and_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5a21ac54d9572c82100023fd1c1174379e76a1bb6f36076d1dae8142ef48156c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo092_side_neck_resistance",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b15dcb743401a7184abfb08193416cedc5a06be82dc51deb23bdf3dddb2d1a61",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo093_neck_looking_around",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7a7b4da693223d1f372d5ceaef051f5a525e295474a2f1d6ac1fa610518ac86f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo095_backward_shoulder_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ddaac84973606cd78912e838ac1fccd074fb35bbe0f4345347758284711a179f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo096_front_shoulder_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "474c5826ea1978aa4ebe84ecc5d90f39076a22b051052149617c94f2e0999a5b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo100_bridge_kicker",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c0c72a6989d21f21dfac902c482d673291f78bb5a5b48c6cc73241ac3e5a30f0",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo106_crow_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4aeaae8de367345e229e7e2b7a89063754158b49b4c7f74b7abba4c8c89abf97",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo116_triangle_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo125_windmill",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "acea357514be35d996e42b1c91a475d54b5f98a8892ec200e3a26daa12f07213",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo149_roof_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2e7db033a28a736821debbe63cb540c9ce96a8733e2a812ffff11cd5254e73f8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo181_warrior_3",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "93f7df72fb52a654f09cc3ab892fad74aaafc685160a7ade86745c9cbfdbfac8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo191_side_plank_balancing",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a0e5536b700f5b0d3bf996ce50b5826efd0e6ed676bc8f004c91dd5254a7a3b1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo200_push_up_and_rotation",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d2c098d3f0884e113c57b40ea84b197d8803060c150bc6cf7e10bafa7dbed172",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo223_push_up_and_pike",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Sequence is one push-up followed by a pike and return; a complete combination is defined as one repetition.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "faf0de4144a970b901ad510be9cad95f3754e5a434f8f50d249cdc2b04eddcd2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo309_plank_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a39d07ac2dae08c3e33f162166599a1451c7c427fddf99c2f6e99db47d8e0abd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo311_side_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b19bb1c4e5c7dc8796589e98a0ba1acf36c1cd4e493f2bc3006253687487c772",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo312_side_plank_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3123ef1084486a421b4e0f59b786c7f9fa1b9f5e233c59bcaec31cb8b8fba2d5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo313_easy_side_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a742bc9c7d941813c6f07aaafd476dd68aee411e7f999497dcc73f085293cc6a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo314_easy_side_plank_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9204f499b9e13596acf643fe454a49ca82ac3c84f6dd7cd19784158f9cf61bee",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo315_oblique_rotations",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e549701e9c86bfb0f760cf93204d9d251651777973a79f23dd6cb7fdc785aa23",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo320_rotation_resistance",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Dynamic standing torso rotation confirmed; prescribe a timed interval so the misleading Resistance label does not imply a static hold.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8637fca2c2f27aecdd631da02b3edef7620672a5d0de07ccfb78042ba3985afe",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo321_single_leg_plank",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "68cb6e728c90635868d079d4f04179d8e24556cd13fe8116618d7559ba28bcd1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo333_mountain_walkers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bbc3b37ea95e66e93ca397114bca382affbcc733a0ac85819326b36a1780e9f3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo338_single_leg_runner",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7299986060a6c3a3d1c86ab7c82befb0b4a470209011284ddb00a0d47131e0e4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo354_inchwarms",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2dfb727e5f515ea13bcdb6cb39a534f5bf783c5dbfa9bc92c9b7f29e392a6fa4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db009_bulgarian_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4f14966ce7d63a6038fbd319fcf452347e229e2b49e45963970fda091b45948b",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db040_one_arm_romanian_lift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3cddc161380d8d2a9ee4440f98342d7553152c9ceaee3cc33a1d6c16650d1448",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db052_forward_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2920ebf8c69bf8a024083301b7935355cc8000912f7fe7cc44261beb5c928824",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db053_rear_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "aef436c91ce389444ffa3f6186e03622aa62c0b6fead1f4d41aacd8436be0d36",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db055_split_squats",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0bdfed1b480b4631002ef5e517dcbdbc0ded07ecc8c7e3d9830544efb23ce8e3",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db056_side_to_side_lunge",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d9dff60b0cb14bca69e6025a603120101df15a2898bbefa6c2ed1cc66e354985",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db062_mason_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a931148f425201d6a727da7bd8aa5d5098ab0b9b2023de9c0b697ab7a53294da",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db063_russian_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "187f6de10a1ae1b1d9e798f9957cb0ba3f24ed08354694501831b90404bb4b93",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db210_suitcase_carry_variation",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "307bc0e618a6d588d02cdc2fb4727276dd7bbf515a200d9ac19b981f1eec7811",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db213_one_legged_balancing_pass",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "One-leg stance and hand-to-hand dumbbell pass confirmed; use timed balance intervals rather than ambiguous pass counts.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9b7f9235078126eb06ed547466c1d4d8685a1768dd059e1381b49b49b0ea0163",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db215_alternating_dumbbell_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c89fd6fa2ff6a86fb42928c0b031adf8c13ad7bc3833a7396efdb1f22e2cfd58",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db219_dumbbell_fly_to_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d8650e5a1ec2047471a203fce749cb064011321af747f173978d5992b5b5c373",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db220_dumbbell_squeeze_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ae9d9756e5ae55b75daf70b0d56e3aa29d061c8d5acb4fc8adad9115681e74cc",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db222_close_grip_dumbbell_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "510b83d4b71fb1c12fc7a93487b6a1fd237723353c5ac37cc7caa48b94718356",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db236_plank_with_dumbbell_drag",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3cb664421c16b75379355fe70a2dcd8c460bccb225d54026e3e1dff91a726958",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db238_dumbbell_push_ups_neutral_grip",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "74ac730ed1209fbe5cd85ae66044c7e3cec44299b418017a06fef335715b573c",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db239_dumbbell_push_ups_wide_grip",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6d2ab4ab95ccf15dca08ecfbccc776aac21dea203aa4d4f1bd44fb6dffb1b822",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db240_women_kneeling_dumbbell_push_ups_neutral_grip",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1ef3961768c89e5b993ae538b94b128a42a9305c88713afebbdca93d1febad72",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db241_women_kneeling_dumbbell_push_ups_wide_grip",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "48de76214c07645e62e693157ae539d5aaff215249ee011678b31e782a5a7eed",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb008_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8b8c5a6f561597fffe567f24f6b61d05e1385c03682fb5894d2f7c92fb5efb62",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "flat-bench",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb027_shoulder_shrug",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cb6fb3075f60cd62a021452de7e4cd860ddf92f98fb01431899564a111fb45fb",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb028_romanian_deadlift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9dc80ae74fe8c691987114d1ee29c7c15301f9054658a49f8d2ca7cc3e1c9b40",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb213_single_leg_rdl_with_barbell",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "11e02b4a517469808ad398d7f3ebdc619c24cec601f289c901e9c22efa01b626",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo001_side_leg_lift",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "fbc4f33309125dd561707b5aa129ad50492d816cc38634656952e0db62a58295",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo003_back_forth_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4770b793eeb4fb7f929e04b4058bd4065754aed98730947664c9a2f785817065",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo008_pistol_squats",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c0b89aea608afce175535008fb0ae74e458eaa976814b19f12d91f74024d8d4b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo009_squats",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f6f0ffe45e0aef90fbb54f4aa7ba3664b71e7b5863b2fc5f2cbd4d4da0b36010",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo010_prisoners_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7da4cf4d13c981d9cc16be6a6f3a44d01febd4e1cb3c4cfe53421b44a7444fb6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo011_sumo_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ecf2bf0b940109582401edef00fa707574bd5f1296030216c3e6a6c249db3500",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo012_march_and_clap",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b15747148b513bb2e2bf5003788b7157e776fd44cb9cc1c7ac32de2002d6365a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo020_jumping_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "30d340696997975615df78e9dd5f622b2ce3c94db1ae91874bd240b64e24a49f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo021_jump_squats",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2fbdff465932f6038a4902687f08bd9ae83fbcbaa80ecacbb39c6fd615763e2a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo022_high_jump",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ee01eb3697b56d81e01684e21354b5829d091effbbbc591256d3bc7eb8c7a633",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo027_high_knees",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "eaeb082fa1c284df86e9c9c1db2deda7f987709b69df37596e6e7b548fa81621",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo033_hurdler_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo044_outer_thigh_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cdf6ea38698545f2d9a4aa9ca7cbd368a1e53d94b160601a1b6dea588f1b98f8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo047_chin_up_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2f560447ee360f1beb5153b56c427cdec23e46db9a8c65175ce2c95cd462f45b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo049_shoulder_stand",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "afdcc4129b8360c845a493fce2cc60d58183bc2e61fb6d87a996791fc890f18b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo053_mason_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b1c327cce333cec71529d4bcc1077b9c181c96cbc3c6455df44146914770cc34",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo055_elevated_crunches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7f1b0f012e7c41b244752c73fd235bb112b3aef69e77bde4d985da96e63337b6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo060_wrist_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b4f8f65ac65f6cde8563cc16663ab25e6d412cb98a749df63b89cca1d2c3e313",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo067_side_to_side_jump_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "127bfd66ac6c9462aaba41675c6ce80ace69f39c334e4e611146bccac95384f7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo069_lunge_run",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "747326549eaaf0d21dabd3c5b39b9630d9c3ba9277d0e6ede8282ea237627795",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo085_hip_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0f6a627464574003725d585e2fbcdea40ef8aa5081c8a213e3604ca28cf1fd7c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo088_single_leg_hops",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ab6ea14d4dcf6d927cf20d6a53779704294d8cf56c5ea6d059790f6c5d229fa7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo103_chair_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo104_low_cobra",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "50bdede83e6d090c76507324aefcda99d23a3ba6acf6c154974294899c4497f9",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo113_yoga_backbend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo115_side_angle_extension",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "990bb75ee7afd72a83a82da2f079cc9ec75cec69132560dd7c0cceac25c24369",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo117_side_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c732643176088e0a1a8b29dca8df585c0c167eebd9ae0ed29481657ea3ed51ef",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo118_half_triangle",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "eff2345d65c825e62095e8aab27839c630f3fd85a7b700d260c5a0bfefd92bfb",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo120_over_head_clap",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "af6467aaf0b98c4fbf4af8b7a9620c2709a735e878515f37b135be74fd18fbdb",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo122_extended_arm_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "37fdef4e4ee7bcc9f32685eaccbc51c30be5fa91a5f2e69c17346df8b00732f7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo126_calf_and_ham_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "248a210cfacabbf7cb310a4842eeb3437d1fc5bc27be62af605483556722b574",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo127_standing_chest_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d280ce9f62c9c743146ded5f456880b6f16c651ecc6259e4b5687a2d949b0816",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo128_v_sit_rowing",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "09d6492ed5bf17866a38b61d58fd0b4eb5ea5a49faf70961682c80c12bfeca55",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo130_seated_core_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "967e42710f630d3efd5645a8202b9e3e86acd274b383ba3a52bfca038c49e8b1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo133_arm_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c2245da9fb027f94a8a1ec2580a80305f8e517bac5a3b1e3c20d97e2cf1af8fa",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo135_t_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ff59144adf3e590696d45f4547b7e77728e087dec4e4ee8bdf8ec2fe89110ea5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo136_t_chin_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "80b0c70988fee67b0c69ece8474f0eba36f4ccbf891b6d19c4aaaa5d9870b39c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo137_y_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4fa655b93e311db88a23ed7eedcb3493146abe6c2c5bf4bc1763bbc846c0ef05",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo140_threading_the_needle",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9c641714d81d978bf6384794c043c80b4eac1c36361439568c77a2b2acbecfc6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo141_side_oblique_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "909dd3527e8ef335813dd18c8a8e9715e66fde2c89d1140c43708e55171b07b7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo150_quadricep_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo157_alternating_side_lunge",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b3f70acf5b5a7ca0692f07991225a30f746d9d765337000d14c3c84f5441c148",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo169_lumbar_rotation",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7c3c691c468b3fb259b46b67979a5e56ee62437cf6d5982c76f29bb45d70085e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo176_hamstring_kickback",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo180_low_runner",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ca9f3e36aad15ecdafed55c68433f7aff59c8ff3d262220d597919e11dcc722f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo182_side_lunge_march",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "699bd22cfa43112be9b4070dd991965b3011696e0aad98f8bccba589ed856a52",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo186_scissor_run",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "111c00c420adf056201e117e892f50090423d8f6762df5d78b93847106a375a2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo189_free_arm_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "27b9dbe2696a1ba85bd42ba6786cdd1a8bd58e15323ee5bceca903e9804df7dd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo196_bulgarian_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "31da8180c3a108ed5ae43d7e9cb9498f4018d22f7f9b346fd060de9a05a037f0",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo214_kneeled_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cdcbe75ee15dfa63d267ed319626b64d7519b9666534564a9072dc53dac5388e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo215_kneeled_wide_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0afe299ee4684007971c66d808bfc35ba073f6fe5dcb32c91e1bc21ae5cec373",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo220_slalom_hops",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bf1eebe5c1f1e28908e85c0898e2ba7a8bdad4656e8d07d07a552d0f18c8caa5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo221_low_jacks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d3a02e2bd5884ccb250b6a5a427bdc7d68303d9e1755a2be19bc854b8c7a02a3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo228_one_leg_side_hops",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "eeca8330273f9396a9aab2e9fd1e7ec0a9fab52f624e910fe0a920491002376a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo233_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e9a84e37c6c3da7a2acf000d512a5558deb5464e1bd6ed00b5c3d59a1fc5a918",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo234_narrow_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "21bde0cf7d5aab06a76a889a6f9dadad6e15458ea70a9f1d5d427e7d6297a544",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo235_wide_arm_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "fa34db54a535c55b3c80b764ff060cc8580966c96847634b407106e20631d15c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo236_diamond_push_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0826d52ab263feafc98b2faac95e37dc4d5fd479360b4452c1ff51ec56b915cd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo302_reverse_snow_angels",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1b23b9fc9bb8163bc6f2d871d39165118d00dac12a5bda60b739372a292b0675",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo304_pulse_rows",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2323d0cd29a71feacb958d0dc2151a9a95082367b804a176d829d3a4e95e7997",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo305_reachers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "614974d815fbdea2e797a5475a552dfc6a4c87c9d69ea16152713c01f2475911",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo319_bridge_marching",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cd1074dffb35d2c1d497cb42eb672ff4b544b0e1473639316d4aa25816f2504f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo323_incline_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c9c5aba908bf48699ade9fe2d2e925944bddb0bfa9847c5404cff915a15e6586",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "exercise-platform"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo324_decline_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "dcd63116bb80a4a0a221c001556239305f146de3bf98892b41ad7bbca9743c99",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo329_bouncing_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "498a244e361a5fdcd32e2bb0fe808925b331c125df312780174ad809f0076713",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo352_standing_butterfly_stroke",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e5a0f69f1e62890126d9ae403761929c7437336b0fdaf019baad88a64cb014f7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo355_bicycle_crunch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e0ad00f9366b42c4100627da83b4db774faca86c6441a80f6d15de923ae7e2e1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo356_heel_touches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a45858db6b468c7ffe6c4f6e8ec494df0eb93c7ff6247829ce74a8fdb9e2d2c5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo357_adbdominal_hip_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "34af993fd585b23a1f4ea6bb0bcbad61220339c9d162d7bb4e17972b9f750d05",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo358_abdominal_marching",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "def2756cfb7e8781f11e1a3772a123a597035c3ad4f22dc8c56425729a8be326",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo359_alternating_leg_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9512858e457200ddf8d2925ca7d287f743d67494d6d97cd65870d44a8f2558f6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo365_one_leg_chair_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db004_incline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1aee56419d79a1efbcb255a3d46d3aab328873a6813568af66baace48241b817",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db006_chest_flyes",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d3203d59114640cea7e1aa61facdf7b8ec8b6c78b750031b2c06be56a101ab67",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db010_concentration_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c5d6775006e50c948c1d61cc87e5c126c3b86df5191168e9d59bf445c1275f9e",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db022_neutral_shoulder_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "703e92341d309eddf6b7bb0bbd40bb4f238fef0703fe0dc201eea94a1c93a869",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db023_alternating_shoulder_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d321210f0831c9fbcd66b2e0dc8db2c8e6f682c2d2712f5bbb68442c3006f00f",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db024_wide_shoulder_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ea660f6fbfaa5bfd16f222506862c03f8abe6e544100f9e6bfeb9cfcea2ea469",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db025_lateral_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bec880b0026b65b9125bb4be144a0d0897decf4103c7875dc71c5839737a85a9",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db026_bent_over_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a8cbec943656358cfb1c20239893c2daa27a49306741ab852a77836d716612a6",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db027_narrow_bent_over_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8fbf0764b20b601f8ff56b6c7b5245416b8987631df22dd106a33fc3b4cac3df",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db028_bent_over_y_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cf8cbaa4f31c8ff2729548dc4265cf738beb5915c62579d0aacb599368fb5c38",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db029_bent_over_reverse_fly",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0054eae57bd19f02e103fad0692761ea1d96850a5883491369eeebabe7422c00",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db030_bent_over_tricep_kickback",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "779f25b364f5b6a895b78396174f3babddd0b2dde13a0a93f963c29e257c475e",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db031_front_shoulder_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "05e3ecac4bca44181c2db03ff16041b653bcbc5ea801d313981d66bb43d05d54",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db032_neutral_grip_front_raise",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7cf995a8b137ba555fa7c761e49481c6ba64b8570571ec0dd3d2935d712fd250",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db033_upright_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2ef0e980278ab810aaaa2ff17ac6fdf9af5dd1ae504d30a6e69ca016914cff34",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db034_shoulder_shrug",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db035_shoulder_circles",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Small shoulder-girdle circles with two dumbbells confirmed; retained as a distinct movement, not a synonym for a vertical shrug.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "342823aebb3c01b4761578375debbe5ce54af90a84f4e9aa370020dd5ee28633",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db039_dumbbell_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "dd5765dc40e47aa7fff64acbf3bfc4b976e83b978dfec93d0fb60ad73b7ece7e",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db041_one_arm_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "755e6ae37f61c9ae08de1b05c123c01a214761515600191979aaf9a4fc3e3216",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db042_one_arm_reverse_fly",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f7ff889d7de18ad2533f5e5f91c4717082374e3ee4d4af2c21e4ecf4a4c9ddf9",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db050_goblet_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b28122689006d9f023dc0d856a2b4d34cb6662ad6a694b26ceae57441a24c6fb",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db051_dumbbell_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3ffbad50b836a9db0118634d1b288e2146068330dc35ea7fd86421da2fba0f75",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db057_squat_and_reach",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "26e48ec9790e9b805c4fdbab07eb86147f8027058d3079566b616bd7743c994c",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db066_side_bends",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b465969d2207af32604ee7885afb9fd2f5813ed8b22d9867cd9a0f2bd6fea677",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db204_dumbbell_curl_to_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9fd6dbc8a4e1e76b94a98da1141b71bba591118327a5da6734a47eebabd374ef",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db207_dumbbell_scarecrow",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e3a39e07b005ff861ec1967f206200292e51c21effeadf593c05a124a48823ea",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db209_farmers_walk",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a4b1ccaeb87394ab226deee0658b3cbc13910af8e5c720bf6bc1cdf2ff5d5050",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db232_dumbbell_z_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d2b79218f86d0994819fbb2dcadc4fdb808cba5436c5f4009a6964320a698df8",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb004_behind_the_neck_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb007_high_pull",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "729100a62fa80fe1768f3f5bf049745bbad146cb9791d7ab6c6ec21a3c05cbbd",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb009_close_grip_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "35fdbc24a5f72eb1f6c8f767e310029b5dd7b438482e060a1a1e516a1646788c",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "flat-bench",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb010_incline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8624b7a61af9e10cb46325f92f4c39531dae373e594bf4a5fe64c3f2df61f9d4",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "incline-bench",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb011_shoulder_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "45664824d3cc2f601aed57185563d6fe622961dde0419c580f14537e1a62ca5d",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb014_back_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "322513a23f1e5be1b15100d225326cec80ae8e31d077dc3f04b701c3690da285",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb015_wide_back_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6352ed49908fceeff8e5b4b9b7b3b6405a68c4860a112b755a0e7cd0ac443a29",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb016_front_squat_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c871e3758844e9311365e662b716e46bceb6ed5344074c17c1cd09a391f93479",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb019_zercher_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "96b014866d10f88591b74f2511d1d5ba5024602840d80bef7b9e9cab0b747173",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb021_decline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2f3aebaf5dd03b9d66680bd12d0d8ec2eb1ac6d79765765b54e4397906a16c05",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "incline-bench",
+        "squat-rack-safeties"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb022_pronated_grip_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b694c4f8ce683168d26cc6fdad5ff80c54ed13b9f17829996b9879c0a653153e",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb023_supinated_grip_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d4e5dec2ad8fbd6911a9d6478f34ac678e3b4183ae2ddf28021ab8b3f4da60ca",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb024_wide_grip_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "07be27f2198c13363fb581430516c104cafcf5c4c87c99f5c93931c0c24b4f50",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb204_standing_oblique_twist_plate",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c49dfe10b35976489a4be75632a63c75a41e6c144e739cfdaf20f8f4bdc6d04e",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo004_frog_jumps",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ea2f812e4dd9fd48d10638399f4128e8e69af3d4ff473690df29ade652366612",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo037_wide_leg_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d2901bfad6013eb1b2ebaed0a739ada283321d8a044728d071e08817d7e8c7ac",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo051_pigeon_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5fee7a17899396ec8cebd39566e3a029231f47a3a0ee4596d56480a3b5f417ea",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo052_sit_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8a9a56092e1dd717307ea96cd3806b464594f911c90a7953e3ec8b658a265bd2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo054_v_sit_ups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e717ce0f76f2b3d509aa1d504460ae5f1e304c6a2900cf1b60dc51be3e3e9d92",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo056_reaching_crunch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "08e2988f49acbdad3c083a1b74d773a060f90d2d6a4985e6b2477db67a380b14",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo057_back_wrist_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "774e3c5414abbfb661bb5cae54b2676f8bf8f4a1ec521e7457c7870b6160735d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo058_front_wrist_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "09a8cc5cd500c9b199c36ed2be8941d145d0b07135dabc11d15ce2dd185bd398",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo061_forearm_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "462db42732f405ba7eb7443ed965700bdc47da1206c26b1a025f9f90c2cde736",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo062_squat_and_knee_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "081a61780fcfa4d2dcada76cf337e3751dc4dc0ed4b9355310acfa79851cfca4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo079_step_touch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "99ae3da1c0a019eb5709e83d6cd68706899bacd67a8ee317860ee8aad9b13258",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo083_slow_box",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e0f8485eefde534e62e671977780c92cbc0e734ceb1d7d4c6d763b47c3e72e47",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo087_skaters",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "69db6310cb482693c4858fea92822ce829bdb257a5b242b3145827a0ee539a4a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo089_side_neck_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ea0d69e8ecbb28e44df08bb523f5155a9400495268c6824cdcb226678df1db21",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo090_back_neck_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a0bf1026935f3aad84950a368b68064c0d86a1797ab0e1644bfee1add56c06e4",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo097_armpit_check_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "789dcf84bf8fbdfa18189584406e59c2533564a80a0a5aa41ed54cd6497d1a05",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo098_deltoid_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9e056a2ae7da3ca2bcdfe3eff34736655bf84a8ab2546d867344bfbebc2fe67a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo101_chair_pose_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo105_swan_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "487242837c9c6e3d16210f9a6b48af0a73f82e8d0322e402e96c1c54729527f6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo108_forward_fold",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "36517e2fdc76117a3cd850adf3ffe018d5f1fcec1ab24008fed480e64710b2c5",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo109_deep_breathing",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "19a9c031ea5b6a29f1c53ef883ba4329d39ac57a07d52598e1f0d913078e8730",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo121_supine_hamstring_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3b6f6c802ae4e9af50d7355459620c11c80739b8dddd1aeab14120a2b4bd6cef",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo129_abs_rollups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "452602231bf727de61aeb8cb832f8f9fe35871795f9789af91ba54cff087fbf7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo131_teaser",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2d9e2bd0f21fc67bf1dc8d6581d27dac738d705810ae7abff281d56b28e43f3e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo144_bent_over_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5bed91d9ed377db67ff0503ee6da8376349a13bb2159e478620e2f3a2cfa1316",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo145_resisted_chest_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "568938ca7a3a2fe59a093f2c5525a47e1decd609b469d5f493f647615629927d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo151_hip_flexor_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo153_hip_flexion",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "06b6945f4ecdbb5ddd8f4166e1c6d44eff133b8b49d0d7cfeadfcfdaf29b8966",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo154_forward_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "93e7eac99ab2a709e60c7900fbd5814fc0ef9f60f87b471a12ea03e239e28b68",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo155_wide_legged_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9ad709c48b53ed61e286c70d762e99a375780addc21f216fb729b3d248382230",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo156_bent_over_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo159_ankle_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f98a61179739a148c51419bd0655aa250b2b4058662b43794634a88d72f2ec1f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo162_butterfly_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ffbe3ec901443fc13c4fe90f6a6cad75eeee82c87ce1cd7f48d2817e89bb83cc",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo165_seated_forward_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1a23ae14788a7dd50cfb590797a9e5e3f22b243100e7df7ac18e27595d31eb8b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo166_lying_glute_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bc42918ff527bbfbb7a76bc268d20abcbc192af4e9a9f135cc6d24bb6355dabe",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo173_bridges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "59a0a71c23ea67bbe0cde0b5d38e6323e19ddc71371c0d0734648526d5bc35b7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo174_corkscrew",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Leg circles with a small pelvic roll confirmed; an abdominal/oblique movement, not a straight hip-flexor raise.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e91428904d53948296d7415fbafd02ab62f4253f29487c66e5c7d8039faacfd1",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo177_toe_touches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f95086d8619dea38b1d05621a1fa3dfe401a59e70be87c1f829cbc9cc0c301de",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo184_leg_lifts",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "7212c7b6acaa736fddc36ed0a9a5d36ccfeccfaf2e69636ed32773fdefb191a6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo195_russian_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1b58772595eeaad9e199382e8d6d17bed0e1c9b53e27f8d108f2d4d66731c8e0",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo199_tricep_dips",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0203a785658e273d564f330f815d54d7938f4bc61fcb916a21644e4e9ed06c17",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo212_kneeled_narrow_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d4a37902b392b7e724e1efa8f7ac0a2197d6083be6d046efaf14ed4c48517f5d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo213_kneeled_diamond_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3cc1673a4fd9429373e8f45efb250164496ecdd82564b7cbf09facbea1745eb9",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo219_tricep_pikes",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8bb4761eb6f2d6ee1f44ae72e06df9ea61df1391b4b82d41abbcc47d9e1f31ac",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo227_punching_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "617a9100b3d4493ad0b715503e01bdcdecf17e92fd33d844a4033aaf3da1cf49",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo238_shoulder_opener",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "fff723ef02e5aae95f53912b84b2dd0ff2b97f7f2574a0c85f4ef85b524d6948",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo239_arm_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2a9459e2d8c363f31935e2072b5fb930df296fbf4c7eba651380af95b8e362d3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo303_seal_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c56746fb4b8f7cc2e2695902d56e1a325e1975820548c20071bb7351d51e4dde",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo306_supermans",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d03fec5fe9d341c6b2d3f0c6cb150a656b1dba42b79ea5702913e71a76f56f21",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo307_roll_like_a_ball",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e037778323507a6e1b8486aa100acfa5fbe239b291bd4884c928119e2e799232",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo317_side_crunches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ca1758c688116358709d8dc6323f88c4979f904218b5be2527ae4428aa1a9745",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo327_bench_butt_kicks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "77ca2544f2cb71c493bc4a9fe3a28e67b8c2171ff2845b9fded3576b4bb7704f",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo328_two_way_butt_kicks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a4444ac2c7db0cb383fbdc604e1ca1f4f726b2dbd8f849352a23e72f6a9d08d0",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo331_shoulder_roof",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f8e34713c469793d452a42c8732dbaa01bcd8f9f45f5ee7c2a0792c2c0c748e2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo337_opposite_arm_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ea560706dad89ee120b5d9c56e6c33885a7c5b1fd31f7625d18032f492c1b31e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo367_cross_legged_lumbar_rotation",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f5527cd42ec1a2ceef50c5a9087639b08571369b03c7a0cff66dcedd660f7456",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo362_dynamic_rollups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5d97a92bee51737fff3d0af4873c7e3a4823162ad4e8988ae65f471fc2f489f2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo401_v_sit_hold",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "90ed96f3589efdc9e0253d3170d9d215c455ee089ce99386b7a78002eef515f3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "gm656_smith_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "gm659_smith_close_grip_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "gm661_smith_decline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "gm664_smith_incline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db001_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ded2fe19e893b69b202a92a0c2ccc7f74936d83b7995af1b59c787343b44c062",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db002_rotational_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "bf73cb6042b2df3e054ec0307d67fa0f324a9634b68ef0267359636596faba38",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db003_neutral_grip_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0cc6c8e909b424f514def45db6914ff7a543e08d9304c926acc596840c077e33",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db005_decline_bench_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6c9e867a7001635f2f1d16d715d319a983ab528f1e2322c6289464eca9714b88",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db007_pullover",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8dff15a4d17cde13b6f3252f46f292afd1244ba02a86da31ed02e63660d01cc3",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db008_incline_chest_flyes",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4b40562fd59f3959750defc1cca55d7dac88ac2b5a744b5c3d896e472bd74c67",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db011_seated_incline_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3b793cdf1600c94a504c2da5d22a5f350484dece13ded92bec341f7fb6137d47",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db012_supine_bucep_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "66e63084c64d43590887b673093aa79d9ac7ff4a6fc967294a27176985f91692",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db013_bench_supported_curl",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "dce1a2713b1db69f43514a2619a6832ff2dce29b175f4ef0f628d0a0ff49b0d2",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db015_two_arms_tricep_extension",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2f73f1898be1991c7dc063b29af4cdad454c47cc2e988d5a45b5dfc7d1cad685",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db016_one_arm_tricep_extension",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "377d61dadfdc8b75dc7049ae1336e325188b61407dfcc4140d06e29a1911d362",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db017_two_arms_skull_crushers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "39f41ec4f1a9ab09312edd749c02be9b81d3bd15797ed7bb21f8f4b569b9aae7",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db018_tricep_kickback",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d7aae8650af385caf2dfc50b1bbffa5c34291ef231245d52414297e0e3619af1",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db019_palms_up_wrist_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "84cee2bc9c302be80051ec629b5fc14009c3c61188281708c1de273807033123",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db020_palms_down_wrist_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "56856c9aec4b19d0f2289763d5a521906cae36db846756e38f791ef9993f448b",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db021_hamstring_curl",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c37fc4f9a801d510158abec0cff5c7816007c38a39ec08defae2ae0be31a13e9",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db043_alternating_rotational_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8dc6702050c8d69160166ed106edc2751d1d0170d7f2f25aac6d458e0621783c",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db044_alternating_hammer_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0022204634592318011dbfe782fa73ff795b9392ff766a87d1391e72ce6a6945",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db045_alternating_bicep_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d0d7ed7d08c806332518c87ab9ed598216933cd9c97f77d85321493b589ad096",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db046_rotational_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "503e05e1fd2b3a7bfa41de1d936ac9665bff248b9a5e6a471e901a0fb069a9c7",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db047_hammer_grip_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "59088857c221bdfa0a711648ebaeca17e2ae3fd361a4bc3ad1e275062d46a7f6",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db048_bicep_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ad6b3a7697580ef15df660826d951cd4e48312bce6aa3ab7c9c7e3b7cd955227",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db049_reverse_grip_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d119cd3ec828997de77b715fa69e439e1af59d20f8d062805e9cfb40f10a84e3",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db054_diagonal_lunges",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "b6aaad1d4d4efb4eedcf4ca60f2d1c4e9c3742e2246dcd80597e5e81e512327a",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db058_calf_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6dae353c969e5ab643eb1592b733076c2d920b2dfdf8f36571d66cd004c8b377",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db059_one_calf_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "fbccfa98932013cb94ee222e7f64e479d8ddda11926bbc3adbf488d038408c4e",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db060_seated_calf_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9c4f37131d0754f4e3053285df8a99b1d40151dbe849a54cb7a9bc60dc9542a8",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db064_weighted_crunches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "dc5fb11371b8805623104eada1a184f99fd4236236cd00e2d5e27c356ed2546a",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db065_weighted_leg_lift",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9051b769aa19ed9be62346a2c24446e429d21bed94e95d6917b1d1c57aeae847",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db203_zottman_curl",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a9eac7e4742dd0f2b97b456e2687343867b2e59eecc50db0524b8a57fa5c73a8",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db205_good_morning_dumbbell",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "250daf1678b814b5d819cc049cfbca8df8f7cf76d7ef2c567ae5a77554126d75",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db206_arnold_shoulder_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8cae463efb5c552af8130bcf325d9bdb3e720505f17a9d32fec483a5300fc714",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db208_cross_body_hammer_curl",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1dc051fc1826c86e7fc2dd30a1a070bf888352ee41c59a1ccd19e8dbc5c558b9",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db212_dumbbell_atg_split_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "972b6de016bb44efdf2e495cf2842e69044406fceb83ddfc786f48bd8393cd02",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db214_standing_oblique_twist",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "844130f61598b2acd466a3a90f3b91d0f8875f1b77a6af0a9857a795577201b8",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db223_incline_hammer_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "43966228ad74e062d9ea74dc25c1dd94d66c68847eb3988506cf85a23a727a67",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db224_dumbbell_wrist_rollups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "81b1b6fdf0b23c385ca6fa59d1194bb2b707d52681173b552eab7040430134f1",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db225_dumbbell_wrist_turnovers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d399b6d72568efab94cd6c41c790c13e9cb32cb4d27ca6a5a1ca2151c933611f",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db229_dumbbell_floor_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d69c1a0fa13cfe53d5448831ee3bffc4551894cb46abab11312a2ec9fe3b34db",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db231_dumbbell_floor_press_single_arm",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "781bfa597c44b7eb82a042f767b65ea16ded489d3de9c9418b7260147828a955",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db237_dumbbell_reverse_crunch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a554bd051c024db8c37af7b305625be71bcbfb1c80ac4c661c558ccd00daa341",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb005_palms_up_wrist_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3be31e429ddd023fc7258bb0c7395e0daf402491d9db96b7b57aef784656b7cb",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb006_palms_down_wrist_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2ad179919ba1a3af605021c28c96986b19ac3591efbfcbd53724917dfd92fc26",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb012_bicep_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d39cbe3325c665eb7aa37075e1e6c03108502df68b46781a0b970e239a1856b8",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb013_reverse_grip_curls",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "aba229e82ebb8d13063400840c6a677b3b80f5ac810af0dd4226cfa66fbdd674",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb020_skull_crushers",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "903cb2de6da5d828fad092515606b923d28a09930533891140d99eb16ab209df",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb211_barbell_rotation_resistance",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9e33d933e221040254c5492b3dd7a1be497fcbfc4bf2d2fdb7d9af3b01308f38",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo014_running_in_place",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "440273256c46720f5366bc6b17c10f2788c56a16385ba48ea76d326a3c165bdc",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo015_running_sprinter",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "02e31193b28445488cfc1f95ec10eb89d64cf9c1b92e8484050d08ae790ae7fd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo042_outer_thigh_bicycle",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2d4273dc33cec1ade453fd6f04c0c862b61cd3ab75daa2d1a9098714cd29223f",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo043_outer_thigh_triangle",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9539eef6d5c720b19deeeb148f5a690f8ba51a2a183fb22079e31efa4d181f44",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo045_inner_thigh_raises",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d5c21af99f3007f16ba131e568f94e0d1ebb09b4558720e84802c718dbf868dd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo070_cancan_jump",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "37b6ab6668d5224877cfbbf18766e41e10a39520f23608aa80c6d6cb80525690",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo071_puppet_hops",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "de45964a934821f009552598765aef3c67b2c67657de686eed66fa3b99910980",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo072_puppet_spin",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ed17baa0be84761863b3faa7cadf4d9cf68926bab616ca355ef6805e7f5d895e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo082_low_jump_jacks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "797f5e9992157604b075981a98873f9fba8acc8e2a3179b1f23a669f813d5735",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo084_knee_circles",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ce8d9aaf93f3b03af664c51e07b60a2c301d7540f9fec32837b9662f2a34f0a8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo086_ski_sit",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6892c2ca090ebefc8debc498b9402e32f6387a551e2cf155adb9fafcd335719b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo110_mountain_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cd0aa6f7eccc57e1f193fb55873bf313beef1b6dd92554c31f0b2570a57b9cd3",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo114_namaste_breathing",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f65934d63db4daca2cdb65073b28dd7bfc59c40e08df6f939be3977d89ca23f8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo134_air_row",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c6a96ea5eb249b20aa99696dfad8f443a592b1826299bf424eff4b37afba69ce",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo143_like_and_dislike",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "8ac466791f9f187d4301d127b968c4f49493ecdca1feb13ae1501519849babfd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo146_sprinters_calf_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c0184d7162972a7c5fd41c36a016f916064213d33e4303f28e64c126f13cf2ad",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo158_deep_squat_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo163_elbow_cat_cow_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "3f86704e64f85fe8e4d0d1bcb80e87454fce666ab275c13b39bbae28d851b093",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo164_cat_cow_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "accde168aa86a1d539ba5395d1f81220e6452da4626f6f97f6eee702c747452e",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo170_half_shoulder_stand",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2770d1995f304fce28fac18d2524706c6bd4e7884f3028a62c024f1a4f7b7849",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo172_bridge_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "733056f50412a5637a472589cb29ac26172e300d4bcef13d309c993f224c0104",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo190_hero_jump",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "28c99c44325b3e09a9007dfe39b8c705f991763ceedc0405ddbd0a9985921635",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo192_toe_touch_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4be87f3e9b6689a5e09dc5c6d4f9ecce27a6b182de1cb6378b8346d7fd93b10b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo197_wall_sit",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2e019bb386c551261fbb7a3fece75fc852da2759a9745138c166eb64b04c78ec",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo203_crunches",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6643da6cce0c8d7e3889cff50347f633913c53a416071da00eee652c9914e150",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo300_scapular_pushups",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "2c12b2879591b182bb5094000ce973772976102d72e96a7c3ab317f075622f5b",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo301_scapular_planks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "c3b073797652e71abbf325506b169596441e9e86c5c5f5a2b6190653cd4927bf",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo308_belly_pinguin",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f8a002f761c5b09251399ed23a69beee547b716fb6c857f11e9f2eab3129de12",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo325_upside_down_pushup",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5cd484a7890b82ed85a09de9f1ca69a066e3d09394a425de06d52bedaec15778",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo326_swifted_leg_scissors",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "d04d67fc799759b955eac1dc656339c70ef0078e582df656735d79cd9427846c",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "exercise-platform"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo330_butt_lifters",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "9a287114b766a67a26f8b3ddc5be4fd0fa15884f3969d95adb371273b2e5f6ed",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "exercise-platform"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo335_tricep_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "a4c20e2c1a962f9f72a4db8695b5bb8f9b74e8b804f36733c94c825ad487e4e9",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo368_crab_walk",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "450ade2d239ff18505989e7eb31f18025fbec502ac4fa6e7ba878bc97c976038",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo351_wall_tricep_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "308833ed712f6895d034c93607f69a2dd786484dd01c213500a08a533d99bb79",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo353_standing_crawl_stroke",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ee3f145128eda85ed1b3692488a43a4a9c86b1d9a68f9bbf39695c31179b9e65",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo360_chair_squats",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo361_wide_chair_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "prohibited-chair"
+      ],
+      "chairObserved": true,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo400_body_weight_atg_split_squat",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "f113c246ed5ab238e8459a93114d26f0a0eaebf6c0f8a22c1ecf1b3301b4c5cd",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "gm509_cable_kneeling_triceps_extension",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": null,
+      "sourceVideoSha256": null,
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db211_waiters_walk",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0aa455e842f32e02e7c6c3e4c12bb351281af63e7867db91d78030b611c8c6d6",
+      "dumbbellCount": 1,
+      "requiredEquipment": [
+        "dumbbells"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb029_barbell_side_bend",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "dc157a1d3e7cdebca3cb07843ac4fdb6c4630c9bb8be5379f3d37d2286baa824",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb214_jefferson_curl_with_barbell",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0d506b41b832b88f1bceed01d40cf222520405ddd2c29e2e3c744808bc3697fb",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "exercise-platform"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo005_front_kicks",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "55287b695f9d6597cb0117c4f0a7bc6bf00d623db49d46c153255734125a56e9",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo013_jogging",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "45ce2f13508f8b9d8162434c4ed9d3b663508967d9548ad0adafb0e60431ae7d",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo059_upper_back_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cbae41a656cf54d113f7fbbe3c11b17864756fa33f9a6f7699dbb17b2a2f5d92",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo080_toe_touch_walk",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "5409fee730155510cf46625567265e44baa6ac57298bb3b54510b699181509e6",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo081_star_jump",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0896c783feb1e549dd8a769bca843084683e438c8001b0956fb816764681ecd7",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo091_front_neck_stretch",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "0dd3789e6a0574093849a332c52defc1eb8db6295e98123984fb6f201ac7315a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo107_fish_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "6497cb5205e91ece302587bf6cb561e9c67c77fcbd85d88e283e97ef947f2d30",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo160_child_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "76a2044dc0308a69865f5b6b0836922cfc3296d22ccb297900d5fb66b38c0533",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo168_reclined_cobblers_pose",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "89b059b70707bf5dd3a538582c5e80a8fe7a75d20f9824d4a0508cc3f2a0493a",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo175_pigeon_king",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "61d3bf4cb9774cf9429297f87310831e2da6557fec49c02ed141172b95b1c958",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo332_one_arm_side_pushup",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1aff988f14ef20ff4d37b4f7dc3bab659ac265b9012b6673c02792adaacff03c",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb001_bench_hip_thrust",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "ea2935085aa01ee0074a31a5d69d9b4dde72b45451f6a1e89a850958772f7bf0",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb002_hip_thrusts",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e4bfdcb4744d26ea35361858ba176f69a9b36abe5df774772a4f081cd439848d",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "weight-plates"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bb216_seated_good_mornings",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "533b679782e5adf332072870b26501781c15ef4cf4411cd1e751a9062eb15ecc",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "barbell",
+        "flat-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo063_donkey_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "31304cd0270d3efef51ff948df7f4f61808f99c53e85eb237b412b432b590380",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo064_doggy_p",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "4e38f95e8d09a9593889b8f0e1fb163cb5efd9bea0b95c1dd030f6b00aa08b31",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo322_bicep_curls",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "33f19980e11fc7a7d9570322a950ccd584a37cd0e54f1a9cce21dc47ea1e3f71",
+      "dumbbellCount": null,
+      "requiredEquipment": [
+        "exercise-platform"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo334_tricep_press",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "75645ebe43278f9c452659ac1b15d568915ce8e431fae82a583fb08b9a915db8",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo364_straight_leg_donkey_kick",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "e6e7222e6f442c2b965fa43a2d930a316c5dd29721681ae3350c33c284a91440",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db226_incline_bench_row",
+      "sequenceFractions": [
+        0.05,
+        0.22,
+        0.39,
+        0.56,
+        0.73,
+        0.9
+      ],
+      "resolvedSequenceNote": "Six positions confirm a two-dumbbell chest-supported row on an incline bench, matching the current Incline Bench Pulls identity.",
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "cded0fd9dea163b5773c4c28a3d6439ee48048041685e0b8cd6f247049499b78",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "bo363_side_to_side_reach",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "13d8e454716f515bc2aeae224546a489172ef74c98566e697bfc0031329be7a2",
+      "dumbbellCount": null,
+      "requiredEquipment": [],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    },
+    {
+      "fitifyId": "db227_spider_curl",
+      "sequenceFractions": null,
+      "resolvedSequenceNote": null,
+      "sampledSetupFrameSeconds": 0.2,
+      "sourceVideoSha256": "1ba5683062b6a023c13bcce241e298a2da0bcce29beb88299fd08a3e21085e9c",
+      "dumbbellCount": 2,
+      "requiredEquipment": [
+        "dumbbells",
+        "incline-bench"
+      ],
+      "chairObserved": false,
+      "note": "Setup-frame review only, not a full movement or clinical suitability assessment"
+    }
+  ]
+}

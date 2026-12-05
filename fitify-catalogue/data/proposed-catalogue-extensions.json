@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 2,
+  "status": "deployed muscles, equipment and seconds are supported; no additional schema needed for reconciled ready records",
+  "unimplementedCapabilities": [
+    "distance-based targets/actuals are not supported and are not proposed here"
+  ],
+  "preserveLegacyEquipmentMetadata": {
+    "incline-bench": "Existing STEP type retained; ID resolves to the deployed adjustable bench"
+  },
+  "missingRequiredMuscles": [
+    "rotator-cuff"
+  ],
+  "missingRequiredEquipment": []
+}

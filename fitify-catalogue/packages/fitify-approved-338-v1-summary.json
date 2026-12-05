@@ -1,0 +1,16 @@
+{
+  "package": "packages/fitify-approved-338-v1.zip",
+  "records": 338,
+  "existing": 27,
+  "new": 311,
+  "initiallyInactive": 33,
+  "images": 338,
+  "videos": 338,
+  "mediaBytes": 43827262,
+  "zipBytes": 44385495,
+  "zipSha256": "dfd7f046e65a69e534e17eb4e912f908d01cf20c66cfb71a12155b2e8e78aac9",
+  "sourceProvenance": {
+    "reconciliationSha256": "f0ff9c93e47747f3773b30c6a1912fc534c83e24184d1cf8efc5bfdb68b7ecbb",
+    "originalInventorySha256": "0fbd615689347b26ff9acbe87a785f842809d3a70a64b41d2841f894e2a6e594"
+  }
+}
