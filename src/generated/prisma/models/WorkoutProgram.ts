@@ -238,6 +238,7 @@ export type WorkoutProgramWhereInput = {
   activatedAt?: Prisma.DateTimeNullableFilter<"WorkoutProgram"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"WorkoutProgram"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutProgram"> | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   programmeRequest?: Prisma.XOR<Prisma.ProgrammeRequestNullableScalarRelationFilter, Prisma.ProgrammeRequestWhereInput> | null
   activeVersion?: Prisma.XOR<Prisma.ProgramVersionNullableScalarRelationFilter, Prisma.ProgramVersionWhereInput> | null
@@ -258,6 +259,7 @@ export type WorkoutProgramOrderByWithRelationInput = {
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  builderDrafts?: Prisma.ProgrammeDraftOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   programmeRequest?: Prisma.ProgrammeRequestOrderByWithRelationInput
   activeVersion?: Prisma.ProgramVersionOrderByWithRelationInput
@@ -282,6 +284,7 @@ export type WorkoutProgramWhereUniqueInput = Prisma.AtLeast<{
   activatedAt?: Prisma.DateTimeNullableFilter<"WorkoutProgram"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"WorkoutProgram"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkoutProgram"> | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   programmeRequest?: Prisma.XOR<Prisma.ProgrammeRequestNullableScalarRelationFilter, Prisma.ProgrammeRequestWhereInput> | null
   activeVersion?: Prisma.XOR<Prisma.ProgramVersionNullableScalarRelationFilter, Prisma.ProgramVersionWhereInput> | null
@@ -335,6 +338,7 @@ export type WorkoutProgramCreateInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   user: Prisma.UserCreateNestedOneWithoutProgramsInput
   programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
   activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
@@ -355,6 +359,7 @@ export type WorkoutProgramUncheckedCreateInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
   versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -369,6 +374,7 @@ export type WorkoutProgramUpdateInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
   programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
   activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
@@ -389,6 +395,7 @@ export type WorkoutProgramUncheckedUpdateInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput
   versions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutProgramNestedInput
 }
@@ -645,6 +652,22 @@ export type WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkoutProgramUpdateToOneWithWhereWithoutActiveVersionInput, Prisma.WorkoutProgramUpdateWithoutActiveVersionInput>, Prisma.WorkoutProgramUncheckedUpdateWithoutActiveVersionInput>
 }
 
+export type WorkoutProgramCreateNestedOneWithoutBuilderDraftsInput = {
+  create?: Prisma.XOR<Prisma.WorkoutProgramCreateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedCreateWithoutBuilderDraftsInput>
+  connectOrCreate?: Prisma.WorkoutProgramCreateOrConnectWithoutBuilderDraftsInput
+  connect?: Prisma.WorkoutProgramWhereUniqueInput
+}
+
+export type WorkoutProgramUpdateOneWithoutBuilderDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkoutProgramCreateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedCreateWithoutBuilderDraftsInput>
+  connectOrCreate?: Prisma.WorkoutProgramCreateOrConnectWithoutBuilderDraftsInput
+  upsert?: Prisma.WorkoutProgramUpsertWithoutBuilderDraftsInput
+  disconnect?: Prisma.WorkoutProgramWhereInput | boolean
+  delete?: Prisma.WorkoutProgramWhereInput | boolean
+  connect?: Prisma.WorkoutProgramWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkoutProgramUpdateToOneWithWhereWithoutBuilderDraftsInput, Prisma.WorkoutProgramUpdateWithoutBuilderDraftsInput>, Prisma.WorkoutProgramUncheckedUpdateWithoutBuilderDraftsInput>
+}
+
 export type WorkoutProgramCreateWithoutActiveInSettingsInput = {
   id?: string
   slug: string
@@ -655,6 +678,7 @@ export type WorkoutProgramCreateWithoutActiveInSettingsInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   user: Prisma.UserCreateNestedOneWithoutProgramsInput
   programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
   activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
@@ -674,6 +698,7 @@ export type WorkoutProgramUncheckedCreateWithoutActiveInSettingsInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
 }
 
@@ -703,6 +728,7 @@ export type WorkoutProgramUpdateWithoutActiveInSettingsInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
   programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
   activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
@@ -722,6 +748,7 @@ export type WorkoutProgramUncheckedUpdateWithoutActiveInSettingsInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
   versions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutProgramNestedInput
 }
 
@@ -735,6 +762,7 @@ export type WorkoutProgramCreateWithoutUserInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
   activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
   activeInSettings?: Prisma.AppSettingsCreateNestedOneWithoutActiveProgramInput
@@ -753,6 +781,7 @@ export type WorkoutProgramUncheckedCreateWithoutUserInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
   versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -811,6 +840,7 @@ export type WorkoutProgramCreateWithoutProgrammeRequestInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   user: Prisma.UserCreateNestedOneWithoutProgramsInput
   activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
   activeInSettings?: Prisma.AppSettingsCreateNestedOneWithoutActiveProgramInput
@@ -829,6 +859,7 @@ export type WorkoutProgramUncheckedCreateWithoutProgrammeRequestInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
   versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -859,6 +890,7 @@ export type WorkoutProgramUpdateWithoutProgrammeRequestInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
   activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUpdateOneWithoutActiveProgramNestedInput
@@ -877,6 +909,7 @@ export type WorkoutProgramUncheckedUpdateWithoutProgrammeRequestInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput
   versions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutProgramNestedInput
 }
@@ -891,6 +924,7 @@ export type WorkoutProgramCreateWithoutVersionsInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   user: Prisma.UserCreateNestedOneWithoutProgramsInput
   programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
   activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
@@ -910,6 +944,7 @@ export type WorkoutProgramUncheckedCreateWithoutVersionsInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
 }
 
@@ -928,6 +963,7 @@ export type WorkoutProgramCreateWithoutActiveVersionInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutProgramInput
   user: Prisma.UserCreateNestedOneWithoutProgramsInput
   programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
   activeInSettings?: Prisma.AppSettingsCreateNestedOneWithoutActiveProgramInput
@@ -946,6 +982,7 @@ export type WorkoutProgramUncheckedCreateWithoutActiveVersionInput = {
   activatedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutProgramInput
   activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
   versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
 }
@@ -976,6 +1013,7 @@ export type WorkoutProgramUpdateWithoutVersionsInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
   programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
   activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
@@ -995,6 +1033,7 @@ export type WorkoutProgramUncheckedUpdateWithoutVersionsInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput
 }
 
@@ -1019,6 +1058,7 @@ export type WorkoutProgramUpdateWithoutActiveVersionInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
   programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUpdateOneWithoutActiveProgramNestedInput
@@ -1033,6 +1073,91 @@ export type WorkoutProgramUncheckedUpdateWithoutActiveVersionInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.EnumProgramStatusFieldUpdateOperationsInput | $Enums.ProgramStatus
+  notice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
+  activeInSettings?: Prisma.AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput
+  versions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutProgramNestedInput
+}
+
+export type WorkoutProgramCreateWithoutBuilderDraftsInput = {
+  id?: string
+  slug: string
+  name: string
+  isDemo?: boolean
+  status?: $Enums.ProgramStatus
+  notice?: string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutProgramsInput
+  programmeRequest?: Prisma.ProgrammeRequestCreateNestedOneWithoutCreatedProgramInput
+  activeVersion?: Prisma.ProgramVersionCreateNestedOneWithoutActiveForProgramInput
+  activeInSettings?: Prisma.AppSettingsCreateNestedOneWithoutActiveProgramInput
+  versions?: Prisma.ProgramVersionCreateNestedManyWithoutProgramInput
+}
+
+export type WorkoutProgramUncheckedCreateWithoutBuilderDraftsInput = {
+  id?: string
+  userId: string
+  programmeRequestId?: string | null
+  slug: string
+  name: string
+  isDemo?: boolean
+  status?: $Enums.ProgramStatus
+  activeVersionId?: string | null
+  notice?: string | null
+  activatedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  activeInSettings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutActiveProgramInput
+  versions?: Prisma.ProgramVersionUncheckedCreateNestedManyWithoutProgramInput
+}
+
+export type WorkoutProgramCreateOrConnectWithoutBuilderDraftsInput = {
+  where: Prisma.WorkoutProgramWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkoutProgramCreateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedCreateWithoutBuilderDraftsInput>
+}
+
+export type WorkoutProgramUpsertWithoutBuilderDraftsInput = {
+  update: Prisma.XOR<Prisma.WorkoutProgramUpdateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedUpdateWithoutBuilderDraftsInput>
+  create: Prisma.XOR<Prisma.WorkoutProgramCreateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedCreateWithoutBuilderDraftsInput>
+  where?: Prisma.WorkoutProgramWhereInput
+}
+
+export type WorkoutProgramUpdateToOneWithWhereWithoutBuilderDraftsInput = {
+  where?: Prisma.WorkoutProgramWhereInput
+  data: Prisma.XOR<Prisma.WorkoutProgramUpdateWithoutBuilderDraftsInput, Prisma.WorkoutProgramUncheckedUpdateWithoutBuilderDraftsInput>
+}
+
+export type WorkoutProgramUpdateWithoutBuilderDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProgramStatusFieldUpdateOperationsInput | $Enums.ProgramStatus
+  notice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutProgramsNestedInput
+  programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
+  activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
+  activeInSettings?: Prisma.AppSettingsUpdateOneWithoutActiveProgramNestedInput
+  versions?: Prisma.ProgramVersionUpdateManyWithoutProgramNestedInput
+}
+
+export type WorkoutProgramUncheckedUpdateWithoutBuilderDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  programmeRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isDemo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.EnumProgramStatusFieldUpdateOperationsInput | $Enums.ProgramStatus
+  activeVersionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notice?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1065,6 +1190,7 @@ export type WorkoutProgramUpdateWithoutUserInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutProgramNestedInput
   programmeRequest?: Prisma.ProgrammeRequestUpdateOneWithoutCreatedProgramNestedInput
   activeVersion?: Prisma.ProgramVersionUpdateOneWithoutActiveForProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUpdateOneWithoutActiveProgramNestedInput
@@ -1083,6 +1209,7 @@ export type WorkoutProgramUncheckedUpdateWithoutUserInput = {
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  builderDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutProgramNestedInput
   activeInSettings?: Prisma.AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput
   versions?: Prisma.ProgramVersionUncheckedUpdateManyWithoutProgramNestedInput
 }
@@ -1107,10 +1234,12 @@ export type WorkoutProgramUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type WorkoutProgramCountOutputType = {
+  builderDrafts: number
   versions: number
 }
 
 export type WorkoutProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  builderDrafts?: boolean | WorkoutProgramCountOutputTypeCountBuilderDraftsArgs
   versions?: boolean | WorkoutProgramCountOutputTypeCountVersionsArgs
 }
 
@@ -1122,6 +1251,13 @@ export type WorkoutProgramCountOutputTypeDefaultArgs<ExtArgs extends runtime.Typ
    * Select specific fields to fetch from the WorkoutProgramCountOutputType
    */
   select?: Prisma.WorkoutProgramCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WorkoutProgramCountOutputType without action
+ */
+export type WorkoutProgramCountOutputTypeCountBuilderDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgrammeDraftWhereInput
 }
 
 /**
@@ -1145,6 +1281,7 @@ export type WorkoutProgramSelect<ExtArgs extends runtime.Types.Extensions.Intern
   activatedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  builderDrafts?: boolean | Prisma.WorkoutProgram$builderDraftsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   programmeRequest?: boolean | Prisma.WorkoutProgram$programmeRequestArgs<ExtArgs>
   activeVersion?: boolean | Prisma.WorkoutProgram$activeVersionArgs<ExtArgs>
@@ -1206,6 +1343,7 @@ export type WorkoutProgramSelectScalar = {
 
 export type WorkoutProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "programmeRequestId" | "slug" | "name" | "isDemo" | "status" | "activeVersionId" | "notice" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["workoutProgram"]>
 export type WorkoutProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  builderDrafts?: boolean | Prisma.WorkoutProgram$builderDraftsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   programmeRequest?: boolean | Prisma.WorkoutProgram$programmeRequestArgs<ExtArgs>
   activeVersion?: boolean | Prisma.WorkoutProgram$activeVersionArgs<ExtArgs>
@@ -1227,6 +1365,7 @@ export type WorkoutProgramIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $WorkoutProgramPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WorkoutProgram"
   objects: {
+    builderDrafts: Prisma.$ProgrammeDraftPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     programmeRequest: Prisma.$ProgrammeRequestPayload<ExtArgs> | null
     activeVersion: Prisma.$ProgramVersionPayload<ExtArgs> | null
@@ -1640,6 +1779,7 @@ readonly fields: WorkoutProgramFieldRefs;
  */
 export interface Prisma__WorkoutProgramClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  builderDrafts<T extends Prisma.WorkoutProgram$builderDraftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutProgram$builderDraftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   programmeRequest<T extends Prisma.WorkoutProgram$programmeRequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutProgram$programmeRequestArgs<ExtArgs>>): Prisma.Prisma__ProgrammeRequestClient<runtime.Types.Result.GetResult<Prisma.$ProgrammeRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   activeVersion<T extends Prisma.WorkoutProgram$activeVersionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutProgram$activeVersionArgs<ExtArgs>>): Prisma.Prisma__ProgramVersionClient<runtime.Types.Result.GetResult<Prisma.$ProgramVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2084,6 +2224,30 @@ export type WorkoutProgramDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many WorkoutPrograms to delete.
    */
   limit?: number
+}
+
+/**
+ * WorkoutProgram.builderDrafts
+ */
+export type WorkoutProgram$builderDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
+  orderBy?: Prisma.ProgrammeDraftOrderByWithRelationInput | Prisma.ProgrammeDraftOrderByWithRelationInput[]
+  cursor?: Prisma.ProgrammeDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgrammeDraftScalarFieldEnum | Prisma.ProgrammeDraftScalarFieldEnum[]
 }
 
 /**

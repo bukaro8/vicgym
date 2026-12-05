@@ -1,0 +1,599 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { readFile, readdir } from "node:fs/promises";
+import pg from "pg";
+import { PrismaClient } from "../src/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { publishLibraryExercise } from "../src/server/exercise-library";
+import {
+  builderCatalogue,
+  createProgrammeDraft,
+  saveProgrammeDraft,
+  previewProgrammeDraft,
+  publishProgrammeDraft,
+  archiveProgramme,
+  activateBuilderProgramme,
+  archiveProgrammeDraft,
+} from "../src/server/programme-builder";
+import {
+  defaultBuilderSlot,
+  analyseProgramme,
+  type BuilderDocument,
+} from "../src/lib/programme-builder";
+import { startWorkout } from "../src/server/workouts";
+import { setActiveProgramme } from "../src/server/active-programme";
+import { completeWorkoutSnapshot } from "../src/server/complete-workout";
+import { applyCoachImport } from "../src/server/coach-import";
+import type { LibraryInput } from "../src/lib/library-input";
+async function main() {
+  const original = process.env.DATABASE_URL;
+  assert(
+    original &&
+      new URL(original).pathname.endsWith("_test") &&
+      ["localhost", "127.0.0.1"].includes(new URL(original).hostname),
+    "Requires isolated local _test database",
+  );
+  const schema = `builder_test_${randomUUID().replaceAll("-", "")}`,
+    control = new pg.Client({ connectionString: original });
+  await control.connect();
+  await control.query(`CREATE SCHEMA "${schema}"`);
+  await control.query(`SET search_path TO "${schema}",public`);
+  const url = new URL(original);
+  url.searchParams.set("options", `-c search_path=${schema},public`);
+  const db = new PrismaClient({
+    adapter: new PrismaPg({ connectionString: url.toString() }, { schema }),
+  });
+  try {
+    const migration = "20261205170000_visual_programme_builder",
+      migrations = (await readdir("prisma/migrations"))
+        .filter((n) => /^\d/.test(n))
+        .sort();
+    for (const n of migrations.filter((n) => n < migration))
+      await control.query(
+        await readFile(`prisma/migrations/${n}/migration.sql`, "utf8"),
+      );
+    const actor = await db.user.create({
+        data: { email: "builder-admin@example.invalid", role: "ADMIN" },
+      }),
+      other = await db.user.create({
+        data: { email: "builder-other@example.invalid", role: "ADMIN" },
+      }),
+      trainee = await db.user.create({
+        data: { email: "builder-trainee@example.invalid" },
+      }),
+      second = await db.user.create({
+        data: { email: "builder-second@example.invalid" },
+      });
+    const chest = await db.muscle.create({
+        data: { slug: "chest", name: "Chest", groupName: "Upper body" },
+      }),
+      glutes = await db.muscle.create({
+        data: { slug: "glutes", name: "Glutes", groupName: "Hips" },
+      });
+    const eq = await db.equipment.create({
+      data: {
+        slug: "dumbbells",
+        name: "Dumbbells",
+        type: "DUMBBELL",
+        available: true,
+      },
+    });
+    const input: LibraryInput = {
+      baseRevisionId: null,
+      slug: "fixture-press",
+      name: "Fixture press",
+      active: true,
+      instructions: "Press under control",
+      techniqueGuidance: "Keep stable",
+      defaultTargetReps: 10,
+      defaultRestSeconds: 75,
+      defaultDurationSeconds: null,
+      measurementType: "REPETITIONS",
+      primaryMuscleId: chest.id,
+      secondaryMuscleIds: [],
+      equipmentIds: [eq.id],
+      repMode: "TOTAL",
+      loadTrackingType: "KILOGRAM",
+      loadEntryMode: "PER_DUMBBELL",
+      loadMultiplier: 2,
+      techniqueUrl: "",
+      image: { action: "keep" },
+      video: { action: "keep" },
+    };
+    const press = await publishLibraryExercise(db, actor, input);
+    await publishLibraryExercise(db, actor, {
+      ...input,
+      slug: "fixture-hold",
+      name: "Fixture hold",
+      measurementType: "DURATION",
+      defaultDurationSeconds: 30,
+      loadTrackingType: "BODYWEIGHT",
+      loadEntryMode: "BODYWEIGHT",
+      loadMultiplier: 1,
+      equipmentIds: [],
+    });
+    await publishLibraryExercise(db, actor, {
+      ...input,
+      slug: "fixture-machine",
+      name: "Fixture machine",
+      loadTrackingType: "MACHINE_LEVEL",
+      loadEntryMode: "STACK_TOTAL",
+      loadMultiplier: 1,
+      equipmentIds: [],
+    });
+    const program = await db.workoutProgram.create({
+      data: {
+        userId: trainee.id,
+        slug: "legacy-plan",
+        name: "Legacy plan",
+        status: "DRAFT",
+      },
+    });
+    const v1 = await db.programVersion.create({
+      data: { programId: program.id, versionNumber: 1, source: "IMPORT" },
+      select: { id: true },
+    });
+    const day = await db.workoutDay.create({
+      data: {
+        programVersionId: v1.id,
+        slug: "upper",
+        name: "Upper",
+        rotationOrder: 1,
+      },
+    });
+    await control.query(
+      'INSERT INTO "WorkoutExercise" (id,"workoutDayId","exerciseId","exerciseRevisionId",position,sets,"targetReps","plannedWeightKg","restSeconds","updatedAt") VALUES ($1,$2,$3,$4,1,1,10,7.5,75,now())',
+      [randomUUID(), day.id, press.exerciseId, press.revisionId],
+    );
+    await db.$transaction((tx) =>
+      setActiveProgramme(tx, trainee.id, program.id, v1.id),
+    );
+    const legacy = await db.workoutSession.create({
+      data: {
+        userId: trainee.id,
+        programVersionId: v1.id,
+        workoutDayId: day.id,
+        workoutDayNameSnapshot: "Upper",
+        exerciseSessions: {
+          create: {
+            exerciseId: press.exerciseId,
+            exerciseRevisionId: press.revisionId,
+            exerciseNameSnapshot: "Fixture press",
+            position: 1,
+            plannedSets: 1,
+            targetReps: 10,
+            restSeconds: 75,
+            autoRest: true,
+            setLogs: {
+              create: {
+                setNumber: 1,
+                targetReps: 10,
+                actualReps: 10,
+                weightKg: 7.5,
+              },
+            },
+          },
+        },
+      },
+      select: { id: true },
+    });
+    const before = (
+      await control.query(
+        `SELECT jsonb_build_object('version',(SELECT to_jsonb(v) FROM "ProgramVersion" v WHERE id=$1),'slot',(SELECT to_jsonb(w) FROM "WorkoutExercise" w WHERE "workoutDayId"=$2),'sets',(SELECT jsonb_agg(to_jsonb(s)) FROM "SetLog" s)) snapshot`,
+        [v1.id, day.id],
+      )
+    ).rows[0].snapshot;
+    await control.query(
+      await readFile(`prisma/migrations/${migration}/migration.sql`, "utf8"),
+    );
+    const after = (
+      await control.query(
+        `SELECT jsonb_build_object('version',(SELECT to_jsonb(v)-ARRAY['nameSnapshot','weeklySchedule'] FROM "ProgramVersion" v WHERE id=$1),'slot',(SELECT to_jsonb(w)-ARRAY['targetRpe','progressionTarget','coachingNotes','preferPlannedLoad'] FROM "WorkoutExercise" w WHERE "workoutDayId"=$2),'sets',(SELECT jsonb_agg(to_jsonb(s)) FROM "SetLog" s)) snapshot`,
+        [v1.id, day.id],
+      )
+    ).rows[0].snapshot;
+    assert.deepEqual(
+      after,
+      before,
+      "Additive migration must preserve all existing version/slot/measurement fields",
+    );
+    const draft = await createProgrammeDraft(db, actor, {
+      programId: program.id,
+    });
+    let doc = draft.document as BuilderDocument;
+    assert.equal(doc.days[0].exercises[0].loadTrackingType, null);
+    assert.equal(doc.days[0].exercises[0].legacyWeightKg, 7.5);
+    const catalog = await builderCatalogue(db, doc),
+      hold = catalog.catalogue.find((e) => e.slug === "fixture-hold")!,
+      machine = catalog.catalogue.find((e) => e.slug === "fixture-machine")!;
+    doc = {
+      ...doc,
+      name: "Reviewed plan",
+      notes: "Programme coaching notes",
+      days: [
+        {
+          ...doc.days[0],
+          name: "Renamed Upper",
+          exercises: [
+            {
+              ...doc.days[0].exercises[0],
+              targetRpe: 8,
+              progressionTarget: "Add load when all sets are controlled",
+              coachingNotes: "Keep wrists stable",
+              legacyWeightKg: 9.5,
+            },
+            defaultBuilderSlot(hold),
+          ],
+        },
+      ],
+    };
+    doc.weeklySchedule = [
+      doc.days[0].key,
+      null,
+      doc.days[0].key,
+      null,
+      null,
+      null,
+      null,
+    ];
+    await saveProgrammeDraft(db, actor, draft.id, 1, doc, trainee.id);
+    await assert.rejects(
+      saveProgrammeDraft(db, actor, draft.id, 1, doc, trainee.id),
+      /changed/,
+    );
+    await assert.rejects(
+      previewProgrammeDraft(db, other, draft.id, 2, true),
+      /not found/,
+    );
+    const preview = await previewProgrammeDraft(db, actor, draft.id, 2, true);
+    assert.deepEqual(preview.changes.renamedDays, ["Upper → Renamed Upper"]);
+    const result = await publishProgrammeDraft(
+      db,
+      actor,
+      draft.id,
+      2,
+      preview.token,
+    );
+    assert.equal(result.versionNumber, 2);
+    assert.equal(
+      (await publishProgrammeDraft(db, actor, draft.id, 2, preview.token))
+        .replayed,
+      true,
+    );
+    assert.equal(
+      await db.programVersion.count({ where: { programId: program.id } }),
+      2,
+    );
+    assert.equal(
+      (await db.workoutDay.findUniqueOrThrow({ where: { id: day.id } })).name,
+      "Upper",
+    );
+    assert.equal(
+      (await db.workoutSession.findUniqueOrThrow({ where: { id: legacy.id } }))
+        .programVersionId,
+      v1.id,
+    );
+    assert.equal(
+      Number(
+        (
+          await db.setLog.findFirstOrThrow({
+            where: { exerciseSession: { workoutSessionId: legacy.id } },
+          })
+        ).weightKg,
+      ),
+      7.5,
+    );
+    assert.equal(
+      (await startWorkout(db, trainee.id, day.id)).id,
+      legacy.id,
+      "Existing workout resumes after publication",
+    );
+    await db.workoutSession.update({
+      where: { id: legacy.id },
+      data: { status: "COMPLETED", completedAt: new Date() },
+    });
+    const newDay = await db.workoutDay.findFirstOrThrow({
+      where: { programVersionId: result.versionId },
+    });
+    const started = await startWorkout(db, trainee.id, newDay.id);
+    const workout = await db.workoutSession.findUniqueOrThrow({
+      where: { id: started.id },
+      include: {
+        exerciseSessions: {
+          orderBy: { position: "asc" },
+          include: { setLogs: true },
+        },
+      },
+    });
+    assert.equal(workout.exerciseSessions[0].targetRpe, 8);
+    assert.equal(
+      workout.exerciseSessions[0].coachingNotes,
+      "Keep wrists stable",
+    );
+    assert.equal(
+      Number(workout.exerciseSessions[0].setLogs[0].weightKg),
+      9.5,
+      "Explicit builder load overrides previous history",
+    );
+    assert.equal(workout.exerciseSessions[1].targetDurationSeconds, 30);
+    const done = new Date().toISOString();
+    const snapshot = {
+      id: workout.id,
+      programVersionId: workout.programVersionId,
+      status: "COMPLETED",
+      completedAt: done,
+      exercises: workout.exerciseSessions.map((e) => ({
+        ...e,
+        loadTrackingType: e.loadTrackingTypeSnapshot,
+        targetRpe: 1,
+        sets: e.setLogs.map((s) => ({
+          ...s,
+          actualReps: e.measurementType === "DURATION" ? null : 10,
+          actualDurationSeconds: e.measurementType === "DURATION" ? 30 : null,
+          weightKg: s.weightKg === null ? null : Number(s.weightKg),
+          loadValue: s.loadValue === null ? null : Number(s.loadValue),
+          completedAt: done,
+        })),
+      })),
+    };
+    await db.$transaction((tx) =>
+      completeWorkoutSnapshot(tx, trainee.id, workout.id, snapshot),
+    );
+    assert.equal(
+      (
+        await db.exerciseSession.findUniqueOrThrow({
+          where: { id: workout.exerciseSessions[0].id },
+        })
+      ).targetRpe,
+      8,
+      "Old/new clients cannot overwrite server prescription targets",
+    );
+    const patch = JSON.stringify({
+      schemaVersion: 1,
+      program: program.slug,
+      baseVersion: 2,
+      changes: [
+        {
+          action: "upsert",
+          day: newDay.slug,
+          exercise: "fixture-press",
+          restSeconds: 60,
+        },
+      ],
+    });
+    await applyCoachImport(db, trainee.id, patch);
+    const v3 = await db.programVersion.findFirstOrThrow({
+      where: { programId: program.id },
+      orderBy: { versionNumber: "desc" },
+      include: { days: { include: { workoutExercises: true } } },
+    });
+    assert.deepEqual(v3.weeklySchedule, [
+      "upper",
+      null,
+      "upper",
+      null,
+      null,
+      null,
+      null,
+    ]);
+    assert.equal(v3.notes, "Programme coaching notes");
+    assert.equal(
+      v3.days[0].workoutExercises.find(
+        (e) => e.exerciseId === press.exerciseId,
+      )!.targetRpe,
+      8,
+    );
+    // Publish a new catalogue classification; historical and retained programme analysis stays pinned.
+    await publishLibraryExercise(db, actor, {
+      ...input,
+      exerciseId: press.exerciseId,
+      baseRevisionId: press.revisionId,
+      primaryMuscleId: glutes.id,
+    });
+    const edited = await createProgrammeDraft(db, actor, {
+        programId: program.id,
+      }),
+      pinned = await builderCatalogue(db, edited.document as BuilderDocument);
+    assert(
+      analyseProgramme(
+        edited.document as BuilderDocument,
+        pinned.profiles,
+        pinned.catalogue,
+      ).muscles.some((m) => m.name === "Chest"),
+    );
+    const retained = await previewProgrammeDraft(
+      db,
+      actor,
+      edited.id,
+      1,
+      false,
+    );
+    assert(retained.warnings.some((w) => w.includes("pinned definition")));
+    const competing = await createProgrammeDraft(db, actor, {
+        programId: program.id,
+      }),
+      competingPreview = await previewProgrammeDraft(
+        db,
+        actor,
+        competing.id,
+        1,
+        false,
+      );
+    await publishProgrammeDraft(db, actor, edited.id, 1, retained.token);
+    await assert.rejects(
+      publishProgrammeDraft(db, actor, competing.id, 1, competingPreview.token),
+      /newer programme/,
+    );
+    await applyCoachImport(
+      db,
+      trainee.id,
+      JSON.stringify({
+        schemaVersion: 1,
+        program: program.slug,
+        baseVersion: 3,
+        changes: [
+          {
+            action: "upsert",
+            day: "upper",
+            exercise: "fixture-press",
+            restSeconds: 55,
+          },
+        ],
+      }),
+    );
+    assert.equal(
+      (
+        await db.programVersion.findFirstOrThrow({
+          where: { programId: program.id },
+          orderBy: { versionNumber: "desc" },
+        })
+      ).versionNumber,
+      5,
+      "Coach updates allocate after an unpublished-to-trainee builder version without overwriting it",
+    );
+    const pendingRequest = await db.programmeRequest.create({
+      data: { userId: second.id },
+    });
+    const fresh = await createProgrammeDraft(db, actor, {
+        traineeId: second.id,
+      }),
+      freshCatalog = await builderCatalogue(db);
+    const pressNow = freshCatalog.catalogue.find(
+      (e) => e.id === press.exerciseId,
+    )!;
+    let next: BuilderDocument = {
+      ...(fresh.document as BuilderDocument),
+      days: [
+        {
+          key: randomUUID(),
+          slug: "all",
+          name: "All",
+          exercises: [
+            { ...defaultBuilderSlot(pressNow), loadValue: 12 },
+            { ...defaultBuilderSlot(machine), loadValue: 8 },
+            { ...defaultBuilderSlot(hold), targetRpe: 7 },
+          ],
+        },
+      ],
+    };
+    const invalid = {
+      ...next,
+      days: [
+        {
+          ...next.days[0],
+          exercises: [{ ...next.days[0].exercises[1], loadValue: 1.5 }],
+        },
+      ],
+    };
+    await saveProgrammeDraft(db, actor, fresh.id, 1, invalid, second.id);
+    await assert.rejects(
+      previewProgrammeDraft(db, actor, fresh.id, 2, true),
+      /whole number/,
+    );
+    next = {
+      ...next,
+      weeklySchedule: [next.days[0].key, null, null, null, null, null, null],
+    };
+    await saveProgrammeDraft(db, actor, fresh.id, 2, next, second.id);
+    const ready = await previewProgrammeDraft(db, actor, fresh.id, 3, true);
+    await db.exercise.update({
+      where: { id: machine.id },
+      data: { defaultRestSeconds: 80 },
+    });
+    await assert.rejects(
+      publishProgrammeDraft(db, actor, fresh.id, 3, ready.token),
+      /changed after preview/,
+    );
+    const retry = await previewProgrammeDraft(db, actor, fresh.id, 3, true),
+      freshResult = await publishProgrammeDraft(
+        db,
+        actor,
+        fresh.id,
+        3,
+        retry.token,
+      );
+    assert.equal(
+      (
+        await db.programmeRequest.findUniqueOrThrow({
+          where: { id: pendingRequest.id },
+        })
+      ).status,
+      "COMPLETED",
+    );
+    assert.equal(
+      (
+        await db.workoutProgram.findUniqueOrThrow({
+          where: { id: freshResult.programId! },
+        })
+      ).programmeRequestId,
+      pendingRequest.id,
+    );
+    const freshDay = await db.workoutDay.findFirstOrThrow({
+        where: { programVersionId: freshResult.versionId },
+      }),
+      active = await startWorkout(db, second.id, freshDay.id);
+    const activeExercises = await db.exerciseSession.findMany({
+      where: { workoutSessionId: active.id },
+      include: { setLogs: true },
+    });
+    assert.equal(
+      Number(
+        activeExercises.find((e) => e.exerciseId === machine.id)!.setLogs[0]
+          .loadValue,
+      ),
+      8,
+    );
+    assert.equal(
+      activeExercises.find((e) => e.exerciseId === hold.id)!
+        .targetDurationSeconds,
+      30,
+    );
+    const copy = await createProgrammeDraft(db, actor, {
+      programId: freshResult.programId!,
+      duplicate: true,
+    });
+    assert.equal(copy.traineeId, null);
+    assert.notEqual((copy.document as BuilderDocument).slug, next.slug);
+    await archiveProgrammeDraft(db, actor, copy.id, 1);
+    const current = await db.workoutProgram.findUniqueOrThrow({
+      where: { id: freshResult.programId! },
+    });
+    await archiveProgramme(
+      db,
+      actor,
+      current.id,
+      current.updatedAt.toISOString(),
+    );
+    assert.equal(
+      (await startWorkout(db, second.id, freshDay.id)).id,
+      active.id,
+    );
+    assert.equal(
+      (await db.appSettings.findUniqueOrThrow({ where: { userId: second.id } }))
+        .activeProgramId,
+      null,
+    );
+    await activateBuilderProgramme(
+      db,
+      actor,
+      current.id,
+      freshResult.versionId,
+    );
+    assert.equal(
+      (await db.appSettings.findUniqueOrThrow({ where: { userId: second.id } }))
+        .activeProgramId,
+      current.id,
+    );
+    console.log(
+      "Verified populated additive migration; private optimistic drafts; creation, editing, duplication, archival and assignment; immutable versions and pins; publication idempotency and conflicts; explicit loads, machine levels, duration and RPE targets; coach-import preservation; historical classifications; active workout continuation and old/new offline completion compatibility.",
+    );
+  } finally {
+    await db.$disconnect();
+    await control.query(`DROP SCHEMA "${schema}" CASCADE`);
+    await control.end();
+  }
+}
+main().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

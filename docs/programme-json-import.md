@@ -1,6 +1,6 @@
 # Programme JSON import
 
-VicGym uses the Coach Review paste, validate, preview, and explicit-confirmation workflow for all programme changes. It does not provide a manual programme editor.
+VicGym supports both the [visual programme builder](visual-programme-builder.md) and the Coach Review paste, validate, preview, and explicit-confirmation workflow. Both append immutable programme versions. Existing JSON formats remain supported; builder schedule, guidance and load-prefill settings are preserved by Coach Review patches.
 
 ## Initial programme creation
 

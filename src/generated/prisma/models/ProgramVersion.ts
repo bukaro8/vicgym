@@ -35,6 +35,7 @@ export type ProgramVersionSumAggregateOutputType = {
 }
 
 export type ProgramVersionMinAggregateOutputType = {
+  nameSnapshot: string | null
   id: string | null
   programId: string | null
   versionNumber: number | null
@@ -44,6 +45,7 @@ export type ProgramVersionMinAggregateOutputType = {
 }
 
 export type ProgramVersionMaxAggregateOutputType = {
+  nameSnapshot: string | null
   id: string | null
   programId: string | null
   versionNumber: number | null
@@ -53,6 +55,8 @@ export type ProgramVersionMaxAggregateOutputType = {
 }
 
 export type ProgramVersionCountAggregateOutputType = {
+  nameSnapshot: number
+  weeklySchedule: number
   id: number
   programId: number
   versionNumber: number
@@ -72,6 +76,7 @@ export type ProgramVersionSumAggregateInputType = {
 }
 
 export type ProgramVersionMinAggregateInputType = {
+  nameSnapshot?: true
   id?: true
   programId?: true
   versionNumber?: true
@@ -81,6 +86,7 @@ export type ProgramVersionMinAggregateInputType = {
 }
 
 export type ProgramVersionMaxAggregateInputType = {
+  nameSnapshot?: true
   id?: true
   programId?: true
   versionNumber?: true
@@ -90,6 +96,8 @@ export type ProgramVersionMaxAggregateInputType = {
 }
 
 export type ProgramVersionCountAggregateInputType = {
+  nameSnapshot?: true
+  weeklySchedule?: true
   id?: true
   programId?: true
   versionNumber?: true
@@ -186,6 +194,8 @@ export type ProgramVersionGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type ProgramVersionGroupByOutputType = {
+  nameSnapshot: string | null
+  weeklySchedule: runtime.JsonValue | null
   id: string
   programId: string
   versionNumber: number
@@ -218,12 +228,17 @@ export type ProgramVersionWhereInput = {
   AND?: Prisma.ProgramVersionWhereInput | Prisma.ProgramVersionWhereInput[]
   OR?: Prisma.ProgramVersionWhereInput[]
   NOT?: Prisma.ProgramVersionWhereInput | Prisma.ProgramVersionWhereInput[]
+  nameSnapshot?: Prisma.StringNullableFilter<"ProgramVersion"> | string | null
+  weeklySchedule?: Prisma.JsonNullableFilter<"ProgramVersion">
   id?: Prisma.UuidFilter<"ProgramVersion"> | string
   programId?: Prisma.UuidFilter<"ProgramVersion"> | string
   versionNumber?: Prisma.IntFilter<"ProgramVersion"> | number
   source?: Prisma.EnumProgramVersionSourceFilter<"ProgramVersion"> | $Enums.ProgramVersionSource
   notes?: Prisma.StringNullableFilter<"ProgramVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProgramVersion"> | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  copiedDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  publishedDraft?: Prisma.XOR<Prisma.ProgrammeDraftNullableScalarRelationFilter, Prisma.ProgrammeDraftWhereInput> | null
   program?: Prisma.XOR<Prisma.WorkoutProgramScalarRelationFilter, Prisma.WorkoutProgramWhereInput>
   activeForProgram?: Prisma.XOR<Prisma.WorkoutProgramNullableScalarRelationFilter, Prisma.WorkoutProgramWhereInput> | null
   days?: Prisma.WorkoutDayListRelationFilter
@@ -231,12 +246,17 @@ export type ProgramVersionWhereInput = {
 }
 
 export type ProgramVersionOrderByWithRelationInput = {
+  nameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  weeklySchedule?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   versionNumber?: Prisma.SortOrder
   source?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  basedDrafts?: Prisma.ProgrammeDraftOrderByRelationAggregateInput
+  copiedDrafts?: Prisma.ProgrammeDraftOrderByRelationAggregateInput
+  publishedDraft?: Prisma.ProgrammeDraftOrderByWithRelationInput
   program?: Prisma.WorkoutProgramOrderByWithRelationInput
   activeForProgram?: Prisma.WorkoutProgramOrderByWithRelationInput
   days?: Prisma.WorkoutDayOrderByRelationAggregateInput
@@ -249,11 +269,16 @@ export type ProgramVersionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProgramVersionWhereInput | Prisma.ProgramVersionWhereInput[]
   OR?: Prisma.ProgramVersionWhereInput[]
   NOT?: Prisma.ProgramVersionWhereInput | Prisma.ProgramVersionWhereInput[]
+  nameSnapshot?: Prisma.StringNullableFilter<"ProgramVersion"> | string | null
+  weeklySchedule?: Prisma.JsonNullableFilter<"ProgramVersion">
   programId?: Prisma.UuidFilter<"ProgramVersion"> | string
   versionNumber?: Prisma.IntFilter<"ProgramVersion"> | number
   source?: Prisma.EnumProgramVersionSourceFilter<"ProgramVersion"> | $Enums.ProgramVersionSource
   notes?: Prisma.StringNullableFilter<"ProgramVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"ProgramVersion"> | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  copiedDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  publishedDraft?: Prisma.XOR<Prisma.ProgrammeDraftNullableScalarRelationFilter, Prisma.ProgrammeDraftWhereInput> | null
   program?: Prisma.XOR<Prisma.WorkoutProgramScalarRelationFilter, Prisma.WorkoutProgramWhereInput>
   activeForProgram?: Prisma.XOR<Prisma.WorkoutProgramNullableScalarRelationFilter, Prisma.WorkoutProgramWhereInput> | null
   days?: Prisma.WorkoutDayListRelationFilter
@@ -261,6 +286,8 @@ export type ProgramVersionWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "programId_versionNumber">
 
 export type ProgramVersionOrderByWithAggregationInput = {
+  nameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  weeklySchedule?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   versionNumber?: Prisma.SortOrder
@@ -278,6 +305,8 @@ export type ProgramVersionScalarWhereWithAggregatesInput = {
   AND?: Prisma.ProgramVersionScalarWhereWithAggregatesInput | Prisma.ProgramVersionScalarWhereWithAggregatesInput[]
   OR?: Prisma.ProgramVersionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProgramVersionScalarWhereWithAggregatesInput | Prisma.ProgramVersionScalarWhereWithAggregatesInput[]
+  nameSnapshot?: Prisma.StringNullableWithAggregatesFilter<"ProgramVersion"> | string | null
+  weeklySchedule?: Prisma.JsonNullableWithAggregatesFilter<"ProgramVersion">
   id?: Prisma.UuidWithAggregatesFilter<"ProgramVersion"> | string
   programId?: Prisma.UuidWithAggregatesFilter<"ProgramVersion"> | string
   versionNumber?: Prisma.IntWithAggregatesFilter<"ProgramVersion"> | number
@@ -287,11 +316,16 @@ export type ProgramVersionScalarWhereWithAggregatesInput = {
 }
 
 export type ProgramVersionCreateInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
   program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
   activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
@@ -299,23 +333,33 @@ export type ProgramVersionCreateInput = {
 }
 
 export type ProgramVersionUncheckedCreateInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   programId: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
 }
 
 export type ProgramVersionUpdateInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
   program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
   activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
@@ -323,18 +367,25 @@ export type ProgramVersionUpdateInput = {
 }
 
 export type ProgramVersionUncheckedUpdateInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionCreateManyInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   programId: string
   versionNumber: number
@@ -344,6 +395,8 @@ export type ProgramVersionCreateManyInput = {
 }
 
 export type ProgramVersionUpdateManyMutationInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
@@ -352,6 +405,8 @@ export type ProgramVersionUpdateManyMutationInput = {
 }
 
 export type ProgramVersionUncheckedUpdateManyInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
@@ -381,6 +436,8 @@ export type ProgramVersionProgramIdVersionNumberCompoundUniqueInput = {
 }
 
 export type ProgramVersionCountOrderByAggregateInput = {
+  nameSnapshot?: Prisma.SortOrder
+  weeklySchedule?: Prisma.SortOrder
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   versionNumber?: Prisma.SortOrder
@@ -394,6 +451,7 @@ export type ProgramVersionAvgOrderByAggregateInput = {
 }
 
 export type ProgramVersionMaxOrderByAggregateInput = {
+  nameSnapshot?: Prisma.SortOrder
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   versionNumber?: Prisma.SortOrder
@@ -403,6 +461,7 @@ export type ProgramVersionMaxOrderByAggregateInput = {
 }
 
 export type ProgramVersionMinOrderByAggregateInput = {
+  nameSnapshot?: Prisma.SortOrder
   id?: Prisma.SortOrder
   programId?: Prisma.SortOrder
   versionNumber?: Prisma.SortOrder
@@ -510,24 +569,82 @@ export type ProgramVersionUpdateOneRequiredWithoutWorkoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramVersionUpdateToOneWithWhereWithoutWorkoutSessionsInput, Prisma.ProgramVersionUpdateWithoutWorkoutSessionsInput>, Prisma.ProgramVersionUncheckedUpdateWithoutWorkoutSessionsInput>
 }
 
+export type ProgramVersionCreateNestedOneWithoutBasedDraftsInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutBasedDraftsInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutBasedDraftsInput
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+}
+
+export type ProgramVersionCreateNestedOneWithoutCopiedDraftsInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutCopiedDraftsInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutCopiedDraftsInput
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+}
+
+export type ProgramVersionCreateNestedOneWithoutPublishedDraftInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedCreateWithoutPublishedDraftInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutPublishedDraftInput
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+}
+
+export type ProgramVersionUpdateOneWithoutBasedDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutBasedDraftsInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutBasedDraftsInput
+  upsert?: Prisma.ProgramVersionUpsertWithoutBasedDraftsInput
+  disconnect?: Prisma.ProgramVersionWhereInput | boolean
+  delete?: Prisma.ProgramVersionWhereInput | boolean
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramVersionUpdateToOneWithWhereWithoutBasedDraftsInput, Prisma.ProgramVersionUpdateWithoutBasedDraftsInput>, Prisma.ProgramVersionUncheckedUpdateWithoutBasedDraftsInput>
+}
+
+export type ProgramVersionUpdateOneWithoutCopiedDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutCopiedDraftsInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutCopiedDraftsInput
+  upsert?: Prisma.ProgramVersionUpsertWithoutCopiedDraftsInput
+  disconnect?: Prisma.ProgramVersionWhereInput | boolean
+  delete?: Prisma.ProgramVersionWhereInput | boolean
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramVersionUpdateToOneWithWhereWithoutCopiedDraftsInput, Prisma.ProgramVersionUpdateWithoutCopiedDraftsInput>, Prisma.ProgramVersionUncheckedUpdateWithoutCopiedDraftsInput>
+}
+
+export type ProgramVersionUpdateOneWithoutPublishedDraftNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramVersionCreateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedCreateWithoutPublishedDraftInput>
+  connectOrCreate?: Prisma.ProgramVersionCreateOrConnectWithoutPublishedDraftInput
+  upsert?: Prisma.ProgramVersionUpsertWithoutPublishedDraftInput
+  disconnect?: Prisma.ProgramVersionWhereInput | boolean
+  delete?: Prisma.ProgramVersionWhereInput | boolean
+  connect?: Prisma.ProgramVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramVersionUpdateToOneWithWhereWithoutPublishedDraftInput, Prisma.ProgramVersionUpdateWithoutPublishedDraftInput>, Prisma.ProgramVersionUncheckedUpdateWithoutPublishedDraftInput>
+}
+
 export type ProgramVersionCreateWithoutActiveForProgramInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
   program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
   days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
 }
 
 export type ProgramVersionUncheckedCreateWithoutActiveForProgramInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   programId: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
   days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
 }
@@ -538,22 +655,32 @@ export type ProgramVersionCreateOrConnectWithoutActiveForProgramInput = {
 }
 
 export type ProgramVersionCreateWithoutProgramInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
   activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
 }
 
 export type ProgramVersionUncheckedCreateWithoutProgramInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
@@ -581,23 +708,33 @@ export type ProgramVersionUpdateToOneWithWhereWithoutActiveForProgramInput = {
 }
 
 export type ProgramVersionUpdateWithoutActiveForProgramInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
   program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
   days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionUncheckedUpdateWithoutActiveForProgramInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
   days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
 }
@@ -622,6 +759,8 @@ export type ProgramVersionScalarWhereInput = {
   AND?: Prisma.ProgramVersionScalarWhereInput | Prisma.ProgramVersionScalarWhereInput[]
   OR?: Prisma.ProgramVersionScalarWhereInput[]
   NOT?: Prisma.ProgramVersionScalarWhereInput | Prisma.ProgramVersionScalarWhereInput[]
+  nameSnapshot?: Prisma.StringNullableFilter<"ProgramVersion"> | string | null
+  weeklySchedule?: Prisma.JsonNullableFilter<"ProgramVersion">
   id?: Prisma.UuidFilter<"ProgramVersion"> | string
   programId?: Prisma.UuidFilter<"ProgramVersion"> | string
   versionNumber?: Prisma.IntFilter<"ProgramVersion"> | number
@@ -631,23 +770,33 @@ export type ProgramVersionScalarWhereInput = {
 }
 
 export type ProgramVersionCreateWithoutDaysInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
   program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
   activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
 }
 
 export type ProgramVersionUncheckedCreateWithoutDaysInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   programId: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
 }
@@ -669,45 +818,65 @@ export type ProgramVersionUpdateToOneWithWhereWithoutDaysInput = {
 }
 
 export type ProgramVersionUpdateWithoutDaysInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
   program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
   activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionUncheckedUpdateWithoutDaysInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionCreateWithoutWorkoutSessionsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
   program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
   activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
 }
 
 export type ProgramVersionUncheckedCreateWithoutWorkoutSessionsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   programId: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
   notes?: string | null
   createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
   days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
 }
@@ -729,28 +898,280 @@ export type ProgramVersionUpdateToOneWithWhereWithoutWorkoutSessionsInput = {
 }
 
 export type ProgramVersionUpdateWithoutWorkoutSessionsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
   program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
   activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionUncheckedUpdateWithoutWorkoutSessionsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
 }
 
+export type ProgramVersionCreateWithoutBasedDraftsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
+  program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
+  activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionUncheckedCreateWithoutBasedDraftsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  programId: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionCreateOrConnectWithoutBasedDraftsInput = {
+  where: Prisma.ProgramVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutBasedDraftsInput>
+}
+
+export type ProgramVersionCreateWithoutCopiedDraftsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftCreateNestedOneWithoutPublishedVersionInput
+  program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
+  activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionUncheckedCreateWithoutCopiedDraftsInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  programId: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedCreateNestedOneWithoutPublishedVersionInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionCreateOrConnectWithoutCopiedDraftsInput = {
+  where: Prisma.ProgramVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutCopiedDraftsInput>
+}
+
+export type ProgramVersionCreateWithoutPublishedDraftInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutSourceVersionInput
+  program: Prisma.WorkoutProgramCreateNestedOneWithoutVersionsInput
+  activeForProgram?: Prisma.WorkoutProgramCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionUncheckedCreateWithoutPublishedDraftInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: string
+  programId: string
+  versionNumber: number
+  source: $Enums.ProgramVersionSource
+  notes?: string | null
+  createdAt?: Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutBaseVersionInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutSourceVersionInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedCreateNestedOneWithoutActiveVersionInput
+  days?: Prisma.WorkoutDayUncheckedCreateNestedManyWithoutProgramVersionInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutProgramVersionInput
+}
+
+export type ProgramVersionCreateOrConnectWithoutPublishedDraftInput = {
+  where: Prisma.ProgramVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedCreateWithoutPublishedDraftInput>
+}
+
+export type ProgramVersionUpsertWithoutBasedDraftsInput = {
+  update: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedUpdateWithoutBasedDraftsInput>
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutBasedDraftsInput>
+  where?: Prisma.ProgramVersionWhereInput
+}
+
+export type ProgramVersionUpdateToOneWithWhereWithoutBasedDraftsInput = {
+  where?: Prisma.ProgramVersionWhereInput
+  data: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutBasedDraftsInput, Prisma.ProgramVersionUncheckedUpdateWithoutBasedDraftsInput>
+}
+
+export type ProgramVersionUpdateWithoutBasedDraftsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
+  program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
+}
+
+export type ProgramVersionUncheckedUpdateWithoutBasedDraftsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
+}
+
+export type ProgramVersionUpsertWithoutCopiedDraftsInput = {
+  update: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedUpdateWithoutCopiedDraftsInput>
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedCreateWithoutCopiedDraftsInput>
+  where?: Prisma.ProgramVersionWhereInput
+}
+
+export type ProgramVersionUpdateToOneWithWhereWithoutCopiedDraftsInput = {
+  where?: Prisma.ProgramVersionWhereInput
+  data: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutCopiedDraftsInput, Prisma.ProgramVersionUncheckedUpdateWithoutCopiedDraftsInput>
+}
+
+export type ProgramVersionUpdateWithoutCopiedDraftsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
+  program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
+}
+
+export type ProgramVersionUncheckedUpdateWithoutCopiedDraftsInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
+}
+
+export type ProgramVersionUpsertWithoutPublishedDraftInput = {
+  update: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedUpdateWithoutPublishedDraftInput>
+  create: Prisma.XOR<Prisma.ProgramVersionCreateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedCreateWithoutPublishedDraftInput>
+  where?: Prisma.ProgramVersionWhereInput
+}
+
+export type ProgramVersionUpdateToOneWithWhereWithoutPublishedDraftInput = {
+  where?: Prisma.ProgramVersionWhereInput
+  data: Prisma.XOR<Prisma.ProgramVersionUpdateWithoutPublishedDraftInput, Prisma.ProgramVersionUncheckedUpdateWithoutPublishedDraftInput>
+}
+
+export type ProgramVersionUpdateWithoutPublishedDraftInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  program?: Prisma.WorkoutProgramUpdateOneRequiredWithoutVersionsNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
+}
+
+export type ProgramVersionUncheckedUpdateWithoutPublishedDraftInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
+  days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
+}
+
 export type ProgramVersionCreateManyProgramInput = {
+  nameSnapshot?: string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: string
   versionNumber: number
   source: $Enums.ProgramVersionSource
@@ -759,28 +1180,40 @@ export type ProgramVersionCreateManyProgramInput = {
 }
 
 export type ProgramVersionUpdateWithoutProgramInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUpdateOneWithoutPublishedVersionNestedInput
   activeForProgram?: Prisma.WorkoutProgramUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUpdateManyWithoutProgramVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionUncheckedUpdateWithoutProgramInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  basedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutBaseVersionNestedInput
+  copiedDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutSourceVersionNestedInput
+  publishedDraft?: Prisma.ProgrammeDraftUncheckedUpdateOneWithoutPublishedVersionNestedInput
   activeForProgram?: Prisma.WorkoutProgramUncheckedUpdateOneWithoutActiveVersionNestedInput
   days?: Prisma.WorkoutDayUncheckedUpdateManyWithoutProgramVersionNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutProgramVersionNestedInput
 }
 
 export type ProgramVersionUncheckedUpdateManyWithoutProgramInput = {
+  nameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  weeklySchedule?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   id?: Prisma.StringFieldUpdateOperationsInput | string
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   source?: Prisma.EnumProgramVersionSourceFieldUpdateOperationsInput | $Enums.ProgramVersionSource
@@ -794,11 +1227,15 @@ export type ProgramVersionUncheckedUpdateManyWithoutProgramInput = {
  */
 
 export type ProgramVersionCountOutputType = {
+  basedDrafts: number
+  copiedDrafts: number
   days: number
   workoutSessions: number
 }
 
 export type ProgramVersionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  basedDrafts?: boolean | ProgramVersionCountOutputTypeCountBasedDraftsArgs
+  copiedDrafts?: boolean | ProgramVersionCountOutputTypeCountCopiedDraftsArgs
   days?: boolean | ProgramVersionCountOutputTypeCountDaysArgs
   workoutSessions?: boolean | ProgramVersionCountOutputTypeCountWorkoutSessionsArgs
 }
@@ -811,6 +1248,20 @@ export type ProgramVersionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Typ
    * Select specific fields to fetch from the ProgramVersionCountOutputType
    */
   select?: Prisma.ProgramVersionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProgramVersionCountOutputType without action
+ */
+export type ProgramVersionCountOutputTypeCountBasedDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgrammeDraftWhereInput
+}
+
+/**
+ * ProgramVersionCountOutputType without action
+ */
+export type ProgramVersionCountOutputTypeCountCopiedDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgrammeDraftWhereInput
 }
 
 /**
@@ -829,12 +1280,17 @@ export type ProgramVersionCountOutputTypeCountWorkoutSessionsArgs<ExtArgs extend
 
 
 export type ProgramVersionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  nameSnapshot?: boolean
+  weeklySchedule?: boolean
   id?: boolean
   programId?: boolean
   versionNumber?: boolean
   source?: boolean
   notes?: boolean
   createdAt?: boolean
+  basedDrafts?: boolean | Prisma.ProgramVersion$basedDraftsArgs<ExtArgs>
+  copiedDrafts?: boolean | Prisma.ProgramVersion$copiedDraftsArgs<ExtArgs>
+  publishedDraft?: boolean | Prisma.ProgramVersion$publishedDraftArgs<ExtArgs>
   program?: boolean | Prisma.WorkoutProgramDefaultArgs<ExtArgs>
   activeForProgram?: boolean | Prisma.ProgramVersion$activeForProgramArgs<ExtArgs>
   days?: boolean | Prisma.ProgramVersion$daysArgs<ExtArgs>
@@ -843,6 +1299,8 @@ export type ProgramVersionSelect<ExtArgs extends runtime.Types.Extensions.Intern
 }, ExtArgs["result"]["programVersion"]>
 
 export type ProgramVersionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  nameSnapshot?: boolean
+  weeklySchedule?: boolean
   id?: boolean
   programId?: boolean
   versionNumber?: boolean
@@ -853,6 +1311,8 @@ export type ProgramVersionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["programVersion"]>
 
 export type ProgramVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  nameSnapshot?: boolean
+  weeklySchedule?: boolean
   id?: boolean
   programId?: boolean
   versionNumber?: boolean
@@ -863,6 +1323,8 @@ export type ProgramVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 }, ExtArgs["result"]["programVersion"]>
 
 export type ProgramVersionSelectScalar = {
+  nameSnapshot?: boolean
+  weeklySchedule?: boolean
   id?: boolean
   programId?: boolean
   versionNumber?: boolean
@@ -871,8 +1333,11 @@ export type ProgramVersionSelectScalar = {
   createdAt?: boolean
 }
 
-export type ProgramVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "versionNumber" | "source" | "notes" | "createdAt", ExtArgs["result"]["programVersion"]>
+export type ProgramVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"nameSnapshot" | "weeklySchedule" | "id" | "programId" | "versionNumber" | "source" | "notes" | "createdAt", ExtArgs["result"]["programVersion"]>
 export type ProgramVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  basedDrafts?: boolean | Prisma.ProgramVersion$basedDraftsArgs<ExtArgs>
+  copiedDrafts?: boolean | Prisma.ProgramVersion$copiedDraftsArgs<ExtArgs>
+  publishedDraft?: boolean | Prisma.ProgramVersion$publishedDraftArgs<ExtArgs>
   program?: boolean | Prisma.WorkoutProgramDefaultArgs<ExtArgs>
   activeForProgram?: boolean | Prisma.ProgramVersion$activeForProgramArgs<ExtArgs>
   days?: boolean | Prisma.ProgramVersion$daysArgs<ExtArgs>
@@ -889,12 +1354,17 @@ export type ProgramVersionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $ProgramVersionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ProgramVersion"
   objects: {
+    basedDrafts: Prisma.$ProgrammeDraftPayload<ExtArgs>[]
+    copiedDrafts: Prisma.$ProgrammeDraftPayload<ExtArgs>[]
+    publishedDraft: Prisma.$ProgrammeDraftPayload<ExtArgs> | null
     program: Prisma.$WorkoutProgramPayload<ExtArgs>
     activeForProgram: Prisma.$WorkoutProgramPayload<ExtArgs> | null
     days: Prisma.$WorkoutDayPayload<ExtArgs>[]
     workoutSessions: Prisma.$WorkoutSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    nameSnapshot: string | null
+    weeklySchedule: runtime.JsonValue | null
     id: string
     programId: string
     versionNumber: number
@@ -984,8 +1454,8 @@ export interface ProgramVersionDelegate<ExtArgs extends runtime.Types.Extensions
    * // Get first 10 ProgramVersions
    * const programVersions = await prisma.programVersion.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const programVersionWithIdOnly = await prisma.programVersion.findMany({ select: { id: true } })
+   * // Only select the `nameSnapshot`
+   * const programVersionWithNameSnapshotOnly = await prisma.programVersion.findMany({ select: { nameSnapshot: true } })
    * 
    */
   findMany<T extends ProgramVersionFindManyArgs>(args?: Prisma.SelectSubset<T, ProgramVersionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgramVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1029,9 +1499,9 @@ export interface ProgramVersionDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Create many ProgramVersions and only return the `id`
-   * const programVersionWithIdOnly = await prisma.programVersion.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many ProgramVersions and only return the `nameSnapshot`
+   * const programVersionWithNameSnapshotOnly = await prisma.programVersion.createManyAndReturn({
+   *   select: { nameSnapshot: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1120,9 +1590,9 @@ export interface ProgramVersionDelegate<ExtArgs extends runtime.Types.Extensions
    *   ]
    * })
    * 
-   * // Update zero or more ProgramVersions and only return the `id`
-   * const programVersionWithIdOnly = await prisma.programVersion.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more ProgramVersions and only return the `nameSnapshot`
+   * const programVersionWithNameSnapshotOnly = await prisma.programVersion.updateManyAndReturn({
+   *   select: { nameSnapshot: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1295,6 +1765,9 @@ readonly fields: ProgramVersionFieldRefs;
  */
 export interface Prisma__ProgramVersionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  basedDrafts<T extends Prisma.ProgramVersion$basedDraftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramVersion$basedDraftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  copiedDrafts<T extends Prisma.ProgramVersion$copiedDraftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramVersion$copiedDraftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  publishedDraft<T extends Prisma.ProgramVersion$publishedDraftArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramVersion$publishedDraftArgs<ExtArgs>>): Prisma.Prisma__ProgrammeDraftClient<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   program<T extends Prisma.WorkoutProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkoutProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkoutProgramClient<runtime.Types.Result.GetResult<Prisma.$WorkoutProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   activeForProgram<T extends Prisma.ProgramVersion$activeForProgramArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramVersion$activeForProgramArgs<ExtArgs>>): Prisma.Prisma__WorkoutProgramClient<runtime.Types.Result.GetResult<Prisma.$WorkoutProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   days<T extends Prisma.ProgramVersion$daysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramVersion$daysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutDayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1328,6 +1801,8 @@ export interface Prisma__ProgramVersionClient<T, Null = never, ExtArgs extends r
  * Fields of the ProgramVersion model
  */
 export interface ProgramVersionFieldRefs {
+  readonly nameSnapshot: Prisma.FieldRef<"ProgramVersion", 'String'>
+  readonly weeklySchedule: Prisma.FieldRef<"ProgramVersion", 'Json'>
   readonly id: Prisma.FieldRef<"ProgramVersion", 'String'>
   readonly programId: Prisma.FieldRef<"ProgramVersion", 'String'>
   readonly versionNumber: Prisma.FieldRef<"ProgramVersion", 'Int'>
@@ -1732,6 +2207,73 @@ export type ProgramVersionDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many ProgramVersions to delete.
    */
   limit?: number
+}
+
+/**
+ * ProgramVersion.basedDrafts
+ */
+export type ProgramVersion$basedDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
+  orderBy?: Prisma.ProgrammeDraftOrderByWithRelationInput | Prisma.ProgrammeDraftOrderByWithRelationInput[]
+  cursor?: Prisma.ProgrammeDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgrammeDraftScalarFieldEnum | Prisma.ProgrammeDraftScalarFieldEnum[]
+}
+
+/**
+ * ProgramVersion.copiedDrafts
+ */
+export type ProgramVersion$copiedDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
+  orderBy?: Prisma.ProgrammeDraftOrderByWithRelationInput | Prisma.ProgrammeDraftOrderByWithRelationInput[]
+  cursor?: Prisma.ProgrammeDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgrammeDraftScalarFieldEnum | Prisma.ProgrammeDraftScalarFieldEnum[]
+}
+
+/**
+ * ProgramVersion.publishedDraft
+ */
+export type ProgramVersion$publishedDraftArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
 }
 
 /**

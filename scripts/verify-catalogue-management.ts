@@ -41,9 +41,9 @@ async function main() {
     const migrations = (await readdir("prisma/migrations"))
       .filter((n) => /^\d/.test(n))
       .sort();
-    const latest = migrations.pop()!;
-    assert.equal(latest, "20261205150000_catalogue_management");
-    for (const name of migrations)
+    const latest = "20261205150000_catalogue_management";
+    assert(migrations.includes(latest));
+    for (const name of migrations.filter((n) => n < latest))
       await control.query(
         await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"),
       );
@@ -83,6 +83,7 @@ async function main() {
         data: { userId: actor.id, slug: "history", name: "History" },
       }),
       version = await db.programVersion.create({
+        select: { id: true },
         data: { programId: programme.id, versionNumber: 1, source: "IMPORT" },
       }),
       day = await db.workoutDay.create({
@@ -93,15 +94,10 @@ async function main() {
           rotationOrder: 1,
         },
       });
-    await db.workoutExercise.create({
-      data: {
-        workoutDayId: day.id,
-        exerciseId: originalId,
-        position: 1,
-        sets: 3,
-        restSeconds: 60,
-      },
-    });
+    await control.query(
+      'INSERT INTO "WorkoutExercise" (id,"workoutDayId","exerciseId",position,sets,"restSeconds","updatedAt") VALUES ($1,$2,$3,1,3,60,now())',
+      [randomUUID(), day.id, originalId],
+    );
     const session = await db.workoutSession.create({
       data: {
         userId: actor.id,
@@ -127,7 +123,10 @@ async function main() {
           },
         },
       },
-      include: { exerciseSessions: { include: { setLogs: true } } },
+      select: {
+        id: true,
+        exerciseSessions: { select: { id: true, setLogs: true } },
+      },
     });
     await control.query(
       await readFile(`prisma/migrations/${latest}/migration.sql`, "utf8"),
@@ -141,6 +140,10 @@ async function main() {
       before.snapshot,
       "Migration must not rewrite revisions",
     );
+    for (const name of migrations.filter((n) => n > latest))
+      await control.query(
+        await readFile(`prisma/migrations/${name}/migration.sql`, "utf8"),
+      );
     const input: LibraryInput = {
       baseRevisionId: null,
       slug: "donor",

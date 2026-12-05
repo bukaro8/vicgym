@@ -107,9 +107,9 @@ export type ImportPreview = {
   reordered: PreviewItem[];
 };
 
-type PlannedExercise = { measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; exerciseRevisionId?: string | null; exerciseId: string; slug: string; name: string; sets: number; targetReps: number; loadTrackingType: LoadTrackingTypeValue | null; loadEntryMode: LoadEntryModeValue | null; loadValue: number | null; legacyWeightKg: number | null; restSeconds: number; autoRest: boolean; position: number };
+type PlannedExercise = { preferPlannedLoad?: boolean; targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; exerciseRevisionId?: string | null; exerciseId: string; slug: string; name: string; sets: number; targetReps: number; loadTrackingType: LoadTrackingTypeValue | null; loadEntryMode: LoadEntryModeValue | null; loadValue: number | null; legacyWeightKg: number | null; restSeconds: number; autoRest: boolean; position: number };
 type PlannedDay = { slug: string; name: string; rotationOrder: number; exercises: PlannedExercise[] };
-type ResolvedPatch = { kind: "patch"; programId: string; baseVersion: number; days: PlannedDay[]; preview: ImportPreview };
+type ResolvedPatch = { nextVersion: number; notes?: string | null; weeklySchedule?: Prisma.JsonValue; nameSnapshot?: string | null; kind: "patch"; programId: string; baseVersion: number; days: PlannedDay[]; preview: ImportPreview };
 type ResolvedCreation = { kind: "create"; input: CoachCreationImport; days: PlannedDay[]; preview: ImportPreview };
 type ImportOptions = { personalisedRequestId?: string };
 
@@ -213,11 +213,12 @@ async function resolveCreation(db: Db, userId: string, input: CoachCreationImpor
 }
 
 async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Promise<ResolvedPatch> {
-  const program = await db.workoutProgram.findFirst({ where: { userId, slug: input.program }, include: { activeVersion: { include: { days: { orderBy: { rotationOrder: "asc" }, include: { workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true } } } } } } } });
+  const program = await db.workoutProgram.findFirst({ where: { userId, slug: input.program }, include: { versions: { orderBy: { versionNumber: "desc" }, take: 1, select: { versionNumber: true } }, activeVersion: { include: { days: { orderBy: { rotationOrder: "asc" }, include: { workoutExercises: { orderBy: { position: "asc" }, include: { exercise: true } } } } } } } });
   if (!program) error(`Unknown programme: ${input.program}.`);
   const active = await getActiveProgramme(db, userId);
   if (!active || active.id !== program.id || !program.activeVersion || program.status !== "ACTIVE") error("Coach patches may only update the currently active programme.");
   if (program.activeVersion.versionNumber !== input.baseVersion) error(`This coach response is based on version ${input.baseVersion}, but the current programme is version ${program.activeVersion.versionNumber}. Generate a new report before applying changes.`);
+  const nextVersion = Math.max(program.activeVersion.versionNumber, program.versions?.[0]?.versionNumber ?? 0) + 1;
   const days = new Map<string, PlannedDay>(program.activeVersion.days.map((day) => [day.slug, { slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, exercises: day.workoutExercises.map((item) => {
     const hasTypedSnapshot = item.loadTrackingTypeSnapshot !== null && item.loadEntryModeSnapshot !== null;
     return {
@@ -225,7 +226,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
       exerciseRevisionId: item.exerciseRevisionId,
       slug: item.exercise.slug,
       name: item.exercise.name,
-      sets: item.sets,
+      sets: item.sets, preferPlannedLoad: item.preferPlannedLoad, targetRpe: item.targetRpe, progressionTarget: item.progressionTarget, coachingNotes: item.coachingNotes,
       measurementType: item.measurementType, targetDurationSeconds: item.targetDurationSeconds, targetReps: item.targetReps,
       loadTrackingType: hasTypedSnapshot ? item.loadTrackingTypeSnapshot as LoadTrackingTypeValue : item.plannedWeightKg === null ? item.exercise.loadTrackingType as LoadTrackingTypeValue : null,
       loadEntryMode: hasTypedSnapshot ? item.loadEntryModeSnapshot as LoadEntryModeValue : item.plannedWeightKg === null ? item.exercise.loadEntryMode as LoadEntryModeValue : null,
@@ -306,11 +307,11 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
   }
   if (!items.length) error("The import does not change the current programme.");
   const plannedDays = [...days.values()].sort((a, b) => a.rotationOrder - b.rotationOrder);
-  return { kind: "patch", programId: program.id, baseVersion: program.activeVersion.versionNumber, days: plannedDays, preview: buildPreview(program.slug, program.name, "patch", input.baseVersion, input.baseVersion + 1, plannedDays, items) };
+  return { kind: "patch", nextVersion, notes: program.activeVersion.notes, weeklySchedule: program.activeVersion.weeklySchedule, nameSnapshot: program.activeVersion.nameSnapshot, programId: program.id, baseVersion: program.activeVersion.versionNumber, days: plannedDays, preview: buildPreview(program.slug, program.name, "patch", input.baseVersion, nextVersion, plannedDays, items) };
 }
 
 async function resolveImport(db: Db, userId: string, input: CoachImport, options: ImportOptions = {}) { return input.schemaVersion === 2 ? resolveCreation(db, userId, input, options) : resolvePatch(db, userId, input); }
-function versionData(days: PlannedDay[]) { return { days: { create: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, exerciseRevisionId: exercise.exerciseRevisionId, position: exercise.position, sets: exercise.sets, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, targetReps: exercise.targetReps, plannedWeightKg: exercise.legacyWeightKg, plannedLoadValue: exercise.loadValue, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } }; }
+function versionData(days: PlannedDay[]) { return { days: { create: days.map((day) => ({ slug: day.slug, name: day.name, rotationOrder: day.rotationOrder, workoutExercises: { create: day.exercises.map((exercise) => ({ exerciseId: exercise.exerciseId, exerciseRevisionId: exercise.exerciseRevisionId, preferPlannedLoad: exercise.preferPlannedLoad, targetRpe: exercise.targetRpe, progressionTarget: exercise.progressionTarget, coachingNotes: exercise.coachingNotes, position: exercise.position, sets: exercise.sets, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, targetReps: exercise.targetReps, plannedWeightKg: exercise.legacyWeightKg, plannedLoadValue: exercise.loadValue, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, restSeconds: exercise.restSeconds, autoRest: exercise.autoRest })) } })) } }; }
 
 export async function previewCoachImport(db: Db, userId: string, raw: string, options: ImportOptions = {}): Promise<ImportPreview> { return (await resolveImport(db, userId, parseCoachImport(raw), options)).preview; }
 
@@ -323,7 +324,7 @@ export async function applyCoachImportInTransaction(tx: Prisma.TransactionClient
       await setActiveProgramme(tx, userId, program.id, version.id);
       return { kind: "create" as const, programId: program.id, program: program.slug, versionNumber: 1, preview: resolved.preview };
     }
-    const version = await tx.programVersion.create({ data: { programId: resolved.programId, versionNumber: resolved.baseVersion + 1, source: ProgramVersionSource.IMPORT, notes: "Validated coach JSON applied after explicit preview confirmation.", ...versionData(resolved.days) } });
+    const version = await tx.programVersion.create({ data: { programId: resolved.programId, versionNumber: resolved.nextVersion, source: ProgramVersionSource.IMPORT, notes: resolved.notes || "Validated coach JSON applied after explicit preview confirmation.", nameSnapshot: resolved.nameSnapshot, weeklySchedule: resolved.weeklySchedule === null ? Prisma.DbNull : resolved.weeklySchedule as Prisma.InputJsonValue | undefined, ...versionData(resolved.days) } });
     await setActiveProgramme(tx, userId, resolved.programId, version.id);
     return { kind: "patch" as const, program: resolved.preview.program, versionNumber: version.versionNumber, preview: resolved.preview };
 }

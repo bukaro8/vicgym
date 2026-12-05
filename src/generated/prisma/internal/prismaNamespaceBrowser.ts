@@ -80,7 +80,8 @@ export const ModelName = {
   BulkExerciseImportItem: 'BulkExerciseImportItem',
   BulkExerciseSource: 'BulkExerciseSource',
   CatalogueOperation: 'CatalogueOperation',
-  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal'
+  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal',
+  ProgrammeDraft: 'ProgrammeDraft'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -302,6 +303,8 @@ export type WorkoutProgramScalarFieldEnum = (typeof WorkoutProgramScalarFieldEnu
 
 
 export const ProgramVersionScalarFieldEnum = {
+  nameSnapshot: 'nameSnapshot',
+  weeklySchedule: 'weeklySchedule',
   id: 'id',
   programId: 'programId',
   versionNumber: 'versionNumber',
@@ -327,6 +330,10 @@ export type WorkoutDayScalarFieldEnum = (typeof WorkoutDayScalarFieldEnum)[keyof
 
 
 export const WorkoutExerciseScalarFieldEnum = {
+  preferPlannedLoad: 'preferPlannedLoad',
+  targetRpe: 'targetRpe',
+  progressionTarget: 'progressionTarget',
+  coachingNotes: 'coachingNotes',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
@@ -370,6 +377,9 @@ export type WorkoutSessionScalarFieldEnum = (typeof WorkoutSessionScalarFieldEnu
 
 
 export const ExerciseSessionScalarFieldEnum = {
+  targetRpe: 'targetRpe',
+  progressionTarget: 'progressionTarget',
+  coachingNotes: 'coachingNotes',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
@@ -584,6 +594,28 @@ export const ExerciseDuplicateDismissalScalarFieldEnum = {
 } as const
 
 export type ExerciseDuplicateDismissalScalarFieldEnum = (typeof ExerciseDuplicateDismissalScalarFieldEnum)[keyof typeof ExerciseDuplicateDismissalScalarFieldEnum]
+
+
+export const ProgrammeDraftScalarFieldEnum = {
+  id: 'id',
+  authorId: 'authorId',
+  traineeId: 'traineeId',
+  programId: 'programId',
+  baseVersionId: 'baseVersionId',
+  sourceVersionId: 'sourceVersionId',
+  publishedVersionId: 'publishedVersionId',
+  revision: 'revision',
+  document: 'document',
+  preview: 'preview',
+  previewToken: 'previewToken',
+  activate: 'activate',
+  archivedAt: 'archivedAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProgrammeDraftScalarFieldEnum = (typeof ProgrammeDraftScalarFieldEnum)[keyof typeof ProgrammeDraftScalarFieldEnum]
 
 
 export const SortOrder = {

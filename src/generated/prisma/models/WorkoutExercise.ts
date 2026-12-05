@@ -27,6 +27,7 @@ export type AggregateWorkoutExercise = {
 }
 
 export type WorkoutExerciseAvgAggregateOutputType = {
+  targetRpe: number | null
   targetDurationSeconds: number | null
   position: number | null
   sets: number | null
@@ -37,6 +38,7 @@ export type WorkoutExerciseAvgAggregateOutputType = {
 }
 
 export type WorkoutExerciseSumAggregateOutputType = {
+  targetRpe: number | null
   targetDurationSeconds: number | null
   position: number | null
   sets: number | null
@@ -47,6 +49,10 @@ export type WorkoutExerciseSumAggregateOutputType = {
 }
 
 export type WorkoutExerciseMinAggregateOutputType = {
+  preferPlannedLoad: boolean | null
+  targetRpe: number | null
+  progressionTarget: string | null
+  coachingNotes: string | null
   measurementType: $Enums.MeasurementType | null
   targetDurationSeconds: number | null
   id: string | null
@@ -67,6 +73,10 @@ export type WorkoutExerciseMinAggregateOutputType = {
 }
 
 export type WorkoutExerciseMaxAggregateOutputType = {
+  preferPlannedLoad: boolean | null
+  targetRpe: number | null
+  progressionTarget: string | null
+  coachingNotes: string | null
   measurementType: $Enums.MeasurementType | null
   targetDurationSeconds: number | null
   id: string | null
@@ -87,6 +97,10 @@ export type WorkoutExerciseMaxAggregateOutputType = {
 }
 
 export type WorkoutExerciseCountAggregateOutputType = {
+  preferPlannedLoad: number
+  targetRpe: number
+  progressionTarget: number
+  coachingNotes: number
   measurementType: number
   targetDurationSeconds: number
   id: number
@@ -109,6 +123,7 @@ export type WorkoutExerciseCountAggregateOutputType = {
 
 
 export type WorkoutExerciseAvgAggregateInputType = {
+  targetRpe?: true
   targetDurationSeconds?: true
   position?: true
   sets?: true
@@ -119,6 +134,7 @@ export type WorkoutExerciseAvgAggregateInputType = {
 }
 
 export type WorkoutExerciseSumAggregateInputType = {
+  targetRpe?: true
   targetDurationSeconds?: true
   position?: true
   sets?: true
@@ -129,6 +145,10 @@ export type WorkoutExerciseSumAggregateInputType = {
 }
 
 export type WorkoutExerciseMinAggregateInputType = {
+  preferPlannedLoad?: true
+  targetRpe?: true
+  progressionTarget?: true
+  coachingNotes?: true
   measurementType?: true
   targetDurationSeconds?: true
   id?: true
@@ -149,6 +169,10 @@ export type WorkoutExerciseMinAggregateInputType = {
 }
 
 export type WorkoutExerciseMaxAggregateInputType = {
+  preferPlannedLoad?: true
+  targetRpe?: true
+  progressionTarget?: true
+  coachingNotes?: true
   measurementType?: true
   targetDurationSeconds?: true
   id?: true
@@ -169,6 +193,10 @@ export type WorkoutExerciseMaxAggregateInputType = {
 }
 
 export type WorkoutExerciseCountAggregateInputType = {
+  preferPlannedLoad?: true
+  targetRpe?: true
+  progressionTarget?: true
+  coachingNotes?: true
   measurementType?: true
   targetDurationSeconds?: true
   id?: true
@@ -276,6 +304,10 @@ export type WorkoutExerciseGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 export type WorkoutExerciseGroupByOutputType = {
+  preferPlannedLoad: boolean
+  targetRpe: number | null
+  progressionTarget: string | null
+  coachingNotes: string | null
   measurementType: $Enums.MeasurementType
   targetDurationSeconds: number | null
   id: string
@@ -319,6 +351,10 @@ export type WorkoutExerciseWhereInput = {
   AND?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
   OR?: Prisma.WorkoutExerciseWhereInput[]
   NOT?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
+  preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
+  targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
+  progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
+  coachingNotes?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"WorkoutExercise"> | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.IntNullableFilter<"WorkoutExercise"> | number | null
   id?: Prisma.UuidFilter<"WorkoutExercise"> | string
@@ -342,6 +378,10 @@ export type WorkoutExerciseWhereInput = {
 }
 
 export type WorkoutExerciseOrderByWithRelationInput = {
+  preferPlannedLoad?: Prisma.SortOrder
+  targetRpe?: Prisma.SortOrderInput | Prisma.SortOrder
+  progressionTarget?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -371,6 +411,10 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
   OR?: Prisma.WorkoutExerciseWhereInput[]
   NOT?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
+  preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
+  targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
+  progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
+  coachingNotes?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"WorkoutExercise"> | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.IntNullableFilter<"WorkoutExercise"> | number | null
   workoutDayId?: Prisma.UuidFilter<"WorkoutExercise"> | string
@@ -393,6 +437,10 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "workoutDayId_position" | "workoutDayId_exerciseId">
 
 export type WorkoutExerciseOrderByWithAggregationInput = {
+  preferPlannedLoad?: Prisma.SortOrder
+  targetRpe?: Prisma.SortOrderInput | Prisma.SortOrder
+  progressionTarget?: Prisma.SortOrderInput | Prisma.SortOrder
+  coachingNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -421,6 +469,10 @@ export type WorkoutExerciseScalarWhereWithAggregatesInput = {
   AND?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput | Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
   OR?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput | Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
+  preferPlannedLoad?: Prisma.BoolWithAggregatesFilter<"WorkoutExercise"> | boolean
+  targetRpe?: Prisma.FloatNullableWithAggregatesFilter<"WorkoutExercise"> | number | null
+  progressionTarget?: Prisma.StringNullableWithAggregatesFilter<"WorkoutExercise"> | string | null
+  coachingNotes?: Prisma.StringNullableWithAggregatesFilter<"WorkoutExercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeWithAggregatesFilter<"WorkoutExercise"> | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.IntNullableWithAggregatesFilter<"WorkoutExercise"> | number | null
   id?: Prisma.UuidWithAggregatesFilter<"WorkoutExercise"> | string
@@ -441,6 +493,10 @@ export type WorkoutExerciseScalarWhereWithAggregatesInput = {
 }
 
 export type WorkoutExerciseCreateInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -461,6 +517,10 @@ export type WorkoutExerciseCreateInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -481,6 +541,10 @@ export type WorkoutExerciseUncheckedCreateInput = {
 }
 
 export type WorkoutExerciseUpdateInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -501,6 +565,10 @@ export type WorkoutExerciseUpdateInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -521,6 +589,10 @@ export type WorkoutExerciseUncheckedUpdateInput = {
 }
 
 export type WorkoutExerciseCreateManyInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -541,6 +613,10 @@ export type WorkoutExerciseCreateManyInput = {
 }
 
 export type WorkoutExerciseUpdateManyMutationInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -558,6 +634,10 @@ export type WorkoutExerciseUpdateManyMutationInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -598,6 +678,10 @@ export type WorkoutExerciseWorkoutDayIdExerciseIdCompoundUniqueInput = {
 }
 
 export type WorkoutExerciseCountOrderByAggregateInput = {
+  preferPlannedLoad?: Prisma.SortOrder
+  targetRpe?: Prisma.SortOrder
+  progressionTarget?: Prisma.SortOrder
+  coachingNotes?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -618,6 +702,7 @@ export type WorkoutExerciseCountOrderByAggregateInput = {
 }
 
 export type WorkoutExerciseAvgOrderByAggregateInput = {
+  targetRpe?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrder
   position?: Prisma.SortOrder
   sets?: Prisma.SortOrder
@@ -628,6 +713,10 @@ export type WorkoutExerciseAvgOrderByAggregateInput = {
 }
 
 export type WorkoutExerciseMaxOrderByAggregateInput = {
+  preferPlannedLoad?: Prisma.SortOrder
+  targetRpe?: Prisma.SortOrder
+  progressionTarget?: Prisma.SortOrder
+  coachingNotes?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -648,6 +737,10 @@ export type WorkoutExerciseMaxOrderByAggregateInput = {
 }
 
 export type WorkoutExerciseMinOrderByAggregateInput = {
+  preferPlannedLoad?: Prisma.SortOrder
+  targetRpe?: Prisma.SortOrder
+  progressionTarget?: Prisma.SortOrder
+  coachingNotes?: Prisma.SortOrder
   measurementType?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrder
   id?: Prisma.SortOrder
@@ -668,6 +761,7 @@ export type WorkoutExerciseMinOrderByAggregateInput = {
 }
 
 export type WorkoutExerciseSumOrderByAggregateInput = {
+  targetRpe?: Prisma.SortOrder
   targetDurationSeconds?: Prisma.SortOrder
   position?: Prisma.SortOrder
   sets?: Prisma.SortOrder
@@ -761,6 +855,14 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayNestedInput = {
   deleteMany?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
 }
 
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type NullableEnumLoadTrackingTypeFieldUpdateOperationsInput = {
   set?: $Enums.LoadTrackingType | null
 }
@@ -812,6 +914,10 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionNestedInput
 }
 
 export type WorkoutExerciseCreateWithoutExerciseInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -831,6 +937,10 @@ export type WorkoutExerciseCreateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutExerciseInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -879,6 +989,10 @@ export type WorkoutExerciseScalarWhereInput = {
   AND?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
   OR?: Prisma.WorkoutExerciseScalarWhereInput[]
   NOT?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
+  preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
+  targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
+  progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
+  coachingNotes?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
   measurementType?: Prisma.EnumMeasurementTypeFilter<"WorkoutExercise"> | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.IntNullableFilter<"WorkoutExercise"> | number | null
   id?: Prisma.UuidFilter<"WorkoutExercise"> | string
@@ -899,6 +1013,10 @@ export type WorkoutExerciseScalarWhereInput = {
 }
 
 export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -918,6 +1036,10 @@ export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutWorkoutDayInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -963,6 +1085,10 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseCreateWithoutExerciseRevisionInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -982,6 +1108,10 @@ export type WorkoutExerciseCreateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -1027,6 +1157,10 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseCreateManyExerciseInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -1046,6 +1180,10 @@ export type WorkoutExerciseCreateManyExerciseInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutExerciseInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1065,6 +1203,10 @@ export type WorkoutExerciseUpdateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1084,6 +1226,10 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1103,6 +1249,10 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseCreateManyWorkoutDayInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -1122,6 +1272,10 @@ export type WorkoutExerciseCreateManyWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1141,6 +1295,10 @@ export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1160,6 +1318,10 @@ export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1179,6 +1341,10 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseCreateManyExerciseRevisionInput = {
+  preferPlannedLoad?: boolean
+  targetRpe?: number | null
+  progressionTarget?: string | null
+  coachingNotes?: string | null
   measurementType?: $Enums.MeasurementType
   targetDurationSeconds?: number | null
   id?: string
@@ -1198,6 +1364,10 @@ export type WorkoutExerciseCreateManyExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutExerciseRevisionInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1217,6 +1387,10 @@ export type WorkoutExerciseUpdateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1236,6 +1410,10 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput = {
+  preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coachingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   measurementType?: Prisma.EnumMeasurementTypeFieldUpdateOperationsInput | $Enums.MeasurementType
   targetDurationSeconds?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1257,6 +1435,10 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput = {
 
 
 export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  preferPlannedLoad?: boolean
+  targetRpe?: boolean
+  progressionTarget?: boolean
+  coachingNotes?: boolean
   measurementType?: boolean
   targetDurationSeconds?: boolean
   id?: boolean
@@ -1280,6 +1462,10 @@ export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.Inter
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  preferPlannedLoad?: boolean
+  targetRpe?: boolean
+  progressionTarget?: boolean
+  coachingNotes?: boolean
   measurementType?: boolean
   targetDurationSeconds?: boolean
   id?: boolean
@@ -1303,6 +1489,10 @@ export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  preferPlannedLoad?: boolean
+  targetRpe?: boolean
+  progressionTarget?: boolean
+  coachingNotes?: boolean
   measurementType?: boolean
   targetDurationSeconds?: boolean
   id?: boolean
@@ -1326,6 +1516,10 @@ export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectScalar = {
+  preferPlannedLoad?: boolean
+  targetRpe?: boolean
+  progressionTarget?: boolean
+  coachingNotes?: boolean
   measurementType?: boolean
   targetDurationSeconds?: boolean
   id?: boolean
@@ -1345,7 +1539,7 @@ export type WorkoutExerciseSelectScalar = {
   exerciseRevisionId?: boolean
 }
 
-export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"measurementType" | "targetDurationSeconds" | "id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["workoutExercise"]>
+export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"preferPlannedLoad" | "targetRpe" | "progressionTarget" | "coachingNotes" | "measurementType" | "targetDurationSeconds" | "id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["workoutExercise"]>
 export type WorkoutExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
@@ -1370,6 +1564,10 @@ export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.Int
     exerciseRevision: Prisma.$ExerciseRevisionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    preferPlannedLoad: boolean
+    targetRpe: number | null
+    progressionTarget: string | null
+    coachingNotes: string | null
     measurementType: $Enums.MeasurementType
     targetDurationSeconds: number | null
     id: string
@@ -1470,8 +1668,8 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    * // Get first 10 WorkoutExercises
    * const workoutExercises = await prisma.workoutExercise.findMany({ take: 10 })
    * 
-   * // Only select the `targetDurationSeconds`
-   * const workoutExerciseWithTargetDurationSecondsOnly = await prisma.workoutExercise.findMany({ select: { targetDurationSeconds: true } })
+   * // Only select the `preferPlannedLoad`
+   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.findMany({ select: { preferPlannedLoad: true } })
    * 
    */
   findMany<T extends WorkoutExerciseFindManyArgs>(args?: Prisma.SelectSubset<T, WorkoutExerciseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1515,9 +1713,9 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Create many WorkoutExercises and only return the `targetDurationSeconds`
-   * const workoutExerciseWithTargetDurationSecondsOnly = await prisma.workoutExercise.createManyAndReturn({
-   *   select: { targetDurationSeconds: true },
+   * // Create many WorkoutExercises and only return the `preferPlannedLoad`
+   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.createManyAndReturn({
+   *   select: { preferPlannedLoad: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1606,9 +1804,9 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Update zero or more WorkoutExercises and only return the `targetDurationSeconds`
-   * const workoutExerciseWithTargetDurationSecondsOnly = await prisma.workoutExercise.updateManyAndReturn({
-   *   select: { targetDurationSeconds: true },
+   * // Update zero or more WorkoutExercises and only return the `preferPlannedLoad`
+   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.updateManyAndReturn({
+   *   select: { preferPlannedLoad: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1813,6 +2011,10 @@ export interface Prisma__WorkoutExerciseClient<T, Null = never, ExtArgs extends 
  * Fields of the WorkoutExercise model
  */
 export interface WorkoutExerciseFieldRefs {
+  readonly preferPlannedLoad: Prisma.FieldRef<"WorkoutExercise", 'Boolean'>
+  readonly targetRpe: Prisma.FieldRef<"WorkoutExercise", 'Float'>
+  readonly progressionTarget: Prisma.FieldRef<"WorkoutExercise", 'String'>
+  readonly coachingNotes: Prisma.FieldRef<"WorkoutExercise", 'String'>
   readonly measurementType: Prisma.FieldRef<"WorkoutExercise", 'MeasurementType'>
   readonly targetDurationSeconds: Prisma.FieldRef<"WorkoutExercise", 'Int'>
   readonly id: Prisma.FieldRef<"WorkoutExercise", 'String'>

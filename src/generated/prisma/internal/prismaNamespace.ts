@@ -426,7 +426,8 @@ export const ModelName = {
   BulkExerciseImportItem: 'BulkExerciseImportItem',
   BulkExerciseSource: 'BulkExerciseSource',
   CatalogueOperation: 'CatalogueOperation',
-  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal'
+  ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal',
+  ProgrammeDraft: 'ProgrammeDraft'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -442,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource" | "catalogueOperation" | "exerciseDuplicateDismissal"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource" | "catalogueOperation" | "exerciseDuplicateDismissal" | "programmeDraft"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2666,6 +2667,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProgrammeDraft: {
+      payload: Prisma.$ProgrammeDraftPayload<ExtArgs>
+      fields: Prisma.ProgrammeDraftFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProgrammeDraftFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProgrammeDraftFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        findFirst: {
+          args: Prisma.ProgrammeDraftFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProgrammeDraftFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        findMany: {
+          args: Prisma.ProgrammeDraftFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>[]
+        }
+        create: {
+          args: Prisma.ProgrammeDraftCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        createMany: {
+          args: Prisma.ProgrammeDraftCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProgrammeDraftCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>[]
+        }
+        delete: {
+          args: Prisma.ProgrammeDraftDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        update: {
+          args: Prisma.ProgrammeDraftUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProgrammeDraftDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProgrammeDraftUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProgrammeDraftUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProgrammeDraftUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProgrammeDraftPayload>
+        }
+        aggregate: {
+          args: Prisma.ProgrammeDraftAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProgrammeDraft>
+        }
+        groupBy: {
+          args: Prisma.ProgrammeDraftGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProgrammeDraftGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProgrammeDraftCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProgrammeDraftCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2908,6 +2983,8 @@ export type WorkoutProgramScalarFieldEnum = (typeof WorkoutProgramScalarFieldEnu
 
 
 export const ProgramVersionScalarFieldEnum = {
+  nameSnapshot: 'nameSnapshot',
+  weeklySchedule: 'weeklySchedule',
   id: 'id',
   programId: 'programId',
   versionNumber: 'versionNumber',
@@ -2933,6 +3010,10 @@ export type WorkoutDayScalarFieldEnum = (typeof WorkoutDayScalarFieldEnum)[keyof
 
 
 export const WorkoutExerciseScalarFieldEnum = {
+  preferPlannedLoad: 'preferPlannedLoad',
+  targetRpe: 'targetRpe',
+  progressionTarget: 'progressionTarget',
+  coachingNotes: 'coachingNotes',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
@@ -2976,6 +3057,9 @@ export type WorkoutSessionScalarFieldEnum = (typeof WorkoutSessionScalarFieldEnu
 
 
 export const ExerciseSessionScalarFieldEnum = {
+  targetRpe: 'targetRpe',
+  progressionTarget: 'progressionTarget',
+  coachingNotes: 'coachingNotes',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   id: 'id',
@@ -3190,6 +3274,28 @@ export const ExerciseDuplicateDismissalScalarFieldEnum = {
 } as const
 
 export type ExerciseDuplicateDismissalScalarFieldEnum = (typeof ExerciseDuplicateDismissalScalarFieldEnum)[keyof typeof ExerciseDuplicateDismissalScalarFieldEnum]
+
+
+export const ProgrammeDraftScalarFieldEnum = {
+  id: 'id',
+  authorId: 'authorId',
+  traineeId: 'traineeId',
+  programId: 'programId',
+  baseVersionId: 'baseVersionId',
+  sourceVersionId: 'sourceVersionId',
+  publishedVersionId: 'publishedVersionId',
+  revision: 'revision',
+  document: 'document',
+  preview: 'preview',
+  previewToken: 'previewToken',
+  activate: 'activate',
+  archivedAt: 'archivedAt',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProgrammeDraftScalarFieldEnum = (typeof ProgrammeDraftScalarFieldEnum)[keyof typeof ProgrammeDraftScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3576,6 +3682,20 @@ export type ListEnumProgramStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+
+
+
+/**
  * Reference to a field of type 'ProgramVersionSource'
  */
 export type EnumProgramVersionSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProgramVersionSource'>
@@ -3586,6 +3706,20 @@ export type EnumProgramVersionSourceFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'ProgramVersionSource[]'
  */
 export type ListEnumProgramVersionSourceFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProgramVersionSource[]'>
+
+
+
+/**
+ * Reference to a field of type 'Float'
+ */
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+
+
+
+/**
+ * Reference to a field of type 'Float[]'
+ */
+export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -3632,20 +3766,6 @@ export type ListEnumRestPeriodStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
  * Reference to a field of type 'ClientMutationStatus'
  */
 export type EnumClientMutationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientMutationStatus'>
@@ -3656,20 +3776,6 @@ export type EnumClientMutationStatusFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'ClientMutationStatus[]'
  */
 export type ListEnumClientMutationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClientMutationStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -3853,6 +3959,7 @@ export type GlobalOmitConfig = {
   bulkExerciseSource?: Prisma.BulkExerciseSourceOmit
   catalogueOperation?: Prisma.CatalogueOperationOmit
   exerciseDuplicateDismissal?: Prisma.ExerciseDuplicateDismissalOmit
+  programmeDraft?: Prisma.ProgrammeDraftOmit
 }
 
 /* Types for Logging */

@@ -165,6 +165,8 @@ model AppSettings {
 }
 
 model User {
+  authoredProgrammeDrafts ProgrammeDraft[] @relation("DraftAuthor")
+  assignedProgrammeDrafts ProgrammeDraft[] @relation("DraftTrainee")
   id                String             @id @default(uuid()) @db.Uuid
   email             String             @unique
   role              UserRole           @default(USER)
@@ -353,6 +355,7 @@ model ExerciseMedia {
 }
 
 model WorkoutProgram {
+  builderDrafts ProgrammeDraft[]
   id                 String            @id @default(uuid()) @db.Uuid
   userId             String            @db.Uuid
   programmeRequestId String?           @unique @db.Uuid
@@ -376,6 +379,11 @@ model WorkoutProgram {
 }
 
 model ProgramVersion {
+  nameSnapshot String?
+  weeklySchedule Json?
+  basedDrafts ProgrammeDraft[] @relation("DraftBase")
+  copiedDrafts ProgrammeDraft[] @relation("DraftSource")
+  publishedDraft ProgrammeDraft? @relation("DraftPublication")
   id               String               @id @default(uuid()) @db.Uuid
   programId        String               @db.Uuid
   versionNumber    Int
@@ -408,6 +416,10 @@ model WorkoutDay {
 }
 
 model WorkoutExercise {
+  preferPlannedLoad Boolean @default(false)
+  targetRpe Float?
+  progressionTarget String?
+  coachingNotes String?
   measurementType MeasurementType @default(REPETITIONS)
   targetDurationSeconds Int?
 
@@ -462,6 +474,9 @@ model WorkoutSession {
 }
 
 model ExerciseSession {
+  targetRpe Float?
+  progressionTarget String?
+  coachingNotes String?
   measurementType MeasurementType @default(REPETITIONS)
   targetDurationSeconds Int?
 
@@ -684,4 +699,32 @@ model ExerciseDuplicateDismissal {
   ownerId String @db.Uuid
   reason String
   createdAt DateTime @default(now())
+}
+
+model ProgrammeDraft {
+  id String @id @default(uuid()) @db.Uuid
+  authorId String @db.Uuid
+  traineeId String? @db.Uuid
+  programId String? @db.Uuid
+  baseVersionId String? @db.Uuid
+  sourceVersionId String? @db.Uuid
+  publishedVersionId String? @unique @db.Uuid
+  revision Int @default(1)
+  document Json
+  preview Json?
+  previewToken String? @db.Uuid
+  activate Boolean @default(false)
+  archivedAt DateTime?
+  publishedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  author User @relation("DraftAuthor", fields:[authorId], references:[id], onDelete:Cascade)
+  trainee User? @relation("DraftTrainee", fields:[traineeId], references:[id], onDelete:Cascade)
+  program WorkoutProgram? @relation(fields:[programId], references:[id], onDelete:Cascade)
+  baseVersion ProgramVersion? @relation("DraftBase", fields:[baseVersionId], references:[id], onDelete:SetNull)
+  sourceVersion ProgramVersion? @relation("DraftSource", fields:[sourceVersionId], references:[id], onDelete:SetNull)
+  publishedVersion ProgramVersion? @relation("DraftPublication", fields:[publishedVersionId], references:[id], onDelete:SetNull)
+  @@index([authorId, updatedAt])
+  @@index([traineeId])
+  @@index([programId])
 }

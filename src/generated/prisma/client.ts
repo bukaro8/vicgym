@@ -191,3 +191,8 @@ export type CatalogueOperation = Prisma.CatalogueOperationModel
  *
  */
 export type ExerciseDuplicateDismissal = Prisma.ExerciseDuplicateDismissalModel
+/**
+ * Model ProgrammeDraft
+ *
+ */
+export type ProgrammeDraft = Prisma.ProgrammeDraftModel

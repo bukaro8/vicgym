@@ -190,6 +190,8 @@ export type UserWhereInput = {
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftListRelationFilter
   settings?: Prisma.XOR<Prisma.AppSettingsNullableScalarRelationFilter, Prisma.AppSettingsWhereInput> | null
   onboardingProfile?: Prisma.XOR<Prisma.OnboardingProfileNullableScalarRelationFilter, Prisma.OnboardingProfileWhereInput> | null
   programmeRequests?: Prisma.ProgrammeRequestListRelationFilter
@@ -206,6 +208,8 @@ export type UserOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftOrderByRelationAggregateInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftOrderByRelationAggregateInput
   settings?: Prisma.AppSettingsOrderByWithRelationInput
   onboardingProfile?: Prisma.OnboardingProfileOrderByWithRelationInput
   programmeRequests?: Prisma.ProgrammeRequestOrderByRelationAggregateInput
@@ -225,6 +229,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftListRelationFilter
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftListRelationFilter
   settings?: Prisma.XOR<Prisma.AppSettingsNullableScalarRelationFilter, Prisma.AppSettingsWhereInput> | null
   onboardingProfile?: Prisma.XOR<Prisma.OnboardingProfileNullableScalarRelationFilter, Prisma.OnboardingProfileWhereInput> | null
   programmeRequests?: Prisma.ProgrammeRequestListRelationFilter
@@ -265,6 +271,8 @@ export type UserCreateInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
@@ -281,6 +289,8 @@ export type UserUncheckedCreateInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
@@ -297,6 +307,8 @@ export type UserUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
@@ -313,6 +325,8 @@ export type UserUncheckedUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -379,6 +393,11 @@ export type UserMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCreateNestedOneWithoutSettingsInput = {
@@ -487,6 +506,36 @@ export type UserUpdateOneRequiredWithoutClientMutationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClientMutationsInput, Prisma.UserUpdateWithoutClientMutationsInput>, Prisma.UserUncheckedUpdateWithoutClientMutationsInput>
 }
 
+export type UserCreateNestedOneWithoutAuthoredProgrammeDraftsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredProgrammeDraftsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAssignedProgrammeDraftsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAssignedProgrammeDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedProgrammeDraftsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuthoredProgrammeDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthoredProgrammeDraftsInput
+  upsert?: Prisma.UserUpsertWithoutAuthoredProgrammeDraftsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuthoredProgrammeDraftsInput, Prisma.UserUpdateWithoutAuthoredProgrammeDraftsInput>, Prisma.UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput>
+}
+
+export type UserUpdateOneWithoutAssignedProgrammeDraftsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAssignedProgrammeDraftsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedProgrammeDraftsInput
+  upsert?: Prisma.UserUpsertWithoutAssignedProgrammeDraftsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedProgrammeDraftsInput, Prisma.UserUpdateWithoutAssignedProgrammeDraftsInput>, Prisma.UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput>
+}
+
 export type UserCreateWithoutSettingsInput = {
   id?: string
   email: string
@@ -494,6 +543,8 @@ export type UserCreateWithoutSettingsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
@@ -509,6 +560,8 @@ export type UserUncheckedCreateWithoutSettingsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
@@ -540,6 +593,8 @@ export type UserUpdateWithoutSettingsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
@@ -555,6 +610,8 @@ export type UserUncheckedUpdateWithoutSettingsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
@@ -570,6 +627,8 @@ export type UserCreateWithoutOnboardingProfileInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
@@ -585,6 +644,8 @@ export type UserUncheckedCreateWithoutOnboardingProfileInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
@@ -616,6 +677,8 @@ export type UserUpdateWithoutOnboardingProfileInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
@@ -631,6 +694,8 @@ export type UserUncheckedUpdateWithoutOnboardingProfileInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
@@ -646,6 +711,8 @@ export type UserCreateWithoutProgrammeRequestsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
@@ -661,6 +728,8 @@ export type UserUncheckedCreateWithoutProgrammeRequestsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
@@ -692,6 +761,8 @@ export type UserUpdateWithoutProgrammeRequestsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
@@ -707,6 +778,8 @@ export type UserUncheckedUpdateWithoutProgrammeRequestsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
@@ -722,6 +795,8 @@ export type UserCreateWithoutAuthSessionsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
@@ -737,6 +812,8 @@ export type UserUncheckedCreateWithoutAuthSessionsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
@@ -768,6 +845,8 @@ export type UserUpdateWithoutAuthSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
@@ -783,6 +862,8 @@ export type UserUncheckedUpdateWithoutAuthSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -798,6 +879,8 @@ export type UserCreateWithoutProgramsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
@@ -813,6 +896,8 @@ export type UserUncheckedCreateWithoutProgramsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
@@ -844,6 +929,8 @@ export type UserUpdateWithoutProgramsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
@@ -859,6 +946,8 @@ export type UserUncheckedUpdateWithoutProgramsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -874,6 +963,8 @@ export type UserCreateWithoutWorkoutSessionsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
@@ -889,6 +980,8 @@ export type UserUncheckedCreateWithoutWorkoutSessionsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
@@ -920,6 +1013,8 @@ export type UserUpdateWithoutWorkoutSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
@@ -935,6 +1030,8 @@ export type UserUncheckedUpdateWithoutWorkoutSessionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -950,6 +1047,8 @@ export type UserCreateWithoutClientMutationsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
@@ -965,6 +1064,8 @@ export type UserUncheckedCreateWithoutClientMutationsInput = {
   status?: $Enums.UserStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
   settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
@@ -996,6 +1097,8 @@ export type UserUpdateWithoutClientMutationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
@@ -1011,6 +1114,8 @@ export type UserUncheckedUpdateWithoutClientMutationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -1019,12 +1124,182 @@ export type UserUncheckedUpdateWithoutClientMutationsInput = {
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
+export type UserCreateWithoutAuthoredProgrammeDraftsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
+  settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
+  settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAuthoredProgrammeDraftsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput>
+}
+
+export type UserCreateWithoutAssignedProgrammeDraftsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAssignedProgrammeDraftsInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAssignedProgrammeDraftsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAssignedProgrammeDraftsInput>
+}
+
+export type UserUpsertWithoutAuthoredProgrammeDraftsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuthoredProgrammeDraftsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuthoredProgrammeDraftsInput, Prisma.UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput>
+}
+
+export type UserUpdateWithoutAuthoredProgrammeDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
+  settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
+  settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutAssignedProgrammeDraftsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedCreateWithoutAssignedProgrammeDraftsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedProgrammeDraftsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedProgrammeDraftsInput, Prisma.UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput>
+}
+
+export type UserUpdateWithoutAssignedProgrammeDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+}
+
 
 /**
  * Count Type UserCountOutputType
  */
 
 export type UserCountOutputType = {
+  authoredProgrammeDrafts: number
+  assignedProgrammeDrafts: number
   programmeRequests: number
   programs: number
   workoutSessions: number
@@ -1033,6 +1308,8 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  authoredProgrammeDrafts?: boolean | UserCountOutputTypeCountAuthoredProgrammeDraftsArgs
+  assignedProgrammeDrafts?: boolean | UserCountOutputTypeCountAssignedProgrammeDraftsArgs
   programmeRequests?: boolean | UserCountOutputTypeCountProgrammeRequestsArgs
   programs?: boolean | UserCountOutputTypeCountProgramsArgs
   workoutSessions?: boolean | UserCountOutputTypeCountWorkoutSessionsArgs
@@ -1048,6 +1325,20 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuthoredProgrammeDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgrammeDraftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedProgrammeDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProgrammeDraftWhereInput
 }
 
 /**
@@ -1093,6 +1384,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  authoredProgrammeDrafts?: boolean | Prisma.User$authoredProgrammeDraftsArgs<ExtArgs>
+  assignedProgrammeDrafts?: boolean | Prisma.User$assignedProgrammeDraftsArgs<ExtArgs>
   settings?: boolean | Prisma.User$settingsArgs<ExtArgs>
   onboardingProfile?: boolean | Prisma.User$onboardingProfileArgs<ExtArgs>
   programmeRequests?: boolean | Prisma.User$programmeRequestsArgs<ExtArgs>
@@ -1132,6 +1425,8 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "role" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  authoredProgrammeDrafts?: boolean | Prisma.User$authoredProgrammeDraftsArgs<ExtArgs>
+  assignedProgrammeDrafts?: boolean | Prisma.User$assignedProgrammeDraftsArgs<ExtArgs>
   settings?: boolean | Prisma.User$settingsArgs<ExtArgs>
   onboardingProfile?: boolean | Prisma.User$onboardingProfileArgs<ExtArgs>
   programmeRequests?: boolean | Prisma.User$programmeRequestsArgs<ExtArgs>
@@ -1147,6 +1442,8 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    authoredProgrammeDrafts: Prisma.$ProgrammeDraftPayload<ExtArgs>[]
+    assignedProgrammeDrafts: Prisma.$ProgrammeDraftPayload<ExtArgs>[]
     settings: Prisma.$AppSettingsPayload<ExtArgs> | null
     onboardingProfile: Prisma.$OnboardingProfilePayload<ExtArgs> | null
     programmeRequests: Prisma.$ProgrammeRequestPayload<ExtArgs>[]
@@ -1556,6 +1853,8 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  authoredProgrammeDrafts<T extends Prisma.User$authoredProgrammeDraftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authoredProgrammeDraftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedProgrammeDrafts<T extends Prisma.User$assignedProgrammeDraftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedProgrammeDraftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeDraftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settings<T extends Prisma.User$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settingsArgs<ExtArgs>>): Prisma.Prisma__AppSettingsClient<runtime.Types.Result.GetResult<Prisma.$AppSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   onboardingProfile<T extends Prisma.User$onboardingProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$onboardingProfileArgs<ExtArgs>>): Prisma.Prisma__OnboardingProfileClient<runtime.Types.Result.GetResult<Prisma.$OnboardingProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   programmeRequests<T extends Prisma.User$programmeRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$programmeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProgrammeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1988,6 +2287,54 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.authoredProgrammeDrafts
+ */
+export type User$authoredProgrammeDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
+  orderBy?: Prisma.ProgrammeDraftOrderByWithRelationInput | Prisma.ProgrammeDraftOrderByWithRelationInput[]
+  cursor?: Prisma.ProgrammeDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgrammeDraftScalarFieldEnum | Prisma.ProgrammeDraftScalarFieldEnum[]
+}
+
+/**
+ * User.assignedProgrammeDrafts
+ */
+export type User$assignedProgrammeDraftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProgrammeDraft
+   */
+  select?: Prisma.ProgrammeDraftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProgrammeDraft
+   */
+  omit?: Prisma.ProgrammeDraftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProgrammeDraftInclude<ExtArgs> | null
+  where?: Prisma.ProgrammeDraftWhereInput
+  orderBy?: Prisma.ProgrammeDraftOrderByWithRelationInput | Prisma.ProgrammeDraftOrderByWithRelationInput[]
+  cursor?: Prisma.ProgrammeDraftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProgrammeDraftScalarFieldEnum | Prisma.ProgrammeDraftScalarFieldEnum[]
 }
 
 /**

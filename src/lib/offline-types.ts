@@ -14,6 +14,7 @@ export type OfflineSet = {
 };
 
 export type OfflineExercise = {
+  targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null;
   measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
   id: string;

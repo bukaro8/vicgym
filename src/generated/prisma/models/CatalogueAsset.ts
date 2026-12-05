@@ -590,14 +590,6 @@ export type CatalogueAssetNullableScalarRelationFilter = {
   isNot?: Prisma.CatalogueAssetWhereInput | null
 }
 
-export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type CatalogueAssetCreateNestedOneWithoutBulkImagesInput = {
   create?: Prisma.XOR<Prisma.CatalogueAssetCreateWithoutBulkImagesInput, Prisma.CatalogueAssetUncheckedCreateWithoutBulkImagesInput>
   connectOrCreate?: Prisma.CatalogueAssetCreateOrConnectWithoutBulkImagesInput

@@ -83,3 +83,7 @@ Offline workout data is stored in a separate IndexedDB database per authenticate
 ## Exercise Library media storage
 
 Phase 3 uploads go directly to Cloudinary. Configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET as runtime server secrets. New uploads need no local volume or large proxy body limit. Preserve any existing legacy-upload volume for its old URLs. See [library deployment and rollback](exercise-library.md).
+
+## Visual programme builder
+
+See [Visual programme builder](visual-programme-builder.md) for migration `20261205170000_visual_programme_builder`, backup and restore rehearsal, additive rollback compatibility and acceptance tests. Startup remains migration-only. No new environment variables, media storage or catalogue reseeding are required.

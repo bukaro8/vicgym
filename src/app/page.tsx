@@ -1,3 +1,4 @@
+import { ProgrammeSchedule } from "@/components/programme-schedule";
 import { ArrowRight, CalendarDays, CircleDashed, Clock3, Dumbbell, FlaskConical, History, RotateCcw } from "lucide-react";
 import Link from "next/link";
 
@@ -24,7 +25,6 @@ export default async function Home() {
   const user = await requireCurrentUser();
   if (user.role === "ADMIN") redirect("/admin/requests");
   const prisma = getPrisma();
-  if ((await getOnboardingState(prisma, user.id)).mode !== "READY") redirect("/onboarding");
   const now = new Date();
   const [settings, program, weeklySessions, lastWorkout, activeSession] = await Promise.all([
     prisma.appSettings.findUnique({ where: { userId: user.id } }),
@@ -33,6 +33,7 @@ export default async function Home() {
     prisma.workoutSession.findFirst({ where: { userId: user.id, status: "COMPLETED" }, orderBy: { completedAt: "desc" }, select: { workoutDayNameSnapshot: true, completedAt: true } }),
     prisma.workoutSession.findFirst({ where: { userId: user.id, status: "IN_PROGRESS" }, include: { programVersion: { select: { versionNumber: true, program: { select: { activeVersionId: true } } } }, exerciseSessions: { orderBy: { position: "asc" }, take: 1 } } }),
   ]);
+  if (!activeSession && !program && (await getOnboardingState(prisma, user.id)).mode !== "READY" && !await prisma.workoutProgram.findFirst({ where: { userId: user.id }, select: { id: true } })) redirect("/onboarding");
   const version = program?.activeVersion;
   const active = Boolean(program && version);
   const demo = Boolean(program?.isDemo);
@@ -47,6 +48,7 @@ export default async function Home() {
           <div className="p-5 sm:p-7">{activeSession ? <Link href={`/workouts/${activeSession.id}/exercises/${activeSession.exerciseSessions[0]?.id}`} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground sm:w-auto"><RotateCcw className="size-4"/>Resume {activeSession.workoutDayNameSnapshot}</Link> : active ? <Link href="/workouts" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground sm:w-auto"><Dumbbell className="size-4"/>Start workout</Link> : <button type="button" disabled className="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground opacity-50 sm:w-auto"><Dumbbell className="size-4"/>Start workout</button>}<p className="mt-3 text-xs text-muted-foreground">{activeSession ? `This in-progress session uses programme version ${activeSession.programVersion.versionNumber}.${activeSession.programVersion.program.activeVersionId !== activeSession.programVersionId ? " A newer version applies after this session is finished." : ""}` : active ? "Choose a workout day to create a session snapshot." : "Create and explicitly activate a programme before starting a workout."}</p><Link href={"/programme"} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">{program ? "Review programme" : "Programme status"}<ArrowRight className="size-4" aria-hidden="true" /></Link></div>
         </section>
 
+        {version&&<ProgrammeSchedule schedule={version.weeklySchedule} days={version.days}/>}
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
           <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-7" aria-labelledby="rotation-title">
             <div className="flex items-center justify-between gap-4"><div><p className="text-sm font-semibold text-primary">Upcoming rotation</p><h2 id="rotation-title" className="mt-1 text-xl font-semibold tracking-tight">Workout order</h2></div><CalendarDays className="size-5 text-muted-foreground" aria-hidden="true" /></div>

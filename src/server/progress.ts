@@ -19,12 +19,13 @@ function totalVolume(session: CompletedExerciseSession): number | null {
   return volumes.length ? volumes.reduce((total, value) => total + value, 0) : null;
 }
 
-function toCompletedExerciseSession(item: {
+function toCompletedExerciseSession(item: { targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null;
   measurementType?: string; exerciseRevision?: { snapshot: Prisma.JsonValue } | null;
   exerciseId: string; exerciseNameSnapshot: string; isAdHoc: boolean; loadTrackingTypeSnapshot: string | null; loadEntryModeSnapshot: string | null; loadMultiplierSnapshot: { toString(): string } | null; workoutSession: { completedAt: Date | null; startedAt: Date }; setLogs: Array<{ actualDurationSeconds?: number | null; measurementType?: string; weightKg: { toString(): string } | null; loadValue: { toString(): string } | null; actualReps: number | null; completedAt: Date | null }>; exercise: { slug: string; muscles: Array<{ role: string; muscle: { name: string } }> };
 }): CompletedExerciseSession | null {
   if (!item.workoutSession.completedAt) return null;
   return {
+    targetRpe: item.targetRpe, progressionTarget: item.progressionTarget, coachingNotes: item.coachingNotes,
     measurementType: item.measurementType ?? "REPETITIONS", exerciseId: item.exerciseId, exerciseSlug: item.exercise.slug, exerciseName: item.exerciseNameSnapshot, isAdHoc: item.isAdHoc,
     completedAt: item.workoutSession.completedAt, startedAt: item.workoutSession.startedAt,
     loadTrackingType: item.loadTrackingTypeSnapshot as CompletedExerciseSession["loadTrackingType"], loadEntryMode: item.loadEntryModeSnapshot as CompletedExerciseSession["loadEntryMode"], loadMultiplier: item.loadMultiplierSnapshot === null ? 1 : Number(item.loadMultiplierSnapshot),

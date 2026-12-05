@@ -10,7 +10,7 @@ export const activeProgrammeInclude = {
         include: {
           workoutExercises: {
             orderBy: { position: "asc" as const },
-            include: { exercise: true },
+            include: { exercise: true, exerciseRevision: true },
           },
         },
       },
