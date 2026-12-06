@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import {randomUUID} from "node:crypto";
+import {readdir,readFile} from "node:fs/promises";
+import pg from "pg";
+import {PrismaPg} from "@prisma/adapter-pg";
+import {PrismaClient} from "../src/generated/prisma/client";
+import {importCatalogue} from "../prisma/catalogue-import";
+import {applyExerciseCorrections} from "../prisma/exercise-corrections";
+import {upgradeActivePulldownProgrammes} from "../src/server/exercise-correction-programmes";
+import {startWorkout} from "../src/server/workouts";
+import {completeWorkoutSnapshot} from "../src/server/complete-workout";
+import {getExerciseHistory} from "../src/server/progress";
+async function main(){
+ const original=process.env.DATABASE_URL;assert(original&&new URL(original).pathname.endsWith("_test")&&["localhost","127.0.0.1"].includes(new URL(original).hostname),"Requires isolated local _test database");
+ const schema=`correction_${randomUUID().replaceAll("-","")}`,control=new pg.Client({connectionString:original});await control.connect();await control.query(`CREATE SCHEMA "${schema}"`);await control.query(`SET search_path TO "${schema}",public`);
+ const url=new URL(original);url.searchParams.set("options",`-c search_path=${schema},public`);const db=new PrismaClient({adapter:new PrismaPg({connectionString:url.toString()},{schema})});
+ try{
+  for(const m of (await readdir("prisma/migrations")).filter(n=>/^\d/.test(n)).sort())await control.query(await readFile(`prisma/migrations/${m}/migration.sql`,"utf8"));
+  await importCatalogue(db,"v1-baseline");await importCatalogue(db,"v2-capabilities-1");
+  const actor=await db.user.create({data:{email:"correction-admin@example.invalid",role:"ADMIN"}}),user=await db.user.create({data:{email:"correction-trainee@example.invalid"}});
+  const lat=await db.exercise.findUniqueOrThrow({where:{slug:"lat-pulldown"}}),bilateral=await db.exercise.findUniqueOrThrow({where:{slug:"seated-leg-curl"}});
+  const program=await db.workoutProgram.create({data:{userId:user.id,name:"Existing plan",slug:"existing-plan",status:"ACTIVE"}});
+  const version=await db.programVersion.create({data:{programId:program.id,versionNumber:1,source:"MANUAL",nameSnapshot:program.name,weeklySchedule:["upper",null,null,null,null,null,null],days:{create:{slug:"upper",name:"Upper",rotationOrder:1,workoutExercises:{create:{exerciseId:lat.id,exerciseRevisionId:lat.currentRevisionId,position:1,sets:1,targetReps:12,restSeconds:60,autoRest:true,measurementType:"REPETITIONS",loadTrackingTypeSnapshot:"MACHINE_LEVEL",loadEntryModeSnapshot:"STACK_TOTAL",plannedLoadValue:12}}}}}});
+  await db.workoutProgram.update({where:{id:program.id},data:{activeVersionId:version.id}});await db.appSettings.create({data:{userId:user.id,activeProgramId:program.id}});
+  const day=await db.workoutDay.findFirstOrThrow({where:{programVersionId:version.id}}),started=await startWorkout(db,user.id,day.id);
+  const old=await db.workoutSession.findUniqueOrThrow({where:{id:started.id},include:{exerciseSessions:{include:{setLogs:true}}}});
+  const oldRevisions=await db.exerciseRevision.findMany({where:{exerciseId:{in:[lat.id,bilateral.id]}}});
+  await assert.rejects(()=>applyExerciseCorrections(db,user),/Administrator/);
+  await assert.rejects(()=>applyExerciseCorrections(db,actor,randomUUID()),/changed after review/);
+  assert.equal(await db.exercise.count({where:{slug:"single-leg-seated-leg-curl"}}),0);
+  assert((await applyExerciseCorrections(db,actor,lat.currentRevisionId!)).imported);
+  assert(!(await applyExerciseCorrections(db,actor)).imported);
+  await importCatalogue(db,"v1-baseline");
+  assert.equal((await db.exercise.findUniqueOrThrow({where:{id:lat.id}})).loadEntryMode,"ADDITIONAL_WEIGHT","Old install imports must not reseed the corrected convention");
+  assert.deepEqual(await db.exercise.findUniqueOrThrow({where:{id:bilateral.id}}),bilateral);
+  for(const revision of oldRevisions)assert.deepEqual(await db.exerciseRevision.findUniqueOrThrow({where:{id:revision.id}}),revision);
+  const single=await db.exercise.findUniqueOrThrow({where:{slug:"single-leg-seated-leg-curl"}});assert.equal(single.repMode,"PER_SIDE");assert.equal(Number(single.loadMultiplier),2);assert.equal(single.loadTrackingType,bilateral.loadTrackingType);
+  assert.deepEqual(await db.workoutSession.findUniqueOrThrow({where:{id:old.id},include:{exerciseSessions:{include:{setLogs:true}}}}),old,"Catalogue correction cannot alter an in-progress workout");
+  const refreshed=await upgradeActivePulldownProgrammes(db,actor);assert.equal(refreshed.updatedProgrammes,1);assert.equal((await upgradeActivePulldownProgrammes(db,actor)).updatedProgrammes,0);
+  const newDay=await db.workoutDay.findFirstOrThrow({where:{programVersionId:refreshed.versions[0].versionId}}),slot=await db.workoutExercise.findFirstOrThrow({where:{workoutDayId:newDay.id}});
+  assert.equal(slot.loadTrackingTypeSnapshot,"KILOGRAM");assert.equal(slot.loadEntryModeSnapshot,"ADDITIONAL_WEIGHT");assert.equal(slot.plannedLoadValue,null);assert.equal(slot.targetReps,12);assert.equal(slot.restSeconds,60);
+  const completedAt=new Date().toISOString();
+  await db.$transaction(tx=>completeWorkoutSnapshot(tx,user.id,old.id,{id:old.id,programVersionId:version.id,status:"COMPLETED",completedAt,exercises:old.exerciseSessions.map(e=>({id:e.id,exerciseId:e.exerciseId,exerciseRevisionId:e.exerciseRevisionId,position:e.position,plannedSets:e.plannedSets,targetReps:e.targetReps,restSeconds:e.restSeconds,autoRest:e.autoRest,loadTrackingType:"MACHINE_LEVEL",sets:e.setLogs.map(s=>({id:s.id,setNumber:s.setNumber,targetReps:s.targetReps,actualReps:12,weightKg:null,loadValue:12,loadTrackingType:"MACHINE_LEVEL",completedAt}))}))}));
+  const next=await startWorkout(db,user.id,newDay.id);const nextExercise=await db.exerciseSession.findFirstOrThrow({where:{workoutSessionId:next.id},include:{setLogs:true}});
+  assert.equal(nextExercise.loadEntryModeSnapshot,"ADDITIONAL_WEIGHT");assert.equal(nextExercise.setLogs[0].loadValue,null,"Do not prefill 12 kg from an old selector level");
+  await db.setLog.updateMany({where:{exerciseSessionId:nextExercise.id},data:{loadValue:5,actualReps:12,completedAt:new Date()}});await db.workoutSession.update({where:{id:next.id},data:{status:"COMPLETED",completedAt:new Date()}});
+  const history=await getExerciseHistory(db,user.id,"lat-pulldown");assert.equal(history?.history.length,2);assert.equal(history?.comparableHistory.length,1);assert.equal(history?.current?.highestLoadValue,5);assert(history?.history.some(s=>s.loadTrackingType==="MACHINE_LEVEL"&&s.highestMachineLevel===12));
+  assert.equal((await db.workoutExercise.findFirstOrThrow({where:{workoutDayId:day.id}})).loadTrackingTypeSnapshot,"MACHINE_LEVEL");
+  console.log("Verified repeatable tracked corrections, bilateral and immutable revision preservation, per-leg conventions, forward-only programme publication, in-progress/offline legacy completion, blank kilogram prefills and separate progression series.");
+ }finally{await db.$disconnect();await control.query(`DROP SCHEMA "${schema}" CASCADE`);await control.end();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

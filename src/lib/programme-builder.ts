@@ -18,7 +18,7 @@ export const builderSlotSchema = z
       .enum(["KILOGRAM", "MACHINE_LEVEL", "BODYWEIGHT", "REPS_ONLY"])
       .nullable(),
     loadEntryMode: z
-      .enum(["STACK_TOTAL", "TOTAL_LOAD", "PER_DUMBBELL", "BODYWEIGHT", "NONE"])
+      .enum(["ADDITIONAL_WEIGHT", "STACK_TOTAL", "TOTAL_LOAD", "PER_DUMBBELL", "BODYWEIGHT", "NONE"])
       .nullable(),
     loadValue: load,
     legacyWeightKg: load,

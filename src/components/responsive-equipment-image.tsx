@@ -24,7 +24,9 @@ export function ResponsiveEquipmentImage({ image, className, sizes = "(max-width
 
   const [pathname, query] = image.storagePath.split("?", 2);
   const suffix = query ? `?${query}` : "";
-  const stem = pathname.replace(/-1280\.webp$/, "");
+  const stem = pathname.replace(/-1280\.webp$/, "").split("/").map(segment=>{
+    try{return encodeURIComponent(decodeURIComponent(segment));}catch{return encodeURIComponent(segment);}
+  }).join("/");
   const isLocalIllustration = ["vicgym-local", "vicgym-upload"].includes(image.provider ?? "");
 
   return (

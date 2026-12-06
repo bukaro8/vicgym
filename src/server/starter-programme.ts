@@ -8,7 +8,7 @@ export type StarterCatalogueExercise = {
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   id: string; slug: string; name: string; defaultRestSeconds?: number; defaultTargetReps: number;
   loadTrackingType: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY";
-  loadEntryMode: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
+  loadEntryMode: "ADDITIONAL_WEIGHT" | "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
   equipmentType: string | null; primaryMuscle: string | null;
 };
 

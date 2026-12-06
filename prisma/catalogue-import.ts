@@ -1,3 +1,4 @@
+import {applyExerciseCorrections,exerciseCorrectionsVersion} from "./exercise-corrections";
 import { capabilityMuscles, capabilityEquipment } from "../src/data/catalogue-capabilities";
 import {
   MediaRole,
@@ -151,6 +152,7 @@ const checksum = createHash("sha256").update(JSON.stringify({
 })).digest("hex");
 
 export async function importCatalogue(prisma: ReturnType<typeof getPrisma>, version: string) {
+  if(version===exerciseCorrectionsVersion){const actor=await prisma.user.findFirst({where:{role:"ADMIN",status:"ACTIVE"},select:{id:true,email:true,role:true}});if(!actor)throw new Error("Bootstrap an administrator before this explicit correction import");return applyExerciseCorrections(prisma,actor);}
   if (version === "v2-capabilities-1") return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(83194721)`;
     const checksum = createHash("sha256").update(JSON.stringify({ capabilityMuscles, capabilityEquipment, legacyBenchTypeUpgrade: 1 })).digest("hex");

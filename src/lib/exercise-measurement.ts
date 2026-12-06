@@ -5,8 +5,8 @@ export class MeasurementValidationError extends Error {}
 export type MeasurementType = "REPETITIONS" | "DURATION";
 export const durationSecondsSchema = z.number().int().min(1).max(86400);
 export const actualDurationSchema = z.number().int().min(0).max(86400).nullable().optional();
-export function measurementLabel(value: { measurementType?: string; targetReps?: number; targetDurationSeconds?: number | null }) {
-  return value.measurementType === "DURATION" ? `${value.targetDurationSeconds ?? 0}s` : `${value.targetReps ?? 12} reps`;
+export function measurementLabel(value: { repMode?:string; measurementType?: string; targetReps?: number; targetDurationSeconds?: number | null }) {
+  return value.measurementType === "DURATION" ? `${value.targetDurationSeconds ?? 0}s` : `${value.targetReps ?? 12} reps${value.repMode==="PER_SIDE"?" per side":""}`;
 }
 /** The pinned server session determines units. Legacy payloads mean repetitions. */
 export function validateSetMeasurement(

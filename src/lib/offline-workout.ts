@@ -54,7 +54,7 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
     completedAt: null, notes: null,
   }));
   const created: OfflineExercise = {
-    id, exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
+    id, repMode:catalogueExercise.repMode, exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
     measurementType: catalogueExercise.measurementType, targetDurationSeconds: catalogueExercise.defaultDurationSeconds,
     position, plannedSets: AD_HOC_DEFAULT_SETS, targetReps: catalogueExercise.defaultTargetReps,
     restSeconds: catalogueExercise.defaultRestSeconds ?? AD_HOC_DEFAULT_REST_SECONDS, autoRest: true, isAdHoc: true,

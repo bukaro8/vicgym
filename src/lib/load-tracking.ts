@@ -1,5 +1,5 @@
 export type LoadTrackingTypeValue = "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY";
-export type LoadEntryModeValue = "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
+export type LoadEntryModeValue = "ADDITIONAL_WEIGHT" | "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
 
 export type TypedLoad = { type: "kg" | "machineLevel"; value: number };
 
@@ -18,6 +18,7 @@ export function formatLoad(
   if (type === "MACHINE_LEVEL") return value === null ? (options.blank ?? "Level not set") : `L${value}`;
   if (type === "KILOGRAM") {
     if (value === null) return options.blank ?? "Weight not set";
+    if (mode === "ADDITIONAL_WEIGHT") return `${value} kg additional weight`;
     if (mode === "PER_DUMBBELL") return `${value} kg per dumbbell`;
     return `${value} kg`;
   }
@@ -30,6 +31,7 @@ export function formatLoad(
 export function loadInputLabel(type: LoadTrackingTypeValue | null, mode: LoadEntryModeValue | null): string | null {
   if (type === "MACHINE_LEVEL") return "Machine level";
   if (type !== "KILOGRAM") return null;
+  if (mode === "ADDITIONAL_WEIGHT") return "Additional weight (kg)";
   if (mode === "PER_DUMBBELL") return "Weight per dumbbell (kg)";
   if (mode === "TOTAL_LOAD") return "Total weight (kg)";
   return "Weight (kg)";

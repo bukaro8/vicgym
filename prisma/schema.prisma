@@ -93,6 +93,7 @@ enum LoadEntryMode {
   PER_DUMBBELL
   BODYWEIGHT
   NONE
+  ADDITIONAL_WEIGHT
 }
 
 enum LoadTrackingType {

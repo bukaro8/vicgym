@@ -27,7 +27,7 @@ export const libraryInputSchema = z.object({
   equipmentIds: z.array(z.string().uuid()).max(30),
   repMode: z.enum(["TOTAL", "PER_SIDE"]),
   loadTrackingType: z.enum(["KILOGRAM", "MACHINE_LEVEL", "BODYWEIGHT", "REPS_ONLY"]),
-  loadEntryMode: z.enum(["STACK_TOTAL", "TOTAL_LOAD", "PER_DUMBBELL", "BODYWEIGHT", "NONE"]),
+  loadEntryMode: z.enum(["ADDITIONAL_WEIGHT", "STACK_TOTAL", "TOTAL_LOAD", "PER_DUMBBELL", "BODYWEIGHT", "NONE"]),
   loadMultiplier: z.number().finite().positive().max(10),
   techniqueUrl: z.string().trim().max(500),
   image: mediaChoiceSchema,
@@ -35,7 +35,7 @@ export const libraryInputSchema = z.object({
 }).strict().superRefine((input, ctx) => {
   if ((input.measurementType === "DURATION") !== (input.defaultDurationSeconds !== null)) ctx.addIssue({ code: "custom", message: "Duration exercises require default seconds; repetition exercises must leave seconds empty", path: ["defaultDurationSeconds"] });
   const allowed = {
-    KILOGRAM: ["TOTAL_LOAD", "PER_DUMBBELL", "STACK_TOTAL"],
+    KILOGRAM: ["ADDITIONAL_WEIGHT", "TOTAL_LOAD", "PER_DUMBBELL", "STACK_TOTAL"],
     MACHINE_LEVEL: ["STACK_TOTAL"],
     BODYWEIGHT: ["BODYWEIGHT"],
     REPS_ONLY: ["NONE"],

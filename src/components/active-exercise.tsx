@@ -26,7 +26,7 @@ function compactPrevious(performance: string[] | undefined, setNumber: number): 
   return previous?.replace(/^Set \d+:\s*/, "").replace(" kg per dumbbell", " kg/DB") ?? "—";
 }
 
-export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, loadTrackingType: suppliedLoadTrackingType, loadEntryMode: suppliedLoadEntryMode, previousId, nextId, offlineSnapshot, previousPerformance, onSetSaved, showNavigation = true }: Readonly<{ sessionId: string; exerciseSessionId: string; initialSets: SetRow[]; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; previousId: string | null; nextId: string | null; offlineSnapshot?: OfflineWorkout; previousPerformance?: string[]; onSetSaved?: (newlyCompleted: boolean) => void; showNavigation?: boolean }>) {
+export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, loadTrackingType: suppliedLoadTrackingType, loadEntryMode: suppliedLoadEntryMode, repMode, previousId, nextId, offlineSnapshot, previousPerformance, onSetSaved, showNavigation = true }: Readonly<{ sessionId: string; exerciseSessionId: string; initialSets: SetRow[]; repMode?:"TOTAL"|"PER_SIDE"; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; previousId: string | null; nextId: string | null; offlineSnapshot?: OfflineWorkout; previousPerformance?: string[]; onSetSaved?: (newlyCompleted: boolean) => void; showNavigation?: boolean }>) {
   const loadTrackingType = suppliedLoadTrackingType ?? initialSets[0]?.loadTrackingType ?? null;
   const loadEntryMode = suppliedLoadEntryMode ?? initialSets[0]?.loadEntryMode ?? null;
   const [sets, setSets] = useState<EditableSet[]>(() => initialSets.map(editableSet));
@@ -62,7 +62,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
   const timed = sets[0]?.measurementType === "DURATION";
   const loadLabel = loadInputLabel(loadTrackingType, loadEntryMode);
   const showLoad = isExternalLoad(loadTrackingType) && loadLabel !== null;
-  const loadHeading = loadTrackingType === "MACHINE_LEVEL" ? "LEVEL" : loadEntryMode === "PER_DUMBBELL" ? "KG/DB" : "KG";
+  const loadHeading = loadTrackingType === "MACHINE_LEVEL" ? "LEVEL" : loadEntryMode === "ADDITIONAL_WEIGHT" ? "ADDED KG" : loadEntryMode === "PER_DUMBBELL" ? "KG/DB" : "KG";
   const columns = showLoad ? "2rem minmax(0,1fr) 2.75rem 2.75rem 4.5rem" : "2rem minmax(0,1fr) 2.75rem 4.5rem";
   const ratingSet = sets.find((set) => set.id === ratingSetId);
   const effortDescriptions: Record<SetEffortValue, string> = { EASY: "Could have done several more reps", MODERATE: "Challenging but controlled", HARD: "Very difficult with good form" };
@@ -71,7 +71,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
 
   return <>
     <div className="mt-3 min-w-0">
-      <div className="grid items-center gap-0.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" style={{ gridTemplateColumns: columns }}><span>Set</span><span>Previous</span>{showLoad && <span title={loadLabel ?? undefined} className="text-center">{loadHeading}</span>}<span className="text-center">{timed ? "Seconds" : "Reps"}</span><span className="text-center">Complete</span></div>
+      <div className="grid items-center gap-0.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" style={{ gridTemplateColumns: columns }}><span>Set</span><span>Previous</span>{showLoad && <span title={loadLabel ?? undefined} className="text-center">{loadHeading}</span>}<span className="text-center">{timed ? "Seconds" : repMode==="PER_SIDE"?"Reps per side":"Reps"}</span><span className="text-center">Complete</span></div>
       <div className="space-y-1.5">{sets.map((set) => {
         const previous = compactPrevious(previousPerformance, set.setNumber);
         return <div key={set.id} className={`rounded-xl border px-1 py-1.5 ${set.completedAt ? "border-primary/25 bg-accent/45" : "bg-background"}`}>
@@ -79,7 +79,7 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
             <div className="flex min-w-0 flex-col items-center gap-0.5"><span className={`text-xs font-semibold tabular-nums ${set.completedAt ? "text-primary" : ""}`}>{set.setNumber}</span><button type="button" aria-label={`Set ${set.setNumber} notes`} title={set.notesInput ? "Edit set notes" : "Add set notes"} aria-expanded={Boolean(notesOpen[set.id])} onClick={() => setNotesOpen((current) => ({ ...current, [set.id]: !current[set.id] }))} className={`grid size-7 place-items-center rounded-md ${set.notesInput ? "text-primary" : "text-muted-foreground"}`}><MessageSquareText className="size-4"/></button></div>
             <span title={previous} className="min-w-0 break-words text-[11px] leading-tight text-muted-foreground">{previous}</span>
             {showLoad && <input aria-label={`Set ${set.setNumber} ${loadLabel?.toLowerCase()}`} inputMode={loadTrackingType === "MACHINE_LEVEL" ? "numeric" : "decimal"} min="0" type="number" step={loadTrackingType === "MACHINE_LEVEL" ? "1" : "0.25"} value={set.weightInput} onChange={(event) => change(set.id, "weightInput", event.target.value)} className={inputClass}/>}
-            <input aria-label={`Set ${set.setNumber} ${timed ? "seconds" : "reps"}`} inputMode="numeric" min="0" type="number" value={set.repsInput} onChange={(event) => change(set.id, "repsInput", event.target.value)} className={inputClass}/>
+            <input aria-label={`Set ${set.setNumber} ${timed ? "seconds" : repMode==="PER_SIDE"?"reps per side":"reps"}`} inputMode="numeric" min="0" type="number" value={set.repsInput} onChange={(event) => change(set.id, "repsInput", event.target.value)} className={inputClass}/>
             <button type="button" aria-label={set.completedAt ? `Edit set ${set.setNumber} effort` : `Complete set ${set.setNumber}`} title={set.completedAt ? "Review set and effort" : "Complete set"} disabled={set.saving || !set.repsInput} onClick={() => { setError(""); setRatingSetId(set.id); }} className={`grid h-10 w-full place-items-center rounded-lg border text-xs font-semibold disabled:opacity-50 ${set.completedAt ? "border-primary bg-primary text-white" : "border-primary/40 bg-white text-primary"}`}>{set.saving ? "…" : <Check className="size-5"/>}</button>
           </div>
           {timed && !set.completedAt && <ExerciseCountdown setId={set.id} seconds={set.targetDurationSeconds ?? 30} onRecorded={(value) => change(set.id, "repsInput", String(value))}/>}

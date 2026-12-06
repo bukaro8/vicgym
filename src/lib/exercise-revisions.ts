@@ -30,3 +30,8 @@ export function catalogueGuidance(exercise: {
     exercise.defaultRestSeconds !== undefined ? `default rest: ${exercise.defaultRestSeconds}s` : "",
   ].filter(Boolean).join(" · ");
 }
+
+export function revisionRepMode(revision:{snapshot:Prisma.JsonValue}|null|undefined,fallback?:string){
+ const value=revision?(revision.snapshot as {repMode?:string}).repMode:fallback;
+ return value==="PER_SIDE"?"PER_SIDE" as const:"TOTAL" as const;
+}

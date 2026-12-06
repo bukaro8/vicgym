@@ -1,5 +1,5 @@
 import "fake-indexeddb/auto";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WorkoutList } from "@/components/workout-list";
@@ -139,4 +139,11 @@ describe("single-page workout", () => {
       window.removeEventListener("vicgym:timer-started", timerStarted);
     }
   });
+});
+
+it("labels per-side repetitions and additional weight without requesting a fixed selector level",async()=>{
+ const corrected={...snapshot,exercises:[{...snapshot.exercises[0],name:"Single-leg test",repMode:"PER_SIDE" as const,loadTrackingType:"KILOGRAM" as const,loadEntryMode:"ADDITIONAL_WEIGHT" as const}]};
+ configureOfflineOwner("test-user");await clearPrivateOfflineData();await putOfflineWorkout(corrected);
+ render(<WorkoutList sessionId="workout"/>);const card=within(await screen.findByRole("article",{name:"Single-leg test"}));fireEvent.click(card.getByRole("button",{name:"Log sets"}));
+ expect(card.getByLabelText("Set 1 additional weight (kg)")).toBeInTheDocument();expect(card.getByLabelText("Set 1 reps per side")).toBeInTheDocument();expect(card.queryByLabelText(/machine level/i)).not.toBeInTheDocument();
 });

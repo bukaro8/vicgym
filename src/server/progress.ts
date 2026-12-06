@@ -1,4 +1,4 @@
-import { revisionMuscles } from "@/lib/exercise-revisions";
+import { revisionMuscles, revisionRepMode } from "@/lib/exercise-revisions";
 import type { Prisma } from "@/generated/prisma/client";
 import type { PrismaClient } from "@/generated/prisma/client";
 import {summariseCoachingDurations} from "@/lib/coaching-duration";
@@ -27,6 +27,7 @@ function toCompletedExerciseSession(item: { targetRpe?: number | null; progressi
   if (!item.workoutSession.completedAt) return null;
   return {
     targetRpe: item.targetRpe, progressionTarget: item.progressionTarget, coachingNotes: item.coachingNotes,
+    repMode:revisionRepMode(item.exerciseRevision),
     measurementType: item.measurementType ?? "REPETITIONS", exerciseId: item.exerciseId, exerciseSlug: item.exercise.slug, exerciseName: item.exerciseNameSnapshot, isAdHoc: item.isAdHoc,
     completedAt: item.workoutSession.completedAt, startedAt: item.workoutSession.startedAt,
     loadTrackingType: item.loadTrackingTypeSnapshot as CompletedExerciseSession["loadTrackingType"], loadEntryMode: item.loadEntryModeSnapshot as CompletedExerciseSession["loadEntryMode"], loadMultiplier: item.loadMultiplierSnapshot === null ? 1 : Number(item.loadMultiplierSnapshot),

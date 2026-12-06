@@ -8,12 +8,13 @@ export type OfflineSet = {
   weightKg: number | null;
   loadValue?: number | null;
   loadTrackingType?: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY" | null;
-  loadEntryMode?: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE" | null;
+  loadEntryMode?: "ADDITIONAL_WEIGHT" | "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE" | null;
   completedAt: string | null;
   notes?: string | null;
 };
 
 export type OfflineExercise = {
+  repMode?: "TOTAL" | "PER_SIDE";
   targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null;
   measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
@@ -28,7 +29,7 @@ export type OfflineExercise = {
   autoRest: boolean;
   isAdHoc?: boolean;
   loadTrackingType?: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY" | null;
-  loadEntryMode?: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE" | null;
+  loadEntryMode?: "ADDITIONAL_WEIGHT" | "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE" | null;
   equipmentName: string | null;
   imagePath: string | null;
   videoPath?: string | null;
@@ -37,6 +38,7 @@ export type OfflineExercise = {
 };
 
 export type OfflineCatalogueExercise = {
+  repMode?: "TOTAL" | "PER_SIDE";
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
   defaultRestSeconds?: number;
@@ -45,7 +47,7 @@ export type OfflineCatalogueExercise = {
   name: string;
   defaultTargetReps: number;
   loadTrackingType: "KILOGRAM" | "MACHINE_LEVEL" | "BODYWEIGHT" | "REPS_ONLY";
-  loadEntryMode: "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
+  loadEntryMode: "ADDITIONAL_WEIGHT" | "STACK_TOTAL" | "TOTAL_LOAD" | "PER_DUMBBELL" | "BODYWEIGHT" | "NONE";
   equipmentName: string | null;
   imagePath: string | null;
   videoPath?: string | null;

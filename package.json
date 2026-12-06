@@ -41,7 +41,9 @@
     "verify:bulk-browser": "tsx scripts/verify-bulk-browser.ts",
     "verify:browser-images": "tsx scripts/verify-browser-images.ts",
     "media:cleanup": "tsx scripts/cloudinary-cleanup.ts",
-    "verify:programme-builder": "tsx scripts/verify-programme-builder.ts"
+    "verify:programme-builder": "tsx scripts/verify-programme-builder.ts",
+    "catalogue:correct": "tsx scripts/apply-exercise-corrections.ts",
+    "verify:exercise-corrections": "tsx scripts/verify-exercise-corrections.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

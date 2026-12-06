@@ -133,7 +133,8 @@ export const LoadEntryMode = {
   TOTAL_LOAD: 'TOTAL_LOAD',
   PER_DUMBBELL: 'PER_DUMBBELL',
   BODYWEIGHT: 'BODYWEIGHT',
-  NONE: 'NONE'
+  NONE: 'NONE',
+  ADDITIONAL_WEIGHT: 'ADDITIONAL_WEIGHT'
 } as const
 
 export type LoadEntryMode = (typeof LoadEntryMode)[keyof typeof LoadEntryMode]

@@ -5,7 +5,7 @@ export const LONDON = "Europe/London";
 export type ProgressPeriod = "4" | "8" | "12" | "all";
 
 export type CompletedSet = { actualDurationSeconds?: number | null; measurementType?: string; weightKg: number | null; loadValue: number | null; actualReps: number | null };
-export type CompletedExerciseSession = { targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string;
+export type CompletedExerciseSession = { repMode?:"TOTAL"|"PER_SIDE"; targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string;
   exerciseId: string;
   exerciseSlug: string;
   exerciseName: string;
@@ -20,7 +20,7 @@ export type CompletedExerciseSession = { targetRpe?: number | null; progressionT
   sets: CompletedSet[];
 };
 
-export type ExercisePerformance = { targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string; durationSeconds?: number[]; totalDurationSeconds?: number;
+export type ExercisePerformance = { repMode?:"TOTAL"|"PER_SIDE"; targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string; durationSeconds?: number[]; totalDurationSeconds?: number;
   date: string;
   dateLabel: string;
   isAdHoc: boolean;
@@ -83,6 +83,7 @@ export function performanceFromSession(session: CompletedExerciseSession): Exerc
   const volumes = sets.map((set) => setVolume(set, session.loadTrackingType, session.loadMultiplier)).filter((value): value is number => value !== null);
   const highestLoadValue = loadValues.length ? Math.max(...loadValues) : null;
   return {
+    repMode:session.repMode??"TOTAL",
     measurementType: session.measurementType ?? "REPETITIONS", durationSeconds: timed ? sets.map((set) => set.actualDurationSeconds!) : [], totalDurationSeconds: timed ? sets.reduce((sum, set) => sum + (set.actualDurationSeconds ?? 0), 0) : 0,
     targetRpe: session.targetRpe, progressionTarget: session.progressionTarget, coachingNotes: session.coachingNotes,
     date: londonDate(session.completedAt),

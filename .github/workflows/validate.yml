@@ -34,6 +34,7 @@ jobs:
       - run: npm run verify:bulk-import
       - run: npm run verify:catalogue-management
       - run: npm run verify:programme-builder
+      - run: npm run verify:exercise-corrections
       - run: npm run check
       - run: npm run verify:completion
       - run: npm run build

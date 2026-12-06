@@ -42,3 +42,10 @@ describe("progress calculations", () => {
     expect(buckets.at(-1)?.items).toHaveLength(2);
   });
 });
+
+it("separates added kilograms from selector levels and total-load kilograms",()=>{
+ const old=performanceFromSession(session({loadTrackingType:"MACHINE_LEVEL",loadEntryMode:"STACK_TOTAL",loadMultiplier:1,sets:[{weightKg:null,loadValue:12,actualReps:12}]}));
+ const added=performanceFromSession(session({loadTrackingType:"KILOGRAM",loadEntryMode:"ADDITIONAL_WEIGHT",loadMultiplier:1,sets:[{weightKg:null,loadValue:5,actualReps:12}]}));
+ expect(progressChange(added,old)).toBe("insufficient compatible history");expect(old.volumeKgReps).toBeNull();expect(added.volumeKgReps).toBe(60);
+ const total={...added,loadEntryMode:"TOTAL_LOAD" as const};expect(progressChange(added,total)).toBe("insufficient compatible history");
+});

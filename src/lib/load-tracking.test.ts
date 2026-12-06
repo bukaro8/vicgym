@@ -20,3 +20,11 @@ describe("typed load presentation", () => {
     expect(compatibleLoadSemantics("KILOGRAM", "STACK_TOTAL", "MACHINE_LEVEL", "STACK_TOTAL")).toBe(false);
   });
 });
+
+it("labels additional kilograms separately from selector levels and total load",()=>{
+ expect(loadInputLabel("KILOGRAM","ADDITIONAL_WEIGHT")).toBe("Additional weight (kg)");
+ expect(formatLoad("KILOGRAM","ADDITIONAL_WEIGHT",0)).toBe("0 kg additional weight");
+ expect(formatLoad("MACHINE_LEVEL","STACK_TOTAL",12)).toBe("L12");
+ expect(compatibleLoadSemantics("KILOGRAM","ADDITIONAL_WEIGHT","MACHINE_LEVEL","STACK_TOTAL")).toBe(false);
+ expect(compatibleLoadSemantics("KILOGRAM","ADDITIONAL_WEIGHT","KILOGRAM","TOTAL_LOAD")).toBe(false);
+});

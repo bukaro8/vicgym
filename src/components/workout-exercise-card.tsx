@@ -33,7 +33,7 @@ export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, o
     {/* Keep the editor mounted so collapsing never discards unfinished inputs. */}
     <div id={`logging-${exercise.id}`} hidden={!expanded} className="border-t px-3 pb-4 sm:px-4">
       {exercise.videoPath && <ExerciseMediaViewer image={exercise.imagePath ? { storagePath: exercise.imagePath, altText: exercise.name } : null} videoPath={exercise.videoPath} active={expanded} />}
-      <PrescriptionGuidance exercise={exercise}/><ActiveExercise sessionId={sessionId} exerciseSessionId={exercise.id} loadTrackingType={exercise.loadTrackingType} loadEntryMode={exercise.loadEntryMode} initialSets={exercise.sets} previousPerformance={exercise.previousPerformance} onSetSaved={onSetSaved} previousId={null} nextId={null} showNavigation={false}/>
+      <PrescriptionGuidance exercise={exercise}/>{exercise.repMode==="PER_SIDE"&&<p className="my-3 text-sm text-muted-foreground">Record repetitions for each leg/side, not their combined total. One logged set includes both sides.</p>}{exercise.loadEntryMode==="ADDITIONAL_WEIGHT"&&<p className="my-3 text-sm text-muted-foreground">Record only the added kilograms. Do not enter or convert the fixed machine setting.</p>}<ActiveExercise repMode={exercise.repMode} sessionId={sessionId} exerciseSessionId={exercise.id} loadTrackingType={exercise.loadTrackingType} loadEntryMode={exercise.loadEntryMode} initialSets={exercise.sets} previousPerformance={exercise.previousPerformance} onSetSaved={onSetSaved} previousId={null} nextId={null} showNavigation={false}/>
     </div>
   </article>;
 }
