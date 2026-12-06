@@ -41,3 +41,15 @@ describe("administrator navigation", () => {
     expect(screen.getByRole("link", { name: "Back to requests" })).toHaveAttribute("href", "/admin/requests");
   });
 });
+
+it("exposes AI Coaching on desktop and mobile without activating the parent Programmes link",()=>{
+ navigation.pathname="/admin/programmes/ai";
+ render(<AdminShell><main>AI workflow</main></AdminShell>);
+ const links=screen.getAllByRole("link",{name:"AI Coaching"});expect(links).toHaveLength(2);
+ for(const link of links){expect(link).toHaveAttribute("href","/admin/programmes/ai");expect(link).toHaveAttribute("aria-current","page");}
+ for(const label of ["Programmes","Plans"])expect(screen.getByRole("link",{name:label})).not.toHaveAttribute("aria-current");
+});
+it("retains programme draft highlighting outside the AI workflow",()=>{
+ navigation.pathname="/admin/programmes/draft-one";render(<AdminShell><main>Draft</main></AdminShell>);
+ expect(screen.getByRole("link",{name:"Programmes"})).toHaveAttribute("aria-current","page");for(const link of screen.getAllByRole("link",{name:"AI Coaching"}))expect(link).not.toHaveAttribute("aria-current");
+});

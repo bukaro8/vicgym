@@ -97,7 +97,7 @@ describe("external coaching workflow", () => {
 it("shows missing information before allowing generation and preserves review base",async()=>{
  const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>({prompt:"Incomplete",context:{},readiness:{readyForGeneration:false,requiredMissing:["Experience level"],otherMissing:[]},baseVersionId:"v-current"})});vi.stubGlobal("fetch",fetcher);
  render(<ExternalAiCoaching trainees={trainees} initialTraineeId="one" initialMode="review"/>);
- expect(screen.getByLabelText("Coaching workflow")).toHaveValue("review");
+ expect(screen.getByRole("radio",{name:/Review an existing programme/})).toBeChecked();
  fireEvent.click(screen.getByRole("button",{name:"Generate coaching prompt"}));
  expect(await screen.findByRole("alert")).toHaveTextContent("Experience level");expect(screen.getByRole("button",{name:"Copy prompt"})).toBeDisabled();
  expect(fetcher.mock.calls[0][0]).toContain("mode=review");
@@ -114,4 +114,16 @@ it("previews all changes and requires explicit approval before direct publicatio
  expect(screen.getByRole("button",{name:"Approve and publish programme"})).toBeDisabled();expect(fetcher).toHaveBeenCalledTimes(3);
  fireEvent.click(screen.getByLabelText("I reviewed all changes, the trainee and the assignment choice."));fireEvent.click(screen.getByRole("button",{name:"Approve and publish programme"}));
  await screen.findByText(/Published immutable programme version 3/);expect(JSON.parse(fetcher.mock.calls[3][1].body)).toEqual({action:"publish",id:"draft",revision:2,token:"receipt",confirmation:"PUBLISH_PROGRAMME"});expect(push).not.toHaveBeenCalled();
+});
+
+it("makes prompt generation primary and keeps creation, review and navigation distinct",async()=>{
+ const fetcher=vi.fn().mockResolvedValue({ok:true,json:async()=>({prompt:"Review prompt",context:{}})});vi.stubGlobal("fetch",fetcher);
+ render(<ExternalAiCoaching trainees={trainees} initialTraineeId="one"/>);
+ expect(screen.getByRole("heading",{name:"AI Coaching"})).toBeInTheDocument();
+ expect(screen.getByRole("radio",{name:/Create a programme/})).toBeChecked();
+ fireEvent.click(screen.getByRole("radio",{name:/Review an existing programme/}));
+ expect(screen.getByRole("radio",{name:/Review an existing programme/})).toBeChecked();
+ const action=screen.getByRole("button",{name:"Generate coaching prompt"});expect(action).toHaveClass("bg-primary");expect(action).not.toHaveClass("bg-background");expect(action.closest("nav")).toBeNull();
+ expect(screen.getByRole("navigation",{name:"Coaching navigation"})).toContainElement(screen.getByRole("link",{name:"All programmes"}));
+ fireEvent.click(action);await screen.findByRole("button",{name:"Copy prompt"});expect(fetcher.mock.calls[0][0]).toContain("mode=review");
 });

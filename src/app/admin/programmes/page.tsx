@@ -27,7 +27,7 @@ export default async function ProgrammesPage() {
   ]);
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-8">
-      <Link href="/admin/programmes/ai" className="mb-5 inline-flex min-h-11 items-center rounded-xl border px-4 text-sm font-semibold">External AI coaching →</Link>
+      <Link href="/admin/programmes/ai" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline">AI Coaching →</Link>
       <ProgrammeManager
         programmes={programmes.map((p) => ({
           id: p.id,
