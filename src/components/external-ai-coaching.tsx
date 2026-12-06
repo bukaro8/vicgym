@@ -1,4 +1,6 @@
 "use client";
+import {ProgrammePublicationControls} from "./programme-publication-controls";
+import {CoachingValidationMessage} from "./coaching-validation-message";
 import {ProgrammePublicationDetails} from "./programme-publication-details";
 import type {ProgrammePublicationDetails as Details} from "@/lib/programme-changes";
 import { useRef, useState } from "react";
@@ -108,7 +110,7 @@ export function ExternalAiCoaching({
     const version = generation.current;
     try {
       const text = await file.text();
-      if (version === generation.current) setJson(text);
+      if (version === generation.current) {setJson(text);clearPublication();setPreview(null);}
     } catch {
       setError("The selected file could not be read. Paste its JSON instead.");
     }
@@ -167,7 +169,7 @@ export function ExternalAiCoaching({
           activate a reviewed plan.
         </p>
       </div>
-      <label className="block text-sm font-medium">
+      <div className="grid gap-4 lg:grid-cols-2"><label className="block text-sm font-medium">
         Trainee
         <select
           aria-label="Coaching trainee"
@@ -184,21 +186,15 @@ export function ExternalAiCoaching({
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium">Coaching workflow<select aria-label="Coaching workflow" className={control+" mt-2"} disabled={busy} value={mode} onChange={e=>{setMode(e.target.value as "create"|"review");select(traineeId);}}><option value="create">Create a personalised programme</option><option value="review">Review and optimise the existing programme</option></select></label>
+      <label className="block text-sm font-medium">Coaching workflow<select aria-label="Coaching workflow" className={control+" mt-2"} disabled={busy} value={mode} onChange={e=>{setMode(e.target.value as "create"|"review");select(traineeId);}}><option value="create">Create a personalised programme</option><option value="review">Review and optimise the existing programme</option></select></label></div>
       {traineeId&&<Link className="inline-flex min-h-11 items-center text-sm font-semibold text-primary" href={`/admin/users/${traineeId}?tab=profile`}>Manage coaching profile →</Link>}
-      {error && (
-        <p
-          role="alert"
-          className="whitespace-pre-wrap rounded-xl border border-destructive/30 p-3 text-sm text-destructive"
-        >
-          {error}
-        </p>
-      )}
+      {error && <CoachingValidationMessage error={error}/>}
       {notice && (
         <p role="status" className="rounded-xl border p-3 text-sm text-primary">
           {notice}
         </p>
       )}
+      <details open={!publication} className="space-y-4"><summary className="cursor-pointer py-2 text-sm font-semibold">AI context and programme response</summary>
       <section className="space-y-3 rounded-2xl border bg-card p-5">
         <h2 className="text-xl font-semibold">1. Export coaching context</h2>
         <p className="text-sm text-muted-foreground">
@@ -229,7 +225,7 @@ export function ExternalAiCoaching({
             </div>
             <details>
               <summary className="cursor-pointer py-2 text-sm font-semibold">
-                Review prompt and context
+                Advanced: coaching prompt and context
               </summary>
               <textarea
                 aria-label="Generated coaching prompt"
@@ -257,6 +253,7 @@ export function ExternalAiCoaching({
           onChange={(e) => void file(e.target.files?.[0])}
           className="min-h-11 max-w-full text-sm"
         />
+        <details><summary className="cursor-pointer py-2 text-sm font-semibold">Advanced: paste programme JSON</summary>
         <textarea
           aria-label="AI programme JSON"
           className={control + " font-mono text-xs"}
@@ -269,7 +266,7 @@ export function ExternalAiCoaching({
             setPreview(null);
           }}
           placeholder="Paste the complete programme JSON"
-        />
+        /></details>
         <button
           className={button}
           disabled={!traineeId || busy || !json.trim() || (mode==="review"&&!context?.baseVersionId)}
@@ -309,7 +306,14 @@ export function ExternalAiCoaching({
           </div>
         )}
       </section>
-      {publication&&<section aria-label="AI publication preview" className="space-y-4 rounded-2xl border bg-card p-5"><h2 className="text-xl font-semibold">Review version {publication.versionNumber}</h2><p className="text-sm">{publication.summary}</p>{publication.warnings.map(w=><p key={w} className="text-sm text-amber-800">{w}</p>)}<ProgrammePublicationDetails details={publication.details}/><label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={confirmed} disabled={busy} onChange={e=>setConfirmed(e.target.checked)}/>I reviewed all changes, the trainee and the assignment choice.</label><button className={button+" bg-primary text-primary-foreground"} disabled={busy||!confirmed} onClick={()=>void publish()}>Approve and publish programme</button></section>}
+      </details>
+      {publication&&<section aria-label="AI publication preview" className="relative min-w-0 space-y-4 rounded-2xl border border-primary/30 bg-card p-3 sm:p-6">
+        <h2 className="text-xl font-semibold">Review version {publication.versionNumber}</h2>
+        <p className="text-sm text-muted-foreground">{publication.summary}</p>
+        <ProgrammePublicationControls confirmed={confirmed} disabled={busy} working={busy} onConfirm={setConfirmed} onPublish={()=>void publish()} onCancel={clearPublication} confirmation="I reviewed all changes, the trainee and the assignment choice." publishLabel="Approve and publish programme" trainee={trainees.find(t=>t.id===traineeId)?.email??"Selected trainee"} version={publication.versionNumber} activate={activate}/>
+        {publication.warnings.map(w=><p key={w} className="rounded-xl border border-amber-200 p-3 text-sm text-amber-800 dark:text-amber-200">{w}</p>)}
+        <ProgrammePublicationDetails details={publication.details} versionNumber={publication.versionNumber}/>
+      </section>}
     </div>
   );
 }

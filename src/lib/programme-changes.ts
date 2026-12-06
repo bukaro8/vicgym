@@ -1,9 +1,10 @@
-import type { BuilderDocument, BuilderSlot } from "./programme-builder";
+import { buildVisualProgrammeReview } from "./programme-review";
+import type { BuilderDocument, BuilderSlot, BuilderProfile } from "./programme-builder";
 import { formatLoad } from "./load-tracking";
 export function describePrescription(slot:BuilderSlot,name:string){
  return `${name} [${slot.exerciseId}] · revision ${slot.exerciseRevisionId??"legacy"} · ${slot.sets} × ${slot.measurementType==="DURATION"?`${slot.targetDurationSeconds}s`: `${slot.targetReps} reps`} · ${formatLoad(slot.loadTrackingType,slot.loadEntryMode,slot.loadValue,{legacyWeightKg:slot.legacyWeightKg,blank:"Load not set"})} (${slot.loadTrackingType??"legacy"}/${slot.loadEntryMode??"legacy"}) · rest ${slot.restSeconds}s · auto-rest ${slot.autoRest?"on":"off"} · RPE ${slot.targetRpe??"not set"}${slot.progressionTarget?` · Progression: ${slot.progressionTarget}`:""}${slot.coachingNotes?` · Coaching: ${slot.coachingNotes}`:""}`;
 }
-export function programmePublicationDetails(previous:BuilderDocument|null,document:BuilderDocument,names:Record<string,string>){
+export function programmePublicationDetails(previous:BuilderDocument|null,document:BuilderDocument,names:Record<string,string>,sources?:{catalogue:BuilderProfile[];profiles:Record<string,BuilderProfile>}){
  const describe=(s:BuilderSlot)=>describePrescription(s,names[s.exerciseId]??s.exerciseId);
  const schedule=(d:BuilderDocument)=>d.weeklySchedule?.map(k=>d.days.find(day=>day.key===k)?.slug??null)??null;
  const changes:string[]=[];
@@ -31,6 +32,6 @@ export function programmePublicationDetails(previous:BuilderDocument|null,docume
    }
   }
  }
- return {changes,programme:{name:document.name,slug:document.slug,notes:document.notes,weeklySchedule:schedule(document),days:document.days.map(d=>({slug:d.slug,name:d.name,exercises:d.exercises.map(describe)}))}};
+ return {...(sources?{visual:buildVisualProgrammeReview(previous,document,sources.catalogue,sources.profiles)}:{}),changes,programme:{name:document.name,slug:document.slug,notes:document.notes,weeklySchedule:schedule(document),days:document.days.map(d=>({slug:d.slug,name:d.name,exercises:d.exercises.map(describe)}))}};
 }
 export type ProgrammePublicationDetails=ReturnType<typeof programmePublicationDetails>;

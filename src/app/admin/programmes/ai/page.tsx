@@ -11,7 +11,7 @@ export default async function AiCoachingPage({searchParams}:{searchParams:Promis
   });
   const query=await searchParams;
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-7 sm:px-8">
+    <main className="mx-auto w-full max-w-[100rem] px-4 py-7 sm:px-8">
       <ExternalAiCoaching key={`${query.traineeId??""}:${query.mode??"create"}`} trainees={trainees} initialTraineeId={trainees.some(t=>t.id===query.traineeId)?query.traineeId:""} initialMode={query.mode==="review"?"review":"create"} />
     </main>
   );

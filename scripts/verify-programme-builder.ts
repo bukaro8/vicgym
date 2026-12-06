@@ -416,6 +416,7 @@ async function main() {
       false,
     );
     assert(retained.warnings.some((w) => w.includes("pinned definition")));
+    assert(retained.details.visual?.days.flatMap(d=>d.changes).some(c=>c.after?.primaryMuscles.includes("Chest")),"Visual cards must use pinned classifications, not the current catalogue replacement");
     const competing = await createProgrammeDraft(db, actor, {
         programId: program.id,
       }),
@@ -693,6 +694,8 @@ async function main() {
     assert.equal(completeDoc.days[1].key,freshDay.id,"Renames preserve the existing day key and slug");
     await assert.rejects(()=>previewProgrammeDraft(db,actor,complete.draftId,complete.revision,true,randomUUID()),/active programme changed/);
     const completePreview=await previewProgrammeDraft(db,actor,complete.draftId,complete.revision,true,freshResult.versionId);
+    assert.equal(completePreview.details.visual?.name,"AI restructured strength");
+    assert(completePreview.details.visual?.days.some(d=>d.kind==="renamed"));
     for(const category of ["Programme renamed","Day renamed","Added day","Day reordered","Exercise reordered","Changed in","Removed from","Weekly schedule"])assert(completePreview.details.changes.some(c=>c.includes(category)),`Preview must include ${category}`);
     await assert.rejects(()=>publishProgrammeDraft(db,actor,complete.draftId,complete.revision,randomUUID()),/fresh publication preview/);
     const publishedComplete=await publishProgrammeDraft(db,actor,complete.draftId,complete.revision,completePreview.token);
@@ -706,6 +709,7 @@ async function main() {
     const removed=await importAiCoachingDraft(db,actor,second.id,JSON.stringify(removeDayProposal),{mode:"review",baseVersionId:publishedComplete.versionId});
     const removedPreview=await previewProgrammeDraft(db,actor,removed.draftId,removed.revision,false,publishedComplete.versionId);
     assert(removedPreview.details.changes.some(c=>c.includes("Removed day")));
+    assert(removedPreview.details.visual?.days.some(d=>d.kind==="removed"&&d.changes.every(c=>c.kind==="removed")),"Removed workout days retain their previous exercise cards");
     await publishProgrammeDraft(db,actor,removed.draftId,removed.revision,removedPreview.token);
     await assert.rejects(()=>importAiCoachingDraft(db,actor,second.id,JSON.stringify(removeDayProposal),{mode:"review",baseVersionId:publishedComplete.versionId}),/newer programme version/);
     console.log(

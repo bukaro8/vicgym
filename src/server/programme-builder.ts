@@ -428,7 +428,9 @@ async function resolveDraft(
     : null;
   const existing = base?.days.flatMap((d) => d.workoutExercises) ?? [];
   const sourceSlots = source?.days.flatMap((d) => d.workoutExercises) ?? [];
-  const data = await builderCatalogue(tx, doc);
+  // Include source pins and deleted identities for accurate previous-value cards.
+  const reviewDocument = { ...doc, days: [...doc.days, ...(base ? versionDocument(base, base.nameSnapshot ?? doc.name, doc.slug).days : [])] };
+  const data = await builderCatalogue(tx, reviewDocument);
   const coachingProfile=await tx.onboardingProfile.findUnique({where:{userId:draft.traineeId}});
   const warnings: string[] = [];
   for (const day of doc.days)
@@ -584,7 +586,7 @@ async function resolveDraft(
       warnings: [...new Set(warnings)],
       changes,
       analysis: analyseProgramme(doc, data.profiles, data.catalogue),
-      details:programmePublicationDetails(oldDoc,doc,Object.fromEntries(data.catalogue.map(e=>[e.id,e.name]))),
+      details:programmePublicationDetails(oldDoc,doc,Object.fromEntries(data.catalogue.map(e=>[e.id,e.name])),{catalogue:data.catalogue,profiles:data.profiles}),
       state,
     },
   };

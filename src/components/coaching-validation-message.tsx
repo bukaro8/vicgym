@@ -1,0 +1,4 @@
+export function CoachingValidationMessage({ error }: { error: string }) {
+  const message = /changed|expired|fresh preview|reload|concurrent/i.test(error) ? "The proposal or preview has changed. Reload it and generate a fresh preview before approving." : /1 MB|1MB/.test(error) ? "Choose a complete programme response no larger than 1 MB." : "The proposal needs attention before you can continue. Check the response or open the validation details.";
+  return <div role="alert" className="space-y-2 rounded-xl border border-destructive/30 p-3 text-sm"><p className="font-medium text-destructive">{message}</p><details><summary className="cursor-pointer font-semibold">Advanced validation details</summary><p className="mt-2 whitespace-pre-wrap break-words font-mono text-xs">{error}</p></details></div>;
+}

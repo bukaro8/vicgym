@@ -1,4 +1,6 @@
 "use client";
+import { ProgrammePublicationControls } from "./programme-publication-controls";
+import { CoachingValidationMessage } from "./coaching-validation-message";
 import { ProgrammePublicationDetails } from "./programme-publication-details";
 import type {ProgrammePublicationDetails as Details} from "@/lib/programme-changes";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -310,18 +312,7 @@ export function ProgrammeBuilder({
           </button>
         </div>
       </div>
-      {error && (
-        <div
-          role="alert"
-          className="rounded-xl border border-destructive/30 bg-card p-3 text-sm text-destructive"
-        >
-          {error}
-          <p className="mt-2">
-            Your visible draft has been kept. Correct the values and save again.
-            For a version conflict, open a fresh draft before publishing.
-          </p>
-        </div>
-      )}
+      {error && <CoachingValidationMessage error={error}/>}
       {notice && (
         <p
           role="status"
@@ -752,45 +743,13 @@ export function ProgrammeBuilder({
           </h2>
           <p className="text-sm font-semibold">Trainee: {traineeName}</p>
           <p className="text-sm">{preview.summary}</p>
-          <div className="grid gap-2 text-sm sm:grid-cols-3">
-            <p>Added days: {preview.changes.addedDays.join(", ") || "None"}</p>
-            <p>
-              Removed days: {preview.changes.removedDays.join(", ") || "None"}
-            </p>
-            <p>
-              Renamed days: {preview.changes.renamedDays.join(", ") || "None"}
-            </p>
-          </div>
+          <ProgrammePublicationControls confirmed={confirmed} disabled={dirty||working} working={working} onConfirm={setConfirmed} onPublish={()=>void publish()} onCancel={()=>setPreview(null)} confirmation="I reviewed the prescription, trainee and activation choice." publishLabel="Publish programme version" trainee={traineeName} version={preview.versionNumber} activate={preview.activate}/>
           {preview.warnings.map((w) => (
             <p key={w} className="text-sm text-amber-800">
               {w}
             </p>
           ))}
-          <ProgrammePublicationDetails details={preview.details}/>
-          <label className="flex min-h-11 items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={confirmed}
-              onChange={(e) => setConfirmed(e.target.checked)}
-            />
-            I reviewed the prescription, trainee and activation choice.
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <button
-              className={button}
-              disabled={working}
-              onClick={() => setPreview(null)}
-            >
-              Cancel publication
-            </button>
-            <button
-              className={button + " bg-primary text-primary-foreground"}
-              disabled={working || !confirmed || dirty}
-              onClick={() => void publish()}
-            >
-              {working ? "Publishing…" : "Publish programme version"}
-            </button>
-          </div>
+          <ProgrammePublicationDetails details={preview.details} versionNumber={preview.versionNumber}/>
         </section>
       )}
     </div>
