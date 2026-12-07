@@ -21,6 +21,7 @@ import { loadInputLabel } from "@/lib/load-tracking";
 import { ProgrammeExercisePicker } from "./programme-exercise-picker";
 import { ProgrammeAnalysis } from "./programme-analysis";
 import { programmeCommand } from "./programme-manager";
+import { ExerciseThumbnail } from "./exercise-thumbnail";
 import { ExerciseMediaViewer } from "./exercise-media-viewer";
 const control =
   "min-h-11 w-full rounded-xl border bg-background px-3 py-2 text-sm";
@@ -577,17 +578,7 @@ export function ProgrammeBuilder({
                             }))
                           }
                         />
-                        {p?.imagePath && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={p.imagePath}
-                            alt=""
-                            loading="lazy"
-                            width={48}
-                            height={48}
-                            className="size-12 shrink-0 rounded-lg border bg-white object-contain"
-                          />
-                        )}
+                        <ExerciseThumbnail path={p?.imagePath} name={p?.name ?? "Exercise"} className="size-12" />
                         <div className="min-w-0 flex-1">
                           <h3 className="text-sm font-semibold">
                             {i + 1}. {p?.name ?? "Missing exercise"}

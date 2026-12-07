@@ -1,3 +1,4 @@
+import { exerciseImageUrls } from "./exercise-image";
 /** Restrict cache preparation to the Cloudinary CDN, not arbitrary remote URLs. */
 export function isCloudinaryImage(url: string) {
   try {
@@ -8,7 +9,5 @@ export function isCloudinaryImage(url: string) {
 }
 
 export function preparedImageUrls(imagePath: string) {
-  if (isCloudinaryImage(imagePath)) return [imagePath];
-  const stem = imagePath.replace(/-1280\.webp$/, "");
-  return [`${stem}-640.avif`, `${stem}-1280.avif`, `${stem}-640.webp`, `${stem}-1280.webp`];
+  return exerciseImageUrls(imagePath);
 }

@@ -43,3 +43,21 @@ within the current review session. **Save changes and review** validates and sav
 the existing draft, refreshes its publication receipt and clears approval. Explicit
 administrator confirmation is still required to publish. No migration, AI API or
 additional service is required.
+
+
+## Catalogue discovery and image delivery
+
+Exercises now has live multi-term search across names, aliases, muscles and
+equipment, partial-word matching and one-edit typo tolerance for longer terms.
+Muscle/equipment filters, result counts and incremental card loading keep the
+expanded catalogue compact. The programme picker reuses the search matcher.
+Administrator rows now include lazy thumbnails.
+
+Workout, catalogue and programme thumbnails share encoded local WebP URLs, with
+fallback to the original. Cloudinary originals remain unchanged. Offline
+preparation uses the same encoding, avoiding the four legacy filenames with
+spaces/commas that returned 404 when requested raw. Existing in-progress offline
+snapshots can refresh media without changing revision pins, prescriptions, sets or
+pending mutations. Completed snapshots remain intact. Existing cache names and
+offline training data are retained; encoded URLs obtain their own valid cache
+entries. No migration or reference-data update is required.

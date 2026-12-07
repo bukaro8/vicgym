@@ -1,8 +1,9 @@
 "use client";
 
+import { ExerciseThumbnail } from "./exercise-thumbnail";
 import { measurementLabel } from "@/lib/exercise-measurement";
 import Link from "next/link";
-import { ChevronDown, Dumbbell } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { ExerciseMediaViewer } from "@/components/exercise-media-viewer";
 import { PrescriptionGuidance } from "./prescription-guidance";
 import { ActiveExercise } from "@/components/active-exercise";
@@ -15,11 +16,7 @@ export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, o
   return <article aria-label={exercise.name} className={`overflow-hidden rounded-2xl border shadow-sm ${finished ? "border-primary/35 bg-accent/70" : "bg-card"}`}>
     <div className="flex items-center gap-3 p-3 sm:p-4">
       <Link href={details} aria-label={`View ${exercise.name} details`} className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white">
-        {exercise.imagePath ? (
-          // Pre-generated local thumbnail also works from the offline media cache.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={exercise.imagePath.replace(/-1280\.webp$/, "-640.webp")} alt="" width={64} height={64} className="size-full object-contain p-1"/>
-        ) : <Dumbbell className="size-6 text-primary"/>}
+        <ExerciseThumbnail path={exercise.imagePath} name={exercise.name} />
       </Link>
       <div className="min-w-0 flex-1">
         <Link href={details} className="font-semibold leading-tight hover:underline">{exercise.name}</Link>

@@ -14,6 +14,8 @@ import {
 import type { LibraryExercise } from "./exercise-library-manager";
 import type { CatalogueEntry } from "@/server/catalogue-library";
 import type { CatalogueOperationInput } from "@/server/catalogue-management";
+import { ExerciseThumbnail } from "./exercise-thumbnail";
+import { getExercisePrimaryMedia } from "@/lib/exercise-media";
 import { CatalogueOperationConfirmation } from "./catalogue-operation-confirmation";
 const control = "min-h-11 rounded-xl border bg-background px-3 py-2 text-sm";
 const button = control + " font-semibold disabled:opacity-50";
@@ -87,10 +89,7 @@ export function CatalogueBrowser({
       return (
         !e.deletedAt &&
         (!prefs.query ||
-          [e.name, e.slug, ...(e.aliases ?? [])]
-            .join(" ")
-            .toLowerCase()
-            .includes(prefs.query.toLowerCase())) &&
+          [e.name, e.slug, ...(e.aliases ?? [])].join(" ").toLowerCase().includes(prefs.query.toLowerCase())) &&
         (!prefs.muscle ||
           e.muscles.some(
             (m) =>
@@ -354,6 +353,7 @@ export function CatalogueBrowser({
               checked={selected.has(e.id)}
               onChange={(event) => select([e.id], event.target.checked)}
             />
+            <ExerciseThumbnail path={getExercisePrimaryMedia(e)?.storagePath} name={e.name} className="size-12" />
             <div className="min-w-40 flex-1">
               <h2 className="text-sm font-semibold">{e.name}</h2>
               <p className="text-xs text-muted-foreground">

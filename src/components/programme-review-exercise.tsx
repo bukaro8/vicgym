@@ -1,8 +1,9 @@
 "use client";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { Dumbbell, Play } from "lucide-react";
+import { Play } from "lucide-react";
 import type { ReviewChange, ReviewExercise } from "@/lib/programme-review";
+import { ExerciseThumbnail } from "./exercise-thumbnail";
 import { ExerciseMediaViewer } from "./exercise-media-viewer";
 
 export const reviewChangeLabels = { unchanged: "Unchanged", added: "Added", removed: "Removed", replaced: "Replacement", modified: "Modified", reordered: "Reordered" };
@@ -17,13 +18,7 @@ function ExerciseCard({ exercise, caption, changedFields, previous, controls }: 
   return <div className="min-w-0 rounded-xl border bg-background/90 p-3 sm:p-4">
     {caption && <p className="mb-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">{caption} · exercise {exercise.position}</p>}
     <div className="flex items-start gap-3">
-      <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-lg border bg-white sm:size-24">
-        {exercise.imagePath ? (
-          // Same thumbnail delivery as the programme catalogue picker; no video fetch on card load.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={exercise.imagePath} alt={`${exercise.name} illustration`} width={96} height={96} loading="lazy" decoding="async" className="size-full object-contain" />
-        ) : <Dumbbell className="size-6 text-primary" aria-label="Illustration unavailable" />}
-      </div>
+      <ExerciseThumbnail path={exercise.imagePath} name={exercise.name} className="size-20 sm:size-24" />
       <div className="min-w-0 flex-1"><h4 className="break-words font-semibold">{exercise.name}</h4><p className="mt-1 text-xs text-muted-foreground">{exercise.primaryMuscles.join(" · ") || "Primary muscle not recorded"}</p>
         {exercise.videoPath && <button type="button" aria-expanded={open} className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-primary" onClick={() => setOpen(!open)}><Play className="size-3.5" aria-hidden="true" />{open ? "Close preview" : "Preview movement"}</button>}
       </div>

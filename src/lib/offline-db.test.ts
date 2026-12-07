@@ -1,4 +1,6 @@
 import "fake-indexeddb/auto";
+import { refreshWorkoutMedia } from "./workout-media";
+import { updateOfflineWorkout } from "./offline-db";
 import { queueWorkoutCompletion } from "@/lib/offline-db";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -11,6 +13,23 @@ const workout: OfflineWorkout = { schemaVersion: 1, id: "session-1", programId: 
 
 describe("offline database", () => {
   beforeEach(async () => { vi.restoreAllMocks(); configureOfflineOwner("test-user"); await clearPrivateOfflineData(); });
+
+  it("refreshes stale media while retaining pending sets, revision pins and outbox", async () => {
+    const local = structuredClone(workout);
+    local.exercises[0].exerciseRevisionId = "historical-revision";
+    await putOfflineWorkout(local);
+    await queueOfflineMutation({ type: "UPSERT_SET", sessionId: workout.id, targetId: "set-1", payload: { actualReps: 12 } });
+    const queue = await getOfflineOutbox();
+    const server = structuredClone(workout);
+    server.exercises[0].imagePath = "https://res.cloudinary.com/demo/image/upload/v1/current.webp";
+    server.exercises[0].sets = [];
+    await updateOfflineWorkout(workout.id, current => refreshWorkoutMedia(current, server));
+    const updated = (await getOfflineWorkout(workout.id))!;
+    expect(updated.exercises[0]).toEqual({ ...local.exercises[0], imagePath: server.exercises[0].imagePath });
+    expect(await getOfflineOutbox()).toEqual(queue);
+    const completed = { ...local, status: "COMPLETED" as const };
+    expect(refreshWorkoutMedia(completed, server)).toBe(completed);
+  });
 
   it.each(["MACHINE_LEVEL", "KILOGRAM", "BODYWEIGHT", "REPS_ONLY"] as const)("queues effort and includes it in completion for %s", async (type) => {
     const local = structuredClone(workout); local.exercises[0].loadTrackingType = type;

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Dumbbell } from "lucide-react";
+import { matchesCatalogueSearch } from "@/lib/catalogue-search";
+import { ExerciseThumbnail } from "./exercise-thumbnail";
 import type { BuilderProfile } from "@/lib/programme-builder";
 import { ExerciseMediaViewer } from "./exercise-media-viewer";
 const control = "min-h-11 rounded-xl border bg-background px-3 py-2 text-sm";
@@ -33,10 +34,7 @@ export function ProgrammeExercisePicker({
   const rows = available.filter(
     (e) =>
       (!query ||
-        [e.name, e.slug, ...e.aliases]
-          .join(" ")
-          .toLowerCase()
-          .includes(query.toLowerCase())) &&
+        matchesCatalogueSearch(query, [e.name, e.slug, ...e.aliases, ...e.equipment, ...e.muscles.flatMap(m => [m.name, m.groupName])])) &&
       (!muscle || e.muscles.some((m) => m.slug === muscle)) &&
       (!equipment || e.equipment.includes(equipment)) &&
       (!measurement || e.measurementType === measurement),
@@ -135,21 +133,7 @@ export function ProgrammeExercisePicker({
         {rows.slice((current - 1) * 20, current * 20).map((e) => (
           <article key={e.id} className="rounded-xl border p-3">
             <div className="flex items-start gap-3">
-              <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl border bg-white">
-                {e.imagePath ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={e.imagePath}
-                    alt=""
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    className="size-full object-contain"
-                  />
-                ) : (
-                  <Dumbbell className="size-5 text-primary" />
-                )}
-              </div>
+              <ExerciseThumbnail path={e.imagePath} name={e.name} />
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold">{e.name}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">
