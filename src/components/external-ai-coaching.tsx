@@ -1,4 +1,7 @@
 "use client";
+import { InteractiveProgrammeReview } from "./interactive-programme-review";
+import type { BuilderDocument } from "@/lib/programme-builder";
+import type { ReviewEditorData } from "@/lib/programme-review-editor";
 import {ProgrammePublicationControls} from "./programme-publication-controls";
 import {CoachingValidationMessage} from "./coaching-validation-message";
 import {ProgrammePublicationDetails} from "./programme-publication-details";
@@ -34,8 +37,9 @@ export function ExternalAiCoaching({
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   const [mode,setMode]=useState<"create"|"review">(initialMode);
-  const [activate,setActivate]=useState(false),[confirmed,setConfirmed]=useState(false),[publication,setPublication]=useState<{id:string;token:string;revision:number;versionNumber:number;summary:string;warnings:string[];details:Details}|null>(null);
-  function clearPublication(){setPublication(null);setConfirmed(false);}
+  const [activate,setActivate]=useState(false),[confirmed,setConfirmed]=useState(false),[publication,setPublication]=useState<{id:string;token:string;revision:number;versionNumber:number;summary:string;warnings:string[];details:Details;editor?:ReviewEditorData}|null>(null);
+  const [adjusted, setAdjusted] = useState(false);
+  function clearPublication(){setAdjusted(false);setPublication(null);setConfirmed(false);}
   const [preview, setPreview] = useState<{
     name: string;
     exerciseCount: number;
@@ -118,8 +122,22 @@ export function ExternalAiCoaching({
       setError("The selected file could not be read. Paste its JSON instead.");
     }
   }
+  async function saveReview(document: BuilderDocument) {
+    if (!publication) throw new Error("Load a publication preview first.");
+    setBusy(true); setConfirmed(false); setError("");
+    try {
+      const savedResponse = await fetch("/api/admin/programmes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "save", id: publication.id, revision: publication.revision, document, traineeId }) });
+      const saved = await savedResponse.json();
+      if (!savedResponse.ok) throw new Error(saved.error);
+      setPublication(current => current ? { ...current, revision: saved.revision } : null);
+      const response = await fetch("/api/admin/programmes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "preview", id: publication.id, revision: saved.revision, activate, ...(mode === "review" ? { expectedActiveVersionId: context?.baseVersionId } : {}) }) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      setPublication({ ...result, id: publication.id }); setAdjusted(false);
+    } finally { setBusy(false); }
+  }
   async function publish(){
-    if(!publication||!confirmed)return;
+    if(!publication||!confirmed||adjusted)return;
     setBusy(true);setError("");
     try{
       const r=await fetch("/api/admin/programmes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"publish",id:publication.id,revision:publication.revision,token:publication.token,confirmation:"PUBLISH_PROGRAMME"})});
@@ -283,9 +301,9 @@ export function ExternalAiCoaching({
       {publication&&<section aria-label="AI publication preview" className="relative min-w-0 space-y-4 rounded-2xl border border-primary/30 bg-card p-3 sm:p-6">
         <h2 className="text-xl font-semibold">Review version {publication.versionNumber}</h2>
         <p className="text-sm text-muted-foreground">{publication.summary}</p>
-        <ProgrammePublicationControls confirmed={confirmed} disabled={busy} working={busy} onConfirm={setConfirmed} onPublish={()=>void publish()} onCancel={clearPublication} confirmation="I reviewed all changes, the trainee and the assignment choice." publishLabel="Approve and publish programme" trainee={trainees.find(t=>t.id===traineeId)?.email??"Selected trainee"} version={publication.versionNumber} activate={activate}/>
+        <ProgrammePublicationControls confirmed={confirmed} disabled={busy||adjusted} working={busy} onConfirm={setConfirmed} onPublish={()=>void publish()} onCancel={clearPublication} confirmation="I reviewed all changes, the trainee and the assignment choice." publishLabel="Approve and publish programme" trainee={trainees.find(t=>t.id===traineeId)?.email??"Selected trainee"} version={publication.versionNumber} activate={activate}/>
         {publication.warnings.map(w=><p key={w} className="rounded-xl border border-amber-200 p-3 text-sm text-amber-800 dark:text-amber-200">{w}</p>)}
-        <ProgrammePublicationDetails details={publication.details} versionNumber={publication.versionNumber}/>
+        {publication.editor ? <InteractiveProgrammeReview key={publication.id} data={publication.editor} versionNumber={publication.versionNumber} busy={busy} onDirty={dirty => { setConfirmed(false); setAdjusted(dirty); }} onSave={saveReview} /> : <ProgrammePublicationDetails details={publication.details} versionNumber={publication.versionNumber}/>}
       </section>}
     </div>
   );

@@ -574,6 +574,7 @@ async function resolveDraft(
   };
   return {
     doc,
+    oldDoc,
     program,
     data,
     state,
@@ -609,7 +610,7 @@ export async function previewProgrammeDraft(
     }
     if (draft.revision !== revision)
       throw new LibraryConflict("Save or reload this draft before previewing");
-    const { preview } = await resolveDraft(tx, draft, activate);
+    const { preview, doc, oldDoc, data } = await resolveDraft(tx, draft, activate);
     const token = randomUUID();
     await tx.programmeDraft.update({
       where: { id },
@@ -619,7 +620,7 @@ export async function previewProgrammeDraft(
         activate,
       },
     });
-    return { ...preview, token };
+    return { ...preview, token, editor: { document: doc, previous: oldDoc, catalogue: data.catalogue, profiles: data.profiles } };
   },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:30000});
 }
 async function completePendingRequest(

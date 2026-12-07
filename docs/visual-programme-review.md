@@ -27,3 +27,19 @@ UUIDs, revision IDs, raw JSON and complete technical change records live in an e
 No database/schema migration, backfill, catalogue import or new infrastructure/environment variables. Existing ProgrammeDraft JSON preview storage holds the additional presentation data. Old JSON import contracts and publication tokens remain compatible. Previously loaded clients can continue their existing workflow; refreshing loads the redesigned review. Older preview payloads show a refresh message and retain their advanced record.
 
 Tests cover scheduled versus rotation counts, pinned previous names/classifications, parameter comparisons, conservative replacements, unchanged filtering, tab accessibility, lazy media mounting/unmounting, advanced-details visibility and explicit approval. The populated local programme-builder regression checks pinned visual data and removed-day cards alongside existing stale-version, immutable history and offline checks. Deployment uses normal migration-only startup; no production programme import, edit or assignment is executed. Read-only aggregate hashes can verify programme/workout preservation across deployment. Rollback to Phase 6.2 needs no data rollback; it ignores the additive visual fields in preview JSON.
+
+
+## Interactive AI review
+
+The AI publication preview supports editing proposed exercise prescriptions, adding
+from the existing filtered catalogue, removal, replacement and ordering. Previous
+cards remain read-only. Choose this day or all occurrences before editing; only
+edited fields propagate. Replacement keeps position and pins the current catalogue
+revision. Incompatible measurement/load values are cleared.
+
+Totals, muscle coverage and before/after comparisons update immediately.
+Administrator adjustments are labelled. Undo and restore-original controls apply
+within the current review session. **Save changes and review** validates and saves
+the existing draft, refreshes its publication receipt and clears approval. Explicit
+administrator confirmation is still required to publish. No migration, AI API or
+additional service is required.

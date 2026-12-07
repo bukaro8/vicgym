@@ -1,4 +1,6 @@
 "use client";
+import type { ReactNode } from "react";
+import type { ReviewChange } from "@/lib/programme-review";
 import { useEffect, useId, useRef, useState } from "react";
 import { CalendarDays, Clock3, Dumbbell, Layers } from "lucide-react";
 import type { ProgrammePublicationDetails as Details } from "@/lib/programme-changes";
@@ -9,7 +11,8 @@ const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function Schedule({ values }: { values: Array<string | null> | null }) {
   return values ? <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">{values.map((name, i) => <div className={`min-w-0 rounded-xl border p-2.5 ${name ? "border-primary/20 bg-primary/5" : "bg-muted/40"}`} key={i}><p className="text-xs font-semibold text-muted-foreground">{weekdays[i]}</p><p className="mt-1 break-words text-sm font-medium">{name ?? "Recovery"}</p></div>)}</div> : <p className="rounded-xl border bg-muted/30 p-3 text-sm">Follow workout days in rotation. No fixed weekly frequency is prescribed.</p>;
 }
-function VisualReview({ review, versionNumber }: { review: VisualProgrammeReview; versionNumber?: number }) {
+export type ReviewControls = { exercise?: (day: string, change: ReviewChange) => ReactNode; day?: (slug: string) => ReactNode };
+function VisualReview({ review, versionNumber, controls }: { review: VisualProgrammeReview; versionNumber?: number; controls?: ReviewControls }) {
   const [selected, setSelected] = useState(review.days[0]?.slug ?? ""), [modifiedOnly, setModifiedOnly] = useState(false);
   const id = useId(), day = review.days.find(d => d.slug === selected) ?? review.days[0];
   const groups = new Map<string, number>();
@@ -41,17 +44,18 @@ function VisualReview({ review, versionNumber }: { review: VisualProgrammeReview
       }} className={`min-h-11 shrink-0 rounded-xl border px-4 py-2 text-sm font-semibold ${day?.slug === d.slug ? "border-primary bg-primary text-primary-foreground" : "bg-background"}`}><span className={d.kind === "removed" ? "line-through" : ""}>{d.name}</span>{d.kind !== "retained" && <span className="ml-2 text-xs font-normal">{d.kind === "removed" ? "Removed" : d.kind === "renamed" ? "Renamed" : "Added"}</span>}</button>)}</div>
       {day && <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${review.days.indexOf(day)}`} tabIndex={0} key={day.slug} className="min-w-0 space-y-3">
         <div className="rounded-xl border bg-muted/30 p-3"><h5 className="font-semibold">{day.name}</h5>{day.kind === "renamed" && <p className="mt-1 text-sm"><span className="text-muted-foreground line-through">{day.previousName}</span> → <span className="font-medium">{day.name}</span></p>}{day.kind === "removed" ? <p className="mt-1 text-sm text-rose-800 dark:text-rose-200">This day is removed from the proposed version. Historical workouts remain unchanged.</p> : <p className="mt-1 text-xs text-muted-foreground">{day.exercises} exercises · {day.sets} working sets · ≈ {day.minutes ?? "—"} min{review.trainingFrequency !== null ? ` · ${day.frequency}× / week` : ""}{day.reordered ? " · Day order changed" : ""}</p>}</div>
-        <div className="grid min-w-0 gap-3 2xl:grid-cols-2">{rows.map((change, i) => <ProgrammeReviewExercise key={`${change.after?.exerciseId ?? change.before?.exerciseId}-${i}`} change={change} />)}</div>{!rows.length && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No modified exercises in this day. Turn off the filter to see the full workout.</p>}
+        {day.kind !== "removed" && controls?.day?.(day.slug)}
+        <div className="grid min-w-0 gap-3 2xl:grid-cols-2">{rows.map((change, i) => <ProgrammeReviewExercise key={`${change.after?.exerciseId ?? change.before?.exerciseId}-${i}`} change={change} controls={controls?.exercise?.(day.slug, change)} />)}</div>{!rows.length && <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No modified exercises in this day. Turn off the filter to see the full workout.</p>}
       </div>}
     </section>
     <details className="rounded-xl border p-3 text-sm"><summary className="cursor-pointer font-semibold">Detailed muscle coverage and equipment</summary><p className="mt-3 text-xs text-muted-foreground">Primary sets and secondary involvement are separate exposures, not additive totals.</p><ul className="mt-2 space-y-2">{review.analysis.muscles.map(m => <li className="flex flex-wrap justify-between gap-2" key={m.name}><span>{m.name}</span><span>{m.primarySets} primary · {m.secondarySets} secondary</span></li>)}</ul><p className="mt-3 text-sm">Equipment: {review.analysis.equipment.join(" · ") || "None required"}</p>{review.analysis.warnings.map(w => <p className="mt-2 text-sm text-amber-800 dark:text-amber-200" key={w}>{w}</p>)}</details>
   </div>;
 }
-export function ProgrammePublicationDetails({ details, versionNumber }: { details?: Details; versionNumber?: number }) {
+export function ProgrammePublicationDetails({ details, versionNumber, controls }: { details?: Details; versionNumber?: number; controls?: ReviewControls }) {
   const target=useRef<HTMLDivElement>(null);
-  useEffect(()=>{if(details){target.current?.focus({preventScroll:true});target.current?.scrollIntoView?.({block:"start"});}},[details]);
+  useEffect(()=>{if(details && !controls){target.current?.focus({preventScroll:true});target.current?.scrollIntoView?.({block:"start"});}},[details, controls]);
   if (!details) return null;
-  return <div ref={target} tabIndex={-1} className="min-w-0 scroll-mt-64 space-y-4 outline-none lg:scroll-mt-40">{details.visual ? <VisualReview review={details.visual} versionNumber={versionNumber} /> : <div><h3 className="text-xl font-semibold">{details.programme.name}</h3><p className="mt-2 text-sm">Refresh the publication preview to load workout cards and comparisons.</p></div>}
+  return <div ref={target} tabIndex={-1} className="min-w-0 scroll-mt-64 space-y-4 outline-none lg:scroll-mt-40">{details.visual ? <VisualReview review={details.visual} versionNumber={versionNumber} controls={controls} /> : <div><h3 className="text-xl font-semibold">{details.programme.name}</h3><p className="mt-2 text-sm">Refresh the publication preview to load workout cards and comparisons.</p></div>}
     <details className="rounded-xl border p-3"><summary className="cursor-pointer text-sm font-semibold">Advanced: identifiers and complete change record</summary><ul className="mt-3 space-y-2 break-words text-xs">{details.changes.map((change, i) => <li key={i}>{change}</li>)}</ul><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-3 text-xs">{JSON.stringify(details, null, 2)}</pre></details>
   </div>;
 }
