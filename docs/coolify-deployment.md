@@ -105,6 +105,6 @@ Standalone packaging retains only `server.js`, `package.json`, `node_modules`,
 `.next`, `public` and traced `src` runtime dependencies. Environment files, local
 media, documentation and development material are excluded. Runtime credentials
 must be injected by Coolify. Verify packaging with
-`node --test scripts/prepare-standalone.test.mjs` and inspect the production build
+`npm test -- scripts/prepare-standalone.test.mjs` and inspect the production build
 for tracing warnings before deployment. No database migration or media backfill is
 needed.
