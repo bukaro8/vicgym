@@ -61,7 +61,7 @@ For a fresh installation, apply migrations and run `npm run catalogue:install` e
 
 `docker-entrypoint.sh` runs `prisma migrate deploy` before launching the standalone Next.js server. A migration failure prevents startup. Catalogue imports and administrator bootstrap run explicitly; see [catalogue operations](catalogue-operations.md).
 
-The build's post-build step copies `public` and `.next/static` into `.next/standalone`, so PWA icons, exercise media, styles, and JavaScript are available to the minimal runtime. Do not configure `next start`; leave Coolify's start command blank so the Docker command remains:
+The build's post-build step removes environment files and non-runtime root entries from `.next/standalone`, then copies `public` and `.next/static` into it, so PWA icons, exercise media, styles, and JavaScript are available to the minimal runtime. Do not configure `next start`; leave Coolify's start command blank so the Docker command remains:
 
 ```text
 node .next/standalone/server.js
@@ -91,3 +91,20 @@ See [Visual programme builder](visual-programme-builder.md) for migration `20261
 ## Phase 6.1 — unified AI coaching
 
 Apply `20261205190000_unified_coaching_profile` through normal migration-only startup after a verified host-local backup and isolated restore/migration rehearsal. This adds profile columns only and does not reseed, infer personal answers or change assignments/workouts. No environment variables change. See [unified AI coaching](unified-ai-coaching.md) for profile administration, duration evidence limits, compatibility and rollback. Retain the additive columns on application rollback; older code will not enforce the new coaching restrictions.
+
+
+### Runtime media and artifact verification
+
+The read-only `/media/uploads/[filename]` compatibility route remains for older
+local-upload installations and offline references. Its strict filename validation
+and authenticated access checks remain. Files under `EXERCISE_MEDIA_ROOT` are
+runtime-mounted storage and are explicitly excluded from Turbopack tracing.
+Cloudinary delivery and bundled public exercise images use their existing paths.
+
+Standalone packaging retains only `server.js`, `package.json`, `node_modules`,
+`.next`, `public` and traced `src` runtime dependencies. Environment files, local
+media, documentation and development material are excluded. Runtime credentials
+must be injected by Coolify. Verify packaging with
+`node --test scripts/prepare-standalone.test.mjs` and inspect the production build
+for tracing warnings before deployment. No database migration or media backfill is
+needed.
