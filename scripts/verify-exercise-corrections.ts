@@ -10,6 +10,7 @@ import {upgradeActivePulldownProgrammes} from "../src/server/exercise-correction
 import {startWorkout} from "../src/server/workouts";
 import {completeWorkoutSnapshot} from "../src/server/complete-workout";
 import {getExerciseHistory} from "../src/server/progress";
+import {preparePreviousPerformance} from "../src/server/performance-history";
 async function main(){
  const original=process.env.DATABASE_URL;assert(original&&new URL(original).pathname.endsWith("_test")&&["localhost","127.0.0.1"].includes(new URL(original).hostname),"Requires isolated local _test database");
  const schema=`correction_${randomUUID().replaceAll("-","")}`,control=new pg.Client({connectionString:original});await control.connect();await control.query(`CREATE SCHEMA "${schema}"`);await control.query(`SET search_path TO "${schema}",public`);
@@ -46,6 +47,20 @@ async function main(){
   await db.setLog.updateMany({where:{exerciseSessionId:nextExercise.id},data:{loadValue:5,actualReps:12,completedAt:new Date()}});await db.workoutSession.update({where:{id:next.id},data:{status:"COMPLETED",completedAt:new Date()}});
   const history=await getExerciseHistory(db,user.id,"lat-pulldown");assert.equal(history?.history.length,2);assert.equal(history?.comparableHistory.length,1);assert.equal(history?.current?.highestLoadValue,5);assert(history?.history.some(s=>s.loadTrackingType==="MACHINE_LEVEL"&&s.highestMachineLevel===12));
   assert.equal((await db.workoutExercise.findFirstOrThrow({where:{workoutDayId:day.id}})).loadTrackingTypeSnapshot,"MACHINE_LEVEL");
+  // A finished workout can contain planned rows without a single performed set.
+  const skipped = await startWorkout(db, user.id, newDay.id);
+  await db.workoutSession.update({where:{id:skipped.id},data:{status:"COMPLETED",completedAt:new Date()}});
+  const resumed = await startWorkout(db, user.id, newDay.id);
+  const performed = await db.exerciseSession.findFirstOrThrow({where:{workoutSessionId:resumed.id},include:{setLogs:true}});
+  assert.equal(Number(performed.setLogs[0].loadValue),5,"Skip empty workouts when prefilling");
+  const target = {exerciseId:lat.id,measurementType:performed.measurementType,loadTrackingType:performed.loadTrackingTypeSnapshot,loadEntryMode:performed.loadEntryModeSnapshot,previousPerformance:[] as string[]};
+  await preparePreviousPerformance(db,user.id,[target]);
+  assert.deepEqual(target.previousPerformance,["Set 1: 5 kg additional weight × 12"],"Prepared online and offline workouts use the last performed set");
+  await db.setLog.update({where:{id:performed.setLogs[0].id},data:{loadValue:7,actualReps:10,completedAt:new Date()}});
+  await db.workoutSession.update({where:{id:resumed.id},data:{status:"COMPLETED",completedAt:new Date()}});
+  const updatedHistory = await getExerciseHistory(db,user.id,"lat-pulldown");
+  assert.deepEqual(updatedHistory?.comparableHistory.map(item=>item.highestLoadValue),[7,5]);
+  assert.equal(await db.workoutSession.count({where:{id:skipped.id,status:"COMPLETED"}}),1);
   console.log("Verified repeatable tracked corrections, bilateral and immutable revision preservation, per-leg conventions, forward-only programme publication, in-progress/offline legacy completion, blank kilogram prefills and separate progression series.");
  }finally{await db.$disconnect();await control.query(`DROP SCHEMA "${schema}" CASCADE`);await control.end();}
 }

@@ -1,3 +1,4 @@
+import { completedExerciseFilter } from "@/server/performance-history";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { LoadEntryModeValue, LoadTrackingTypeValue } from "@/lib/load-tracking";
 
@@ -37,8 +38,9 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
         const entryMode = isLegacy ? null : planned.loadEntryModeSnapshot;
         const previous = await tx.exerciseSession.findFirst({
           where: {
+            ...completedExerciseFilter,
             exerciseId: planned.exerciseId,
-            workoutSession: { userId, status: "COMPLETED" },
+            workoutSession: { userId, status: "COMPLETED", completedAt: { not: null } },
             measurementType: planned.measurementType,
             loadTrackingTypeSnapshot: trackingType,
             loadEntryModeSnapshot: entryMode,
@@ -46,7 +48,7 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
           orderBy: { workoutSession: { completedAt: "desc" } },
           include: { setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } },
         });
-        previousByExercise.set(planned.exerciseId, previous?.setLogs.map((set) => ({ setNumber: set.setNumber, loadValue: isLegacy ? (set.weightKg === null ? null : Number(set.weightKg)) : (set.loadValue === null ? null : Number(set.loadValue)) })) ?? []);
+        previousByExercise.set(planned.id, previous?.setLogs.map((set) => ({ setNumber: set.setNumber, loadValue: isLegacy ? (set.weightKg === null ? null : Number(set.weightKg)) : (set.loadValue === null ? null : Number(set.loadValue)) })) ?? []);
       }));
 
       return tx.workoutSession.create({
@@ -59,7 +61,7 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
           exerciseSessions: {
             create: day.workoutExercises.map((planned) => {
               const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
-              const prefilled = prefillLoads(planned.sets, previousByExercise.get(planned.exerciseId) ?? []);
+              const prefilled = prefillLoads(planned.sets, previousByExercise.get(planned.id) ?? []);
               const trackingType = planned.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null;
               const entryMode = planned.loadEntryModeSnapshot as LoadEntryModeValue | null;
               return {

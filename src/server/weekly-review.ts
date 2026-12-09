@@ -1,3 +1,4 @@
+import { completedExerciseFilter } from "@/server/performance-history";
 import { measurementLabel } from "@/lib/exercise-measurement";
 import { effortLabel, type SetEffortValue } from "@/lib/set-effort";
 import type { PrismaClient } from "@/generated/prisma/client";
@@ -111,7 +112,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
 
   const historyCache = new Map<string, ReportSet[]>();
   const exerciseIds = [...new Set([...sessions.flatMap((session) => session.exerciseSessions.map((exercise) => exercise.exerciseId)), ...(currentVersion?.days.flatMap((day) => day.workoutExercises.map((item) => item.exerciseId)) ?? [])].filter(Boolean))];
-  const history = exerciseIds.length ? await prisma.exerciseSession.findMany({ where: { exerciseId: { in: exerciseIds }, workoutSession: { userId, status: "COMPLETED", completedAt: { gte: new Date(range.start.getTime() - 84 * 86400000), lt: range.end } } }, orderBy: [{ workoutSession: { completedAt: "asc" } }, { id: "asc" }], include: { workoutSession: { select: { completedAt: true, programVersion: { select: { versionNumber: true, program: { select: { slug: true } } } } } }, exercise: { select: { slug: true } }, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } }) : [];
+  const history = exerciseIds.length ? await prisma.exerciseSession.findMany({ where: { ...completedExerciseFilter, exerciseId: { in: exerciseIds }, workoutSession: { userId, status: "COMPLETED", completedAt: { gte: new Date(range.start.getTime() - 84 * 86400000), lt: range.end } } }, orderBy: [{ workoutSession: { completedAt: "asc" } }, { id: "asc" }], include: { workoutSession: { select: { completedAt: true, programVersion: { select: { versionNumber: true, program: { select: { slug: true } } } } } }, exercise: { select: { slug: true } }, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } }) : [];
   const previous = new Map<string, ReportSet[]>();
   for (const item of history) {
     const key = `${item.exerciseId}:${item.measurementType ?? "REPETITIONS"}:${item.loadTrackingTypeSnapshot}:${item.loadEntryModeSnapshot}`;

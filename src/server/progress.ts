@@ -1,3 +1,4 @@
+import { completedExerciseFilter } from "@/server/performance-history";
 import { revisionMuscles, revisionRepMode } from "@/lib/exercise-revisions";
 import type { Prisma } from "@/generated/prisma/client";
 import type { PrismaClient } from "@/generated/prisma/client";
@@ -42,7 +43,7 @@ export async function getProgressOverview(prisma: PrismaClient, userId: string, 
   const sessions = await prisma.workoutSession.findMany({
     where: { userId, status: "COMPLETED", completedAt: { not: null, ...(start ? { gte: start } : {}) } },
     orderBy: { completedAt: "asc" },
-    include: { exerciseSessions: { include: { exerciseRevision: true, setLogs: { where: { completedAt: { not: null } } }, exercise: { include: { muscles: { include: { muscle: true } } } } } } },
+    include: { exerciseSessions: { where: completedExerciseFilter, include: { exerciseRevision: true, setLogs: { where: { completedAt: { not: null } } }, exercise: { include: { muscles: { include: { muscle: true } } } } } } },
   });
   const raw = sessions.flatMap((session) => session.exerciseSessions.map((item) => toCompletedExerciseSession({ ...item, workoutSession: session })).filter((item): item is CompletedExerciseSession => item !== null));
   const duration=summariseCoachingDurations(sessions);
@@ -63,7 +64,7 @@ export async function getProgressOverview(prisma: PrismaClient, userId: string, 
 export async function getExerciseHistory(prisma: PrismaClient, userId: string, slug: string) {
   const exercise = await prisma.exercise.findUnique({ where: { slug, active: true }, include: { media: { orderBy: { sortOrder: "asc" } }, equipment: { include: { media: { orderBy: { sortOrder: "asc" } } } }, muscles: { include: { muscle: true } } } });
   if (!exercise) return null;
-  const entries = await prisma.exerciseSession.findMany({ where: { exerciseId: exercise.id, workoutSession: { userId, status: "COMPLETED", completedAt: { not: null } } }, orderBy: { workoutSession: { completedAt: "desc" } }, include: { exerciseRevision: true, workoutSession: { select: { completedAt: true, startedAt: true } }, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } });
+  const entries = await prisma.exerciseSession.findMany({ where: { ...completedExerciseFilter, exerciseId: exercise.id, workoutSession: { userId, status: "COMPLETED", completedAt: { not: null } } }, orderBy: { workoutSession: { completedAt: "desc" } }, include: { exerciseRevision: true, workoutSession: { select: { completedAt: true, startedAt: true } }, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } });
   const history = entries.map((entry) => toCompletedExerciseSession({ ...entry, exercise: { slug: exercise.slug, muscles: exercise.muscles } })).filter((item): item is CompletedExerciseSession => item !== null);
   const performances = history.map(performanceFromSession);
   const comparable = performances.filter((performance) => (performance.measurementType ?? "REPETITIONS") === exercise.measurementType && performance.loadTrackingType === exercise.loadTrackingType && performance.loadEntryMode === exercise.loadEntryMode);

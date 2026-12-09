@@ -38,6 +38,7 @@ export type OfflineExercise = {
 };
 
 export type OfflineCatalogueExercise = {
+  previousPerformance?: string[];
   repMode?: "TOTAL" | "PER_SIDE";
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;
