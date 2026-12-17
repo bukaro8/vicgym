@@ -1,3 +1,4 @@
+import { memberPreferences } from "./member-preferences";
 import { preferredExercise } from "./exercise-redirects";
 import { measurementLabel } from "@/lib/exercise-measurement";
 import { Prisma, ProgramVersionSource, type PrismaClient } from "@/generated/prisma/client";
@@ -142,12 +143,14 @@ export function parseCoachImport(raw: string): CoachImport {
   return parsed.data;
 }
 
-async function catalogueBySlug(db: Db, slugs: string[]) {
+async function catalogueBySlug(db: Db, userId: string, slugs: string[]) {
   const unique = [...new Set(slugs)];
   const catalogue = await db.exercise.findMany({ where: { slug: { in: unique }, deletedAt: null, OR: [{ active: true }, { mergedIntoId: { not: null } }] }, include: { equipment: true, requiredEquipment: { include: { equipment: true } } } });
   const resolved = await Promise.all(catalogue.map(async (exercise) => ({ requestedSlug: exercise.slug, exercise: exercise.mergedIntoId ? await preferredExercise(db, exercise.id) : exercise })));
   const available = new Map(resolved.filter(({ exercise }) => exercise.active !== false && !exercise.deletedAt).map(({ requestedSlug, exercise }) => [requestedSlug, exercise] as const).filter(([, exercise]) => (!exercise.equipmentId || exercise.equipment?.available) && !(exercise.requiredEquipment ?? []).some((r) => !r.equipment.available)));
 
+  const { excluded } = await memberPreferences(db, userId);
+  for (const exercise of available.values()) if (excluded.includes(exercise.id)) error("Member excluded " + exercise.name);
   const unknown = unique.filter((slug) => !available.has(slug));
   if (unknown.length) error(`Unknown or unavailable verified VicGym exercise: ${unknown.join(", ")}.`);
   return available;
@@ -197,7 +200,7 @@ async function resolveCreation(db: Db, userId: string, input: CoachCreationImpor
   if (existingReal) error(`A real programme already exists: ${existingReal.slug}. Initial programme creation is only available once.`);
   const active = await getActiveProgramme(db, userId);
   if (active && !active.isDemo) error(`A real programme is already active: ${active.slug}. Initial programme creation is only available once.`);
-  const exercises = await catalogueBySlug(db, input.days.flatMap((day) => day.exercises.map((exercise) => exercise.exercise)));
+  const exercises = await catalogueBySlug(db, userId, input.days.flatMap((day) => day.exercises.map((exercise) => exercise.exercise)));
   const days: PlannedDay[] = input.days.map((day) => ({
     slug: day.slug,
     name: day.name,
@@ -237,7 +240,7 @@ async function resolvePatch(db: Db, userId: string, input: CoachPatchImport): Pr
       position: item.position,
     };
   }) }]));
-  const exercises = await catalogueBySlug(db, input.changes.flatMap((change) => change.action === "add-day" ? change.day.exercises.map((item) => item.exercise) : change.action === "remove" ? [] : [change.exercise]));
+  const exercises = await catalogueBySlug(db, userId, input.changes.flatMap((change) => change.action === "add-day" ? change.day.exercises.map((item) => item.exercise) : change.action === "remove" ? [] : [change.exercise]));
   const addedDays: PreviewItem[] = [];
   for (const change of input.changes) {
     if (change.action === "add-day") {

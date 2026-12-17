@@ -27,7 +27,6 @@ import {
   type BuilderDocument,
 } from "../src/lib/programme-builder";
 import { startWorkout } from "../src/server/workouts";
-import { setActiveProgramme } from "../src/server/active-programme";
 import { completeWorkoutSnapshot } from "../src/server/complete-workout";
 import { applyCoachImport } from "../src/server/coach-import";
 import type { LibraryInput } from "../src/lib/library-input";
@@ -151,8 +150,14 @@ async function main() {
       'INSERT INTO "WorkoutExercise" (id,"workoutDayId","exerciseId","exerciseRevisionId",position,sets,"targetReps","plannedWeightKg","restSeconds","updatedAt") VALUES ($1,$2,$3,$4,1,1,10,7.5,75,now())',
       [randomUUID(), day.id, press.exerciseId, press.revisionId],
     );
-    await db.$transaction((tx) =>
-      setActiveProgramme(tx, trainee.id, program.id, v1.id),
+    // Populate the historical settings schema before later columns exist.
+    await db.workoutProgram.update({
+      where: { id: program.id },
+      data: { activeVersionId: v1.id, status: "ACTIVE", activatedAt: new Date() },
+    });
+    await control.query(
+      'INSERT INTO "AppSettings" ("userId","activeProgramId","updatedAt") VALUES ($1,$2,now())',
+      [trainee.id, program.id],
     );
     const legacy = await db.workoutSession.create({
       data: {

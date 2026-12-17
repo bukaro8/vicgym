@@ -152,6 +152,7 @@ enum ClientMutationStatus {
 }
 
 model AppSettings {
+  exercisePreferences Json @default("[]")
   userId              String          @id @db.Uuid
   activeProgramId     String?         @unique @db.Uuid
   timezone            String          @default("Europe/London")

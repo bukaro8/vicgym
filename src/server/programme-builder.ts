@@ -1,3 +1,4 @@
+import { memberPreferences } from "./member-preferences";
 import {programmePublicationDetails} from "@/lib/programme-changes";
 import { permitsCoachingExercise } from "@/lib/coaching-profile";
 import { randomUUID, createHash } from "node:crypto";
@@ -431,6 +432,7 @@ async function resolveDraft(
   // Include source pins and deleted identities for accurate previous-value cards.
   const reviewDocument = { ...doc, days: [...doc.days, ...(base ? versionDocument(base, base.nameSnapshot ?? doc.name, doc.slug).days : [])] };
   const data = await builderCatalogue(tx, reviewDocument);
+  const { excluded } = await memberPreferences(tx, draft.traineeId);
   const coachingProfile=await tx.onboardingProfile.findUnique({where:{userId:draft.traineeId}});
   const warnings: string[] = [];
   for (const day of doc.days)
@@ -447,7 +449,7 @@ async function resolveDraft(
         throw new LibraryConflict(
           `${day.name}: exercise revision does not belong to its identity`,
         );
-      if(!permitsCoachingExercise(coachingProfile,identity.id,[...new Set([...identity.requiredEquipment.map(r=>r.equipmentId),...(identity.equipmentId?[identity.equipmentId]:[])])]))throw new LibraryConflict(`${day.name}: ${identity.name} conflicts with this trainee's equipment or exercise restrictions`);
+      if(excluded.includes(identity.id) || !permitsCoachingExercise(coachingProfile,identity.id,[...new Set([...identity.requiredEquipment.map(r=>r.equipmentId),...(identity.equipmentId?[identity.equipmentId]:[])])]))throw new LibraryConflict(`${day.name}: ${identity.name} conflicts with this trainee's equipment or exercise restrictions`);
       const retained = existing.some((e) => sameTuple(slot, e));
       const legacy =
         slot.loadTrackingType === null &&

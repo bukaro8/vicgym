@@ -49,7 +49,7 @@ export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive =
         <p className="mt-5 text-sm font-medium" aria-live="polite">{completed}/{sets.length} sets complete</p>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${sets.length ? completed / sets.length * 100 : 0}%` }}/></div>
         <CardioTimer sessionId={sessionId} initial={{ planned: workout.cardioPlanned ?? false, startedAt: workout.cardioStartedAt ?? null, stoppedAt: workout.cardioStoppedAt ?? null, durationSeconds: workout.cardioDurationSeconds ?? 0 }}/>
-        <div className="mt-5 space-y-3">{exercises.map((exercise) => <WorkoutExerciseCard key={exercise.id} sessionId={sessionId} exercise={exercise} expanded={expandedExerciseId === exercise.id} onToggle={() => setExpandedExerciseId((current) => current === exercise.id ? null : exercise.id)} onSetSaved={(newlyCompleted) => void afterSetSaved(exercise.id, newlyCompleted)}/>)}</div>
+        <div className="mt-5 space-y-3">{exercises.map((exercise) => <WorkoutExerciseCard versionId={workout.programVersionId} daySlug={workout.workoutDaySlug} key={exercise.id} sessionId={sessionId} exercise={exercise} expanded={expandedExerciseId === exercise.id} onToggle={() => setExpandedExerciseId((current) => current === exercise.id ? null : exercise.id)} onSetSaved={(newlyCompleted) => void afterSetSaved(exercise.id, newlyCompleted)}/>)}</div>
         <OfflineAwareLink href={`/workouts/${sessionId}/finish`} offlineHref={`/offline/finish/${sessionId}`} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary px-5 text-sm font-semibold text-white">Finish workout</OfflineAwareLink>
       </>}
     </main>

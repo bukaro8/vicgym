@@ -1,5 +1,6 @@
 "use client";
 
+import { MemberExerciseActions } from "./member-exercise-actions";
 import { ExerciseThumbnail } from "./exercise-thumbnail";
 import { measurementLabel } from "@/lib/exercise-measurement";
 import Link from "next/link";
@@ -9,7 +10,7 @@ import { PrescriptionGuidance } from "./prescription-guidance";
 import { ActiveExercise } from "@/components/active-exercise";
 import type { OfflineExercise } from "@/lib/offline-types";
 
-export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, onSetSaved }: Readonly<{ sessionId: string; exercise: OfflineExercise; expanded: boolean; onToggle: () => void; onSetSaved: (newlyCompleted: boolean) => void }>) {
+export function WorkoutExerciseCard({ versionId, daySlug, sessionId, exercise, expanded, onToggle, onSetSaved }: Readonly<{ versionId?: string; daySlug?: string; sessionId: string; exercise: OfflineExercise; expanded: boolean; onToggle: () => void; onSetSaved: (newlyCompleted: boolean) => void }>) {
   const completed = exercise.sets.filter((set) => set.completedAt).length;
   const finished = exercise.plannedSets > 0 && completed >= exercise.plannedSets && completed === exercise.sets.length;
   const details = `/exercises/${exercise.slug}?workout=${encodeURIComponent(sessionId)}`;
@@ -23,6 +24,7 @@ export function WorkoutExerciseCard({ sessionId, exercise, expanded, onToggle, o
         <p className="mt-1 text-xs text-muted-foreground">{exercise.plannedSets} × {measurementLabel(exercise)} · Rest {exercise.restSeconds}s · {exercise.autoRest ? "Auto rest" : "Manual rest"}</p>
         <p className="mt-1 text-xs font-medium text-primary">{finished ? "Completed" : `${completed}/${exercise.sets.length} sets complete`}{exercise.isAdHoc ? " · Extra exercise" : ""}</p>
       </div>
+      {!exercise.isAdHoc && versionId && daySlug && <MemberExerciseActions inWorkout versionId={versionId} daySlug={daySlug} exerciseId={exercise.exerciseId} name={exercise.name}/>}
     </div>
     <button type="button" aria-expanded={expanded} aria-controls={`logging-${exercise.id}`} onClick={onToggle} className="flex min-h-11 w-full items-center justify-between border-t px-4 text-sm font-semibold text-primary">
       {expanded ? "Hide sets" : "Log sets"}<ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`}/>

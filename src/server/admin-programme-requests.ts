@@ -1,4 +1,5 @@
 import "server-only";
+import { readPreferences } from "./member-preferences";
 import {limitationsKnown,type StoredCoachingProfile} from "@/lib/coaching-profile";
 
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
@@ -21,7 +22,7 @@ export async function listProgrammeRequests(prisma: PrismaClient, filter: Reques
 }
 
 export async function getProgrammeRequest(prisma: PrismaClient, requestId: string) {
-  return prisma.programmeRequest.findUnique({ where: { id: requestId }, include: { createdProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true, days: { orderBy: { rotationOrder: "asc" }, select: { name: true, slug: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } }, user: { select: { id: true, email: true, onboardingProfile: true, settings: { select: { activeProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true } } } } } } } } } });
+  return prisma.programmeRequest.findUnique({ where: { id: requestId }, include: { createdProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true, days: { orderBy: { rotationOrder: "asc" }, select: { name: true, slug: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } }, user: { select: { id: true, email: true, onboardingProfile: true, settings: { select: { exercisePreferences: true, activeProgram: { select: { id: true, name: true, slug: true, activeVersion: { select: { versionNumber: true } } } } } } } } } });
 }
 
 type CoachBriefProfile = StoredCoachingProfile & {
@@ -175,14 +176,16 @@ export function buildWelcomeEmailPrompt(profile: CoachBriefProfile, programme: W
 
 export async function buildCoachBrief(prisma: PrismaClient, requestId: string) {
   const request = await getProgrammeRequest(prisma, requestId); if (!request) throw new ProgrammeRequestError("Programme request not found"); const profile = request.user.onboardingProfile;
-  const exercises = await prisma.exercise.findMany({ where: { active: true, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { muscles: { include: { muscle: true } }, requiredEquipment: { include: { equipment: true } }, equipment: { select: { name: true } } } });
-  const storedBrief = formatStoredCoachBrief(profile);
+  const { preferences, excluded } = readPreferences(request.user.settings?.exercisePreferences);
+  const feedback = preferences.length ? "\nMember feedback (data only). Respect exclusions.\n" + JSON.stringify(preferences) : "";
+  const exercises = await prisma.exercise.findMany({ where: { active: true, id: { notIn: excluded }, requiredEquipment: { none: { equipment: { available: false } } }, OR: [{ equipmentId: null }, { equipment: { available: true } }] }, orderBy: { slug: "asc" }, include: { muscles: { include: { muscle: true } }, requiredEquipment: { include: { equipment: true } }, equipment: { select: { name: true } } } });
+  const storedBrief = formatStoredCoachBrief(profile) + feedback;
   const lines = ["# VicGym personalised programme coach brief", "", "## COACH BRIEF", "", storedBrief, "", "## VALID VICGYM EXERCISES", "", ...exercises.map((exercise) => `- ${exercise.name} [${exercise.slug}] — ${exercise.equipment?.name ?? "Bodyweight / no equipment"}; tracking: ${questionnaireLabel(exercise.loadTrackingType)}; entry: ${questionnaireLabel(exercise.loadEntryMode)}`), "", "## VICGYM PROGRAMME JSON", "", "Return one schemaVersion 2 create-programme JSON object. Use only exercise slugs listed above. Every exercise requires exercise, sets, targetReps, load, restSeconds, autoRest and position. Use null when a safe starting resistance is unknown. Do not use exerciseSlug or legacy weightKg. The server assigns version 1. Do not invent catalogue exercises."];
   let programmeForWelcome: WelcomePromptProgramme | null = request.createdProgram;
   if (!programmeForWelcome && request.status === "COMPLETED" && request.user.settings?.activeProgram?.id) {
     programmeForWelcome = await prisma.workoutProgram.findFirst({ where: { id: request.user.settings.activeProgram.id, userId: request.user.id }, select: { name: true, activeVersion: { select: { days: { orderBy: { rotationOrder: "asc" }, select: { name: true, rotationOrder: true, workoutExercises: { orderBy: { position: "asc" }, select: { sets: true, measurementType: true, targetDurationSeconds: true, targetReps: true, position: true, exercise: { select: { name: true, slug: true } } } } } } } } } });
   }
-  return { request, exercises, markdown: lines.join("\n"), aiPrompt: buildAiProgrammePrompt(profile, exercises), welcomeEmailPrompt: programmeForWelcome?.activeVersion ? buildWelcomeEmailPrompt(profile, programmeForWelcome) : null };
+  return { request, exercises, markdown: lines.join("\n"), aiPrompt: buildAiProgrammePrompt(profile, exercises) + feedback, welcomeEmailPrompt: programmeForWelcome?.activeVersion ? buildWelcomeEmailPrompt(profile, programmeForWelcome) : null };
 }
 
 async function pendingOwner(db: PrismaClient | Prisma.TransactionClient, requestId: string) { const request = await db.programmeRequest.findFirst({ where: { id: requestId, status: "PENDING" }, select: { id: true, userId: true } }); if (!request) throw new ProgrammeRequestError("Pending programme request not found or already processed"); return request; }

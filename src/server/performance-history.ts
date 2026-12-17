@@ -9,7 +9,7 @@ export const completedExerciseFilter = {
 
 type PerformanceTarget = Pick<OfflineExercise, "exerciseId" | "measurementType" | "loadTrackingType" | "loadEntryMode" | "previousPerformance">;
 
-export async function preparePreviousPerformance(prisma: PrismaClient, userId: string, exercises: PerformanceTarget[]) {
+export async function preparePreviousPerformance(prisma: Pick<PrismaClient, "exerciseSession">, userId: string, exercises: PerformanceTarget[]) {
   const history = await prisma.exerciseSession.findMany({
     where: { ...completedExerciseFilter, exerciseId: { in: exercises.map(e => e.exerciseId) }, workoutSession: { userId, status: "COMPLETED", completedAt: { not: null } } },
     orderBy: { workoutSession: { completedAt: "desc" } },

@@ -1,3 +1,4 @@
+import { memberPreferences } from "./member-preferences";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { assertAdminUser, type AuthenticatedUser } from "@/lib/authorization";
 import { aiProgrammeJsonSchema, buildExternalAiPrompt, parseAiProgramme, canonicalAiDraft, } from "@/lib/ai-programme";
@@ -66,12 +67,14 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
             select: { slug: true, name: true, status: true, isDemo: true },
         }),
     ]);
+    const { preferences, excluded } = await memberPreferences(db, userId);
     const readiness = coachingProfileReadiness(profile);
     if (mode === "review" && !program?.activeVersion)
         throw new LibraryConflict("Assign an active programme before reviewing it.");
     const weeklyReview = mode === "review" ? await getWeeklyReview(db, userId, undefined, { includeCatalogue: false, includeImportInstructions: false }) : null;
     const context = {
         mode,
+        memberExercisePreferences: preferences,
         profileReadiness: readiness,
         profileSource: profile ? "stored onboarding/coaching profile" : "missing profile row; no personal data inferred",
         weeklyReview,
@@ -84,7 +87,7 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
             trainingObjectives: profile?.trainingObjectives ?? null,
             preferredTrainingDays: profile?.preferredTrainingDays ?? [],
             exerciseRestrictions: profile?.exerciseRestrictions ?? null,
-            excludedExerciseIds: profile?.excludedExerciseIds ?? [],
+            excludedExerciseIds: [...new Set([...(profile?.excludedExerciseIds ?? []), ...excluded])],
             equipmentScope: profile?.equipmentRestricted ? "selected equipment only" : "available gym equipment (inherited default)",
             availableEquipmentIds: profile?.equipmentRestricted ? profile.availableEquipmentIds : equipment.map(e => e.id),
             adminCoachingNotes: profile?.adminCoachingNotes ?? null,
@@ -172,7 +175,7 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
                 })),
             })),
         })),
-        catalogue: eligibleCatalogue(data, profile)
+        catalogue: eligibleCatalogue(data, profile).filter(e => !excluded.includes(e.id))
             .filter((e) => e.active && e.available && e.revisionId)
             .map((e) => ({
             ...e,
@@ -198,7 +201,8 @@ export async function validateAiCoachingProgramme(db: Db, actor: AuthenticatedUs
     if (!readiness.readyForGeneration)
         throw new LibraryConflict("Complete the coaching profile before importing: " + readiness.requiredMissing.join("; "));
     const active=options.mode==="review"?await reviewBase(db,userId,options.baseVersionId):null;
-    const document = parseAiProgramme(raw, eligibleCatalogue(data, profile),active?.activeVersion?versionDocument(active.activeVersion,active.activeVersion.nameSnapshot??active.name,active.slug):undefined);
+    const { excluded } = await memberPreferences(db, userId);
+    const document = parseAiProgramme(raw, eligibleCatalogue(data, profile).filter(e => !excluded.includes(e.id)),active?.activeVersion?versionDocument(active.activeVersion,active.activeVersion.nameSnapshot??active.name,active.slug):undefined);
     if (options.mode === "review") {
         if (document.slug !== active!.slug)
             throw new LibraryConflict("programme.slug: preserve the current programme slug for a review: " + active!.slug);
