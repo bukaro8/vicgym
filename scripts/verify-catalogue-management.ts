@@ -125,7 +125,10 @@ async function main() {
       },
       select: {
         id: true,
-        exerciseSessions: { select: { id: true, setLogs: true } },
+        // The fixture runs before later SetLog columns are installed.
+        exerciseSessions: {
+          select: { id: true, setLogs: { select: { id: true } } },
+        },
       },
     });
     await control.query(
