@@ -5,7 +5,6 @@ import type { TrainingExposure } from "./training-performance";
 
 const input = {
   asOf: "2026-12-18T12:00:00Z",
-  position: 1,
   restSeconds: 90,
   plannedSets: 2,
   objective: "HYPERTROPHY" as const,
@@ -20,193 +19,128 @@ const config = {
   pattern: "STRAIGHT" as const,
   loads: [12, 14, 16, 18],
 };
+const settings = readTrainingSettings({});
 const observed: SetObservation = {
   kind: "WORKING",
   rir: 2,
   discomfort: "NONE",
 };
-const settings = readTrainingSettings({});
 function history(
   load = 16,
   work = 12,
   observation: SetObservation | null = observed,
 ): TrainingExposure[] {
-  return ["2026-12-15T10:00:00Z", "2026-12-12T10:00:00Z"].map((date) => ({
-    date,
-    position: 1,
-    sets: [1, 2].map((number) => ({
-      number,
-      load,
-      work,
-      observation,
-      effort: "MODERATE",
+  return ["2026-12-15", "2026-12-14", "2026-12-12", "2026-12-10"].map(
+    (date, i) => ({
+      date: date + "T10:00:00Z",
+      position: i + 1,
+      plannedSets: 2,
+      sets: [1, 2].map((number) => ({
+        number,
+        load,
+        work,
+        target: 10,
+        observation,
+        effort: "MODERATE",
+      })),
+    }),
+  );
+}
+const evaluate = (h: TrainingExposure[], c = config) =>
+  recommendProgression(h, c, settings, input);
+
+it("ignores empty and excluded workouts and uses three comparable exposures across exercise positions", () => {
+  const rows = history();
+  const result = evaluate([
+    { date: "2026-12-16T12:00:00Z", sets: [] },
+    ...rows.slice(0, 3),
+  ]);
+  expect(result.exposures).toBe(3);
+  expect(result.sets).toMatchObject([
+    { category: "weight", load: 18, work: 8 },
+    { category: "weight", load: 18, work: 8 },
+  ]);
+  expect(evaluate(rows.slice(0, 2)).sets[0]).toMatchObject({
+    category: "insufficient",
+    applicable: false,
+  });
+});
+
+it("uses target reps, ordered effort and completed working sets", () => {
+  expect(evaluate(history(16, 11)).sets[0]).toMatchObject({
+    category: "reps",
+    load: 16,
+    work: 12,
+  });
+  const noTarget = history().map((e) => ({
+    ...e,
+    sets: e.sets.map((s) => ({ ...s, target: 13 })),
+  }));
+  expect(evaluate(noTarget).sets[0].category).toBe("maintain");
+  const partial = history().map((e) => ({ ...e, sets: e.sets.slice(0, 1) }));
+  expect(evaluate(partial).sets[0].category).toBe("maintain");
+  const incompleteEffort = history(16, 12, null).map((e, i) => ({
+    ...e,
+    sets: e.sets.map((s) => ({
+      ...s,
+      effort: i === 1 ? null : ("EASY" as const),
     })),
   }));
-}
-it("replays double progression using confirmed native steps and caps", () => {
-  expect(
-    recommendProgression(history(16, 11), config, settings, input).sets,
-  ).toMatchObject([
-    { load: 16, work: 12 },
-    { load: 16, work: 12 },
-  ]);
-  expect(
-    recommendProgression(history(), config, settings, input).sets,
-  ).toMatchObject([
-    { load: 18, work: 8 },
-    { load: 18, work: 8 },
-  ]);
-  expect(
-    recommendProgression(history(18), config, settings, input).sets.every(
-      (s) => s.load === 18,
-    ),
-  ).toBe(true);
-  expect(
-    recommendProgression(history(), undefined, settings, input).sets.every(
-      (s) => !s.applicable,
-    ),
-  ).toBe(true);
-  expect(
-    recommendProgression(
-      history(14, 7, { ...observed, rir: 0 }),
-      config,
-      settings,
-      input,
-    ).sets[0],
-  ).toMatchObject({ load: 12, decision: "Reduce" });
+  expect(evaluate(incompleteEffort).sets[0].category).toBe("maintain");
 });
-it.each([
-  null,
-  { ...observed, rir: null },
-  { ...observed, discomfort: null },
-] as const)(
-  "holds when legacy or unknown evidence is present (%j)",
-  (observation) => {
-    expect(
-      recommendProgression(
-        history(16, 12, observation),
-        config,
-        settings,
-        input,
-      ).sets.every((s) => s.load === 16),
-    ).toBe(true);
-  },
-);
-it("withholds increases for discomfort, deload, training breaks, and changed position or workload", () => {
+
+it("uses only confirmed native resistance settings with a kilogram step ceiling", () => {
+  expect(evaluate(history(18)).sets[0]).toMatchObject({
+    load: 18,
+    category: "maintain",
+  });
+  expect(evaluate(history(), { ...config, loads: [16, 30] }).sets[0].load).toBe(
+    16,
+  );
   expect(
-    recommendProgression(
-      history(16, 12, { ...observed, discomfort: "JOINT" }),
-      config,
-      settings,
-      input,
-    ).sets.every((s) => !s.applicable),
-  ).toBe(true);
+    recommendProgression(history(), undefined, settings, input).sets[0]
+      .applicable,
+  ).toBe(false);
+  const machine = recommendProgression(
+    history(),
+    { ...config, loads: [16, 16.5, 17] },
+    settings,
+    { ...input, loadType: "MACHINE_LEVEL" },
+  );
+  expect(machine.sets[0]).toMatchObject({ load: 17, category: "weight" });
   expect(
-    recommendProgression(
-      history(16, 12, { ...observed, deload: true }),
-      config,
-      settings,
-      input,
-    ).sets,
-  ).toEqual([]);
+    recommendProgression(history(16, 40), config, settings, {
+      ...input,
+      measurement: "DURATION",
+    }).sets[0].category,
+  ).toBe("maintain");
+});
+
+it("holds progression during discomfort or restrictions and considers reducing repeated hard misses", () => {
+  expect(
+    evaluate(history(16, 12, { ...observed, discomfort: "JOINT" })).sets[0]
+      .applicable,
+  ).toBe(false);
   expect(
     recommendProgression(history(), config, settings, {
       ...input,
-      asOf: "2027-02-01T12:00:00Z",
-    }).sets.every((s) => !s.applicable),
-  ).toBe(true);
+      restriction: "Restricted exercise",
+    }).sets[0].applicable,
+  ).toBe(false);
   expect(
-    recommendProgression(history(), config, settings, { ...input, position: 2 })
-      .sets,
-  ).toEqual([]);
-  expect(
-    recommendProgression(
-      history().map((e) => ({ ...e, precedingSets: 4 })),
-      config,
-      settings,
-      { ...input, precedingSets: 2 },
-    ).sets,
-  ).toEqual([]);
-});
-it("keeps warm-ups out and never estimates 1RM from a selector or timed set", () => {
-  const hard = history(16, 8, { ...observed, rir: 0 });
-  expect(recommendProgression(hard, config, settings, input).estimate).toBe(
-    20.3,
-  );
-  expect(
-    recommendProgression(hard, config, settings, {
-      ...input,
-      loadType: "MACHINE_LEVEL",
-    }).estimate,
-  ).toBeNull();
-  expect(
-    recommendProgression(hard, config, settings, {
-      ...input,
-      measurement: "DURATION",
-    }).estimate,
-  ).toBeNull();
-  expect(
-    recommendProgression(
-      history(16, 12, { ...observed, kind: "WARMUP" }),
-      config,
-      settings,
-      input,
-    ).sets,
-  ).toEqual([]);
-});
-it.each([
-  ["STRENGTH", 4, 6],
-  ["HYPERTROPHY", 8, 12],
-  ["GENERAL", 8, 15],
-] as const)(
-  "uses editable starting defaults for %s",
-  (objective, minimum, maximum) => {
-    expect(
-      recommendProgression(history(), undefined, settings, {
-        ...input,
-        objective,
-      }),
-    ).toMatchObject({ minimum, maximum });
-    expect(
-      recommendProgression(history(), config, settings, {
-        ...input,
-        objective,
-      }),
-    ).toMatchObject({ minimum: 8, maximum: 12 });
-  },
-);
-it("maintains set count and stays below independently justified resistance for pyramid shapes", () => {
-  const mixed = history(16, 10, null).map((e) => ({
-    ...e,
-    sets: e.sets.map((s, i) => ({ ...s, load: i === 0 ? 16 : 14 })),
-  }));
-  expect(
-    recommendProgression(
-      mixed,
-      { ...config, pattern: "PYRAMID" },
-      settings,
-      input,
-    ).sets.map((s) => s.load),
-  ).toEqual([14, 14]);
-  expect(
-    recommendProgression(
-      mixed,
-      { ...config, pattern: "REVERSE_PYRAMID" },
-      settings,
-      input,
-    ).sets.map((s) => s.load),
-  ).toEqual([16, 14]);
+    evaluate(history(16, 7, { ...observed, rir: 0 })).sets[0],
+  ).toMatchObject({ category: "reduce", load: 14, work: 7 });
 });
 
-it("withholds an oversized confirmed kilogram jump while keeping ordinal selector levels native", () => {
-  const coarse = { ...config, loads: [16, 30] };
-  expect(
-    recommendProgression(history(), coarse, settings, input).sets[0].load,
-  ).toBe(16);
-  expect(
-    recommendProgression(history(), coarse, settings, {
-      ...input,
-      loadType: "MACHINE_LEVEL",
-    }).sets[0].load,
-  ).toBe(30);
+it("suggests rest based on repeated high-effort drop-offs after a short completed rest timer", () => {
+  const rows = history(16, 12, null).map((e) => ({
+    ...e,
+    sets: e.sets.map((s, i) => ({
+      ...s,
+      restSeconds: i === 0 ? 75 : undefined,
+      work: i === 0 ? 12 : 10,
+      effort: "HARD" as const,
+    })),
+  }));
+  expect(evaluate(rows)).toMatchObject({ rest: 120, category: "rest" });
 });

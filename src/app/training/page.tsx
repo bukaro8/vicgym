@@ -1,5 +1,4 @@
 import { AppShell } from "@/components/app-shell";
-import { TrainingCoach } from "@/components/training-coach";
 import { TrainingSettingsForm } from "@/components/training-settings";
 import { getPrisma } from "@/lib/prisma";
 import { loadInputLabel } from "@/lib/load-tracking";
@@ -7,20 +6,18 @@ import { readTrainingSettings } from "@/lib/training-config";
 import { getActiveProgramme } from "@/server/active-programme";
 import { requireCurrentUser } from "@/server/auth";
 import { trainingReview } from "@/server/training-review";
-import { trainingUsage } from "@/server/openai-training";
 
 export const dynamic = "force-dynamic";
 export default async function TrainingPage() {
   const user = await requireCurrentUser();
   const db = getPrisma();
-  const [stored, active, review, usage] = await Promise.all([
+  const [stored, active, review] = await Promise.all([
     db.appSettings.findUnique({
       where: { userId: user.id },
       select: { trainingSettings: true },
     }),
     getActiveProgramme(db, user.id),
     trainingReview(db, user.id),
-    trainingUsage(db, user.id),
   ]);
   const settings = readTrainingSettings(stored?.trainingSettings);
   const exercises = new Map(
@@ -108,16 +105,6 @@ export default async function TrainingPage() {
                 </p>
               )}
             </section>
-            <TrainingCoach
-              configured={usage.configured}
-              enabled={settings.aiConsent}
-            />
-            <p className="mt-2 text-xs text-muted-foreground">
-              {usage.model} · {usage.month} UTC · {usage.inputTokens} input /{" "}
-              {usage.outputTokens} output tokens · $
-              {usage.estimatedUsd.toFixed(3)} estimated or reserved on this
-              account
-            </p>
           </div>
         </div>
       </main>

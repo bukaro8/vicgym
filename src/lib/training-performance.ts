@@ -5,14 +5,15 @@ export type RecordedSet = {
   number: number;
   load: number | null;
   work: number;
+  target?: number;
+  restSeconds?: number;
   effort: SetEffortValue | null;
   observation?: SetObservation | null;
 };
 
 export type TrainingExposure = {
   date: string;
-  position?: number;
-  precedingSets?: number;
+  plannedSets?: number;
   sets: RecordedSet[];
 };
 export type Comparison =
@@ -84,6 +85,25 @@ export function analyseTraining(exposures: TrainingExposure[], asOf: string) {
   return {
     asOf,
     last,
+    first: history.at(-1)
+      ? {
+          date: history.at(-1)!.date,
+          best: strongestSet(history.at(-1)!.sets)!,
+        }
+      : null,
+    sessionCount: history.length,
+    bestByLoad: Object.fromEntries(
+      history
+        .flatMap((e) => e.sets)
+        .reduce(
+          (best, s) =>
+            best.set(
+              String(s.load),
+              Math.max(best.get(String(s.load)) ?? 0, s.work),
+            ),
+          new Map<string, number>(),
+        ),
+    ),
     latest,
     previous,
     comparison: compareTraining(latest, previous),

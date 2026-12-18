@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import { analyseTraining } from "@/lib/training-performance";
-import { getOfflineTimer } from "@/lib/offline-db";
+import { getOfflineOutbox, getOfflineTimer } from "@/lib/offline-db";
 import { saveSetLocally } from "@/lib/offline-workout";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -185,4 +185,23 @@ it("opens cached insights and returns to the same unfinished set while rest cont
   expect(field).toHaveValue(9);
   expect(push).not.toHaveBeenCalled();
   expect(await getOfflineTimer()).toEqual(running);
+});
+
+it("accepts a cached suggestion into inputs without completing or changing the planned set", async () => {
+  configureOfflineOwner("test-user");
+  await clearPrivateOfflineData();
+  const saved = structuredClone(snapshot);
+  saved.exercises[0].progression = {exposures:3,category:"maintain",rest:null,recoveryReason:null,sets:[{
+    number:1,work:11,load:8,applicable:true,category:"reps",decision:"Increase repetitions",reason:"Three sets at target.",
+  }]};
+  await putOfflineWorkout(saved);
+  render(<WorkoutList sessionId={saved.id}/>);
+  const card=within(await screen.findByRole("article",{name:"First exercise"}));
+  fireEvent.click(card.getByRole("button",{name:"Log sets"}));
+  fireEvent.click(card.getByRole("button",{name:"Use suggestion"}));
+  expect(card.getByLabelText("Set 1 reps")).toHaveValue(11);
+  expect(card.getByLabelText("Set 1 weight per dumbbell (kg)")).toHaveValue(8);
+  const after = await getOfflineWorkout(saved.id);
+  expect(after?.exercises[0].sets[0]).toMatchObject({targetReps:12,completedAt:null});
+  expect(await getOfflineOutbox()).toHaveLength(0);
 });

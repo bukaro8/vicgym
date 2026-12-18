@@ -142,3 +142,12 @@ and use a test account to confirm a mobile workout resumes offline and accepts a
 set observation. Live coaching smoke tests require consent and use API credit.
 See [workout reliability](workout-reliability.md#intelligent-training-and-progression)
 for the rules and evidence limits.
+
+
+## V3 deterministic training coach
+
+Deploy through normal Coolify startup. This release adds no database migration.
+The member coaching endpoint returns HTTP 410 to signed-in cached clients.
+Existing OpenAI environment configuration, usage records and administrator
+external AI workflows are retained. Member coaching uses recorded training
+data and requires no provider connection.

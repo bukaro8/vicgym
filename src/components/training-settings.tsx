@@ -65,7 +65,6 @@ export function TrainingSettingsForm({
             action: "settings",
             settings: {
               objective: data.get("objective"),
-              exposures: Number(data.get("exposures")),
               minimumRir: Number(data.get("minimumRir")),
               breakDays: Number(data.get("breakDays")),
               maxKgStepPercent: Number(data.get("maxKgStepPercent")),
@@ -94,7 +93,6 @@ export function TrainingSettingsForm({
           <div className="grid grid-cols-2 gap-3">
             {(
               [
-                ["exposures", "Comparable workouts", 2, 6],
                 ["minimumRir", "Minimum reps in reserve", 1, 4],
                 ["breakDays", "Training break (days)", 7, 90],
                 ["maxKgStepPercent", "Maximum kilogram step (%)", 1, 25],
@@ -258,28 +256,6 @@ export function TrainingSettingsForm({
             </time>
           </p>
         )}
-      </section>
-      <section
-        id="coaching-consent"
-        className="space-y-2 rounded-2xl border bg-card p-4"
-      >
-        <h2 className={heading}>AI coaching consent</h2>
-        <p className="text-sm">
-          If enabled, each coaching request sends recent exercise and set
-          summaries, effort and discomfort ratings, and any question you enter
-          to OpenAI. Keep identifying information out of your questions.
-        </p>
-        <button
-          className={control}
-          disabled={busy}
-          onClick={() =>
-            save({ action: "consent", allowed: !settings.aiConsent })
-          }
-        >
-          {settings.aiConsent
-            ? "Withdraw consent"
-            : "Enable AI coaching and consent"}
-        </button>
       </section>
       <p role="status" className="text-sm">
         {notice}

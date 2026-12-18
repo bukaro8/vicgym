@@ -20,7 +20,7 @@ export type CompletedExerciseSession = { repMode?:"TOTAL"|"PER_SIDE"; targetRpe?
   sets: CompletedSet[];
 };
 
-export type ExercisePerformance = { repMode?:"TOTAL"|"PER_SIDE"; targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string; durationSeconds?: number[]; totalDurationSeconds?: number;
+export type ExercisePerformance = { primaryMuscles?: string[]; secondaryMuscles?: string[]; repMode?:"TOTAL"|"PER_SIDE"; targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null; measurementType?: string; durationSeconds?: number[]; totalDurationSeconds?: number;
   date: string;
   dateLabel: string;
   isAdHoc: boolean;
@@ -83,6 +83,7 @@ export function performanceFromSession(session: CompletedExerciseSession): Exerc
   const volumes = sets.map((set) => setVolume(set, session.loadTrackingType, session.loadMultiplier)).filter((value): value is number => value !== null);
   const highestLoadValue = loadValues.length ? Math.max(...loadValues) : null;
   return {
+    primaryMuscles:session.primaryMuscles, secondaryMuscles:session.secondaryMuscles,
     repMode:session.repMode??"TOTAL",
     measurementType: session.measurementType ?? "REPETITIONS", durationSeconds: timed ? sets.map((set) => set.actualDurationSeconds!) : [], totalDurationSeconds: timed ? sets.reduce((sum, set) => sum + (set.actualDurationSeconds ?? 0), 0) : 0,
     targetRpe: session.targetRpe, progressionTarget: session.progressionTarget, coachingNotes: session.coachingNotes,

@@ -86,32 +86,25 @@ enough evidence stay in workout history. Selector levels stay in selector units.
 
 ### Deterministic rules
 
-The engine compares the top recorded set for display. It evaluates individual
-working sets by set number when proposing targets. Historical records without a
-classification can supply a baseline. An increase requires explicit working-set
-classification, confirmed absence of discomfort, sufficient RIR on consecutive
-matches and a configured repetition range. Repetitions progress first. When all
-matched sets reach the upper target, the engine can use the next confirmed
-equipment setting and reset the repetition target to the lower bound. A below-range
-set at zero RIR can prompt a step down. A disagreement between changes in reps and
-resistance leaves the direction uncertain. A lower set count alone carries no
-strength signal.
+VicGym uses the last three completed, compatible exposures across training
+days and programme versions. Empty sessions, unfinished sets, warm-ups and
+recorded deloads are excluded from progression. An increase requires the
+matched sets to reach their targets with reserve. VicGym uses explicit RIR or
+a recorded Easy rating as positive evidence, and a Hard rating blocks an
+increase. Missing ratings stay unknown. Repetitions advance first. A weight
+increase also requires three complete exposures at the upper rep target and
+a confirmed next equipment setting. Kilogram increases respect the configured
+step ceiling. Selector levels remain ordinal. A repeated high-effort target
+miss can support considering a lower configured setting. Two later-set declines
+after short completed rest timers can support a longer rest target.
 
-Members can configure the repetition range, required matches, RIR threshold,
-minimum interval, maximum kilogram step and training-break threshold. Objective defaults are starting
-points. Confirmed resistance values are tied to an exercise revision and its
-equipment. They define the permitted steps and ceiling. Straight, pyramid and
-reverse-pyramid patterns constrain the proposed set sequence without adding sets
-or exceeding an independently supported load. Users can apply a target to an
-unfinished row or explicitly publish verified targets for future workouts. Future
-targets are stored on a new personal programme version. A trainer publication
-can supersede those targets. Existing sessions stay pinned to their version.
-
-The Epley estimate is limited to positive kilogram loads with one to ten
-completed reps, zero reported reps in reserve and no reported discomfort.
-It uses the entered convention, such as kilograms per dumbbell. Additional
-resistance, selector levels, bodyweight and timed holds are excluded from this
-estimate. The estimate is a display value and does not set the next weight.
+Suggestions appear within the workout and can be applied to an unfinished
+set or its next rest timer. This changes the current workout inputs only.
+Previously published prescriptions and programme revisions remain intact.
+Recorded discomfort, saved restrictions and recovery checks suppress
+progression. Offline workouts use their cached compatible analysis.
+Celebrations require recorded work and are deduplicated per account on each
+device. Reduced-motion preferences disable their entrance animation.
 
 ### Workload and recovery
 
@@ -121,8 +114,7 @@ and flags overlapping work for review when reported volume rises without a clear
 performance gain. This cue can prompt a review of diminishing returns. There is
 no universal weekly ceiling and workload reports never cut sets.
 
-Exercise position and preceding planned sets provide a coarse context for
-comparing exposures. Repetition loss across matched sets can support a rest
+Exercise order remains available in the workload review as context. Repetition loss across matched sets can support a rest
 suggestion. Configured rest is a target. Elapsed time since a workout is measured
 from recorded timestamps. The recovery check-in is self-reported and applies for
 24 hours. Training breaks, short intervals, fatigue check-ins and discomfort can
@@ -131,9 +123,7 @@ The app does not assign biological recovery or injury scores.
 
 Cached insights include a London update timestamp. Opening a workout online
 refreshes the cache. IndexedDB checks local timestamps and queued mutations in
-the same transaction that installs the snapshot. Publishing requires an online,
-authenticated confirmation and revalidation against the current catalogue and
-equipment settings.
+the same transaction that installs the snapshot. Applying a suggestion updates only the current workout logger.
 
 ### Scientific references and limits
 

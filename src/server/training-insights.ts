@@ -9,6 +9,7 @@ import {
   analyseTraining,
   type TrainingExposure,
 } from "@/lib/training-performance";
+import { restTimerTarget } from "@/lib/coaching-duration";
 import { completedExerciseFilter } from "./performance-history";
 
 type Target = OfflineExercise | OfflineCatalogueExercise;
@@ -61,6 +62,11 @@ export async function prepareTrainingInsights(
   userId: string,
   targets: Target[],
   settings?: TrainingSettings,
+  restrictions?: {
+    excluded: string[];
+    equipment?: string[];
+    freeText?: boolean;
+  },
 ) {
   const eligible = targets.filter(
     (e) => e.exerciseRevisionId && e.loadTrackingType && e.loadEntryMode,
@@ -95,7 +101,7 @@ export async function prepareTrainingInsights(
       measurementType: true,
       loadTrackingTypeSnapshot: true,
       loadEntryModeSnapshot: true,
-      position: true,
+      plannedSets: true,
       exerciseRevision: {
         select: { id: true, snapshot: true, provenance: true, createdAt: true },
       },
@@ -104,7 +110,6 @@ export async function prepareTrainingInsights(
           id: true,
           completedAt: true,
           startedAt: true,
-          exerciseSessions: { select: { position: true, plannedSets: true } },
         },
       },
       setLogs: {
@@ -114,6 +119,16 @@ export async function prepareTrainingInsights(
           setNumber: true,
           measurementType: true,
           actualReps: true,
+          targetReps: true,
+          targetDurationSeconds: true,
+          loadTrackingType: true,
+          restPeriod: {
+            select: {
+              status: true,
+              configuredSeconds: true,
+              adjustments: true,
+            },
+          },
           actualDurationSeconds: true,
           loadValue: true,
           effort: true,
@@ -152,6 +167,8 @@ export async function prepareTrainingInsights(
         set.measurementType !== row.measurementType ||
         work == null ||
         work <= 0 ||
+        (set.loadTrackingType != null &&
+          set.loadTrackingType !== row.loadTrackingTypeSnapshot) ||
         (external && load === null)
       )
         return [];
@@ -160,6 +177,16 @@ export async function prepareTrainingInsights(
           number: set.setNumber,
           load: external ? load : null,
           work,
+          target:
+            row.measurementType === "DURATION"
+              ? (set.targetDurationSeconds ?? undefined)
+              : set.targetReps,
+          ...(set.restPeriod?.status === "COMPLETED"
+            ? {
+                restSeconds:
+                  restTimerTarget(set.restPeriod).targetSeconds ?? undefined,
+              }
+            : {}),
           effort: set.effort,
           ...(set.trainingObservation
             ? { observation: readObservation(set.trainingObservation) }
@@ -171,10 +198,7 @@ export async function prepareTrainingInsights(
     const sessions = series.get(key) ?? new Map<string, TrainingExposure>();
     const session = sessions.get(row.workoutSession.id) ?? {
       date: row.workoutSession.completedAt!.toISOString(),
-      position: row.position,
-      precedingSets: row.workoutSession.exerciseSessions
-        ?.filter((e) => e.position < row.position)
-        .reduce((total, e) => total + e.plannedSets, 0),
+      plannedSets: row.plannedSets,
       sets: [],
     };
     session.sets.push(...sets);
@@ -199,22 +223,38 @@ export async function prepareTrainingInsights(
         settings.recovery === "DELOAD" &&
         settings.recoveryAt != null &&
         Date.parse(asOf) - Date.parse(settings.recoveryAt) < 86400000;
-      if ("position" in e && !e.isAdHoc && sessions) {
+      const equipment = (
+        revisions.find((r) => r.id === e.exerciseRevisionId)?.snapshot as {
+          equipment?: { id: string }[];
+        } | null
+      )?.equipment;
+      const restricted =
+        restrictions?.excluded.includes(e.exerciseId) ||
+        (restrictions?.equipment &&
+          (!equipment ||
+            equipment.some(
+              (item) => !restrictions.equipment!.includes(item.id),
+            )));
+      {
         const config = settings.exercises.find(
           (c) =>
             c.exerciseId === e.exerciseId &&
             c.revisionId === e.exerciseRevisionId,
         );
         e.progression = recommendProgression(
-          [...sessions.values()],
+          [...(sessions?.values() ?? [])],
           config,
           settings,
           {
             asOf,
-            position: e.position,
-            precedingSets: e.precedingSets,
-            restSeconds: e.restSeconds,
-            plannedSets: e.plannedSets,
+            restriction: restricted
+              ? "This exercise is restricted in your saved training profile."
+              : restrictions?.freeText
+                ? "Review your recorded exercise restrictions before changing this workload."
+                : undefined,
+            restSeconds:
+              "restSeconds" in e ? e.restSeconds : (e.defaultRestSeconds ?? 60),
+            plannedSets: "plannedSets" in e ? e.plannedSets : 3,
             objective: settings.objective,
             loadType: e.loadTrackingType!,
             loadMode: e.loadEntryMode!,

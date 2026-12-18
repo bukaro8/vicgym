@@ -248,7 +248,7 @@ export async function checkMemberProgramme(
   );
   assert.deepEqual(await readWorkout(), historical);
   // Replay observations from completed workouts through the same service used by the PWA.
-  const slot = removed.days[0].workoutExercises[0];
+  const slot = removed.days[1].workoutExercises[0];
   const trainingSettings = readTrainingSettings({
     exercises: [
       {
@@ -265,15 +265,16 @@ export async function checkMemberProgramme(
     where: { userId: member.id },
     data: { trainingSettings },
   });
-  for (const offset of [5, 3]) {
+  for (const offset of [7, 5, 3]) {
+    const historicalDay = offset === 7 ? active.days[0] : removed.days[1];
     const startedAt = new Date(Date.now() - offset * 86400000);
     const endedAt = new Date(startedAt.getTime() + 300000);
     await db.workoutSession.create({
       data: {
         userId: member.id,
-        programVersionId: removed.id,
-        workoutDayId: removed.days[0].id,
-        workoutDayNameSnapshot: removed.days[0].name,
+        programVersionId: historicalDay.programVersionId,
+        workoutDayId: historicalDay.id,
+        workoutDayNameSnapshot: historicalDay.name,
         status: "COMPLETED",
         startedAt,
         completedAt: endedAt,
@@ -290,7 +291,10 @@ export async function checkMemberProgramme(
             loadTrackingTypeSnapshot: slot.loadTrackingTypeSnapshot,
             loadEntryModeSnapshot: slot.loadEntryModeSnapshot,
             setLogs: {
-              create: [1, 2].map((setNumber) => ({
+              create: Array.from(
+                { length: slot.sets },
+                (_, index) => index + 1,
+              ).map((setNumber) => ({
                 setNumber,
                 targetReps: 12,
                 actualReps: 12,
@@ -317,62 +321,30 @@ export async function checkMemberProgramme(
     loadEntryMode: slot.loadEntryModeSnapshot,
     measurementType: slot.measurementType,
     position: slot.position,
-    precedingSets: 0,
     plannedSets: slot.sets,
     restSeconds: slot.restSeconds,
   } as OfflineExercise;
   await prepareTrainingInsights(db, member.id, [target], trainingSettings);
   assert.equal(target.progression?.sets[0].load, 10);
-  const command = memberAction.parse({
-    action: "progression",
-    exerciseId: slot.exerciseId,
-    daySlug: removed.days[0].slug,
-    versionId: removed.id,
-    confirmation: "CHANGE_FUTURE_WORKOUTS",
-    restSeconds: slot.restSeconds,
-    prescription: {
-      pattern: "STRAIGHT",
-      sets: [1, 2].map((number) => ({ number, load: 10, work: 8 })),
-    },
-  });
-  await assert.rejects(
-    () => changeMemberProgramme(db, other, command),
-    /active plan changed/,
+  assert.equal(target.progression?.exposures, 3);
+  assert.equal(target.progression?.sets[0].category, "weight");
+  assert.equal(
+    memberAction.safeParse({
+      action: "progression",
+      exerciseId: slot.exerciseId,
+      daySlug: removed.days[1].slug,
+      versionId: removed.id,
+      confirmation: "CHANGE_FUTURE_WORKOUTS",
+    }).success,
+    false,
   );
-  await assert.rejects(
-    () =>
-      changeMemberProgramme(
-        db,
-        member,
-        memberAction.parse({
-          ...command,
-          prescription: {
-            pattern: "STRAIGHT",
-            sets: [{ number: 1, load: 15, work: 8 }],
-          },
-        }),
-      ),
-    /recommendation changed/,
-  );
-  const persistent = await changeMemberProgramme(db, member, command);
-  assert.equal(persistent.versionNumber, removed.versionNumber + 1);
   assert.deepEqual(await readWorkout(), historical);
-  const nextVersion = (await getActiveProgramme(db, member.id))!.activeVersion!;
-  const future = await startWorkout(db, member.id, nextVersion.days[0].id);
-  const futureSlot = await db.exerciseSession.findFirstOrThrow({
-    where: { workoutSessionId: future.id },
-    include: { setLogs: true },
-  });
-  assert.deepEqual(
-    futureSlot.setLogs.map((s) => Number(s.loadValue)),
-    [10, 10],
-  );
-  assert.deepEqual(
-    futureSlot.setLogs.map((s) => s.targetReps),
-    [8, 8],
+  assert.equal(
+    (await getActiveProgramme(db, member.id))?.activeVersionId,
+    removed.id,
   );
   console.log(
-    "Verified deterministic replay, stale and forged target rejection, immutable publication and next-workout set targets.",
+    "Verified three-exposure replay and no supported programme publication action for recommendations.",
   );
   console.log(
     "Verified member-only replacements, scoped removal, coaching exclusions, immutable history and offline replay.",

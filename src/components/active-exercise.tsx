@@ -1,20 +1,22 @@
 "use client";
 
-import type { Progression } from "@/lib/progression";
+import { progressionLabels, type Progression } from "@/lib/progression";
 import type { SetObservation } from "@/lib/training-config";
 import { Check, ChevronLeft, ChevronRight, MessageSquareText, Plus, X } from "lucide-react";
 import { ExerciseCountdown } from "@/components/exercise-countdown";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-import { getOfflineWorkout, putOfflineWorkout } from "@/lib/offline-db";
+import { claimTrainingAchievement, getOfflineWorkout, putOfflineWorkout } from "@/lib/offline-db";
 import { syncOfflineMutations } from "@/lib/offline-sync";
 import { addSetLocally, saveSetLocally } from "@/lib/offline-workout";
 import type { OfflineWorkout } from "@/lib/offline-types";
 import { effortValues, effortLabel, type SetEffortValue } from "@/lib/set-effort";
-import { ExerciseInsights, type ProgressionSlot } from "./training-insights";
+import { progressionMessage } from "@/lib/progression-messages";
+import { setAchievement } from "@/lib/training-achievements";
+import { ExerciseInsights } from "./training-insights";
 import type { TrainingInsights } from "@/lib/training-performance";
-import { isExternalLoad, loadInputLabel, type LoadEntryModeValue, type LoadTrackingTypeValue } from "@/lib/load-tracking";
+import { formatLoad, isExternalLoad, loadInputLabel, type LoadEntryModeValue, type LoadTrackingTypeValue } from "@/lib/load-tracking";
 import type { RestTimerDto } from "@/server/rest-timers";
 
 type SetRow = { observation?: SetObservation; measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; actualDurationSeconds?: number | null; effort?: SetEffortValue | null; id: string; setNumber: number; targetReps: number; actualReps: number | null; weightKg: number | null; loadValue?: number | null; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; completedAt: string | null; notes?: string | null };
@@ -30,7 +32,7 @@ function compactPrevious(performance: string[] | undefined, setNumber: number): 
   return previous?.replace(/^Set \d+:\s*/, "").replace(" kg per dumbbell", " kg/DB") ?? "—";
 }
 
-export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, loadTrackingType: suppliedLoadTrackingType, loadEntryMode: suppliedLoadEntryMode, repMode, previousId, nextId, offlineSnapshot, previousPerformance, insights, progression, programmeSlot, deload, exerciseName, onSetSaved, showNavigation = true }: Readonly<{ sessionId: string; exerciseSessionId: string; initialSets: SetRow[]; repMode?:"TOTAL"|"PER_SIDE"; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; previousId: string | null; nextId: string | null; offlineSnapshot?: OfflineWorkout; previousPerformance?: string[]; insights?: TrainingInsights; progression?: Progression; programmeSlot?: ProgressionSlot; deload?: boolean; exerciseName?: string; onSetSaved?: (newlyCompleted: boolean) => void; showNavigation?: boolean }>) {
+export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, loadTrackingType: suppliedLoadTrackingType, loadEntryMode: suppliedLoadEntryMode, repMode, previousId, nextId, offlineSnapshot, previousPerformance, insights, progression, deload, exerciseName, exerciseId, autoRest, onAchievement, onSetSaved, showNavigation = true }: Readonly<{ sessionId: string; exerciseSessionId: string; initialSets: SetRow[]; repMode?:"TOTAL"|"PER_SIDE"; loadTrackingType?: LoadTrackingTypeValue | null; loadEntryMode?: LoadEntryModeValue | null; previousId: string | null; nextId: string | null; offlineSnapshot?: OfflineWorkout; previousPerformance?: string[]; insights?: TrainingInsights; progression?: Progression; deload?: boolean; exerciseName?: string; exerciseId?: string; autoRest?: boolean; onAchievement?: (reward: {label:string;key:string})=>void; onSetSaved?: (newlyCompleted: boolean) => void; showNavigation?: boolean }>) {
   const loadTrackingType = suppliedLoadTrackingType ?? initialSets[0]?.loadTrackingType ?? null;
   const loadEntryMode = suppliedLoadEntryMode ?? initialSets[0]?.loadEntryMode ?? null;
   const [sets, setSets] = useState<EditableSet[]>(() => initialSets.map(editableSet));
@@ -38,6 +40,8 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
   const [error, setError] = useState("");
   const [adding, setAdding] = useState(false);
   const [observation, setObservation] = useState<SetObservation>({kind:"WORKING",rir:null,discomfort:null});
+  const [restOverride,setRestOverride] = useState<number>();
+  const [accepted,setAccepted] = useState<number[]>([]);
   const [ratingSetId, setRatingSetId] = useState<string | null>(null);
 
   useEffect(() => { void getOfflineWorkout(sessionId).then((workout) => { const local = workout?.exercises.find((exercise) => exercise.id === exerciseSessionId); if (local) setSets(local.sets.map(editableSet)); }).catch(() => undefined); }, [exerciseSessionId, sessionId]);
@@ -51,10 +55,18 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
     setError(""); setSets((current) => current.map((set) => set.id === id ? { ...set, effort, saving: true } : set));
     try {
       await ensureLocalSnapshot();
-      const data = await saveSetLocally({ sessionId, exerciseSessionId, setId: id, actualDurationSeconds: row.measurementType === "DURATION" ? Number(row.repsInput) : null, actualReps: row.measurementType === "DURATION" ? null : Number(row.repsInput), loadValue: row.weightInput === "" ? null : Number(row.weightInput), completed: true, notes: row.notesInput, effort, observation: {...observation,deload:deload || undefined} });
+      const data = await saveSetLocally({ sessionId, exerciseSessionId, setId: id, actualDurationSeconds: row.measurementType === "DURATION" ? Number(row.repsInput) : null, actualReps: row.measurementType === "DURATION" ? null : Number(row.repsInput), loadValue: row.weightInput === "" ? null : Number(row.weightInput), completed: true, restOverride: observation.discomfort && observation.discomfort !== "NONE" ? undefined : restOverride, notes: row.notesInput, effort, observation: {...observation,deload:deload || undefined} });
       setSets((current) => current.map((set) => set.id === id ? { ...editableSet(data.set), saving: false } : set));
       setRatingSetId(null);
       if (data.timer) window.dispatchEvent(new CustomEvent<{ timer: RestTimerDto }>("vicgym:timer-started", { detail: { timer: data.timer } }));
+      if (newlyCompleted) {
+        setRestOverride(undefined);
+        const reward = hasDiscomfort ? null : setAchievement(data.set,{insights,loadTrackingType});
+        if (reward) {
+          const key = reward.type.startsWith("consistent-") ? `exercise:${exerciseId ?? exerciseSessionId}:${reward.type}` : `${sessionId}:${exerciseSessionId}:${reward.type}`;
+          void claimTrainingAchievement(key).then(first=>{if(first)onAchievement?.({label:reward.label,key});}).catch(()=>undefined);
+        }
+      }
       onSetSaved?.(newlyCompleted);
       void syncOfflineMutations();
     } catch (value) { setError(value instanceof Error ? value.message : "Set could not be saved"); setSets((current) => current.map((set) => set.id === id ? { ...set, saving: false } : set)); }
@@ -75,7 +87,24 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
   function offlineNavigation(event: React.MouseEvent<HTMLAnchorElement>, target: string) { if (navigator.onLine) return; event.preventDefault(); window.location.assign(target); }
 
   const hasDiscomfort=sets.some(set=>set.completedAt && set.observation?.discomfort && set.observation.discomfort!=="NONE");
-  const guidance=hasDiscomfort && progression ? {...progression,recoveryReason:"Discomfort was recorded in this workout. Pause progression for this exercise.",sets:[],rest:null,estimate:null} : progression;
+  const currentGuidance = progression?.exposures !== undefined ? progression : undefined;
+  const guidance=hasDiscomfort && currentGuidance
+    ? {...currentGuidance,recoveryReason:"Discomfort was recorded in this workout. Pause progression for this exercise.",sets:[],rest:null}
+    : currentGuidance;
+  const suggestion = guidance?.sets.find(s=>sets.some(row=>row.setNumber===s.number && !row.completedAt && !row.saving));
+  const holding = !!guidance?.recoveryReason;
+  const category = holding ? "maintain" : suggestion?.category === "maintain" && guidance?.rest ? "rest" : suggestion?.category ?? guidance?.category ?? "insufficient";
+  const messageCategory = currentGuidance?.rest && currentGuidance.sets.every(s=>s.category==="maintain") ? "rest" :
+    currentGuidance?.sets.find(s=>s.applicable)?.category ?? currentGuidance?.category ?? "insufficient";
+  const displayWork = (value:number) => timed ? `${value}s` : `${value} reps${repMode==="PER_SIDE"?" per side":""}`;
+  const displayLoad = (value:number|null) => showLoad ? `${formatLoad(loadTrackingType,loadEntryMode,value,{blank:"—"})} · ` : "";
+  function accept(suggestion: Progression["sets"][number]) {
+    if(holding || !suggestion.applicable) return;
+    setSets(current=>current.map(row=>row.setNumber===suggestion.number && !row.completedAt && !row.saving ? {
+      ...row,repsInput:String(suggestion.work),weightInput:suggestion.load===null ? "" : String(suggestion.load),dirty:true,
+    }:row));
+    setAccepted(current=>[...current,suggestion.number]);
+  }
   const logged = sets.filter(set => set.completedAt);
   const entered = logged.length === 0;
   const resistance = (entered ? sets : logged).flatMap(set => {
@@ -84,14 +113,32 @@ export function ActiveExercise({ sessionId, exerciseSessionId, initialSets, load
   });
   return <>
     <div className="mt-3 min-w-0">
-      <div className="mb-2 flex justify-end"><ExerciseInsights progression={guidance} programmeSlot={programmeSlot} onAccept={(suggestion) => {
-          setSets(current => current.map(set => set.setNumber === suggestion.number && !set.completedAt && !set.saving
-            ? {...set, repsInput:String(suggestion.work),weightInput:suggestion.load===null ? "" : String(suggestion.load),dirty:true} : set));
-        }} eligibleSets={sets.filter(s=>!s.completedAt && !s.saving).map(s=>s.setNumber)} data={insights} name={exerciseName} type={loadTrackingType} mode={loadEntryMode}
-        timed={!!timed} perSide={repMode === "PER_SIDE"} currentLoad={resistance.length ? Math.max(...resistance) : null} entered={entered}/></div>
+      <div className="mb-3 space-y-2 rounded-2xl border bg-accent/35 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-semibold">{progressionLabels[category]}</p>
+          <ExerciseInsights progression={guidance} onAccept={accept}
+            eligibleSets={sets.filter(s=>!s.completedAt && !s.saving).map(s=>s.setNumber)} data={insights} name={exerciseName} type={loadTrackingType} mode={loadEntryMode}
+            timed={!!timed} perSide={repMode==="PER_SIDE"} currentLoad={resistance.length ? Math.max(...resistance) : null} entered={entered}/>
+        </div>
+        {insights?.latest && <p className="text-xs text-muted-foreground">Last top set · {displayLoad(insights.latest.load)}{displayWork(insights.latest.work)}</p>}
+        {suggestion?.applicable && !holding && <p className="text-sm font-semibold">Suggested set {suggestion.number} · {displayLoad(suggestion.load)}{displayWork(suggestion.work)}</p>}
+        <p className="text-sm">{guidance?.recoveryReason ?? suggestion?.reason ?? (guidance?.exposures===3 ? "Review your recorded sets in Insights." : "Three comparable completed workouts are needed for a suggestion.")}</p>
+        {!holding && (messageCategory!=="weight" || category==="weight") && <p className="text-xs text-muted-foreground">{progressionMessage(messageCategory,`${sessionId}:${exerciseSessionId}`)}</p>}
+        <div className="flex flex-wrap gap-2">
+          {suggestion?.applicable && !holding && <button type="button" className="min-h-11 rounded-xl bg-primary px-3 text-sm font-semibold text-primary-foreground disabled:opacity-60" disabled={accepted.includes(suggestion.number)} onClick={()=>accept(suggestion)}>
+            {accepted.includes(suggestion.number) ? "Suggestion applied" : "Use suggestion"}
+          </button>}
+          {!!guidance?.rest && autoRest && !holding && sets.some(set=>!set.completedAt) && <button type="button" className="min-h-11 rounded-xl border px-3 text-sm font-semibold" disabled={restOverride!==undefined} onClick={()=>setRestOverride(guidance.rest!)}>
+            {restOverride!==undefined ? "Rest set for next timer" : `Use ${guidance.rest}s for next rest`}
+          </button>}
+        </div>
+      </div>
       <div className="grid items-center gap-0.5 px-1 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground" style={{ gridTemplateColumns: columns }}><span>Set</span><span>Previous</span>{showLoad && <span title={loadLabel ?? undefined} className="text-center">{loadHeading}</span>}<span className="text-center">{timed ? "Seconds" : repMode==="PER_SIDE"?"Reps per side":"Reps"}</span><span className="text-center">Complete</span></div>
       <div className="space-y-1.5">{sets.map((set) => {
-        const previous = compactPrevious(previousPerformance, set.setNumber);
+        const matched = insights?.last?.sets.find(record => record.number === set.setNumber);
+        const previous = currentGuidance ? matched
+          ? `${displayLoad(matched.load).replace(" kg per dumbbell", " kg/DB")}${displayWork(matched.work)}`
+          : "—" : compactPrevious(previousPerformance, set.setNumber);
         return <div key={set.id} className={`rounded-xl border px-1 py-1.5 ${set.completedAt ? "border-primary/25 bg-accent/45" : "bg-background"}`}>
           <div className="grid min-w-0 items-center gap-0.5" style={{ gridTemplateColumns: columns }}>
             <div className="flex min-w-0 flex-col items-center gap-0.5"><span className={`text-xs font-semibold tabular-nums ${set.completedAt ? "text-primary" : ""}`}>{set.setNumber}</span><button type="button" aria-label={`Set ${set.setNumber} notes`} title={set.notesInput ? "Edit set notes" : "Add set notes"} aria-expanded={Boolean(notesOpen[set.id])} onClick={() => setNotesOpen((current) => ({ ...current, [set.id]: !current[set.id] }))} className={`grid size-7 place-items-center rounded-md ${set.notesInput ? "text-primary" : "text-muted-foreground"}`}><MessageSquareText className="size-4"/></button></div>

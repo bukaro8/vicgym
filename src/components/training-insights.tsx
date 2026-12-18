@@ -52,7 +52,10 @@ function TrendChart({
     55 - (49 * (p.value - minimum)) / (maximum - minimum || 1),
   ]);
   return (
-    <figure className="rounded-xl border bg-background p-3" aria-label={label}>
+    <figure
+      className="training-trend rounded-xl border bg-background p-3"
+      aria-label={label}
+    >
       <figcaption className="flex flex-wrap justify-between gap-1 text-sm">
         <strong>{label}</strong>
         <span>
@@ -90,17 +93,9 @@ function TrendChart({
   );
 }
 
-export type ProgressionSlot = {
-  versionId: string;
-  daySlug: string;
-  exerciseId: string;
-  restSeconds: number;
-};
-
 export function ExerciseInsights({
   data,
   progression,
-  programmeSlot,
   onAccept,
   eligibleSets = [],
   name,
@@ -113,7 +108,6 @@ export function ExerciseInsights({
 }: {
   data?: TrainingInsights;
   progression?: Progression;
-  programmeSlot?: ProgressionSlot;
   onAccept?: (set: Progression["sets"][number]) => void;
   eligibleSets?: number[];
   name?: string;
@@ -127,49 +121,6 @@ export function ExerciseInsights({
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useId();
-  const [confirming, setConfirming] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
-  const [published, setPublished] = useState(false);
-  async function publish() {
-    if (!programmeSlot || !progression) return;
-    setSaving(true);
-    setMessage("");
-    try {
-      const { restSeconds, ...slot } = programmeSlot;
-      const response = await fetch("/api/programmes/customise", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "progression",
-          ...slot,
-          confirmation: "CHANGE_FUTURE_WORKOUTS",
-          restSeconds: progression.rest ?? restSeconds,
-          prescription: {
-            pattern: progression.pattern,
-            sets: progression.sets
-              .filter((set) => set.applicable)
-              .map(({ number, load, work }) => ({ number, load, work })),
-          },
-        }),
-      });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error);
-      setPublished(true);
-      setConfirming(false);
-      setMessage(
-        `Version ${body.versionNumber} will be used for future workouts.`,
-      );
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Could not save the progression plan.",
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
   const [dismissed, setDismissed] = useState<number[]>([]);
   const [weeks, setWeeks] = useState<4 | 8 | 12>(8);
   const work = (n: number) =>
@@ -268,32 +219,40 @@ export function ExerciseInsights({
                   </p>
                 )}
               </section>
+              {data.first &&
+                data.latest &&
+                data.first.date !== data.last.date && (
+                  <section className="training-trend rounded-xl border p-3 text-sm">
+                    <h4 className="font-semibold">
+                      Since your first comparable workout
+                    </h4>
+                    <p>
+                      {formatDate(data.first.date)} ·{" "}
+                      {load(data.first.best.load)} ·{" "}
+                      {work(data.first.best.work)}
+                    </p>
+                    <p>
+                      Latest · {load(data.latest.load)} ·{" "}
+                      {work(data.latest.work)}
+                    </p>
+                  </section>
+                )}
               {progression && (
                 <section className="grid gap-3 rounded-xl border p-3 text-sm">
                   <h4 className="font-semibold">Next-set guidance</h4>
                   {progression.recoveryReason && (
                     <p>{progression.recoveryReason}</p>
                   )}
-                  {progression.plateau && (
-                    <p>
-                      Recent comparable working sets have stayed at the same
-                      resistance and repetitions.
-                    </p>
-                  )}
-                  {progression.estimate !== null && (
-                    <p>
-                      Estimated one-rep maximum · {load(progression.estimate)}
-                    </p>
-                  )}
                   {progression.rest !== null && (
                     <p>
-                      Consider {progression.rest}s of rest. Reps fell on a later
-                      set at the same resistance and no reserve was reported.
+                      Consider {progression.rest}s of rest. Reps fell in two
+                      sessions after short rest at the same resistance.
                     </p>
                   )}
                   {!progression.sets.length && (
                     <p>
-                      No comparable working sets at this exercise position yet.
+                      Three comparable completed workouts are needed before
+                      suggesting changes.
                     </p>
                   )}
                   {progression.sets
@@ -339,49 +298,6 @@ export function ExerciseInsights({
                           )}
                       </div>
                     ))}
-                  {programmeSlot &&
-                    !published &&
-                    !dismissed.length &&
-                    progression.sets.some((set) => set.applicable) &&
-                    (confirming ? (
-                      <div className="grid gap-2 border-t pt-2">
-                        <p>
-                          Publish the shown set targets and{" "}
-                          {progression.rest ?? programmeSlot.restSeconds}s rest
-                          for this training day. Your current workout remains on
-                          its original version.
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          <button
-                            type="button"
-                            className={control}
-                            disabled={saving}
-                            onClick={publish}
-                          >
-                            {saving
-                              ? "Saving…"
-                              : "Confirm future workout changes"}
-                          </button>
-                          <button
-                            type="button"
-                            className={control}
-                            disabled={saving}
-                            onClick={() => setConfirming(false)}
-                          >
-                            Cancel
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        className={control}
-                        onClick={() => setConfirming(true)}
-                      >
-                        Use these targets in future workouts
-                      </button>
-                    ))}
-                  {message && <p role="status">{message}</p>}
                 </section>
               )}
               <section className="grid gap-1 text-sm">

@@ -1,6 +1,6 @@
 import "fake-indexeddb/auto";
 import { analyseTraining } from "./training-performance";
-import { prepareOfflineWorkout } from "./offline-db";
+import { claimTrainingAchievement, prepareOfflineWorkout } from "./offline-db";
 import { refreshWorkoutMedia } from "./workout-media";
 import { updateOfflineWorkout } from "./offline-db";
 import { queueWorkoutCompletion } from "@/lib/offline-db";
@@ -163,4 +163,12 @@ it("refreshes cached insights without overwriting a concurrent set edit or touch
   expect(refreshed.exercises[0].insights).toEqual(snapshot.exercises[0].insights);
   expect(await getOfflineOutbox()).toEqual(pending);
   expect(await getOfflineTimer()).toEqual(timer);
+});
+
+it("claims an achievement once across concurrent offline tabs", async () => {
+  configureOfflineOwner("test-user");
+  await clearPrivateOfflineData();
+  const claims = await Promise.all(Array.from({length:6},()=>claimTrainingAchievement("exercise-repetition-record")));
+  expect(claims.filter(Boolean)).toHaveLength(1);
+  expect(await claimTrainingAchievement("exercise-repetition-record")).toBe(false);
 });

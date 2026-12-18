@@ -95,3 +95,13 @@
     cursor: pointer;
     }
 }
+
+@keyframes training-achievement-in {
+  from { transform: translateY(4px) scale(.97); opacity: .6; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .training-achievement { animation: training-achievement-in .32s ease-out both; }
+  .training-trend { animation: training-achievement-in .25s ease-out both; }
+}

@@ -20,7 +20,6 @@ const command = z.discriminatedUnion("action", [
     settings: trainingSettings
       .pick({
         objective: true,
-        exposures: true,
         minimumRir: true,
         breakDays: true,
         maxKgStepPercent: true,
@@ -30,7 +29,6 @@ const command = z.discriminatedUnion("action", [
       .strict(),
   }),
   z.object({ action: z.literal("exercise"), config: exerciseTrainingConfig }),
-  z.object({ action: z.literal("consent"), allowed: z.boolean() }),
   z.object({
     action: z.literal("recovery"),
     recovery: z.enum(["READY", "TIRED", "DELOAD"]),
@@ -57,7 +55,6 @@ export async function POST(request: Request) {
         const settings = readTrainingSettings(stored?.trainingSettings);
         if (input.action === "settings")
           Object.assign(settings, input.settings);
-        if (input.action === "consent") settings.aiConsent = input.allowed;
         if (input.action === "recovery") {
           settings.recovery = input.recovery;
           settings.recoveryAt = new Date().toISOString();

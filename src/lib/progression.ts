@@ -2,9 +2,35 @@ import type {
   ExerciseTrainingConfig,
   TrainingSettings,
 } from "./training-config";
-import type { TrainingExposure } from "./training-performance";
+import type { RecordedSet, TrainingExposure } from "./training-performance";
 
+export const progressionLabels = {
+  weight: "Increase weight",
+  reps: "Increase repetitions",
+  maintain: "Maintain current performance",
+  rest: "Adjust rest",
+  reduce: "Consider reducing resistance",
+  insufficient: "Insufficient training history",
+} as const;
+export type ProgressionCategory = keyof typeof progressionLabels;
+type SetSuggestion = {
+  number: number;
+  load: number | null;
+  work: number;
+  decision: string;
+  category: ProgressionCategory;
+  reason: string;
+  applicable: boolean;
+};
 export type Progression = ReturnType<typeof recommendProgression>;
+
+function hasReserve(set: RecordedSet, minimumRir: number) {
+  if (set.observation?.discomfort && set.observation.discomfort !== "NONE")
+    return false;
+  if (set.effort === "HARD") return false;
+  if (set.observation?.rir != null) return set.observation.rir >= minimumRir;
+  return set.effort === "EASY";
+}
 
 export function recommendProgression(
   history: TrainingExposure[],
@@ -12,44 +38,52 @@ export function recommendProgression(
   settings: TrainingSettings,
   input: {
     asOf: string;
-    position?: number;
     restSeconds: number;
     plannedSets: number;
-    precedingSets?: number;
     objective: TrainingSettings["objective"];
     loadType: string;
     loadMode?: string;
     measurement: string;
+    restriction?: string;
   },
 ) {
-  const ordered = history
+  const cutoff = Date.parse(input.asOf);
+  const recent = history
+    .map((exposure) => ({
+      ...exposure,
+      sets: exposure.sets.filter(
+        (set) => set.work > 0 && set.observation?.kind !== "WARMUP",
+      ),
+    }))
     .filter(
-      (e) =>
-        e.position === input.position &&
-        (e.precedingSets === undefined ||
-          input.precedingSets === undefined ||
-          e.precedingSets === input.precedingSets) &&
-        !e.sets.some((s) => s.observation?.deload),
+      (exposure) => exposure.sets.length && Date.parse(exposure.date) <= cutoff,
     )
     .sort((a, b) => b.date.localeCompare(a.date));
-  const working = ordered
-    .map((e) => ({
-      ...e,
-      sets: e.sets.filter((s) => s.observation?.kind !== "WARMUP"),
-    }))
-    .filter((e) => e.sets.length);
+  const working = recent
+    .filter((exposure) => !exposure.sets.some((set) => set.observation?.deload))
+    .slice(0, 3);
   const latest = working[0];
-  const cutoff = Date.parse(input.asOf);
   const hours = latest ? (cutoff - Date.parse(latest.date)) / 3600000 : null;
-  const freshRecovery =
-    settings.recoveryAt != null &&
-    cutoff - Date.parse(settings.recoveryAt) < 86400000;
-  const discomfort = history
-    .slice()
-    .sort((a, b) => b.date.localeCompare(a.date))[0]
-    ?.sets.some(
-      (s) => s.observation?.discomfort && s.observation.discomfort !== "NONE",
-    );
+  const recoveryAge = settings.recoveryAt
+    ? cutoff - Date.parse(settings.recoveryAt)
+    : Infinity;
+  const discomfort = recent[0]?.sets.some(
+    (set) =>
+      set.observation?.discomfort && set.observation.discomfort !== "NONE",
+  );
+  const recoveryReason =
+    input.restriction ??
+    (discomfort
+      ? "Discomfort was recorded. Pause progression for this exercise."
+      : recoveryAge >= 0 &&
+          recoveryAge < 86400000 &&
+          settings.recovery !== "READY"
+        ? "Hold progression while your recovery check-in is active."
+        : hours != null && hours < settings.minimumRecoveryHours
+          ? "The interval since the last workout for this exercise is short."
+          : hours != null && hours >= settings.breakDays * 24
+            ? "A training break makes the old workload less reliable."
+            : null);
   const objectiveRange = {
     STRENGTH: [4, 6],
     HYPERTROPHY: [8, 12],
@@ -57,195 +91,167 @@ export function recommendProgression(
   }[input.objective];
   const minimum = config?.minReps ?? objectiveRange[0];
   const maximum = config?.maxReps ?? objectiveRange[1];
-  const levels = [...new Set(config?.loads ?? [])].sort((a, b) => a - b);
+  const machine = input.loadType === "MACHINE_LEVEL";
   const kilograms = input.loadType === "KILOGRAM";
-  const weighted = kilograms || input.loadType === "MACHINE_LEVEL";
+  const weighted = kilograms || machine;
   const timed = input.measurement === "DURATION";
-  const estimate =
-    kilograms && input.loadMode !== "ADDITIONAL_WEIGHT" && !timed && !discomfort
-      ? (latest?.sets
-          .filter(
-            (s) =>
-              s.load !== null &&
-              s.load > 0 &&
-              s.work <= 10 &&
-              s.observation?.rir === 0 &&
-              s.observation.discomfort === "NONE",
-          )
-          .reduce<number | null>(
-            (best, s) =>
-              Math.max(
-                best ?? 0,
-                s.work === 1 ? s.load! : s.load! * (1 + s.work / 30),
-              ),
-            null,
-          ) ?? null)
-      : null;
-
-  // An ambiguous or missing report never earns an increase.
-  const recoveryReason = discomfort
-    ? "Discomfort was recorded. Pause progression for this exercise."
-    : freshRecovery && settings.recovery !== "READY"
-      ? "Your recent recovery check-in calls for holding progression."
-      : hours != null && hours < settings.minimumRecoveryHours
-        ? "The interval since the last comparable workout is short."
-        : hours != null && hours >= settings.breakDays * 24
-          ? "A training break makes the old workload a less reliable baseline."
-          : null;
-  const plateau =
-    working.length >= settings.exposures + 1 &&
-    working
-      .slice(0, settings.exposures + 1)
-      .every(
-        (e) =>
-          e.sets.length === latest.sets.length &&
-          e.sets.every(
-            (s, i) =>
-              s.load === latest.sets[i].load && s.work === latest.sets[i].work,
-          ),
-      );
+  const levels = [...new Set(config?.loads ?? [])]
+    .filter((load) => !machine || Number.isInteger(load))
+    .sort((a, b) => a - b);
   const pattern = config?.pattern ?? "STRAIGHT";
+  const enough = working.length === 3;
+  const matchedCount = latest?.plannedSets ?? input.plannedSets;
+  const completeHistory =
+    enough &&
+    working.every((e) => e.sets.length >= (e.plannedSets ?? matchedCount));
   const sets = (latest?.sets ?? [])
     .filter((s) => s.number <= input.plannedSets)
-    .map((s) => {
-      const prior = working
-        .slice(0, settings.exposures)
-        .map((e) => e.sets.find((item) => item.number === s.number));
+    .map((s): SetSuggestion => {
+      const result = (
+        category: ProgressionCategory,
+        reason: string,
+        applicable = true,
+        load = s.load,
+        work = s.work,
+      ) => ({
+        number: s.number,
+        load,
+        work,
+        category,
+        decision: progressionLabels[category],
+        reason,
+        applicable,
+      });
+      if (recoveryReason) return result("maintain", recoveryReason, false);
+      if (!enough)
+        return result(
+          "insufficient",
+          "Three comparable completed workouts are needed before suggesting changes.",
+          false,
+        );
+      const loadsIndex = s.load == null ? -1 : levels.indexOf(s.load);
+      if (weighted && loadsIndex < 0)
+        return result(
+          "maintain",
+          "Confirm the available resistance values in Training before using a suggestion.",
+          false,
+        );
+      const prior = working.map((e) =>
+        e.sets.find((set) => set.number === s.number),
+      );
+      const misses = prior.filter(
+        (p) =>
+          p &&
+          p.load === s.load &&
+          p.work < (p.target ?? minimum) &&
+          (p.effort === "HARD" || p.observation?.rir === 0),
+      ).length;
+      if (!timed && misses >= 2 && loadsIndex > 0)
+        return result(
+          "reduce",
+          "At least two matched sets fell short of their targets at high effort.",
+          true,
+          levels[loadsIndex - 1],
+          Math.max(1, s.work),
+        );
       const confident =
-        prior.length === settings.exposures &&
+        !timed &&
         prior.every(
           (p) =>
             p &&
             p.load === s.load &&
-            p.observation?.kind === "WORKING" &&
-            p.observation.discomfort === "NONE" &&
-            p.observation.rir != null &&
-            p.observation.rir >= settings.minimumRir,
+            p.work >= (p.target ?? minimum) &&
+            p.work >= minimum &&
+            hasReserve(p, settings.minimumRir),
         );
-      const loadIndex = s.load === null ? -1 : levels.indexOf(s.load);
-      const result = {
-        number: s.number,
-        load: s.load,
-        work: s.work,
-        decision: "Maintain",
-        reason:
-          "Repeat the recorded target while building comparable evidence.",
-        applicable: true,
-      };
-      if (discomfort)
-        return {
-          ...result,
-          decision: "Paused",
-          reason: recoveryReason!,
-          applicable: false,
-        };
-      if (weighted && loadIndex < 0)
-        return {
-          ...result,
-          decision: "Confirm equipment",
-          reason:
-            "This resistance is outside your confirmed settings or no settings are configured.",
-          applicable: false,
-        };
+      if (confident && s.work < maximum)
+        return result(
+          "reps",
+          "The last three matched sets reached their targets with reserve at this resistance.",
+          true,
+          s.load,
+          s.work + 1,
+        );
+      const next = levels[loadsIndex + 1];
       if (
-        !timed &&
-        s.work < minimum &&
-        loadIndex > 0 &&
-        s.observation?.rir === 0 &&
-        !recoveryReason
-      )
-        return {
-          ...result,
-          load: levels[loadIndex - 1],
-          work: minimum,
-          decision: "Reduce",
-          reason:
-            "The last working set fell below your range at zero repetitions in reserve.",
-        };
-      if (recoveryReason)
-        return { ...result, reason: recoveryReason, applicable: false };
-      if (!timed && config && confident && s.work < maximum)
-        return {
-          ...result,
-          work: s.work + 1,
-          decision: "Add a repetition",
-          reason:
-            "Recent matched working sets met your effort threshold at this resistance.",
-        };
-      if (
-        !timed &&
-        config &&
         confident &&
+        completeHistory &&
         prior.every((p) => p!.work >= maximum) &&
-        loadIndex >= 0 &&
-        loadIndex + 1 < levels.length &&
+        loadsIndex >= 0 &&
+        next !== undefined &&
         (!kilograms ||
-          (s.load !== null &&
-            s.load > 0 &&
-            levels[loadIndex + 1] <=
-              s.load * (1 + settings.maxKgStepPercent / 100) + 1e-8))
+          (s.load! > 0 &&
+            next <= s.load! * (1 + settings.maxKgStepPercent / 100) + 1e-8))
       )
-        return {
-          ...result,
-          load: levels[loadIndex + 1],
-          work: minimum,
-          decision: "Increase",
-          reason:
-            "Every matched working set reached your upper target with reserve. This is the next confirmed resistance.",
-        };
-      return result;
+        return result(
+          "weight",
+          "Three complete workouts reached the upper target on this set with reserve. This is the next confirmed setting.",
+          true,
+          next,
+          minimum,
+        );
+      return result(
+        "maintain",
+        "The recorded workload remains a useful baseline. A further increase needs clearer evidence.",
+      );
     });
-  // Shape the working sets without adding new ones. Only use confirmed
-  // levels at or below a set's independently justified resistance.
-  const shaped = sets.map((set) => ({ ...set }));
   if (
     weighted &&
-    shaped.length &&
-    shaped.every((set) => set.applicable && set.load !== null)
+    sets.length &&
+    sets.every((set) => set.applicable && set.load !== null)
   ) {
-    const ordered = pattern === "PYRAMID" ? [...shaped].reverse() : shaped;
+    const ordered = pattern === "PYRAMID" ? [...sets].reverse() : sets;
     let ceiling =
       pattern === "STRAIGHT"
-        ? Math.min(...ordered.map((s) => s.load!))
+        ? Math.min(...sets.map((set) => set.load!))
         : Infinity;
     for (const set of ordered) {
       if (set.load! > ceiling) {
+        const recorded = latest.sets.find(
+          (previous) => previous.number === set.number,
+        )!;
         set.load = ceiling;
-        set.work = Math.min(set.work, minimum);
-        set.decision = "Adjust set pattern";
+        set.work = Math.min(set.work, recorded.work);
+        set.category = ceiling < recorded.load! ? "reduce" : "maintain";
+        set.decision = progressionLabels[set.category];
         set.reason =
-          "This confirmed resistance preserves your selected pattern without exceeding the independently justified load.";
+          "This confirmed setting keeps the selected set pattern within the supported loads.";
       }
       ceiling = set.load!;
     }
-  } else if (weighted && shaped.some((set) => !set.applicable)) {
-    // Partial guidance may apply to a set, but cannot claim a complete shape.
-    for (const set of shaped)
-      if (set.applicable)
-        set.reason += " The remaining sets have limited comparable evidence.";
   }
+  const shortRestDeclines = working.filter((e) =>
+    e.sets.some((s, i) => {
+      const previous = e.sets[i - 1];
+      return (
+        previous &&
+        previous.restSeconds != null &&
+        previous.restSeconds < 180 &&
+        s.load === previous.load &&
+        s.work < previous.work &&
+        (s.effort === "HARD" || s.observation?.rir === 0)
+      );
+    }),
+  ).length;
   const rest =
+    enough &&
     !recoveryReason &&
-    latest &&
-    latest.sets.some(
-      (s, i) =>
-        i > 0 &&
-        s.load === latest.sets[i - 1].load &&
-        s.work < latest.sets[i - 1].work &&
-        s.observation?.rir === 0,
-    ) &&
+    shortRestDeclines >= 2 &&
     input.restSeconds < 180
       ? Math.min(180, input.restSeconds + 30)
       : null;
+  const category = recoveryReason
+    ? "maintain"
+    : !enough
+      ? "insufficient"
+      : rest
+        ? "rest"
+        : "maintain";
   return {
-    pattern,
-    minimum,
-    maximum,
-    estimate: estimate === null ? null : Math.round(estimate * 10) / 10,
-    plateau,
-    hours,
-    recoveryReason,
+    sets,
     rest,
-    sets: shaped,
+    category: category as ProgressionCategory,
+    recoveryReason,
+    exposures: working.length,
   };
 }

@@ -206,3 +206,18 @@ export async function clearPrivateOfflineData(): Promise<void> {
   await clearOfflineRuntimeCaches();
   window.dispatchEvent(new Event("vicgym:outbox-changed"));
 }
+
+/** Reserve a local celebration once across reloads and tabs for the signed-in owner. */
+export async function claimTrainingAchievement(id: string): Promise<boolean> {
+  const db = await openOfflineDb();
+  try {
+    const tx = db.transaction(META, "readwrite");
+    const done = transactionDone(tx);
+    const meta = tx.objectStore(META);
+    const key = `training-achievement:${id}`;
+    const claimed = await request(meta.get(key));
+    if (!claimed) meta.put({ key, value: true });
+    await done;
+    return !claimed;
+  } finally { db.close(); }
+}
