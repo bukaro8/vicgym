@@ -199,6 +199,7 @@ export type UserWhereInput = {
   workoutSessions?: Prisma.WorkoutSessionListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
   clientMutations?: Prisma.ClientMutationListRelationFilter
+  coachingUsage?: Prisma.CoachingUsageListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -217,6 +218,7 @@ export type UserOrderByWithRelationInput = {
   workoutSessions?: Prisma.WorkoutSessionOrderByRelationAggregateInput
   authSessions?: Prisma.AuthSessionOrderByRelationAggregateInput
   clientMutations?: Prisma.ClientMutationOrderByRelationAggregateInput
+  coachingUsage?: Prisma.CoachingUsageOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -238,6 +240,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   workoutSessions?: Prisma.WorkoutSessionListRelationFilter
   authSessions?: Prisma.AuthSessionListRelationFilter
   clientMutations?: Prisma.ClientMutationListRelationFilter
+  coachingUsage?: Prisma.CoachingUsageListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -280,6 +283,7 @@ export type UserCreateInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -298,6 +302,7 @@ export type UserUncheckedCreateInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -316,6 +321,7 @@ export type UserUpdateInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -334,6 +340,7 @@ export type UserUncheckedUpdateInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -536,6 +543,22 @@ export type UserUpdateOneWithoutAssignedProgrammeDraftsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedProgrammeDraftsInput, Prisma.UserUpdateWithoutAssignedProgrammeDraftsInput>, Prisma.UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput>
 }
 
+export type UserCreateNestedOneWithoutCoachingUsageInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachingUsageInput, Prisma.UserUncheckedCreateWithoutCoachingUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachingUsageInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCoachingUsageNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCoachingUsageInput, Prisma.UserUncheckedCreateWithoutCoachingUsageInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCoachingUsageInput
+  upsert?: Prisma.UserUpsertWithoutCoachingUsageInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCoachingUsageInput, Prisma.UserUpdateWithoutCoachingUsageInput>, Prisma.UserUncheckedUpdateWithoutCoachingUsageInput>
+}
+
 export type UserCreateWithoutSettingsInput = {
   id?: string
   email: string
@@ -551,6 +574,7 @@ export type UserCreateWithoutSettingsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSettingsInput = {
@@ -568,6 +592,7 @@ export type UserUncheckedCreateWithoutSettingsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSettingsInput = {
@@ -601,6 +626,7 @@ export type UserUpdateWithoutSettingsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsInput = {
@@ -618,6 +644,7 @@ export type UserUncheckedUpdateWithoutSettingsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutOnboardingProfileInput = {
@@ -635,6 +662,7 @@ export type UserCreateWithoutOnboardingProfileInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOnboardingProfileInput = {
@@ -652,6 +680,7 @@ export type UserUncheckedCreateWithoutOnboardingProfileInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOnboardingProfileInput = {
@@ -685,6 +714,7 @@ export type UserUpdateWithoutOnboardingProfileInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOnboardingProfileInput = {
@@ -702,6 +732,7 @@ export type UserUncheckedUpdateWithoutOnboardingProfileInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProgrammeRequestsInput = {
@@ -719,6 +750,7 @@ export type UserCreateWithoutProgrammeRequestsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProgrammeRequestsInput = {
@@ -736,6 +768,7 @@ export type UserUncheckedCreateWithoutProgrammeRequestsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProgrammeRequestsInput = {
@@ -769,6 +802,7 @@ export type UserUpdateWithoutProgrammeRequestsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProgrammeRequestsInput = {
@@ -786,6 +820,7 @@ export type UserUncheckedUpdateWithoutProgrammeRequestsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuthSessionsInput = {
@@ -803,6 +838,7 @@ export type UserCreateWithoutAuthSessionsInput = {
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthSessionsInput = {
@@ -820,6 +856,7 @@ export type UserUncheckedCreateWithoutAuthSessionsInput = {
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthSessionsInput = {
@@ -853,6 +890,7 @@ export type UserUpdateWithoutAuthSessionsInput = {
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthSessionsInput = {
@@ -870,6 +908,7 @@ export type UserUncheckedUpdateWithoutAuthSessionsInput = {
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProgramsInput = {
@@ -887,6 +926,7 @@ export type UserCreateWithoutProgramsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProgramsInput = {
@@ -904,6 +944,7 @@ export type UserUncheckedCreateWithoutProgramsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProgramsInput = {
@@ -937,6 +978,7 @@ export type UserUpdateWithoutProgramsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProgramsInput = {
@@ -954,6 +996,7 @@ export type UserUncheckedUpdateWithoutProgramsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkoutSessionsInput = {
@@ -971,6 +1014,7 @@ export type UserCreateWithoutWorkoutSessionsInput = {
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkoutSessionsInput = {
@@ -988,6 +1032,7 @@ export type UserUncheckedCreateWithoutWorkoutSessionsInput = {
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkoutSessionsInput = {
@@ -1021,6 +1066,7 @@ export type UserUpdateWithoutWorkoutSessionsInput = {
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkoutSessionsInput = {
@@ -1038,6 +1084,7 @@ export type UserUncheckedUpdateWithoutWorkoutSessionsInput = {
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutClientMutationsInput = {
@@ -1055,6 +1102,7 @@ export type UserCreateWithoutClientMutationsInput = {
   programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutClientMutationsInput = {
@@ -1072,6 +1120,7 @@ export type UserUncheckedCreateWithoutClientMutationsInput = {
   programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutClientMutationsInput = {
@@ -1105,6 +1154,7 @@ export type UserUpdateWithoutClientMutationsInput = {
   programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientMutationsInput = {
@@ -1122,6 +1172,7 @@ export type UserUncheckedUpdateWithoutClientMutationsInput = {
   programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuthoredProgrammeDraftsInput = {
@@ -1139,6 +1190,7 @@ export type UserCreateWithoutAuthoredProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput = {
@@ -1156,6 +1208,7 @@ export type UserUncheckedCreateWithoutAuthoredProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthoredProgrammeDraftsInput = {
@@ -1178,6 +1231,7 @@ export type UserCreateWithoutAssignedProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedProgrammeDraftsInput = {
@@ -1195,6 +1249,7 @@ export type UserUncheckedCreateWithoutAssignedProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
   authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
   clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedProgrammeDraftsInput = {
@@ -1228,6 +1283,7 @@ export type UserUpdateWithoutAuthoredProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput = {
@@ -1245,6 +1301,7 @@ export type UserUncheckedUpdateWithoutAuthoredProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutAssignedProgrammeDraftsInput = {
@@ -1273,6 +1330,7 @@ export type UserUpdateWithoutAssignedProgrammeDraftsInput = {
   workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
   authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
   clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput = {
@@ -1283,6 +1341,95 @@ export type UserUncheckedUpdateWithoutAssignedProgrammeDraftsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUncheckedUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUncheckedUpdateManyWithoutUserNestedInput
+  coachingUsage?: Prisma.CoachingUsageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCoachingUsageInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftCreateNestedManyWithoutTraineeInput
+  settings?: Prisma.AppSettingsCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCoachingUsageInput = {
+  id?: string
+  email: string
+  role?: $Enums.UserRole
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutAuthorInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedCreateNestedManyWithoutTraineeInput
+  settings?: Prisma.AppSettingsUncheckedCreateNestedOneWithoutUserInput
+  onboardingProfile?: Prisma.OnboardingProfileUncheckedCreateNestedOneWithoutUserInput
+  programmeRequests?: Prisma.ProgrammeRequestUncheckedCreateNestedManyWithoutUserInput
+  programs?: Prisma.WorkoutProgramUncheckedCreateNestedManyWithoutUserInput
+  workoutSessions?: Prisma.WorkoutSessionUncheckedCreateNestedManyWithoutUserInput
+  authSessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  clientMutations?: Prisma.ClientMutationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCoachingUsageInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCoachingUsageInput, Prisma.UserUncheckedCreateWithoutCoachingUsageInput>
+}
+
+export type UserUpsertWithoutCoachingUsageInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCoachingUsageInput, Prisma.UserUncheckedUpdateWithoutCoachingUsageInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCoachingUsageInput, Prisma.UserUncheckedCreateWithoutCoachingUsageInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCoachingUsageInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCoachingUsageInput, Prisma.UserUncheckedUpdateWithoutCoachingUsageInput>
+}
+
+export type UserUpdateWithoutCoachingUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUpdateManyWithoutTraineeNestedInput
+  settings?: Prisma.AppSettingsUpdateOneWithoutUserNestedInput
+  onboardingProfile?: Prisma.OnboardingProfileUpdateOneWithoutUserNestedInput
+  programmeRequests?: Prisma.ProgrammeRequestUpdateManyWithoutUserNestedInput
+  programs?: Prisma.WorkoutProgramUpdateManyWithoutUserNestedInput
+  workoutSessions?: Prisma.WorkoutSessionUpdateManyWithoutUserNestedInput
+  authSessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  clientMutations?: Prisma.ClientMutationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCoachingUsageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authoredProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutAuthorNestedInput
+  assignedProgrammeDrafts?: Prisma.ProgrammeDraftUncheckedUpdateManyWithoutTraineeNestedInput
   settings?: Prisma.AppSettingsUncheckedUpdateOneWithoutUserNestedInput
   onboardingProfile?: Prisma.OnboardingProfileUncheckedUpdateOneWithoutUserNestedInput
   programmeRequests?: Prisma.ProgrammeRequestUncheckedUpdateManyWithoutUserNestedInput
@@ -1305,6 +1452,7 @@ export type UserCountOutputType = {
   workoutSessions: number
   authSessions: number
   clientMutations: number
+  coachingUsage: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1315,6 +1463,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   workoutSessions?: boolean | UserCountOutputTypeCountWorkoutSessionsArgs
   authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
   clientMutations?: boolean | UserCountOutputTypeCountClientMutationsArgs
+  coachingUsage?: boolean | UserCountOutputTypeCountCoachingUsageArgs
 }
 
 /**
@@ -1376,6 +1525,13 @@ export type UserCountOutputTypeCountClientMutationsArgs<ExtArgs extends runtime.
   where?: Prisma.ClientMutationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCoachingUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CoachingUsageWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1393,6 +1549,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   workoutSessions?: boolean | Prisma.User$workoutSessionsArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
   clientMutations?: boolean | Prisma.User$clientMutationsArgs<ExtArgs>
+  coachingUsage?: boolean | Prisma.User$coachingUsageArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1434,6 +1591,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   workoutSessions?: boolean | Prisma.User$workoutSessionsArgs<ExtArgs>
   authSessions?: boolean | Prisma.User$authSessionsArgs<ExtArgs>
   clientMutations?: boolean | Prisma.User$clientMutationsArgs<ExtArgs>
+  coachingUsage?: boolean | Prisma.User$coachingUsageArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1451,6 +1609,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     workoutSessions: Prisma.$WorkoutSessionPayload<ExtArgs>[]
     authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
     clientMutations: Prisma.$ClientMutationPayload<ExtArgs>[]
+    coachingUsage: Prisma.$CoachingUsagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1862,6 +2021,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   workoutSessions<T extends Prisma.User$workoutSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workoutSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   authSessions<T extends Prisma.User$authSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   clientMutations<T extends Prisma.User$clientMutationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$clientMutationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClientMutationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  coachingUsage<T extends Prisma.User$coachingUsageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$coachingUsageArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CoachingUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2493,6 +2653,30 @@ export type User$clientMutationsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ClientMutationScalarFieldEnum | Prisma.ClientMutationScalarFieldEnum[]
+}
+
+/**
+ * User.coachingUsage
+ */
+export type User$coachingUsageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CoachingUsage
+   */
+  select?: Prisma.CoachingUsageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CoachingUsage
+   */
+  omit?: Prisma.CoachingUsageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CoachingUsageInclude<ExtArgs> | null
+  where?: Prisma.CoachingUsageWhereInput
+  orderBy?: Prisma.CoachingUsageOrderByWithRelationInput | Prisma.CoachingUsageOrderByWithRelationInput[]
+  cursor?: Prisma.CoachingUsageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CoachingUsageScalarFieldEnum | Prisma.CoachingUsageScalarFieldEnum[]
 }
 
 /**

@@ -1,3 +1,4 @@
+import { trainingPrescription, readTrainingSettings } from "@/lib/training-config";
 import { completedExerciseFilter } from "@/server/performance-history";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { LoadEntryModeValue, LoadTrackingTypeValue } from "@/lib/load-tracking";
@@ -31,6 +32,8 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
       const settings = await tx.appSettings.findUnique({ where: { userId }, select: { activeProgramId: true } });
       if (!day || settings?.activeProgramId !== day.programVersion.programId || day.programVersion.program.activeVersionId !== day.programVersionId || day.programVersion.program.status !== "ACTIVE") throw new Error("WORKOUT_DAY_NOT_ACTIVE");
 
+      const preferences = await tx.appSettings.findUnique({where:{userId},select:{trainingSettings:true}});
+      const config = readTrainingSettings(preferences?.trainingSettings);
       const previousByExercise = new Map<string, PreviousTypedSet[]>();
       await Promise.all(day.workoutExercises.map(async (planned) => {
         const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
@@ -64,6 +67,9 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               const prefilled = prefillLoads(planned.sets, previousByExercise.get(planned.id) ?? []);
               const trackingType = planned.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null;
               const entryMode = planned.loadEntryModeSnapshot as LoadEntryModeValue | null;
+              const approved = trainingPrescription.safeParse(planned.trainingPrescription).data;
+              const equipment = config.exercises.find(c=>c.exerciseId===planned.exerciseId && c.revisionId===planned.exerciseRevisionId);
+              const authorised = approved?.sets.every(s=>s.load===null || equipment?.loads.includes(s.load)) ? approved.sets : [];
               return {
               exerciseId: planned.exerciseId,
               position: planned.position,
@@ -79,15 +85,18 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               loadEntryModeSnapshot: entryMode,
               loadMultiplierSnapshot: isLegacy ? null : (planned.exerciseRevision?.snapshot as { loadMultiplier?: number } | undefined)?.loadMultiplier ?? planned.exercise.loadMultiplier,
               setLogs: {
-                create: prefilled.map((loadValue, index) => ({
+                create: prefilled.map((loadValue, index) => {
+                  const accepted = authorised.find(set=>set.number===index+1);
+                  const reps = planned.measurementType === "DURATION" ? planned.targetReps : accepted?.work ?? planned.targetReps;
+                  return {
                   setNumber: index + 1,
-                  measurementType: planned.measurementType, targetDurationSeconds: planned.targetDurationSeconds,
-              targetReps: planned.targetReps,
-                  actualReps: planned.measurementType === "DURATION" ? null : planned.targetReps,
+                  measurementType: planned.measurementType, targetDurationSeconds: planned.measurementType === "DURATION" ? accepted?.work ?? planned.targetDurationSeconds : null,
+                  targetReps: reps,
+                  actualReps: planned.measurementType === "DURATION" ? null : reps,
                   weightKg: isLegacy ? (planned.preferPlannedLoad && planned.plannedWeightKg !== null ? planned.plannedWeightKg : loadValue ?? planned.plannedWeightKg) : null,
-                  loadValue: isLegacy ? null : (planned.preferPlannedLoad && planned.plannedLoadValue !== null ? planned.plannedLoadValue : loadValue ?? planned.plannedLoadValue),
+                  loadValue: isLegacy ? null : accepted?.load ?? (planned.preferPlannedLoad && planned.plannedLoadValue !== null ? planned.plannedLoadValue : loadValue ?? planned.plannedLoadValue),
                   loadTrackingType: trackingType,
-                })),
+                }; }),
               },
             };
             }),

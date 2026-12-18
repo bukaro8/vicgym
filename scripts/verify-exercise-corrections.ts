@@ -1,3 +1,4 @@
+import { checkCoachingBudget } from "./check-coaching-budget";
 import { checkMemberProgramme } from "./check-member-programme";
 import assert from "node:assert/strict";
 import {randomUUID} from "node:crypto";
@@ -63,6 +64,7 @@ async function main(){
   assert.deepEqual(updatedHistory?.comparableHistory.map(item=>item.highestLoadValue),[7,5]);
   assert.equal(await db.workoutSession.count({where:{id:skipped.id,status:"COMPLETED"}}),1);
   await checkMemberProgramme(db,actor,user);
+  await checkCoachingBudget(db);
   console.log("Verified repeatable tracked corrections, bilateral and immutable revision preservation, per-leg conventions, forward-only programme publication, in-progress/offline legacy completion, blank kilogram prefills and separate progression series.");
  }finally{await db.$disconnect();await control.query(`DROP SCHEMA "${schema}" CASCADE`);await control.end();}
 }

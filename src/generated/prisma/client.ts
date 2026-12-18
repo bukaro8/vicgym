@@ -196,3 +196,8 @@ export type ExerciseDuplicateDismissal = Prisma.ExerciseDuplicateDismissalModel
  *
  */
 export type ProgrammeDraft = Prisma.ProgrammeDraftModel
+/**
+ * Model CoachingUsage
+ *
+ */
+export type CoachingUsage = Prisma.CoachingUsageModel

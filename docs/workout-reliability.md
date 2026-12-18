@@ -73,3 +73,86 @@ measured database index changes, active-versus-elapsed duration semantics, durab
 email jobs, broader authentication rate limits and expiry cleanup, and deployment
 jobs separated from application startup. Backup and restore must be verified in
 the deployment environment. These are not implied to be implemented by this change.
+
+## Intelligent training and progression
+
+Exercise Insights uses recorded, synchronised sets. A comparison series is keyed
+by exercise identity, actual measurement and load convention, and pinned movement
+configuration. The configuration includes equipment IDs, repetition convention,
+load multiplier and movement instructions. A media or muscle metadata update can
+share history if that configuration is identical. Reconstructed definitions
+apply only to workouts started after the definition was created. Records without
+enough evidence stay in workout history. Selector levels stay in selector units.
+
+### Deterministic rules
+
+The engine compares the top recorded set for display. It evaluates individual
+working sets by set number when proposing targets. Historical records without a
+classification can supply a baseline. An increase requires explicit working-set
+classification, confirmed absence of discomfort, sufficient RIR on consecutive
+matches and a configured repetition range. Repetitions progress first. When all
+matched sets reach the upper target, the engine can use the next confirmed
+equipment setting and reset the repetition target to the lower bound. A below-range
+set at zero RIR can prompt a step down. A disagreement between changes in reps and
+resistance leaves the direction uncertain. A lower set count alone carries no
+strength signal.
+
+Members can configure the repetition range, required matches, RIR threshold,
+minimum interval, maximum kilogram step and training-break threshold. Objective defaults are starting
+points. Confirmed resistance values are tied to an exercise revision and its
+equipment. They define the permitted steps and ceiling. Straight, pyramid and
+reverse-pyramid patterns constrain the proposed set sequence without adding sets
+or exceeding an independently supported load. Users can apply a target to an
+unfinished row or explicitly publish verified targets for future workouts. Future
+targets are stored on a new personal programme version. A trainer publication
+can supersede those targets. Existing sessions stay pinned to their version.
+
+The Epley estimate is limited to positive kilogram loads with one to ten
+completed reps, zero reported reps in reserve and no reported discomfort.
+It uses the entered convention, such as kilograms per dumbbell. Additional
+resistance, selector levels, bodyweight and timed holds are excluded from this
+estimate. The estimate is a display value and does not set the next weight.
+
+### Workload and recovery
+
+Weekly workload reports primary and secondary working sets separately and shows
+unclassified sets. It compares recent recorded performances in matched contexts
+and flags overlapping work for review when reported volume rises without a clear
+performance gain. This cue can prompt a review of diminishing returns. There is
+no universal weekly ceiling and workload reports never cut sets.
+
+Exercise position and preceding planned sets provide a coarse context for
+comparing exposures. Repetition loss across matched sets can support a rest
+suggestion. Configured rest is a target. Elapsed time since a workout is measured
+from recorded timestamps. The recovery check-in is self-reported and applies for
+24 hours. Training breaks, short intervals, fatigue check-ins and discomfort can
+withhold progression. Deload reports are excluded from progression comparisons.
+The app does not assign biological recovery or injury scores.
+
+Cached insights include a London update timestamp. Opening a workout online
+refreshes the cache. IndexedDB checks local timestamps and queued mutations in
+the same transaction that installs the snapshot. Publishing requires an online,
+authenticated confirmation and revalidation against the current catalogue and
+equipment settings.
+
+### Scientific references and limits
+
+- [Zourdos et al. on repetitions in reserve](https://pubmed.ncbi.nlm.nih.gov/26049792/)
+  supports collecting RIR as a separate self-report. VicGym treats missing RIR as unknown.
+- [LeSuer et al. on estimating 1RM](https://paulogentil.com/pdf/The%20Accuracy%20of%20Prediction%20Equations%20for%20Estimating%201-RM%20Performance%20in%20the%20Bench%20Press%2C%20Squat%2C%20and%20Deadlift.pdf)
+  compared prediction equations across lifts. Estimates vary by exercise and person.
+- [Schoenfeld et al. on load](https://pubmed.ncbi.nlm.nih.gov/28834797/),
+  [weekly volume](https://pubmed.ncbi.nlm.nih.gov/27433992/) and
+  [rest intervals](https://pubmed.ncbi.nlm.nih.gov/26605807/) motivate recording
+  those variables distinctly. The studies do not validate VicGym's exact thresholds.
+- [Nunes et al. on exercise order](https://pubmed.ncbi.nlm.nih.gov/32077380/)
+  supports tracking order as context. Planned preceding sets are an approximation.
+- The [Gravl algorithm overview](https://gravl.ai/blog/how-gravl-algorithm-works),
+  [resistance insights](https://gravl.ai/help/gravl-science-understand-your-recommended-weights)
+  and [recovery guide](https://gravl.ai/help/gravl-muscle-fatigue-and-recovery)
+  provide product references. VicGym uses its own rules and does not transfer
+  estimates between exercises.
+
+The regression replay checks safety rules and data integrity on isolated historical
+fixtures. It does not establish clinical effectiveness or validate recommendations
+for every coaching population.

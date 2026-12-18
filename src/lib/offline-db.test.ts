@@ -1,4 +1,6 @@
 import "fake-indexeddb/auto";
+import { analyseTraining } from "./training-performance";
+import { prepareOfflineWorkout } from "./offline-db";
 import { refreshWorkoutMedia } from "./workout-media";
 import { updateOfflineWorkout } from "./offline-db";
 import { queueWorkoutCompletion } from "@/lib/offline-db";
@@ -141,4 +143,24 @@ describe("offline database", () => {
     await clearPrivateOfflineData();
     expect(await getOfflineWorkout(workout.id)).toBeNull(); expect(await getOfflineTimer()).toBeNull(); expect(await getOfflineOutbox()).toEqual([]);
   });
+});
+
+it("refreshes cached insights without overwriting a concurrent set edit or touching the timer and outbox", async () => {
+  configureOfflineOwner("test-user");
+  await clearPrivateOfflineData();
+  const local = structuredClone(workout);
+  local.exercises[0].exerciseRevisionId = "revision";
+  await putOfflineWorkout(local);
+  const snapshot = structuredClone(local);
+  snapshot.exercises[0].insights = analyseTraining([{ date:"2026-08-30T10:00:00Z", sets:[{number:1,load:30,work:10,effort:null}] }],"2026-08-31T09:01:00Z");
+  const saving = saveSetLocally({sessionId:local.id,exerciseSessionId:local.exercises[0].id,setId:"set-1",actualReps:9,loadValue:25,completed:true});
+  await saving;
+  const pending = await getOfflineOutbox();
+  const timer = await getOfflineTimer();
+  expect(timer).not.toBeNull();
+  const refreshed = await prepareOfflineWorkout(snapshot);
+  expect(refreshed.exercises[0].sets[0]).toMatchObject({actualReps:9});
+  expect(refreshed.exercises[0].insights).toEqual(snapshot.exercises[0].insights);
+  expect(await getOfflineOutbox()).toEqual(pending);
+  expect(await getOfflineTimer()).toEqual(timer);
 });

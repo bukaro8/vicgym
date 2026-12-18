@@ -108,3 +108,37 @@ must be injected by Coolify. Verify packaging with
 `npm test -- scripts/prepare-standalone.test.mjs` and inspect the production build
 for tracing warnings before deployment. No database migration or media backfill is
 needed.
+
+## Intelligent training and progression
+
+Create a verified host-local PostgreSQL backup before the first deployment.
+Use the existing migration-only entrypoint to apply
+`20261218160000_training_progression` and any earlier pending migrations in
+order. The migration adds member settings, nullable set observations, nullable
+versioned prescriptions and a coaching usage ledger. Existing workouts require
+no rewrite or backfill. Keep the schema on application rollback. The older
+application ignores the additional fields, so keep a compatible release available
+if member-approved per-set targets are already in use. Disable AI independently
+by removing its API key from the runtime environment.
+
+The deterministic features work without an API key. To enable optional coaching,
+set the server-only `OPENAI_API_KEY` in Coolify. `OPENAI_TRAINING_MODEL` defaults
+to `gpt-6-luna` and also accepts `gpt-6.2-sol`. Use a dedicated OpenAI project so
+the application usage is easy to reconcile with billing. Member consent is off
+by default, and calls are user-initiated. Prompts use bounded workout and
+programme summaries. Free-text coaching questions are sent only on request.
+The application requests `store: false` and does not log prompts or store replies.
+
+The application-wide cap is $5 in estimated USD per UTC calendar month.
+PostgreSQL serialises reservations across members and running containers.
+Responses with usage settle their reservation using published conservative
+token rates. Timeouts and unknown charges retain the reservation. The per-member
+Training page displays token totals and estimated or reserved spending. Update
+the allowlisted rate table if OpenAI prices change, and reconcile against the
+provider dashboard. The cap covers this application's calls through its ledger.
+
+After deployment, check the health endpoint, confirm the new migration completed,
+and use a test account to confirm a mobile workout resumes offline and accepts a
+set observation. Live coaching smoke tests require consent and use API credit.
+See [workout reliability](workout-reliability.md#intelligent-training-and-progression)
+for the rules and evidence limits.

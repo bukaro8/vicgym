@@ -49,6 +49,7 @@ export type AppSettingsMaxAggregateOutputType = {
 }
 
 export type AppSettingsCountAggregateOutputType = {
+  trainingSettings: number
   exercisePreferences: number
   userId: number
   activeProgramId: number
@@ -88,6 +89,7 @@ export type AppSettingsMaxAggregateInputType = {
 }
 
 export type AppSettingsCountAggregateInputType = {
+  trainingSettings?: true
   exercisePreferences?: true
   userId?: true
   activeProgramId?: true
@@ -174,6 +176,7 @@ export type AppSettingsGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 export type AppSettingsGroupByOutputType = {
+  trainingSettings: runtime.JsonValue
   exercisePreferences: runtime.JsonValue
   userId: string
   activeProgramId: string | null
@@ -208,6 +211,7 @@ export type AppSettingsWhereInput = {
   AND?: Prisma.AppSettingsWhereInput | Prisma.AppSettingsWhereInput[]
   OR?: Prisma.AppSettingsWhereInput[]
   NOT?: Prisma.AppSettingsWhereInput | Prisma.AppSettingsWhereInput[]
+  trainingSettings?: Prisma.JsonFilter<"AppSettings">
   exercisePreferences?: Prisma.JsonFilter<"AppSettings">
   userId?: Prisma.UuidFilter<"AppSettings"> | string
   activeProgramId?: Prisma.UuidNullableFilter<"AppSettings"> | string | null
@@ -223,6 +227,7 @@ export type AppSettingsWhereInput = {
 }
 
 export type AppSettingsOrderByWithRelationInput = {
+  trainingSettings?: Prisma.SortOrder
   exercisePreferences?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   activeProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -243,6 +248,7 @@ export type AppSettingsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AppSettingsWhereInput | Prisma.AppSettingsWhereInput[]
   OR?: Prisma.AppSettingsWhereInput[]
   NOT?: Prisma.AppSettingsWhereInput | Prisma.AppSettingsWhereInput[]
+  trainingSettings?: Prisma.JsonFilter<"AppSettings">
   exercisePreferences?: Prisma.JsonFilter<"AppSettings">
   timezone?: Prisma.StringFilter<"AppSettings"> | string
   weightUnit?: Prisma.EnumWeightUnitFilter<"AppSettings"> | $Enums.WeightUnit
@@ -256,6 +262,7 @@ export type AppSettingsWhereUniqueInput = Prisma.AtLeast<{
 }, "userId" | "activeProgramId">
 
 export type AppSettingsOrderByWithAggregationInput = {
+  trainingSettings?: Prisma.SortOrder
   exercisePreferences?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   activeProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -275,6 +282,7 @@ export type AppSettingsScalarWhereWithAggregatesInput = {
   AND?: Prisma.AppSettingsScalarWhereWithAggregatesInput | Prisma.AppSettingsScalarWhereWithAggregatesInput[]
   OR?: Prisma.AppSettingsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AppSettingsScalarWhereWithAggregatesInput | Prisma.AppSettingsScalarWhereWithAggregatesInput[]
+  trainingSettings?: Prisma.JsonWithAggregatesFilter<"AppSettings">
   exercisePreferences?: Prisma.JsonWithAggregatesFilter<"AppSettings">
   userId?: Prisma.UuidWithAggregatesFilter<"AppSettings"> | string
   activeProgramId?: Prisma.UuidNullableWithAggregatesFilter<"AppSettings"> | string | null
@@ -288,6 +296,7 @@ export type AppSettingsScalarWhereWithAggregatesInput = {
 }
 
 export type AppSettingsCreateInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: string
   weightUnit?: $Enums.WeightUnit
@@ -301,6 +310,7 @@ export type AppSettingsCreateInput = {
 }
 
 export type AppSettingsUncheckedCreateInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId: string
   activeProgramId?: string | null
@@ -314,6 +324,7 @@ export type AppSettingsUncheckedCreateInput = {
 }
 
 export type AppSettingsUpdateInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
@@ -327,6 +338,7 @@ export type AppSettingsUpdateInput = {
 }
 
 export type AppSettingsUncheckedUpdateInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   activeProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -340,6 +352,7 @@ export type AppSettingsUncheckedUpdateInput = {
 }
 
 export type AppSettingsCreateManyInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId: string
   activeProgramId?: string | null
@@ -353,6 +366,7 @@ export type AppSettingsCreateManyInput = {
 }
 
 export type AppSettingsUpdateManyMutationInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
@@ -364,6 +378,7 @@ export type AppSettingsUpdateManyMutationInput = {
 }
 
 export type AppSettingsUncheckedUpdateManyInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   activeProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -377,6 +392,7 @@ export type AppSettingsUncheckedUpdateManyInput = {
 }
 
 export type AppSettingsCountOrderByAggregateInput = {
+  trainingSettings?: Prisma.SortOrder
   exercisePreferences?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   activeProgramId?: Prisma.SortOrder
@@ -503,6 +519,7 @@ export type AppSettingsUncheckedUpdateOneWithoutActiveProgramNestedInput = {
 }
 
 export type AppSettingsCreateWithoutUserInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: string
   weightUnit?: $Enums.WeightUnit
@@ -515,6 +532,7 @@ export type AppSettingsCreateWithoutUserInput = {
 }
 
 export type AppSettingsUncheckedCreateWithoutUserInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   activeProgramId?: string | null
   timezone?: string
@@ -543,6 +561,7 @@ export type AppSettingsUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type AppSettingsUpdateWithoutUserInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
@@ -555,6 +574,7 @@ export type AppSettingsUpdateWithoutUserInput = {
 }
 
 export type AppSettingsUncheckedUpdateWithoutUserInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   activeProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -567,6 +587,7 @@ export type AppSettingsUncheckedUpdateWithoutUserInput = {
 }
 
 export type AppSettingsCreateWithoutActiveProgramInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: string
   weightUnit?: $Enums.WeightUnit
@@ -579,6 +600,7 @@ export type AppSettingsCreateWithoutActiveProgramInput = {
 }
 
 export type AppSettingsUncheckedCreateWithoutActiveProgramInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId: string
   timezone?: string
@@ -607,6 +629,7 @@ export type AppSettingsUpdateToOneWithWhereWithoutActiveProgramInput = {
 }
 
 export type AppSettingsUpdateWithoutActiveProgramInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
   weightUnit?: Prisma.EnumWeightUnitFieldUpdateOperationsInput | $Enums.WeightUnit
@@ -619,6 +642,7 @@ export type AppSettingsUpdateWithoutActiveProgramInput = {
 }
 
 export type AppSettingsUncheckedUpdateWithoutActiveProgramInput = {
+  trainingSettings?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   exercisePreferences?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   timezone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -633,6 +657,7 @@ export type AppSettingsUncheckedUpdateWithoutActiveProgramInput = {
 
 
 export type AppSettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingSettings?: boolean
   exercisePreferences?: boolean
   userId?: boolean
   activeProgramId?: boolean
@@ -648,6 +673,7 @@ export type AppSettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalA
 }, ExtArgs["result"]["appSettings"]>
 
 export type AppSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingSettings?: boolean
   exercisePreferences?: boolean
   userId?: boolean
   activeProgramId?: boolean
@@ -663,6 +689,7 @@ export type AppSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
 }, ExtArgs["result"]["appSettings"]>
 
 export type AppSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingSettings?: boolean
   exercisePreferences?: boolean
   userId?: boolean
   activeProgramId?: boolean
@@ -678,6 +705,7 @@ export type AppSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 }, ExtArgs["result"]["appSettings"]>
 
 export type AppSettingsSelectScalar = {
+  trainingSettings?: boolean
   exercisePreferences?: boolean
   userId?: boolean
   activeProgramId?: boolean
@@ -690,7 +718,7 @@ export type AppSettingsSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AppSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"exercisePreferences" | "userId" | "activeProgramId" | "timezone" | "weightUnit" | "soundEnabled" | "vibrationEnabled" | "onboardingCompleted" | "createdAt" | "updatedAt", ExtArgs["result"]["appSettings"]>
+export type AppSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"trainingSettings" | "exercisePreferences" | "userId" | "activeProgramId" | "timezone" | "weightUnit" | "soundEnabled" | "vibrationEnabled" | "onboardingCompleted" | "createdAt" | "updatedAt", ExtArgs["result"]["appSettings"]>
 export type AppSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   activeProgram?: boolean | Prisma.AppSettings$activeProgramArgs<ExtArgs>
@@ -711,6 +739,7 @@ export type $AppSettingsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     activeProgram: Prisma.$WorkoutProgramPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    trainingSettings: runtime.JsonValue
     exercisePreferences: runtime.JsonValue
     userId: string
     activeProgramId: string | null
@@ -804,8 +833,8 @@ export interface AppSettingsDelegate<ExtArgs extends runtime.Types.Extensions.In
    * // Get first 10 AppSettings
    * const appSettings = await prisma.appSettings.findMany({ take: 10 })
    * 
-   * // Only select the `exercisePreferences`
-   * const appSettingsWithExercisePreferencesOnly = await prisma.appSettings.findMany({ select: { exercisePreferences: true } })
+   * // Only select the `trainingSettings`
+   * const appSettingsWithTrainingSettingsOnly = await prisma.appSettings.findMany({ select: { trainingSettings: true } })
    * 
    */
   findMany<T extends AppSettingsFindManyArgs>(args?: Prisma.SelectSubset<T, AppSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -849,9 +878,9 @@ export interface AppSettingsDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Create many AppSettings and only return the `exercisePreferences`
-   * const appSettingsWithExercisePreferencesOnly = await prisma.appSettings.createManyAndReturn({
-   *   select: { exercisePreferences: true },
+   * // Create many AppSettings and only return the `trainingSettings`
+   * const appSettingsWithTrainingSettingsOnly = await prisma.appSettings.createManyAndReturn({
+   *   select: { trainingSettings: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -940,9 +969,9 @@ export interface AppSettingsDelegate<ExtArgs extends runtime.Types.Extensions.In
    *   ]
    * })
    * 
-   * // Update zero or more AppSettings and only return the `exercisePreferences`
-   * const appSettingsWithExercisePreferencesOnly = await prisma.appSettings.updateManyAndReturn({
-   *   select: { exercisePreferences: true },
+   * // Update zero or more AppSettings and only return the `trainingSettings`
+   * const appSettingsWithTrainingSettingsOnly = await prisma.appSettings.updateManyAndReturn({
+   *   select: { trainingSettings: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -1146,6 +1175,7 @@ export interface Prisma__AppSettingsClient<T, Null = never, ExtArgs extends runt
  * Fields of the AppSettings model
  */
 export interface AppSettingsFieldRefs {
+  readonly trainingSettings: Prisma.FieldRef<"AppSettings", 'Json'>
   readonly exercisePreferences: Prisma.FieldRef<"AppSettings", 'Json'>
   readonly userId: Prisma.FieldRef<"AppSettings", 'String'>
   readonly activeProgramId: Prisma.FieldRef<"AppSettings", 'String'>

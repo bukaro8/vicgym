@@ -152,6 +152,7 @@ enum ClientMutationStatus {
 }
 
 model AppSettings {
+  trainingSettings Json @default("{}")
   exercisePreferences Json @default("[]")
   userId              String          @id @db.Uuid
   activeProgramId     String?         @unique @db.Uuid
@@ -182,6 +183,7 @@ model User {
   workoutSessions   WorkoutSession[]
   authSessions      AuthSession[]
   clientMutations   ClientMutation[]
+  coachingUsage CoachingUsage[]
 }
 
 model OnboardingProfile {
@@ -428,6 +430,7 @@ model WorkoutDay {
 }
 
 model WorkoutExercise {
+  trainingPrescription Json?
   preferPlannedLoad Boolean @default(false)
   targetRpe Float?
   progressionTarget String?
@@ -526,6 +529,7 @@ enum SetEffort {
 }
 
 model SetLog {
+  trainingObservation Json?
   measurementType MeasurementType @default(REPETITIONS)
   targetDurationSeconds Int?
   actualDurationSeconds Int?
@@ -739,4 +743,18 @@ model ProgrammeDraft {
   @@index([authorId, updatedAt])
   @@index([traineeId])
   @@index([programId])
+}
+
+model CoachingUsage {
+  id String @id @default(uuid()) @db.Uuid
+  userId String? @db.Uuid
+  month String
+  model String
+  microUsd Int
+  inputTokens Int?
+  outputTokens Int?
+  createdAt DateTime @default(now())
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@index([month])
+  @@index([userId, month])
 }

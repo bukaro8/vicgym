@@ -427,7 +427,8 @@ export const ModelName = {
   BulkExerciseSource: 'BulkExerciseSource',
   CatalogueOperation: 'CatalogueOperation',
   ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal',
-  ProgrammeDraft: 'ProgrammeDraft'
+  ProgrammeDraft: 'ProgrammeDraft',
+  CoachingUsage: 'CoachingUsage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -443,7 +444,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource" | "catalogueOperation" | "exerciseDuplicateDismissal" | "programmeDraft"
+    modelProps: "appSettings" | "user" | "onboardingProfile" | "programmeRequest" | "magicLinkToken" | "authSession" | "equipment" | "exercise" | "muscle" | "exerciseMuscle" | "exerciseMedia" | "workoutProgram" | "programVersion" | "workoutDay" | "workoutExercise" | "workoutSession" | "exerciseSession" | "setLog" | "restPeriod" | "clientMutation" | "catalogueImport" | "exerciseRequiredEquipment" | "exerciseRevision" | "catalogueAsset" | "catalogueUpload" | "bulkExerciseImport" | "bulkExerciseImportItem" | "bulkExerciseSource" | "catalogueOperation" | "exerciseDuplicateDismissal" | "programmeDraft" | "coachingUsage"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2741,6 +2742,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CoachingUsage: {
+      payload: Prisma.$CoachingUsagePayload<ExtArgs>
+      fields: Prisma.CoachingUsageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CoachingUsageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CoachingUsageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        findFirst: {
+          args: Prisma.CoachingUsageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CoachingUsageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        findMany: {
+          args: Prisma.CoachingUsageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>[]
+        }
+        create: {
+          args: Prisma.CoachingUsageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        createMany: {
+          args: Prisma.CoachingUsageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CoachingUsageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>[]
+        }
+        delete: {
+          args: Prisma.CoachingUsageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        update: {
+          args: Prisma.CoachingUsageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        deleteMany: {
+          args: Prisma.CoachingUsageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CoachingUsageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CoachingUsageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>[]
+        }
+        upsert: {
+          args: Prisma.CoachingUsageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CoachingUsagePayload>
+        }
+        aggregate: {
+          args: Prisma.CoachingUsageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCoachingUsage>
+        }
+        groupBy: {
+          args: Prisma.CoachingUsageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CoachingUsageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CoachingUsageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CoachingUsageCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2781,6 +2856,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 
 export const AppSettingsScalarFieldEnum = {
+  trainingSettings: 'trainingSettings',
   exercisePreferences: 'exercisePreferences',
   userId: 'userId',
   activeProgramId: 'activeProgramId',
@@ -3021,6 +3097,7 @@ export type WorkoutDayScalarFieldEnum = (typeof WorkoutDayScalarFieldEnum)[keyof
 
 
 export const WorkoutExerciseScalarFieldEnum = {
+  trainingPrescription: 'trainingPrescription',
   preferPlannedLoad: 'preferPlannedLoad',
   targetRpe: 'targetRpe',
   progressionTarget: 'progressionTarget',
@@ -3096,6 +3173,7 @@ export type ExerciseSessionScalarFieldEnum = (typeof ExerciseSessionScalarFieldE
 
 
 export const SetLogScalarFieldEnum = {
+  trainingObservation: 'trainingObservation',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   actualDurationSeconds: 'actualDurationSeconds',
@@ -3307,6 +3385,20 @@ export const ProgrammeDraftScalarFieldEnum = {
 } as const
 
 export type ProgrammeDraftScalarFieldEnum = (typeof ProgrammeDraftScalarFieldEnum)[keyof typeof ProgrammeDraftScalarFieldEnum]
+
+
+export const CoachingUsageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  model: 'model',
+  microUsd: 'microUsd',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  createdAt: 'createdAt'
+} as const
+
+export type CoachingUsageScalarFieldEnum = (typeof CoachingUsageScalarFieldEnum)[keyof typeof CoachingUsageScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3971,6 +4063,7 @@ export type GlobalOmitConfig = {
   catalogueOperation?: Prisma.CatalogueOperationOmit
   exerciseDuplicateDismissal?: Prisma.ExerciseDuplicateDismissalOmit
   programmeDraft?: Prisma.ProgrammeDraftOmit
+  coachingUsage?: Prisma.CoachingUsageOmit
 }
 
 /* Types for Logging */

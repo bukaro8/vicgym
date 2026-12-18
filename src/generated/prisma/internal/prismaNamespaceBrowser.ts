@@ -81,7 +81,8 @@ export const ModelName = {
   BulkExerciseSource: 'BulkExerciseSource',
   CatalogueOperation: 'CatalogueOperation',
   ExerciseDuplicateDismissal: 'ExerciseDuplicateDismissal',
-  ProgrammeDraft: 'ProgrammeDraft'
+  ProgrammeDraft: 'ProgrammeDraft',
+  CoachingUsage: 'CoachingUsage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -101,6 +102,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 
 export const AppSettingsScalarFieldEnum = {
+  trainingSettings: 'trainingSettings',
   exercisePreferences: 'exercisePreferences',
   userId: 'userId',
   activeProgramId: 'activeProgramId',
@@ -341,6 +343,7 @@ export type WorkoutDayScalarFieldEnum = (typeof WorkoutDayScalarFieldEnum)[keyof
 
 
 export const WorkoutExerciseScalarFieldEnum = {
+  trainingPrescription: 'trainingPrescription',
   preferPlannedLoad: 'preferPlannedLoad',
   targetRpe: 'targetRpe',
   progressionTarget: 'progressionTarget',
@@ -416,6 +419,7 @@ export type ExerciseSessionScalarFieldEnum = (typeof ExerciseSessionScalarFieldE
 
 
 export const SetLogScalarFieldEnum = {
+  trainingObservation: 'trainingObservation',
   measurementType: 'measurementType',
   targetDurationSeconds: 'targetDurationSeconds',
   actualDurationSeconds: 'actualDurationSeconds',
@@ -627,6 +631,20 @@ export const ProgrammeDraftScalarFieldEnum = {
 } as const
 
 export type ProgrammeDraftScalarFieldEnum = (typeof ProgrammeDraftScalarFieldEnum)[keyof typeof ProgrammeDraftScalarFieldEnum]
+
+
+export const CoachingUsageScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  month: 'month',
+  model: 'model',
+  microUsd: 'microUsd',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  createdAt: 'createdAt'
+} as const
+
+export type CoachingUsageScalarFieldEnum = (typeof CoachingUsageScalarFieldEnum)[keyof typeof CoachingUsageScalarFieldEnum]
 
 
 export const SortOrder = {

@@ -8,6 +8,9 @@ import {
   memberAction,
 } from "../src/server/member-programme";
 import { memberPreferences } from "../src/server/member-preferences";
+import { prepareTrainingInsights } from "../src/server/training-insights";
+import { readTrainingSettings } from "../src/lib/training-config";
+import type { OfflineExercise } from "../src/lib/offline-types";
 import { startWorkout } from "../src/server/workouts";
 import { replayOfflineMutations } from "../src/server/sync";
 import type { AuthenticatedUser } from "../src/lib/authorization";
@@ -92,11 +95,16 @@ export async function checkMemberProgramme(
     });
   const offline = await readWorkout();
   const options = await changeMemberProgramme(db, member, {
-    action: "options", versionId: version.id, daySlug: "a", exerciseId: source.id,
+    action: "options",
+    versionId: version.id,
+    daySlug: "a",
+    exerciseId: source.id,
   });
   assert.equal(options.days?.length, 2);
-  assert(options.alternatives?.some(e => e.id === replacement.id && e.similar));
-  assert(!options.alternatives?.some(e => e.id === second.id));
+  assert(
+    options.alternatives?.some((e) => e.id === replacement.id && e.similar),
+  );
+  assert(!options.alternatives?.some((e) => e.id === second.id));
   const input = memberAction.parse({
     action: "apply",
     versionId: version.id,
@@ -203,6 +211,7 @@ export async function checkMemberProgramme(
             loadValue: 9,
             loadTrackingType: e.loadTrackingTypeSnapshot,
             completedAt,
+            observation: { kind: "WORKING", rir: 2, discomfort: "NONE" },
           })),
         })),
       },
@@ -216,6 +225,10 @@ export async function checkMemberProgramme(
   );
   const historical = await readWorkout();
   assert.equal(historical.status, "COMPLETED");
+  assert.deepEqual(
+    historical.exerciseSessions[0].setLogs[0].trainingObservation,
+    { kind: "WORKING", rir: 2, discomfort: "NONE" },
+  );
   await changeMemberProgramme(
     db,
     member,
@@ -234,6 +247,133 @@ export async function checkMemberProgramme(
     [1, 2],
   );
   assert.deepEqual(await readWorkout(), historical);
+  // Replay observations from completed workouts through the same service used by the PWA.
+  const slot = removed.days[0].workoutExercises[0];
+  const trainingSettings = readTrainingSettings({
+    exercises: [
+      {
+        exerciseId: slot.exerciseId,
+        revisionId: slot.exerciseRevisionId,
+        minReps: 8,
+        maxReps: 12,
+        pattern: "STRAIGHT",
+        loads: [7, 9, 10],
+      },
+    ],
+  });
+  await db.appSettings.update({
+    where: { userId: member.id },
+    data: { trainingSettings },
+  });
+  for (const offset of [5, 3]) {
+    const startedAt = new Date(Date.now() - offset * 86400000);
+    const endedAt = new Date(startedAt.getTime() + 300000);
+    await db.workoutSession.create({
+      data: {
+        userId: member.id,
+        programVersionId: removed.id,
+        workoutDayId: removed.days[0].id,
+        workoutDayNameSnapshot: removed.days[0].name,
+        status: "COMPLETED",
+        startedAt,
+        completedAt: endedAt,
+        exerciseSessions: {
+          create: {
+            exerciseId: slot.exerciseId,
+            exerciseRevisionId: slot.exerciseRevisionId,
+            position: slot.position,
+            exerciseNameSnapshot: slot.exercise.name,
+            plannedSets: slot.sets,
+            targetReps: 12,
+            restSeconds: slot.restSeconds,
+            autoRest: true,
+            loadTrackingTypeSnapshot: slot.loadTrackingTypeSnapshot,
+            loadEntryModeSnapshot: slot.loadEntryModeSnapshot,
+            setLogs: {
+              create: [1, 2].map((setNumber) => ({
+                setNumber,
+                targetReps: 12,
+                actualReps: 12,
+                loadValue: 9,
+                loadTrackingType: slot.loadTrackingTypeSnapshot,
+                effort: "MODERATE",
+                completedAt: endedAt,
+                trainingObservation: {
+                  kind: "WORKING",
+                  rir: 2,
+                  discomfort: "NONE",
+                },
+              })),
+            },
+          },
+        },
+      },
+    });
+  }
+  const target = {
+    exerciseId: slot.exerciseId,
+    exerciseRevisionId: slot.exerciseRevisionId,
+    loadTrackingType: slot.loadTrackingTypeSnapshot,
+    loadEntryMode: slot.loadEntryModeSnapshot,
+    measurementType: slot.measurementType,
+    position: slot.position,
+    precedingSets: 0,
+    plannedSets: slot.sets,
+    restSeconds: slot.restSeconds,
+  } as OfflineExercise;
+  await prepareTrainingInsights(db, member.id, [target], trainingSettings);
+  assert.equal(target.progression?.sets[0].load, 10);
+  const command = memberAction.parse({
+    action: "progression",
+    exerciseId: slot.exerciseId,
+    daySlug: removed.days[0].slug,
+    versionId: removed.id,
+    confirmation: "CHANGE_FUTURE_WORKOUTS",
+    restSeconds: slot.restSeconds,
+    prescription: {
+      pattern: "STRAIGHT",
+      sets: [1, 2].map((number) => ({ number, load: 10, work: 8 })),
+    },
+  });
+  await assert.rejects(
+    () => changeMemberProgramme(db, other, command),
+    /active plan changed/,
+  );
+  await assert.rejects(
+    () =>
+      changeMemberProgramme(
+        db,
+        member,
+        memberAction.parse({
+          ...command,
+          prescription: {
+            pattern: "STRAIGHT",
+            sets: [{ number: 1, load: 15, work: 8 }],
+          },
+        }),
+      ),
+    /recommendation changed/,
+  );
+  const persistent = await changeMemberProgramme(db, member, command);
+  assert.equal(persistent.versionNumber, removed.versionNumber + 1);
+  assert.deepEqual(await readWorkout(), historical);
+  const nextVersion = (await getActiveProgramme(db, member.id))!.activeVersion!;
+  const future = await startWorkout(db, member.id, nextVersion.days[0].id);
+  const futureSlot = await db.exerciseSession.findFirstOrThrow({
+    where: { workoutSessionId: future.id },
+    include: { setLogs: true },
+  });
+  assert.deepEqual(
+    futureSlot.setLogs.map((s) => Number(s.loadValue)),
+    [10, 10],
+  );
+  assert.deepEqual(
+    futureSlot.setLogs.map((s) => s.targetReps),
+    [8, 8],
+  );
+  console.log(
+    "Verified deterministic replay, stale and forged target rejection, immutable publication and next-workout set targets.",
+  );
   console.log(
     "Verified member-only replacements, scoped removal, coaching exclusions, immutable history and offline replay.",
   );

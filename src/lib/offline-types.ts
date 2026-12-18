@@ -1,4 +1,9 @@
+import type { Progression } from "./progression";
+import type { SetObservation } from "./training-config";
+import type { TrainingInsights } from "./training-performance";
+
 export type OfflineSet = {
+  observation?: SetObservation;
   measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null; actualDurationSeconds?: number | null;
   effort?: import("@/lib/set-effort").SetEffortValue | null;
   id: string;
@@ -14,6 +19,7 @@ export type OfflineSet = {
 };
 
 export type OfflineExercise = {
+  precedingSets?: number;
   repMode?: "TOTAL" | "PER_SIDE";
   targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null;
   measurementType?: "REPETITIONS" | "DURATION"; targetDurationSeconds?: number | null;
@@ -35,10 +41,16 @@ export type OfflineExercise = {
   videoPath?: string | null;
   sets: OfflineSet[];
   previousPerformance?: string[];
+  insights?: TrainingInsights;
+  progression?: Progression;
+  deload?: boolean;
 };
 
 export type OfflineCatalogueExercise = {
   previousPerformance?: string[];
+  insights?: TrainingInsights;
+  progression?: Progression;
+  deload?: boolean;
   repMode?: "TOTAL" | "PER_SIDE";
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;
   exerciseRevisionId?: string | null;

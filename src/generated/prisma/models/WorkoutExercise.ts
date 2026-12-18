@@ -97,6 +97,7 @@ export type WorkoutExerciseMaxAggregateOutputType = {
 }
 
 export type WorkoutExerciseCountAggregateOutputType = {
+  trainingPrescription: number
   preferPlannedLoad: number
   targetRpe: number
   progressionTarget: number
@@ -193,6 +194,7 @@ export type WorkoutExerciseMaxAggregateInputType = {
 }
 
 export type WorkoutExerciseCountAggregateInputType = {
+  trainingPrescription?: true
   preferPlannedLoad?: true
   targetRpe?: true
   progressionTarget?: true
@@ -304,6 +306,7 @@ export type WorkoutExerciseGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 export type WorkoutExerciseGroupByOutputType = {
+  trainingPrescription: runtime.JsonValue | null
   preferPlannedLoad: boolean
   targetRpe: number | null
   progressionTarget: string | null
@@ -351,6 +354,7 @@ export type WorkoutExerciseWhereInput = {
   AND?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
   OR?: Prisma.WorkoutExerciseWhereInput[]
   NOT?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
+  trainingPrescription?: Prisma.JsonNullableFilter<"WorkoutExercise">
   preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
   progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
@@ -378,6 +382,7 @@ export type WorkoutExerciseWhereInput = {
 }
 
 export type WorkoutExerciseOrderByWithRelationInput = {
+  trainingPrescription?: Prisma.SortOrderInput | Prisma.SortOrder
   preferPlannedLoad?: Prisma.SortOrder
   targetRpe?: Prisma.SortOrderInput | Prisma.SortOrder
   progressionTarget?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -411,6 +416,7 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
   OR?: Prisma.WorkoutExerciseWhereInput[]
   NOT?: Prisma.WorkoutExerciseWhereInput | Prisma.WorkoutExerciseWhereInput[]
+  trainingPrescription?: Prisma.JsonNullableFilter<"WorkoutExercise">
   preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
   progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
@@ -437,6 +443,7 @@ export type WorkoutExerciseWhereUniqueInput = Prisma.AtLeast<{
 }, "id" | "workoutDayId_position" | "workoutDayId_exerciseId">
 
 export type WorkoutExerciseOrderByWithAggregationInput = {
+  trainingPrescription?: Prisma.SortOrderInput | Prisma.SortOrder
   preferPlannedLoad?: Prisma.SortOrder
   targetRpe?: Prisma.SortOrderInput | Prisma.SortOrder
   progressionTarget?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -469,6 +476,7 @@ export type WorkoutExerciseScalarWhereWithAggregatesInput = {
   AND?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput | Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
   OR?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WorkoutExerciseScalarWhereWithAggregatesInput | Prisma.WorkoutExerciseScalarWhereWithAggregatesInput[]
+  trainingPrescription?: Prisma.JsonNullableWithAggregatesFilter<"WorkoutExercise">
   preferPlannedLoad?: Prisma.BoolWithAggregatesFilter<"WorkoutExercise"> | boolean
   targetRpe?: Prisma.FloatNullableWithAggregatesFilter<"WorkoutExercise"> | number | null
   progressionTarget?: Prisma.StringNullableWithAggregatesFilter<"WorkoutExercise"> | string | null
@@ -493,6 +501,7 @@ export type WorkoutExerciseScalarWhereWithAggregatesInput = {
 }
 
 export type WorkoutExerciseCreateInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -517,6 +526,7 @@ export type WorkoutExerciseCreateInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -541,6 +551,7 @@ export type WorkoutExerciseUncheckedCreateInput = {
 }
 
 export type WorkoutExerciseUpdateInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -565,6 +576,7 @@ export type WorkoutExerciseUpdateInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -589,6 +601,7 @@ export type WorkoutExerciseUncheckedUpdateInput = {
 }
 
 export type WorkoutExerciseCreateManyInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -613,6 +626,7 @@ export type WorkoutExerciseCreateManyInput = {
 }
 
 export type WorkoutExerciseUpdateManyMutationInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -634,6 +648,7 @@ export type WorkoutExerciseUpdateManyMutationInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -678,6 +693,7 @@ export type WorkoutExerciseWorkoutDayIdExerciseIdCompoundUniqueInput = {
 }
 
 export type WorkoutExerciseCountOrderByAggregateInput = {
+  trainingPrescription?: Prisma.SortOrder
   preferPlannedLoad?: Prisma.SortOrder
   targetRpe?: Prisma.SortOrder
   progressionTarget?: Prisma.SortOrder
@@ -914,6 +930,7 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionNestedInput
 }
 
 export type WorkoutExerciseCreateWithoutExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -937,6 +954,7 @@ export type WorkoutExerciseCreateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -989,6 +1007,7 @@ export type WorkoutExerciseScalarWhereInput = {
   AND?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
   OR?: Prisma.WorkoutExerciseScalarWhereInput[]
   NOT?: Prisma.WorkoutExerciseScalarWhereInput | Prisma.WorkoutExerciseScalarWhereInput[]
+  trainingPrescription?: Prisma.JsonNullableFilter<"WorkoutExercise">
   preferPlannedLoad?: Prisma.BoolFilter<"WorkoutExercise"> | boolean
   targetRpe?: Prisma.FloatNullableFilter<"WorkoutExercise"> | number | null
   progressionTarget?: Prisma.StringNullableFilter<"WorkoutExercise"> | string | null
@@ -1013,6 +1032,7 @@ export type WorkoutExerciseScalarWhereInput = {
 }
 
 export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1036,6 +1056,7 @@ export type WorkoutExerciseCreateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1085,6 +1106,7 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseCreateWithoutExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1108,6 +1130,7 @@ export type WorkoutExerciseCreateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedCreateWithoutExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1157,6 +1180,7 @@ export type WorkoutExerciseUpdateManyWithWhereWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseCreateManyExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1180,6 +1204,7 @@ export type WorkoutExerciseCreateManyExerciseInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1203,6 +1228,7 @@ export type WorkoutExerciseUpdateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1226,6 +1252,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1249,6 +1276,7 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseInput = {
 }
 
 export type WorkoutExerciseCreateManyWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1272,6 +1300,7 @@ export type WorkoutExerciseCreateManyWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1295,6 +1324,7 @@ export type WorkoutExerciseUpdateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1318,6 +1348,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1341,6 +1372,7 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutWorkoutDayInput = {
 }
 
 export type WorkoutExerciseCreateManyExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: boolean
   targetRpe?: number | null
   progressionTarget?: string | null
@@ -1364,6 +1396,7 @@ export type WorkoutExerciseCreateManyExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUpdateWithoutExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1387,6 +1420,7 @@ export type WorkoutExerciseUpdateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1410,6 +1444,7 @@ export type WorkoutExerciseUncheckedUpdateWithoutExerciseRevisionInput = {
 }
 
 export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput = {
+  trainingPrescription?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   preferPlannedLoad?: Prisma.BoolFieldUpdateOperationsInput | boolean
   targetRpe?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   progressionTarget?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1435,6 +1470,7 @@ export type WorkoutExerciseUncheckedUpdateManyWithoutExerciseRevisionInput = {
 
 
 export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingPrescription?: boolean
   preferPlannedLoad?: boolean
   targetRpe?: boolean
   progressionTarget?: boolean
@@ -1462,6 +1498,7 @@ export type WorkoutExerciseSelect<ExtArgs extends runtime.Types.Extensions.Inter
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingPrescription?: boolean
   preferPlannedLoad?: boolean
   targetRpe?: boolean
   progressionTarget?: boolean
@@ -1489,6 +1526,7 @@ export type WorkoutExerciseSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  trainingPrescription?: boolean
   preferPlannedLoad?: boolean
   targetRpe?: boolean
   progressionTarget?: boolean
@@ -1516,6 +1554,7 @@ export type WorkoutExerciseSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 }, ExtArgs["result"]["workoutExercise"]>
 
 export type WorkoutExerciseSelectScalar = {
+  trainingPrescription?: boolean
   preferPlannedLoad?: boolean
   targetRpe?: boolean
   progressionTarget?: boolean
@@ -1539,7 +1578,7 @@ export type WorkoutExerciseSelectScalar = {
   exerciseRevisionId?: boolean
 }
 
-export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"preferPlannedLoad" | "targetRpe" | "progressionTarget" | "coachingNotes" | "measurementType" | "targetDurationSeconds" | "id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["workoutExercise"]>
+export type WorkoutExerciseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"trainingPrescription" | "preferPlannedLoad" | "targetRpe" | "progressionTarget" | "coachingNotes" | "measurementType" | "targetDurationSeconds" | "id" | "workoutDayId" | "exerciseId" | "position" | "sets" | "targetReps" | "plannedWeightKg" | "plannedLoadValue" | "loadTrackingTypeSnapshot" | "loadEntryModeSnapshot" | "restSeconds" | "autoRest" | "createdAt" | "updatedAt" | "exerciseRevisionId", ExtArgs["result"]["workoutExercise"]>
 export type WorkoutExerciseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workoutDay?: boolean | Prisma.WorkoutDayDefaultArgs<ExtArgs>
   exercise?: boolean | Prisma.ExerciseDefaultArgs<ExtArgs>
@@ -1564,6 +1603,7 @@ export type $WorkoutExercisePayload<ExtArgs extends runtime.Types.Extensions.Int
     exerciseRevision: Prisma.$ExerciseRevisionPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    trainingPrescription: runtime.JsonValue | null
     preferPlannedLoad: boolean
     targetRpe: number | null
     progressionTarget: string | null
@@ -1668,8 +1708,8 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    * // Get first 10 WorkoutExercises
    * const workoutExercises = await prisma.workoutExercise.findMany({ take: 10 })
    * 
-   * // Only select the `preferPlannedLoad`
-   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.findMany({ select: { preferPlannedLoad: true } })
+   * // Only select the `trainingPrescription`
+   * const workoutExerciseWithTrainingPrescriptionOnly = await prisma.workoutExercise.findMany({ select: { trainingPrescription: true } })
    * 
    */
   findMany<T extends WorkoutExerciseFindManyArgs>(args?: Prisma.SelectSubset<T, WorkoutExerciseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkoutExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1713,9 +1753,9 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Create many WorkoutExercises and only return the `preferPlannedLoad`
-   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.createManyAndReturn({
-   *   select: { preferPlannedLoad: true },
+   * // Create many WorkoutExercises and only return the `trainingPrescription`
+   * const workoutExerciseWithTrainingPrescriptionOnly = await prisma.workoutExercise.createManyAndReturn({
+   *   select: { trainingPrescription: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -1804,9 +1844,9 @@ export interface WorkoutExerciseDelegate<ExtArgs extends runtime.Types.Extension
    *   ]
    * })
    * 
-   * // Update zero or more WorkoutExercises and only return the `preferPlannedLoad`
-   * const workoutExerciseWithPreferPlannedLoadOnly = await prisma.workoutExercise.updateManyAndReturn({
-   *   select: { preferPlannedLoad: true },
+   * // Update zero or more WorkoutExercises and only return the `trainingPrescription`
+   * const workoutExerciseWithTrainingPrescriptionOnly = await prisma.workoutExercise.updateManyAndReturn({
+   *   select: { trainingPrescription: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -2011,6 +2051,7 @@ export interface Prisma__WorkoutExerciseClient<T, Null = never, ExtArgs extends 
  * Fields of the WorkoutExercise model
  */
 export interface WorkoutExerciseFieldRefs {
+  readonly trainingPrescription: Prisma.FieldRef<"WorkoutExercise", 'Json'>
   readonly preferPlannedLoad: Prisma.FieldRef<"WorkoutExercise", 'Boolean'>
   readonly targetRpe: Prisma.FieldRef<"WorkoutExercise", 'Float'>
   readonly progressionTarget: Prisma.FieldRef<"WorkoutExercise", 'String'>

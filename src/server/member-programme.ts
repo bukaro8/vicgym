@@ -1,3 +1,10 @@
+import {
+  readObservation,
+  readTrainingSettings,
+  trainingPrescription,
+} from "@/lib/training-config";
+import { prepareTrainingInsights } from "./training-insights";
+import type { OfflineExercise } from "@/lib/offline-types";
 import { z } from "zod";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { AuthenticatedUser } from "@/lib/authorization";
@@ -38,6 +45,14 @@ export const memberAction = z.discriminatedUnion("action", [
   slot.extend({ action: z.literal("options") }).strict(),
   slot
     .extend({
+      action: z.literal("progression"),
+      prescription: trainingPrescription,
+      restSeconds: z.number().int().min(0).max(3600),
+      confirmation: z.literal("CHANGE_FUTURE_WORKOUTS"),
+    })
+    .strict(),
+  slot
+    .extend({
       action: z.literal("apply"),
       allDays: z.boolean(),
       exclude: z.boolean(),
@@ -47,6 +62,34 @@ export const memberAction = z.discriminatedUnion("action", [
     })
     .strict(),
 ]);
+
+type ProgrammeSlot = NonNullable<
+  NonNullable<Awaited<ReturnType<typeof getActiveProgramme>>>["activeVersion"]
+>["days"][number]["workoutExercises"][number];
+function copySlot(
+  item: ProgrammeSlot,
+): Prisma.WorkoutExerciseUncheckedCreateWithoutWorkoutDayInput {
+  return {
+    position: item.position,
+    trainingPrescription: item.trainingPrescription ?? Prisma.DbNull,
+    exerciseId: item.exerciseId,
+    exerciseRevisionId: item.exerciseRevisionId,
+    sets: item.sets,
+    targetReps: item.targetReps,
+    measurementType: item.measurementType,
+    targetDurationSeconds: item.targetDurationSeconds,
+    plannedWeightKg: item.plannedWeightKg,
+    plannedLoadValue: item.plannedLoadValue,
+    preferPlannedLoad: item.preferPlannedLoad,
+    loadTrackingTypeSnapshot: item.loadTrackingTypeSnapshot,
+    loadEntryModeSnapshot: item.loadEntryModeSnapshot,
+    restSeconds: item.restSeconds,
+    autoRest: item.autoRest,
+    targetRpe: item.targetRpe,
+    coachingNotes: item.coachingNotes,
+    progressionTarget: item.progressionTarget,
+  };
+}
 
 export async function changeMemberProgramme(
   db: PrismaClient,
@@ -96,6 +139,135 @@ export async function changeMemberProgramme(
       );
       if (!selected || !original)
         throw new MemberConflict("This exercise is no longer on that day.");
+
+      if (input.action === "progression") {
+        const profile = await tx.onboardingProfile.findUnique({
+          where: { userId },
+        });
+        const current = await tx.exercise.findUnique({
+          where: { id: original.exerciseId },
+          include: {
+            requiredEquipment: { include: { equipment: true } },
+            equipment: true,
+          },
+        });
+        if (
+          !current?.active ||
+          current.deletedAt ||
+          current.mergedIntoId ||
+          excluded.includes(current.id) ||
+          current.currentRevisionId !== original.exerciseRevisionId ||
+          current.equipment?.available === false ||
+          current.requiredEquipment.some((r) => !r.equipment.available) ||
+          !permitsCoachingExercise(profile, current.id, [
+            ...current.requiredEquipment.map((r) => r.equipmentId),
+            ...(current.equipmentId ? [current.equipmentId] : []),
+          ])
+        )
+          throw new MemberConflict(
+            "The exercise or equipment is no longer eligible for progression.",
+          );
+        const inProgress = await tx.setLog.findMany({
+          where: {
+            completedAt: { not: null },
+            exerciseSession: {
+              exerciseId: original.exerciseId,
+              workoutSession: { userId, status: "IN_PROGRESS" },
+            },
+          },
+          select: { trainingObservation: true },
+        });
+        if (
+          inProgress.some((set) => {
+            const discomfort = readObservation(
+              set.trainingObservation,
+            )?.discomfort;
+            return discomfort && discomfort !== "NONE";
+          })
+        )
+          throw new MemberConflict(
+            "Discomfort was recorded in your current workout. Pause progression for this exercise.",
+          );
+        const settings = await tx.appSettings.findUnique({
+          where: { userId },
+          select: { trainingSettings: true },
+        });
+        const target = {
+          exerciseId: original.exerciseId,
+          exerciseRevisionId: original.exerciseRevisionId,
+          measurementType: original.measurementType,
+          loadTrackingType: original.loadTrackingTypeSnapshot,
+          loadEntryMode: original.loadEntryModeSnapshot,
+          precedingSets: selected.workoutExercises
+            .filter((e) => e.position < original.position)
+            .reduce((total, e) => total + e.sets, 0),
+          position: original.position,
+          restSeconds: original.restSeconds,
+          plannedSets: original.sets,
+        } as OfflineExercise;
+        await prepareTrainingInsights(
+          tx,
+          userId,
+          [target],
+          readTrainingSettings(settings?.trainingSettings),
+        );
+        const proposal = target.progression;
+        const confirmed = proposal?.sets.filter((e) => e.applicable);
+        const expected = confirmed?.map(({ number, load, work }) => ({
+          number,
+          load,
+          work,
+        }));
+        if (
+          !proposal ||
+          !expected?.length ||
+          proposal.pattern !== input.prescription.pattern ||
+          JSON.stringify(expected) !==
+            JSON.stringify(input.prescription.sets) ||
+          (proposal.rest ?? original.restSeconds) !== input.restSeconds
+        )
+          throw new MemberConflict(
+            "The recommendation changed. Reopen your workout online to review it.",
+          );
+        const latest = await tx.programVersion.findFirstOrThrow({
+          where: { programId: program.id },
+          orderBy: { versionNumber: "desc" },
+        });
+        const next = await tx.programVersion.create({
+          data: {
+            programId: program.id,
+            versionNumber: latest.versionNumber + 1,
+            source: "MANUAL",
+            nameSnapshot: version.nameSnapshot ?? program.name,
+            notes: version.notes,
+            weeklySchedule: version.weeklySchedule ?? Prisma.DbNull,
+            days: {
+              create: version.days.map((day) => ({
+                name: day.name,
+                slug: day.slug,
+                rotationOrder: day.rotationOrder,
+                workoutExercises: {
+                  create: day.workoutExercises.map((item) => {
+                    const copy = copySlot(item);
+                    return item.id === original.id
+                      ? {
+                          ...copy,
+                          trainingPrescription: input.prescription,
+                          restSeconds: input.restSeconds,
+                        }
+                      : copy;
+                  }),
+                },
+              })),
+            },
+          },
+        });
+        await tx.workoutProgram.update({
+          where: { id: program.id, userId, activeVersionId: version.id },
+          data: { activeVersionId: next.id },
+        });
+        return { versionNumber: next.versionNumber };
+      }
 
       const profile = await tx.onboardingProfile.findUnique({
         where: { userId },
@@ -258,25 +430,7 @@ export async function changeMemberProgramme(
                         loadEntryModeSnapshot: exercise.loadEntryMode,
                       };
                     }
-                    return {
-                      position,
-                      exerciseId: item.exerciseId,
-                      exerciseRevisionId: item.exerciseRevisionId,
-                      sets: item.sets,
-                      targetReps: item.targetReps,
-                      measurementType: item.measurementType,
-                      targetDurationSeconds: item.targetDurationSeconds,
-                      plannedWeightKg: item.plannedWeightKg,
-                      plannedLoadValue: item.plannedLoadValue,
-                      preferPlannedLoad: item.preferPlannedLoad,
-                      loadTrackingTypeSnapshot: item.loadTrackingTypeSnapshot,
-                      loadEntryModeSnapshot: item.loadEntryModeSnapshot,
-                      restSeconds: item.restSeconds,
-                      autoRest: item.autoRest,
-                      targetRpe: item.targetRpe,
-                      coachingNotes: item.coachingNotes,
-                      progressionTarget: item.progressionTarget,
-                    };
+                    return { ...copySlot(item), position };
                   }),
               },
             })),

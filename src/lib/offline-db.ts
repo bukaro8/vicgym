@@ -1,3 +1,4 @@
+import { refreshWorkoutMedia } from "./workout-media";
 import type { OfflineMutation, OfflineTimer, OfflineWorkout } from "@/lib/offline-types";
 import { cardioDurationSeconds } from "@/lib/cardio";
 
@@ -72,6 +73,26 @@ export async function updateOfflineWorkout(id: string, update: (workout: Offline
     let next: OfflineWorkout;
     try { next = update(current); } catch (error) { tx.abort(); await done.catch(() => undefined); throw error; }
     tx.objectStore(WORKOUTS).put(next); await done; return next;
+  } finally { db.close(); }
+}
+
+/** Install the server snapshot only when there are no newer local edits or pending mutations. */
+export async function prepareOfflineWorkout(snapshot: OfflineWorkout) {
+  const db = await openOfflineDb();
+  try {
+    const tx = db.transaction([WORKOUTS, OUTBOX], "readwrite");
+    const done = transactionDone(tx);
+    const workouts = tx.objectStore(WORKOUTS);
+    const [local, queue] = await Promise.all([
+      request(workouts.get(snapshot.id)) as Promise<OfflineWorkout | undefined>,
+      request(tx.objectStore(OUTBOX).getAll()) as Promise<OfflineMutation[]>,
+    ]);
+    const keepLocal = local && (local.status === "COMPLETED" ||
+      local.updatedAt > snapshot.updatedAt || queue.some(mutation => mutation.sessionId === snapshot.id));
+    const next = keepLocal ? refreshWorkoutMedia(local, snapshot) : snapshot;
+    workouts.put(next);
+    await done;
+    return next;
   } finally { db.close(); }
 }
 

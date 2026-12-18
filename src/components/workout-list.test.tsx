@@ -1,4 +1,7 @@
 import "fake-indexeddb/auto";
+import { analyseTraining } from "@/lib/training-performance";
+import { getOfflineTimer } from "@/lib/offline-db";
+import { saveSetLocally } from "@/lib/offline-workout";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -146,4 +149,40 @@ it("labels per-side repetitions and additional weight without requesting a fixed
  configureOfflineOwner("test-user");await clearPrivateOfflineData();await putOfflineWorkout(corrected);
  render(<WorkoutList sessionId="workout"/>);const card=within(await screen.findByRole("article",{name:"Single-leg test"}));fireEvent.click(card.getByRole("button",{name:"Log sets"}));
  expect(card.getByLabelText("Set 1 additional weight (kg)")).toBeInTheDocument();expect(card.getByLabelText("Set 1 reps per side")).toBeInTheDocument();expect(card.queryByLabelText(/machine level/i)).not.toBeInTheDocument();
+});
+
+it("opens cached insights and returns to the same unfinished set while rest continues", async () => {
+  configureOfflineOwner("test-user");
+  await clearPrivateOfflineData();
+  const offline = structuredClone(snapshot);
+  const exercise = offline.exercises[0];
+  exercise.plannedSets = 2;
+  exercise.autoRest = true;
+  exercise.sets.push({...exercise.sets[0],id:"second-set",setNumber:2});
+  exercise.insights = analyseTraining([{date:"2026-10-02T10:00:00Z",sets:[{number:1,load:8,work:12,effort:"EASY"}]}],"2026-10-06T10:00:00Z");
+  await putOfflineWorkout(offline);
+  await saveSetLocally({sessionId:offline.id,exerciseSessionId:exercise.id,setId:"set-0",actualReps:10,loadValue:8,completed:true});
+  const running = await getOfflineTimer();
+  expect(running).not.toBeNull();
+
+  const user=userEvent.setup();
+  render(<WorkoutList sessionId={offline.id}/>);
+  const card=within(await screen.findByRole("article",{name:"First exercise"}));
+  await user.click(card.getByRole("button",{name:"Log sets"}));
+  const field = card.getByLabelText("Set 2 reps");
+  await user.clear(field);
+  await user.type(field,"9");
+  const dialog=card.getByText("Exercise insights").closest("dialog")!;
+  dialog.showModal=()=>{dialog.open=true;};
+  dialog.close=()=>{dialog.open=false;fireEvent(dialog,new Event("close"));};
+  const button=card.getByRole("button",{name:"Insights"});
+  await user.click(button);
+  expect(within(dialog).getByText(/Set 1 · 8 kg per dumbbell · 12 reps/)).toBeInTheDocument();
+  await user.click(within(dialog).getByRole("button",{name:"4 weeks"}));
+  expect(within(dialog).getByRole("button",{name:"4 weeks"})).toHaveAttribute("aria-pressed","true");
+  await user.click(within(dialog).getByRole("button",{name:"Close insights"}));
+  expect(button).toHaveFocus();
+  expect(field).toHaveValue(9);
+  expect(push).not.toHaveBeenCalled();
+  expect(await getOfflineTimer()).toEqual(running);
 });
