@@ -20,7 +20,7 @@ const outputShape = z
   })
   .strict();
 const outputEnvelope = z.object({
-  status: z.literal("completed"),
+  status: z.string(),
   output: z.array(
     z.object({
       content: z
@@ -77,6 +77,48 @@ export class CoachingUnavailable extends Error {
   }
 }
 
+async function providerFailure(response: Response) {
+  // OpenAI can return explanatory text containing details about the account.
+  // Use only recognised error codes and never forward its body.
+  const body = response.headers
+    .get("content-type")
+    ?.includes("application/json")
+    ? await response.json().catch(() => null)
+    : null;
+  switch (body?.error?.code) {
+    case "model_not_found":
+    case "unsupported_model":
+      return new CoachingUnavailable(
+        "The configured AI model is unavailable to this OpenAI project. Ask your administrator to check model access.",
+        503,
+      );
+    case "insufficient_quota":
+      return new CoachingUnavailable(
+        "The OpenAI project has exhausted its quota. Ask your administrator to check billing and project limits.",
+        503,
+      );
+  }
+  if (response.status === 401 || response.status === 403)
+    return new CoachingUnavailable(
+      "OpenAI rejected the server credentials or permissions. Ask your administrator to check the API key and project access.",
+      503,
+    );
+  if (response.status === 429)
+    return new CoachingUnavailable(
+      "OpenAI is rate limiting coaching requests. Try again in a moment.",
+      429,
+    );
+  if (response.status >= 500)
+    return new CoachingUnavailable(
+      "OpenAI is temporarily unavailable. Try again later.",
+      502,
+    );
+  return new CoachingUnavailable(
+    "OpenAI rejected the coaching request. Ask your administrator to check the coaching configuration.",
+    502,
+  );
+}
+
 export async function requestTrainingCoaching(
   db: PrismaClient,
   userId: string,
@@ -88,12 +130,17 @@ export async function requestTrainingCoaching(
     now?: Date;
   } = {},
 ) {
-  const key = options.apiKey ?? process.env.OPENAI_API_KEY;
+  const key = (options.apiKey ?? process.env.OPENAI_API_KEY)?.trim();
   const model =
     options.model ?? process.env.OPENAI_TRAINING_MODEL ?? "gpt-6-luna";
-  if (!key || !Object.hasOwn(models, model))
+  if (!key)
     throw new CoachingUnavailable(
       "AI coaching is unavailable. Your training report and workout tools are available.",
+      503,
+    );
+  if (!Object.hasOwn(models, model))
+    throw new CoachingUnavailable(
+      "The configured AI model is unsupported by VicGym. Ask your administrator to check the model setting.",
       503,
     );
   const rates = models[model as Model];
@@ -196,10 +243,16 @@ export async function requestTrainingCoaching(
           reasoning: { effort: "low" },
           text: { format: responseFormat },
         }),
+        redirect: "error",
         signal: AbortSignal.timeout(25000),
       },
     );
-    if (!response.ok) throw new Error("provider response");
+    if (!response.ok) throw await providerFailure(response);
+    if (!response.headers.get("content-type")?.includes("application/json"))
+      throw new CoachingUnavailable(
+        "OpenAI returned an unexpected response. Try again later.",
+        502,
+      );
     const parsed = outputEnvelope.parse(await response.json());
     const { input_tokens, output_tokens } = parsed.usage;
     await db.coachingUsage.update({
@@ -212,14 +265,28 @@ export async function requestTrainingCoaching(
         outputTokens: output_tokens,
       },
     });
+    if (parsed.status !== "completed")
+      throw new CoachingUnavailable(
+        "OpenAI did not finish the coaching response. Try a shorter question.",
+        502,
+      );
     const parts = parsed.output
       .flatMap((o) => o.content ?? [])
       .filter((p) => p.type === "output_text");
     if (parts.length !== 1 || !parts[0].text)
       throw new Error("response missing text");
     return outputShape.parse(JSON.parse(parts[0].text));
-  } catch {
+  } catch (error) {
     // Unknown charges keep their full reservation. No automatic retry can spend twice.
+    if (error instanceof CoachingUnavailable) throw error;
+    if (
+      error instanceof Error &&
+      ["TimeoutError", "AbortError"].includes(error.name)
+    )
+      throw new CoachingUnavailable(
+        "OpenAI took too long to respond. Try again later.",
+        504,
+      );
     throw new CoachingUnavailable(
       "The coaching response was unavailable. Use the training report or try again later.",
       502,

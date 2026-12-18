@@ -27,6 +27,7 @@ export function TrainingCoach({
     try {
       const response = await fetch("/api/training/coaching", {
         method: "POST",
+        redirect: "manual",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode,
@@ -35,8 +36,29 @@ export function TrainingCoach({
           followUp: mode === "CHAT" ? answer?.summary.slice(0, 800) : undefined,
         }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
+      if (response.status === 401 || response.type === "opaqueredirect")
+        throw new Error("Sign in again to use AI coaching.");
+      const data = response.headers
+        .get("content-type")
+        ?.includes("application/json")
+        ? await response.json().catch(() => null)
+        : null;
+      if (!response.ok && typeof data?.error === "string")
+        throw new Error(data.error);
+      if (response.status === 429)
+        throw new Error("Too many coaching requests. Try again in a moment.");
+      if (
+        !response.ok ||
+        typeof data?.summary !== "string" ||
+        !Array.isArray(data.observations) ||
+        !data.observations.every(
+          (observation: unknown) => typeof observation === "string",
+        ) ||
+        typeof data.followUp !== "string"
+      )
+        throw new Error(
+          "VicGym could not reach the coaching service. Try again shortly.",
+        );
       setAnswer(data);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Coach unavailable.");

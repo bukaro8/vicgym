@@ -102,23 +102,21 @@ it("blocks requests without consent, above budget, and for other members' workou
 });
 it("rejects extra prescription data and keeps reservations on failed requests", async () => {
   const { db, tx } = fixture();
-  const first = vi
-    .fn<typeof fetch>()
-    .mockResolvedValue(
-      Response.json({
-        ...response,
-        output: [
-          {
-            content: [
-              {
-                type: "output_text",
-                text: '{"summary":"Text","observations":[],"followUp":"","load":100}',
-              },
-            ],
-          },
-        ],
-      }),
-    );
+  const first = vi.fn<typeof fetch>().mockResolvedValue(
+    Response.json({
+      ...response,
+      output: [
+        {
+          content: [
+            {
+              type: "output_text",
+              text: '{"summary":"Text","observations":[],"followUp":"","load":100}',
+            },
+          ],
+        },
+      ],
+    }),
+  );
   await expect(
     requestTrainingCoaching(db, "member", request, { ...options, send: first }),
   ).rejects.toMatchObject({ status: 502 });
@@ -132,4 +130,69 @@ it("rejects extra prescription data and keeps reservations on failed requests", 
   ).rejects.toMatchObject({ status: 502 });
   expect(tx.coachingUsage.create).toHaveBeenCalledTimes(2);
   expect(tx.coachingUsage.update).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  [401, "invalid_api_key", 503, "credentials"],
+  [403, "model_not_found", 503, "model is unavailable"],
+  [404, "model_not_found", 503, "model is unavailable"],
+  [429, "rate_limit_exceeded", 429, "rate limiting"],
+  [429, "insufficient_quota", 503, "exhausted its quota"],
+  [503, "server_error", 502, "temporarily unavailable"],
+] as const)(
+  "maps provider HTTP %s and %s safely",
+  async (status, code, expected, message) => {
+    const { db, tx } = fixture();
+    const send = vi.fn<typeof fetch>().mockResolvedValue(
+      Response.json(
+        {
+          error: { code, message: "PRIVATE PROVIDER ERROR" },
+        },
+        { status },
+      ),
+    );
+    const run = requestTrainingCoaching(db, "member", request, {
+      ...options,
+      send,
+    });
+    await expect(run).rejects.toMatchObject({
+      status: expected,
+      message: expect.stringContaining(message),
+    });
+    await expect(run).rejects.not.toMatchObject({
+      message: expect.stringContaining("PRIVATE PROVIDER ERROR"),
+    });
+    expect(tx.coachingUsage.create).toHaveBeenCalledOnce();
+    expect(tx.coachingUsage.update).not.toHaveBeenCalled();
+  },
+);
+it("handles an HTML provider response and accounts for tokens on an incomplete response", async () => {
+  const { db, tx } = fixture();
+  const send = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(
+      new Response("<!DOCTYPE html>", {
+        headers: { "Content-Type": "text/html" },
+      }),
+    )
+    .mockResolvedValueOnce(
+      Response.json({ ...response, status: "incomplete", output: [] }),
+    );
+  await expect(
+    requestTrainingCoaching(db, "member", request, { ...options, send }),
+  ).rejects.toMatchObject({
+    status: 502,
+    message: expect.stringContaining("unexpected response"),
+  });
+  expect(tx.coachingUsage.update).not.toHaveBeenCalled();
+  await expect(
+    requestTrainingCoaching(db, "member", request, { ...options, send }),
+  ).rejects.toMatchObject({
+    status: 502,
+    message: expect.stringContaining("did not finish"),
+  });
+  expect(tx.coachingUsage.update).toHaveBeenCalledWith({
+    where: { id: "reservation" },
+    data: { microUsd: 158, inputTokens: 340, outputTokens: 120 },
+  });
 });
