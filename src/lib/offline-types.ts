@@ -19,6 +19,7 @@ export type OfflineSet = {
 };
 
 export type OfflineExercise = {
+  guidance?: {hold:boolean;notes:string};
   precedingSets?: number;
   repMode?: "TOTAL" | "PER_SIDE";
   targetRpe?: number | null; progressionTarget?: string | null; coachingNotes?: string | null;
@@ -47,6 +48,9 @@ export type OfflineExercise = {
 };
 
 export type OfflineCatalogueExercise = {
+  aliases?: string[];
+  muscles?: {name:string;role:string}[];
+  equipment?: string[];
   previousPerformance?: string[];
   insights?: TrainingInsights;
   progression?: Progression;

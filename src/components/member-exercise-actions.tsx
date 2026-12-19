@@ -3,9 +3,12 @@
 import { Ellipsis, ArrowLeftRight, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { getOfflineOutbox, getOfflineWorkout, updateOfflineWorkout } from "@/lib/offline-db";
+import type { OfflineExercise } from "@/lib/offline-types";
 import { matchesCatalogueSearch } from "@/lib/catalogue-search";
 import { loadInputLabel, formatLoad } from "@/lib/load-tracking";
 import type { MemberOptions } from "@/server/member-programme";
+import { ExerciseCatalogueFilters,ExerciseCatalogueSummary } from "./exercise-catalogue-option";
 import { ExerciseThumbnail } from "./exercise-thumbnail";
 
 const control = "min-h-11 rounded-xl border bg-background px-3 py-2 text-sm";
@@ -17,6 +20,9 @@ type Slot = {
   exerciseId: string;
   name: string;
   inWorkout?: boolean;
+  workoutId?:string;
+  currentExerciseSessionId?:string;
+  currentDirty?:boolean;
 };
 type Alternative = MemberOptions["alternatives"][number];
 
@@ -58,14 +64,16 @@ function ExerciseDialog({
   daySlug,
   exerciseId,
   name,
-  inWorkout,
+  inWorkout, workoutId, currentExerciseSessionId, currentDirty,
   close,
 }: Slot & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const router = useRouter();
   const [options, setOptions] = useState<MemberOptions>();
   const [replace, setReplace] = useState(false);
+  const [replaceCurrent,setReplaceCurrent] = useState(false);
   const [allDays, setAllDays] = useState(false);
+  const [muscle,setMuscle] = useState(""), [gear,setGear] = useState("");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(12);
   const [choice, setChoice] = useState<Alternative>();
@@ -81,7 +89,7 @@ function ExerciseDialog({
     load: "",
     rest: "",
   });
-  const slot = { versionId, daySlug, exerciseId };
+  const slot = { versionId: options?.activeVersionId ?? versionId, daySlug, exerciseId, workoutId };
   const affected =
     options?.days.filter((day) => allDays || day.slug === daySlug) ?? [];
   const timed = choice?.measurementType === "DURATION";
@@ -91,7 +99,7 @@ function ExerciseDialog({
   const results =
     options?.alternatives.filter(
       (e) =>
-        (!allDays || !e.duplicate) &&
+        (!allDays || !e.duplicate) && (!muscle || e.muscles.some(m=>m.name===muscle)) && (!gear || e.equipment.includes(gear)) &&
         matchesCatalogueSearch(query, [
           e.name,
           e.slug,
@@ -137,8 +145,17 @@ function ExerciseDialog({
     setBusy(true);
     setError("");
     try {
+      if (replaceCurrent && workoutId && currentExerciseSessionId) {
+        const [local, pending] = await Promise.all([getOfflineWorkout(workoutId),getOfflineOutbox()]);
+        const item=local?.exercises.find(e=>e.id===currentExerciseSessionId);
+        if (!item || currentDirty || item.sets.some(s=>s.completedAt) || pending.some(m=>m.sessionId===workoutId &&
+            (m.targetId===item.id || m.payload.exerciseSessionId===item.id || item.sets.some(s=>s.id===m.targetId) ||
+             m.type==="COMPLETE_WORKOUT" || m.type==="FINISH_WORKOUT")))
+          throw new Error("This exercise has local edits or recorded sets. Save the change for future workouts only.");
+      }
       const result = await requestChange({
         action: "apply",
+        currentExerciseSessionId:replaceCurrent?currentExerciseSessionId:undefined,
         ...slot,
         allDays,
         reason,
@@ -156,6 +173,18 @@ function ExerciseDialog({
           : null,
       });
       setSaved(result.versionNumber);
+      if(result.currentExercise && workoutId) {
+        const replacement = result.currentExercise as OfflineExercise;
+        await updateOfflineWorkout(workoutId,w=>({
+          ...w,
+          currentExerciseId: w.currentExerciseId === currentExerciseSessionId ? replacement.id : w.currentExerciseId,
+          exercises:w.exercises.map(e=>e.id===currentExerciseSessionId?replacement:e),
+        }));
+        window.dispatchEvent(new CustomEvent("vicgym:exercise-replaced", {
+          detail: { originalId: currentExerciseSessionId, replacement },
+        }));
+      }
+      if(inWorkout) router.refresh();
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -188,8 +217,7 @@ function ExerciseDialog({
       </div>
       {saved ? (
         <p role="status">
-          Programme version {saved} is active. Any workout already started keeps
-          its original exercises.
+          Programme version {saved} is active. {replaceCurrent ? "Today’s exercise has also been replaced." : "Today’s workout is unchanged."}
         </p>
       ) : !options ? (
         <div className="grid gap-3">
@@ -242,10 +270,9 @@ function ExerciseDialog({
           {exclude && <p>Exclude {name} from future coaching suggestions.</p>}
           {reason && <p className="break-words">Reason: {reason}</p>}
           <p className="text-sm text-muted-foreground">
-            This creates a new version of your plan. Workouts you’ve started
-            keep their original exercises.
+            This creates a new programme version. {replaceCurrent ? "This untouched exercise will also change today." : "Today’s exercises stay as recorded."}
           </p>
-          <button className={primary} disabled={busy} onClick={apply}>
+          <button className={primary+" sticky bottom-0"} disabled={busy} onClick={apply}>
             {busy ? "Saving…" : "Confirm programme change"}
           </button>
           <button
@@ -305,6 +332,8 @@ function ExerciseDialog({
                   setLimit(12);
                 }}
               />
+              <ExerciseCatalogueFilters muscle={muscle} gear={gear} muscles={[...new Set(options.alternatives.flatMap(e=>e.muscles.map(m=>m.name)))].sort()}
+                equipment={[...new Set(options.alternatives.flatMap(e=>e.equipment))].sort()} onMuscle={e=>{setMuscle(e);setLimit(12);}} onEquipment={e=>{setGear(e);setLimit(12);}}/>
               <div className="divide-y">
                 {results.slice(0, limit).map((e) => (
                   <button
@@ -313,16 +342,8 @@ function ExerciseDialog({
                     onClick={() => choose(e)}
                     className="flex w-full items-center gap-3 py-3 text-left"
                   >
-                    <ExerciseThumbnail path={e.imagePath} name={e.name} />
-                    <span className="grid gap-1 text-xs text-muted-foreground">
-                      <strong className="text-sm text-foreground">
-                        {e.name}
-                      </strong>
-                      {e.muscles
-                        .filter((m) => m.role === "PRIMARY")
-                        .map((m) => m.name)
-                        .join(", ")}{" "}
-                      · {e.equipment.join(", ") || "No equipment"}
+                    <ExerciseCatalogueSummary image={e.imagePath} name={e.name} muscles={e.muscles} equipment={e.equipment} load={loadInputLabel(e.loadTrackingType,e.loadEntryMode)}/>
+                    <span className="grid max-w-24 gap-1 text-xs">
                       {e.movement && (
                         <span className="text-primary">
                           {e.similar && "Similar movement · "}
@@ -457,12 +478,15 @@ function ExerciseDialog({
                 />
                 Exclude {name} from future coaching suggestions on all days
               </label>
+              {choice && currentExerciseSessionId && !currentDirty && <label className="flex min-h-11 items-center gap-3 text-sm">
+                <input type="checkbox" checked={replaceCurrent} onChange={e=>setReplaceCurrent(e.target.checked)}/>Also replace this exercise in today’s workout
+              </label>}
               {!choice && affected.some((d) => d.onlyExercise) ? (
                 <p role="alert">
                   Each day needs an exercise. Choose a replacement instead.
                 </p>
               ) : (
-                <button className={primary}>
+                <button className={primary+" sticky bottom-0"}>
                   Preview {replace ? "replacement" : "removal"}
                 </button>
               )}

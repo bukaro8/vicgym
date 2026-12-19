@@ -1,3 +1,7 @@
+import { workingSetBaseline } from "@/lib/progression";
+import { prepareTrainingInsights, unresolvedExerciseRestrictions } from "./training-insights";
+import { memberPreferences } from "./member-preferences";
+import type { OfflineExercise } from "@/lib/offline-types";
 import { trainingPrescription, readTrainingSettings } from "@/lib/training-config";
 import { completedExerciseFilter } from "@/server/performance-history";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
@@ -34,11 +38,25 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
 
       const preferences = await tx.appSettings.findUnique({where:{userId},select:{trainingSettings:true}});
       const config = readTrainingSettings(preferences?.trainingSettings);
+      const targets = day.workoutExercises.map(item=>({
+        exerciseId:item.exerciseId,exerciseRevisionId:item.exerciseRevisionId,measurementType:item.measurementType,
+        loadTrackingType:item.loadTrackingTypeSnapshot,loadEntryMode:item.loadEntryModeSnapshot,
+        position:item.position,restSeconds:item.restSeconds,plannedSets:item.sets,
+      } as OfflineExercise));
+      const [profile, preferencesForMember] = await Promise.all([
+        tx.onboardingProfile.findUnique({where:{userId}}),memberPreferences(tx,userId),
+      ]);
+      await prepareTrainingInsights(tx,userId,targets,config,{
+        excluded:[...(profile?.excludedExerciseIds ?? []),...preferencesForMember.excluded],
+        equipment:profile?.equipmentRestricted ? profile.availableEquipmentIds : undefined,
+        freeText:unresolvedExerciseRestrictions(profile),
+      });
       const previousByExercise = new Map<string, PreviousTypedSet[]>();
       await Promise.all(day.workoutExercises.map(async (planned) => {
         const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
-        const trackingType = isLegacy ? null : planned.loadTrackingTypeSnapshot;
-        const entryMode = isLegacy ? null : planned.loadEntryModeSnapshot;
+        if (!isLegacy) return;
+        const trackingType = null;
+        const entryMode = null;
         const previous = await tx.exerciseSession.findFirst({
           where: {
             ...completedExerciseFilter,
@@ -62,7 +80,8 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
           workoutDayNameSnapshot: day.name,
           cardioPlanned,
           exerciseSessions: {
-            create: day.workoutExercises.map((planned) => {
+            create: day.workoutExercises.map((planned, exerciseIndex) => {
+              const evidence = targets[exerciseIndex];
               const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
               const prefilled = prefillLoads(planned.sets, previousByExercise.get(planned.id) ?? []);
               const trackingType = planned.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null;
@@ -87,14 +106,20 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               setLogs: {
                 create: prefilled.map((loadValue, index) => {
                   const accepted = authorised.find(set=>set.number===index+1);
-                  const reps = planned.measurementType === "DURATION" ? planned.targetReps : accepted?.work ?? planned.targetReps;
+                  const working = workingSetBaseline(evidence.insights?.last,index+1,{
+                    plannedLoad:accepted?.load ?? (planned.plannedLoadValue === null ? null : Number(planned.plannedLoadValue)),
+                    target:planned.measurementType === "DURATION" ? accepted?.work ?? planned.targetDurationSeconds ?? 30 : accepted?.work ?? planned.targetReps,
+                    allowedLoads:equipment?.loads,blocked:evidence.progression?.baselineBlocked,
+                  });
+                  const timed = planned.measurementType === "DURATION";
+                  const reps = isLegacy || timed ? planned.targetReps : working.target;
                   return {
                   setNumber: index + 1,
-                  measurementType: planned.measurementType, targetDurationSeconds: planned.measurementType === "DURATION" ? accepted?.work ?? planned.targetDurationSeconds : null,
+                  measurementType: planned.measurementType, targetDurationSeconds: timed ? working.target : null,
                   targetReps: reps,
                   actualReps: planned.measurementType === "DURATION" ? null : reps,
                   weightKg: isLegacy ? (planned.preferPlannedLoad && planned.plannedWeightKg !== null ? planned.plannedWeightKg : loadValue ?? planned.plannedWeightKg) : null,
-                  loadValue: isLegacy ? null : accepted?.load ?? (planned.preferPlannedLoad && planned.plannedLoadValue !== null ? planned.plannedLoadValue : loadValue ?? planned.plannedLoadValue),
+                  loadValue: isLegacy ? null : working.load,
                   loadTrackingType: trackingType,
                 }; }),
               },

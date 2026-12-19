@@ -1,3 +1,4 @@
+import { readTrainingSettings } from "@/lib/training-config";
 import { memberPreferences } from "./member-preferences";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import { assertAdminUser, type AuthenticatedUser } from "@/lib/authorization";
@@ -68,6 +69,7 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
         }),
     ]);
     const { preferences, excluded } = await memberPreferences(db, userId);
+    const training = await db.appSettings.findUnique({where:{userId},select:{trainingSettings:true}});
     const readiness = coachingProfileReadiness(profile);
     if (mode === "review" && !program?.activeVersion)
         throw new LibraryConflict("Assign an active programme before reviewing it.");
@@ -75,6 +77,7 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
     const context = {
         mode,
         memberExercisePreferences: preferences,
+        exerciseGuidance: readTrainingSettings(training?.trainingSettings).guidance,
         profileReadiness: readiness,
         profileSource: profile ? "stored onboarding/coaching profile" : "missing profile row; no personal data inferred",
         weeklyReview,

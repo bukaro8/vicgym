@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ExerciseCatalogueFilters } from "./exercise-catalogue-option";
 import { ExerciseCard } from "./exercise-card";
 import { matchesCatalogueSearch } from "@/lib/catalogue-search";
 
@@ -25,10 +26,7 @@ export function ExerciseBrowser({ exercises }: { exercises: ExerciseBrowseEntry[
   return <section className="mt-6 space-y-4" aria-label="Browse exercises">
     <div className="space-y-3 rounded-2xl border bg-card p-3 sm:p-4">
       <label className="block text-sm font-semibold">Search exercises<input type="search" className={control + " mt-2"} placeholder="Try incline chest or dumbbell back" value={query} maxLength={200} onChange={e => { setQuery(e.target.value); setLimit(24); }} /></label>
-      <div className="grid grid-cols-2 gap-3">
-        <label className="text-sm font-medium">Muscle group<select className={control + " mt-1 text-sm"} value={muscle} onChange={e => { setMuscle(e.target.value); setLimit(24); }}><option value="">All muscles</option>{muscles.map(m => <option key={m}>{m}</option>)}</select></label>
-        <label className="text-sm font-medium">Equipment<select className={control + " mt-1 text-sm"} value={equipment} onChange={e => { setEquipment(e.target.value); setLimit(24); }}><option value="">All equipment</option>{equipmentNames.map(name => <option key={name}>{name}</option>)}</select></label>
-      </div>
+      <ExerciseCatalogueFilters muscles={muscles} equipment={equipmentNames} muscle={muscle} gear={equipment} onMuscle={v=>{setMuscle(v);setLimit(24);}} onEquipment={v=>{setEquipment(v);setLimit(24);}}/>
       <div className="flex items-center justify-between gap-3"><p role="status" className="text-sm text-muted-foreground">{results.length} exercise{results.length === 1 ? "" : "s"}</p><button className="min-h-11 rounded-xl px-3 text-sm font-semibold text-primary" onClick={() => { setQuery(""); setMuscle(""); setEquipment(""); setLimit(24); }}>Clear filters</button></div>
     </div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{results.slice(0, limit).map(e => <ExerciseCard key={e.id} exercise={e} />)}</div>

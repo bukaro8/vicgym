@@ -29,6 +29,8 @@ export const exerciseTrainingConfig = z
   );
 export type ExerciseTrainingConfig = z.infer<typeof exerciseTrainingConfig>;
 
+export const exerciseGuidance = z.object({ exerciseId:z.uuid(), hold:z.boolean(), notes:z.string().trim().max(500) });
+
 export const trainingSettings = z.object({
   objective: z.enum(["STRENGTH", "HYPERTROPHY", "GENERAL"]).default("GENERAL"),
   exposures: z.number().int().min(2).max(6).default(2),
@@ -39,6 +41,7 @@ export const trainingSettings = z.object({
   recovery: z.enum(["READY", "TIRED", "DELOAD"]).nullable().default(null),
   recoveryAt: z.iso.datetime().nullable().default(null),
   aiConsent: z.boolean().default(false),
+  guidance: z.array(exerciseGuidance).max(500).default([]),
   exercises: z.array(exerciseTrainingConfig).max(500).default([]),
 });
 export type TrainingSettings = z.infer<typeof trainingSettings>;

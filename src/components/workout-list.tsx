@@ -8,19 +8,32 @@ import { OfflineAwareLink } from "@/components/offline-aware-link";
 import { OfflineWorkoutBootstrap } from "@/components/offline-workout-bootstrap";
 import { WorkoutExerciseCard } from "@/components/workout-exercise-card";
 import { getOfflineWorkout } from "@/lib/offline-db";
-import type { OfflineWorkout } from "@/lib/offline-types";
+import type { OfflineExercise, OfflineWorkout } from "@/lib/offline-types";
 
 export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive = false }: Readonly<{ sessionId: string; snapshot?: OfflineWorkout; newerProgrammeVersionActive?: boolean }>) {
   const [workout, setWorkout] = useState<OfflineWorkout | null>();
   const [error, setError] = useState("");
   const [expandedExerciseId, setExpandedExerciseId] = useState<string | null>(null);
+  const [replacementNotice, setReplacementNotice] = useState("");
   useEffect(() => {
     let mounted = true;
     const refresh = () => { void getOfflineWorkout(sessionId).then((local) => { if (mounted && local) setWorkout(local); else if (mounted && !snapshot) setWorkout(null); }).catch(() => { if (mounted) setError("Local workout storage is unavailable. Reopen VicGym before logging sets."); }); };
+    const onReplacement = (event: Event) => {
+      const { originalId, replacement } = (event as CustomEvent<{originalId:string; replacement:OfflineExercise}>).detail;
+      setExpandedExerciseId((id) => id === originalId ? replacement.id : id);
+      setReplacementNotice(`${replacement.name} is now in this workout.`);
+      refresh();
+    };
     if (!snapshot) refresh();
     window.addEventListener("vicgym:outbox-changed", refresh);
     window.addEventListener("vicgym:exercise-added", refresh);
-    return () => { mounted = false; window.removeEventListener("vicgym:outbox-changed", refresh); window.removeEventListener("vicgym:exercise-added", refresh); };
+    window.addEventListener("vicgym:exercise-replaced", onReplacement);
+    return () => {
+      mounted = false;
+      window.removeEventListener("vicgym:outbox-changed", refresh);
+      window.removeEventListener("vicgym:exercise-added", refresh);
+      window.removeEventListener("vicgym:exercise-replaced", onReplacement);
+    };
   }, [sessionId, snapshot]);
   const exercises = [...(workout?.exercises ?? [])].sort((a, b) => a.position - b.position);
   const sets = exercises.flatMap((exercise) => exercise.sets);
@@ -45,7 +58,8 @@ export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive =
         <h1 className="mt-1 text-2xl font-semibold">{workout.workoutDayName}</h1>
         <p className="mt-2 text-sm text-muted-foreground">Train in any order. Open a card to log your sets.</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><AddWorkoutExercise snapshot={workout} stayOnWorkout/><OfflineAwareLink href={`/workouts/${sessionId}/finish`} offlineHref={`/offline/finish/${sessionId}`} className="inline-flex min-h-11 items-center rounded-xl border bg-card px-4 text-sm font-semibold">Finish workout</OfflineAwareLink></div>
-        {newerProgrammeVersionActive && <p className="mt-4 rounded-xl border bg-accent p-3 text-sm">This session keeps its original programme settings. New programme changes apply to your next workout.</p>}
+        {newerProgrammeVersionActive && <p className="mt-4 rounded-xl border bg-accent p-3 text-sm">Your updated programme is ready for future workouts.</p>}
+        <p role="status" className={replacementNotice ? "mt-3 text-sm text-primary" : "sr-only"}>{replacementNotice}</p>
         <p className="mt-5 text-sm font-medium" aria-live="polite">{completed}/{sets.length} sets complete</p>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${sets.length ? completed / sets.length * 100 : 0}%` }}/></div>
         <CardioTimer sessionId={sessionId} initial={{ planned: workout.cardioPlanned ?? false, startedAt: workout.cardioStartedAt ?? null, stoppedAt: workout.cardioStoppedAt ?? null, durationSeconds: workout.cardioDurationSeconds ?? 0 }}/>

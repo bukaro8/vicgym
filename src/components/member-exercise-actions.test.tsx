@@ -14,6 +14,7 @@ it("finds a typo, shows the replacement's history and only submits after preview
     .fn()
     .mockResolvedValueOnce(
       Response.json({
+        activeVersionId: "v2",
         days: [
           { slug: "a", name: "Monday" },
           { slug: "b", name: "Friday" },
@@ -50,7 +51,7 @@ it("finds a typo, shows the replacement's history and only submits after preview
   );
   fireEvent.click(screen.getByLabelText("Exercise actions for Barbell curl"));
   fireEvent.click(screen.getByText("Replace exercise"));
-  fireEvent.change(await screen.findByRole("combobox"), {
+  fireEvent.change(await screen.findByLabelText("Apply to"), {
     target: { value: "all" },
   });
   fireEvent.change(screen.getByLabelText("Search alternatives"), {
@@ -66,6 +67,7 @@ it("finds a typo, shows the replacement's history and only submits after preview
   await screen.findByText(/version 2 is active/);
   expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({
     allDays: true,
+    versionId: "v2",
     replacement: { exerciseId: "other", loadValue: null },
   });
 });

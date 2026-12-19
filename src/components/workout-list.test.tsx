@@ -31,7 +31,7 @@ describe("single-page workout", () => {
     await user.click(second.getByRole("button", { name: "Log sets" }));
     await user.type(second.getByLabelText("Set 1 weight per dumbbell (kg)"), "10");
     await user.click(second.getByRole("button", { name: "Complete set 1" }));
-    await user.click(screen.getByRole("button", { name: "Skip — no rating" }));
+    await user.click(screen.getByRole("button", { name: "Close effort rating" }));
     await waitFor(() => expect(screen.getByText("1/2 sets complete")).toBeInTheDocument());
     const local = await getOfflineWorkout("workout");
     expect(local?.exercises[0].sets[0].completedAt).toBeNull();
@@ -53,7 +53,7 @@ describe("single-page workout", () => {
     await user.click(first.getByRole("button", { name: "Log sets" }));
     expect(first.getByLabelText("Set 1 notes input")).toHaveValue("Good form");
     await user.click(first.getByRole("button", { name: "Complete set 1" }));
-    await user.click(screen.getByRole("button", { name: "Skip — no rating" }));
+    await user.click(screen.getByRole("button", { name: "Close effort rating" }));
     await waitFor(() => expect(screen.getByText("1/2 sets complete")).toBeInTheDocument());
     view.unmount(); render(<WorkoutList sessionId="workout"/>);
     const restored = within(await screen.findByRole("article", { name: "First exercise" }));
@@ -73,7 +73,7 @@ describe("single-page workout", () => {
     expect(screen.getAllByRole("link", { name: "Finish workout" }).at(-1)).toHaveAttribute("href", "/workouts/workout/finish");
   });
 
-  it("saves, edits, restores and clears optional effort on the exact set", async () => {
+  it("saves, edits, restores and preserves optional effort on the exact set", async () => {
     const user = userEvent.setup(); const view = render(<WorkoutList sessionId="workout"/>);
     let first = within(await screen.findByRole("article", { name: "First exercise" }));
     await user.click(first.getByRole("button", { name: "Log sets" }));
@@ -91,8 +91,8 @@ describe("single-page workout", () => {
     await user.click(first.getByRole("button", { name: "Log sets" }));
     await user.click(first.getByRole("button", { name: "Edit set 1 effort" }));
     expect(screen.getByRole("button", { name: "Hard" })).toHaveAttribute("aria-pressed", "true");
-    await user.click(screen.getByRole("button", { name: "Clear rating" }));
-    await waitFor(async () => expect((await getOfflineWorkout("workout"))?.exercises[0].sets[0].effort).toBeNull());
+    await user.click(screen.getByRole("button", { name: "Close effort rating" }));
+    await waitFor(async () => expect((await getOfflineWorkout("workout"))?.exercises[0].sets[0].effort).toBe("HARD"));
   });
 
   it("shows previous values per row and keeps the card open until its final set", async () => {
@@ -177,7 +177,7 @@ it("opens cached insights and returns to the same unfinished set while rest cont
   dialog.close=()=>{dialog.open=false;fireEvent(dialog,new Event("close"));};
   const button=card.getByRole("button",{name:"Insights"});
   await user.click(button);
-  expect(within(dialog).getByText(/Set 1 · 8 kg per dumbbell · 12 reps/)).toBeInTheDocument();
+  expect(within(dialog).getByText("Latest resistance")).toBeInTheDocument();
   await user.click(within(dialog).getByRole("button",{name:"4 weeks"}));
   expect(within(dialog).getByRole("button",{name:"4 weeks"})).toHaveAttribute("aria-pressed","true");
   await user.click(within(dialog).getByRole("button",{name:"Close insights"}));
@@ -198,6 +198,7 @@ it("accepts a cached suggestion into inputs without completing or changing the p
   render(<WorkoutList sessionId={saved.id}/>);
   const card=within(await screen.findByRole("article",{name:"First exercise"}));
   fireEvent.click(card.getByRole("button",{name:"Log sets"}));
+  fireEvent.click(card.getByText("Increase repetitions"));
   fireEvent.click(card.getByRole("button",{name:"Use suggestion"}));
   expect(card.getByLabelText("Set 1 reps")).toHaveValue(11);
   expect(card.getByLabelText("Set 1 weight per dumbbell (kg)")).toHaveValue(8);

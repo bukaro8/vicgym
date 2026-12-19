@@ -1,7 +1,5 @@
 "use client";
 
-import type { Progression } from "@/lib/progression";
-
 import { ChartNoAxesCombined, X } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import {
@@ -9,7 +7,6 @@ import {
   type LoadEntryModeValue,
   type LoadTrackingTypeValue,
 } from "@/lib/load-tracking";
-import { effortLabel } from "@/lib/set-effort";
 import {
   trainingTrend,
   type TrainingInsights,
@@ -95,54 +92,51 @@ function TrendChart({
 
 export function ExerciseInsights({
   data,
-  progression,
-  onAccept,
-  eligibleSets = [],
   name,
   type,
   mode,
   timed,
   perSide,
-  currentLoad,
-  entered,
+  message,
 }: {
   data?: TrainingInsights;
-  progression?: Progression;
-  onAccept?: (set: Progression["sets"][number]) => void;
-  eligibleSets?: number[];
   name?: string;
   type: LoadTrackingTypeValue | null;
   mode: LoadEntryModeValue | null;
   timed: boolean;
   perSide: boolean;
-  currentLoad: number | null;
-  entered: boolean;
+  message?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const heading = useId();
-  const [dismissed, setDismissed] = useState<number[]>([]);
   const [weeks, setWeeks] = useState<4 | 8 | 12>(8);
-  const work = (n: number) =>
-    timed ? `${n}s` : `${n} reps${perSide ? " per side" : ""}`;
   const load = (n: number | null) =>
     formatLoad(type, mode, n, { blank: "—", legacyWeightKg: n });
-  const trend = data ? trainingTrend(data, weeks) : [];
-  const hasResistance = type === "KILOGRAM" || type === "MACHINE_LEVEL";
-  const comparison =
-    data?.comparison === "More work at the same resistance"
-      ? timed
-        ? "Longer duration at the same resistance"
-        : "More repetitions at the same resistance"
-      : data?.comparison;
+  const work = (n: number) =>
+    timed ? `${n}s` : `${n} reps${perSide ? " per side" : ""}`;
+  const start = data?.first?.best.load;
+  const latest = data?.latest?.load;
+  const percent =
+    type === "KILOGRAM" && start != null && start > 0 && latest != null
+      ? ((latest - start) / start) * 100
+      : null;
+  const resistance = type === "KILOGRAM" || type === "MACHINE_LEVEL";
+  const points = data
+    ? trainingTrend(data, weeks).flatMap((p) =>
+        !resistance || p.load !== null
+          ? [{ date: p.date, value: resistance ? p.load! : p.work }]
+          : [],
+      )
+    : [];
   return (
     <>
       <button
         ref={trigger}
         type="button"
         className={control}
-        aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
+        aria-haspopup="dialog"
       >
         <ChartNoAxesCombined size={16} aria-hidden="true" /> Insights
       </button>
@@ -150,14 +144,14 @@ export function ExerciseInsights({
         ref={dialog}
         aria-labelledby={heading}
         onClose={() => trigger.current?.focus({ preventScroll: true })}
-        className="inset-x-0 bottom-0 top-auto m-0 max-h-[88dvh] w-full max-w-none overflow-auto overscroll-contain rounded-t-3xl border bg-card text-foreground backdrop:bg-black/50 sm:inset-0 sm:m-auto sm:w-[min(36rem,94vw)] sm:rounded-3xl"
+        className="m-auto w-[min(94vw,29rem)] max-h-[88dvh] overflow-auto rounded-3xl border bg-card text-foreground backdrop:bg-black/50"
       >
-        <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b bg-card p-4">
+        <header className="sticky top-0 flex items-center justify-between gap-3 border-b bg-card p-4">
           <div>
-            <h3 id={heading} className="text-lg font-semibold">
+            <h3 id={heading} className="font-semibold">
               Exercise insights
             </h3>
-            {name && <p className="text-sm text-muted-foreground">{name}</p>}
+            <p className="text-sm text-muted-foreground">{name}</p>
           </div>
           <button
             type="button"
@@ -165,228 +159,89 @@ export function ExerciseInsights({
             className={control}
             onClick={() => dialog.current?.close()}
           >
-            <X size={18} />
+            <X size={19} />
           </button>
         </header>
-        <div className="space-y-4 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <dl className="grid grid-cols-2 gap-3 text-sm">
-            <div className="rounded-xl bg-accent p-3">
-              <dt>
-                {entered
-                  ? "Highest entered resistance"
-                  : "Highest resistance this workout"}
-              </dt>
-              <dd className="font-semibold">{load(currentLoad)}</dd>
-            </div>
-            <div className="rounded-xl bg-muted p-3">
-              <dt>Previous working resistance</dt>
-              <dd className="font-semibold">
-                {data?.latest ? load(data.latest.load) : "—"}
-              </dd>
-            </div>
-          </dl>
-          {!data?.last ? (
-            <p className="text-sm text-muted-foreground">
-              No comparable sets are available in this workout snapshot.
-              Insights use synchronised, completed sets with the same exercise
-              revision and resistance convention.
-            </p>
+        <div className="space-y-3 p-4">
+          {!data?.latest ? (
+            <p className="text-sm">No comparable completed sets yet.</p>
           ) : (
             <>
-              <p className="text-sm">
-                <strong>{comparison}</strong> · Recorded sets from the latest
-                two comparable workouts
-              </p>
-              <section className="rounded-xl border p-3 text-sm">
-                <h4 className="font-semibold">Last recorded performance</h4>
-                <p className="text-muted-foreground">
-                  {formatDate(data.last.date)}
-                </p>
-                <ul className="mt-2 space-y-1">
-                  {data.last.sets.map((s, i) => (
-                    <li key={i}>
-                      Set {s.number} · {load(s.load)} · {work(s.work)}
-                      {s.effort && ` · ${effortLabel[s.effort]}`}
-                    </li>
-                  ))}
-                </ul>
-                {data.workingRun && (
-                  <p className="mt-2">
-                    {data.workingRun.sessions} consecutive comparable{" "}
-                    {data.workingRun.sessions === 1 ? "workout" : "workouts"} at{" "}
-                    {load(data.latest!.load)} since{" "}
-                    {formatDate(data.workingRun.since)}
-                  </p>
-                )}
-              </section>
-              {data.first &&
-                data.latest &&
-                data.first.date !== data.last.date && (
-                  <section className="training-trend rounded-xl border p-3 text-sm">
-                    <h4 className="font-semibold">
-                      Since your first comparable workout
-                    </h4>
-                    <p>
-                      {formatDate(data.first.date)} ·{" "}
-                      {load(data.first.best.load)} ·{" "}
-                      {work(data.first.best.work)}
-                    </p>
-                    <p>
-                      Latest · {load(data.latest.load)} ·{" "}
-                      {work(data.latest.work)}
-                    </p>
-                  </section>
-                )}
-              {progression && (
-                <section className="grid gap-3 rounded-xl border p-3 text-sm">
-                  <h4 className="font-semibold">Next-set guidance</h4>
-                  {progression.recoveryReason && (
-                    <p>{progression.recoveryReason}</p>
-                  )}
-                  {progression.rest !== null && (
-                    <p>
-                      Consider {progression.rest}s of rest. Reps fell in two
-                      sessions after short rest at the same resistance.
-                    </p>
-                  )}
-                  {!progression.sets.length && (
-                    <p>
-                      Three comparable completed workouts are needed before
-                      suggesting changes.
-                    </p>
-                  )}
-                  {progression.sets
-                    .filter((set) => !dismissed.includes(set.number))
-                    .map((set) => (
-                      <div
-                        key={set.number}
-                        className="grid gap-2 border-t pt-2"
-                      >
-                        <strong>
-                          Set {set.number} · {set.decision}
-                        </strong>
-                        <p>
-                          {set.applicable &&
-                            `${load(set.load)} · ${work(set.work)}. `}
-                          {set.reason}
-                        </p>
-                        {set.applicable &&
-                          eligibleSets.includes(set.number) &&
-                          onAccept && (
-                            <div className="flex flex-wrap gap-2">
-                              <button
-                                type="button"
-                                className={control}
-                                onClick={() => {
-                                  onAccept(set);
-                                  setDismissed((ids) => [...ids, set.number]);
-                                  dialog.current?.close();
-                                }}
-                              >
-                                Use in set {set.number}
-                              </button>
-                              <button
-                                type="button"
-                                className={control}
-                                onClick={() =>
-                                  setDismissed((ids) => [...ids, set.number])
-                                }
-                              >
-                                Decline
-                              </button>
-                            </div>
-                          )}
-                      </div>
-                    ))}
-                </section>
-              )}
-              <section className="grid gap-1 text-sm">
-                <h4 className="font-semibold">Recorded personal bests</h4>
-                {hasResistance && data.record && (
-                  <p>
-                    Highest resistance · {load(data.record.load)} ×{" "}
-                    {work(data.record.work)}
-                  </p>
-                )}
-                {data.workRecord != null && (
-                  <p>
-                    Most {timed ? "time" : "repetitions"} in a set ·{" "}
-                    {work(data.workRecord)}
-                  </p>
-                )}
-              </section>
-              <section className="text-sm">
-                <h4 className="font-semibold">Recent effort</h4>
-                {data.recentEffort.length ? (
-                  <ul>
-                    {data.recentEffort.map((s, i) => (
-                      <li key={i}>
-                        {formatDate(s.date)} · Set {s.number} ·{" "}
-                        {effortLabel[s.effort!]}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>No ratings recorded.</p>
-                )}
-              </section>
-              <section className="grid gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="font-semibold">Performance trends</h4>
-                  <div
-                    role="group"
-                    aria-label="Trend period"
-                    className="flex gap-1"
-                  >
-                    {([4, 8, 12] as const).map((period) => (
-                      <button
-                        type="button"
-                        key={period}
-                        className={`${control} ${weeks === period ? "bg-accent text-primary" : ""}`}
-                        aria-pressed={weeks === period}
-                        onClick={() => setWeeks(period)}
-                      >
-                        {period} weeks
-                      </button>
-                    ))}
-                  </div>
+              <div className="grid grid-cols-2 gap-2 text-sm">
+                <div className="rounded-xl bg-muted p-3">
+                  <p>Starting {resistance ? "resistance" : "performance"}</p>
+                  <strong>
+                    {data.first
+                      ? resistance
+                        ? load(data.first.best.load)
+                        : work(data.first.best.work)
+                      : "—"}
+                  </strong>
                 </div>
-                {hasResistance && (
-                  <TrendChart
-                    label="Highest set resistance"
-                    end={data.asOf}
-                    weeks={weeks}
-                    format={load}
-                    points={trend.flatMap((p) =>
-                      p.load === null ? [] : [{ date: p.date, value: p.load }],
-                    )}
-                  />
-                )}
-                <TrendChart
-                  label={
-                    timed
-                      ? "Duration at the top set"
-                      : "Repetitions at the top set"
-                  }
-                  end={data.asOf}
-                  weeks={weeks}
-                  format={work}
-                  points={trend.map((p) => ({ date: p.date, value: p.work }))}
-                />
-              </section>
+                <div className="rounded-xl bg-accent p-3">
+                  <p>Latest {resistance ? "resistance" : "performance"}</p>
+                  <strong>
+                    {resistance
+                      ? load(data.latest.load)
+                      : work(data.latest.work)}
+                  </strong>
+                </div>
+              </div>
+              {percent !== null && (
+                <p className="text-sm font-semibold">
+                  {percent > 0 ? "+" : ""}
+                  {percent.toFixed(1)}% resistance change
+                </p>
+              )}
+              <div
+                className="flex flex-wrap gap-1"
+                role="group"
+                aria-label="Chart period"
+              >
+                {([4, 8, 12] as const).map((period) => (
+                  <button
+                    type="button"
+                    className={control + (weeks === period ? " bg-accent" : "")}
+                    key={period}
+                    aria-pressed={period === weeks}
+                    onClick={() => setWeeks(period)}
+                  >
+                    {period} weeks
+                  </button>
+                ))}
+              </div>
+              <TrendChart
+                label={
+                  resistance
+                    ? "Working resistance"
+                    : timed
+                      ? "Recorded duration"
+                      : "Recorded repetitions"
+                }
+                points={points}
+                weeks={weeks}
+                end={data.asOf}
+                format={resistance ? load : work}
+              />
+              <p className="text-sm">
+                <strong>Personal record</strong> ·{" "}
+                {resistance && data.record
+                  ? load(data.record.load)
+                  : data.workRecord != null
+                    ? work(data.workRecord)
+                    : "—"}
+              </p>
+              {message && (
+                <p className="text-sm text-muted-foreground">{message}</p>
+              )}
               <p className="text-xs text-muted-foreground">
-                Updated{" "}
-                <time dateTime={data.asOf}>
-                  {formatDate(data.asOf)} ·{" "}
-                  {new Intl.DateTimeFormat("en-GB", {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    timeZone: "Europe/London",
-                    timeZoneName: "short",
-                  }).format(new Date(data.asOf))}
-                </time>
-                . Charts and records summarise logged sets. Effort is
-                self-reported.
+                Updated {formatDate(data.asOf)} ·{" "}
+                <a
+                  href="/progress"
+                  className="font-semibold text-primary underline"
+                >
+                  View full progress
+                </a>
               </p>
             </>
           )}

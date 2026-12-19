@@ -7,6 +7,7 @@ import {
 import { authenticationErrorResponse } from "@/lib/http/auth-response";
 import {
   exerciseTrainingConfig,
+  exerciseGuidance,
   readTrainingSettings,
   trainingSettings,
 } from "@/lib/training-config";
@@ -28,6 +29,7 @@ const command = z.discriminatedUnion("action", [
       .required()
       .strict(),
   }),
+  z.object({ action: z.literal("guidance"), guidance: exerciseGuidance }),
   z.object({ action: z.literal("exercise"), config: exerciseTrainingConfig }),
   z.object({
     action: z.literal("recovery"),
@@ -58,6 +60,11 @@ export async function POST(request: Request) {
         if (input.action === "recovery") {
           settings.recovery = input.recovery;
           settings.recoveryAt = new Date().toISOString();
+        }
+        if (input.action === "guidance") {
+          if (!await tx.exercise.findUnique({where:{id:input.guidance.exerciseId},select:{id:true}})) return null;
+          settings.guidance = settings.guidance.filter(item=>item.exerciseId!==input.guidance.exerciseId);
+          if (input.guidance.hold || input.guidance.notes) settings.guidance.push(input.guidance);
         }
         if (input.action === "exercise") {
           const active = await getActiveProgramme(tx, userId);

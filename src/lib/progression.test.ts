@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { recommendProgression } from "./progression";
+import { recommendProgression, workingSetBaseline } from "./progression";
 import { readTrainingSettings, type SetObservation } from "./training-config";
 import type { TrainingExposure } from "./training-performance";
 
@@ -48,6 +48,37 @@ function history(
 }
 const evaluate = (h: TrainingExposure[], c = config) =>
   recommendProgression(h, c, settings, input);
+
+it("keeps a demonstrated working resistance and individual rep targets through a hard final set", () => {
+  const latest: TrainingExposure = {
+    date: input.asOf,
+    sets: [
+      { number: 1, load: 18, work: 10, effort: "MODERATE" },
+      { number: 2, load: 18, work: 9, effort: "MODERATE" },
+      { number: 3, load: 18, work: 8, effort: "HARD" },
+    ],
+  };
+  const plan = { plannedLoad: 16, target: 12, allowedLoads: [16, 18] };
+  expect([1, 2, 3].map((n) => workingSetBaseline(latest, n, plan))).toEqual([
+    { load: 18, target: 10 }, { load: 18, target: 9 }, { load: 18, target: 8 },
+  ]);
+  expect(workingSetBaseline(latest, 3, { ...plan, blocked: true })).toEqual({ load: 16, target: 12 });
+  expect(workingSetBaseline(latest, 3, { ...plan, allowedLoads: [16] })).toEqual({ load: 16, target: 12 });
+  const unrated = { ...latest, sets: latest.sets.map((set) => ({ ...set, effort: null })) };
+  expect(workingSetBaseline(unrated, 1, plan)).toEqual({ load: 16, target: 12 });
+});
+
+it("holds weight increases without stopping double progression at the same resistance", () => {
+  expect(recommendProgression(history(), config, settings, { ...input, holdWeight: true }).sets[0])
+    .toMatchObject({ category: "maintain", load: 16, work: 12 });
+  expect(recommendProgression(history(16, 11), config, settings, { ...input, holdWeight: true }).sets[0])
+    .toMatchObject({ category: "reps", load: 16, work: 12 });
+});
+
+it("can build repetitions from Moderate ratings alone and requires stronger evidence to add weight", () => {
+  expect(evaluate(history(16, 10, null)).sets[0]).toMatchObject({ category: "reps", work: 11 });
+  expect(evaluate(history(16, 12, null)).sets[0]).toMatchObject({ category: "maintain", load: 16 });
+});
 
 it("ignores empty and excluded workouts and uses three comparable exposures across exercise positions", () => {
   const rows = history();

@@ -1,3 +1,4 @@
+import type { OfflineExercise } from "@/lib/offline-types";
 import { z } from "zod";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { AuthenticatedUser } from "@/lib/authorization";
@@ -14,6 +15,7 @@ const slot = z.object({
   versionId: z.uuid(),
   daySlug: z.string().min(1),
   exerciseId: z.uuid(),
+  workoutId: z.uuid().optional(),
 });
 const replacement = builderSlotSchema
   .pick({
@@ -40,6 +42,7 @@ export const memberAction = z.discriminatedUnion("action", [
     .extend({
       action: z.literal("apply"),
       allDays: z.boolean(),
+      currentExerciseSessionId: z.uuid().optional(),
       exclude: z.boolean(),
       reason: z.string().trim().max(300),
       replacement: replacement.nullable(),
@@ -110,11 +113,16 @@ export async function changeMemberProgramme(
         program.userId !== userId ||
         !version ||
         version.programId !== program.id ||
-        version.id !== input.versionId
+        (version.id !== input.versionId && (input.action === "apply" || !input.workoutId))
       )
         throw new MemberConflict(
           "Your active plan changed. Open Programme to edit the latest version.",
         );
+      const workout = input.workoutId ? await tx.workoutSession.findFirst({
+        where:{id:input.workoutId,userId,status:"IN_PROGRESS",programVersion:{programId:program.id},workoutDay:{slug:input.daySlug}},
+        select:{id:true},
+      }) : null;
+      if (input.workoutId && !workout) throw new MemberConflict("This workout no longer belongs to the active programme.");
       const days = version.days.filter((day) =>
         day.workoutExercises.some((e) => e.exerciseId === input.exerciseId),
       );
@@ -194,6 +202,7 @@ export async function changeMemberProgramme(
       if (input.action === "options") {
         await preparePreviousPerformance(tx, userId, alternatives);
         return {
+          activeVersionId: version.id,
           days: days.map((d) => ({
             slug: d.slug,
             name: d.name,
@@ -233,6 +242,40 @@ export async function changeMemberProgramme(
               Number(load.toFixed(2)) !== load)
         )
           throw new MemberConflict("Check the resistance for this exercise.");
+      }
+      let currentExercise: OfflineExercise | undefined;
+      if (input.currentExerciseSessionId) {
+        if (!workout || !exercise || !change) throw new MemberConflict("Choose a replacement for this workout.");
+        const slot = await tx.exerciseSession.findFirst({
+          where:{id:input.currentExerciseSessionId,workoutSessionId:workout.id,exerciseId:original.exerciseId,
+            setLogs:{none:{OR:[{completedAt:{not:null}},{restPeriod:{isNot:null}}]}}},
+        });
+        const duplicate = await tx.exerciseSession.findFirst({where:{workoutSessionId:workout.id,exerciseId:exercise.id},select:{id:true}});
+        if (!slot || duplicate) throw new MemberConflict("The current exercise has recorded activity or the replacement is already in this workout.");
+        const timed = exercise.measurementType === "DURATION";
+        const reps = timed ? exercise.defaultTargetReps : change.target;
+        const duration = timed ? change.target : null;
+        await tx.exerciseSession.delete({where:{id:slot.id}});
+        const created = await tx.exerciseSession.create({data:{
+          workoutSessionId:workout.id,exerciseId:exercise.id,exerciseRevisionId:exercise.revisionId,exerciseNameSnapshot:exercise.name,
+          position:slot.position,plannedSets:change.sets,targetReps:reps,targetDurationSeconds:duration,measurementType:exercise.measurementType,
+          restSeconds:change.restSeconds,autoRest:slot.autoRest,loadTrackingTypeSnapshot:exercise.loadTrackingType,
+          loadEntryModeSnapshot:exercise.loadEntryMode,loadMultiplierSnapshot:exercise.loadMultiplier,
+          setLogs:{create:Array.from({length:change.sets},(_,i)=>({
+            setNumber:i+1,targetReps:reps,targetDurationSeconds:duration,measurementType:exercise.measurementType,
+            actualReps:timed?null:reps,loadValue:change.loadValue,loadTrackingType:exercise.loadTrackingType,
+          }))},
+        },include:{setLogs:{orderBy:{setNumber:"asc"}}}});
+        await preparePreviousPerformance(tx,userId,[exercise]);
+        currentExercise = {
+          id:created.id,exerciseId:exercise.id,exerciseRevisionId:exercise.revisionId,slug:exercise.slug,name:exercise.name,
+          position:slot.position,plannedSets:change.sets,targetReps:reps,targetDurationSeconds:duration,measurementType:exercise.measurementType,
+          restSeconds:change.restSeconds,autoRest:slot.autoRest,repMode:exercise.repMode==="PER_SIDE"?"PER_SIDE":"TOTAL",
+          loadTrackingType:exercise.loadTrackingType,loadEntryMode:exercise.loadEntryMode,equipmentName:exercise.equipment.join(", ")||null,
+          imagePath:exercise.imagePath,videoPath:exercise.videoPath,previousPerformance:exercise.previousPerformance,
+          sets:created.setLogs.map(set=>({id:set.id,setNumber:set.setNumber,targetReps:reps,actualReps:set.actualReps,measurementType:exercise.measurementType,
+            targetDurationSeconds:duration,weightKg:null,loadValue:change.loadValue,loadTrackingType:exercise.loadTrackingType,completedAt:null})),
+        };
       }
       const latest = await tx.programVersion.findFirstOrThrow({
         where: { programId: program.id },
@@ -315,7 +358,7 @@ export async function changeMemberProgramme(
           ],
         },
       });
-      return { versionNumber: next.versionNumber };
+      return { versionNumber: next.versionNumber, activeVersionId:next.id, currentExercise };
     },
     { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
   );

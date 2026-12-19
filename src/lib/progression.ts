@@ -45,6 +45,7 @@ export function recommendProgression(
     loadMode?: string;
     measurement: string;
     restriction?: string;
+    holdWeight?: boolean;
   },
 ) {
   const cutoff = Date.parse(input.asOf);
@@ -71,7 +72,7 @@ export function recommendProgression(
     (set) =>
       set.observation?.discomfort && set.observation.discomfort !== "NONE",
   );
-  const recoveryReason =
+  const baselineHold =
     input.restriction ??
     (discomfort
       ? "Discomfort was recorded. Pause progression for this exercise."
@@ -79,11 +80,14 @@ export function recommendProgression(
           recoveryAge < 86400000 &&
           settings.recovery !== "READY"
         ? "Hold progression while your recovery check-in is active."
-        : hours != null && hours < settings.minimumRecoveryHours
-          ? "The interval since the last workout for this exercise is short."
-          : hours != null && hours >= settings.breakDays * 24
-            ? "A training break makes the old workload less reliable."
-            : null);
+        : hours != null && hours >= settings.breakDays * 24
+          ? "A training break makes the old workload less reliable."
+          : null);
+  const recoveryReason =
+    baselineHold ??
+    (hours != null && hours < settings.minimumRecoveryHours
+      ? "The interval since the last workout for this exercise is short."
+      : null);
   const objectiveRange = {
     STRENGTH: [4, 6],
     HYPERTROPHY: [8, 12],
@@ -154,15 +158,18 @@ export function recommendProgression(
           levels[loadsIndex - 1],
           Math.max(1, s.work),
         );
+      const atTarget = (p: RecordedSet | undefined): p is RecordedSet =>
+        !!p &&
+        p.load === s.load &&
+        p.work >= (p.target ?? minimum) &&
+        p.work >= minimum;
       const confident =
         !timed &&
         prior.every(
           (p) =>
-            p &&
-            p.load === s.load &&
-            p.work >= (p.target ?? minimum) &&
-            p.work >= minimum &&
-            hasReserve(p, settings.minimumRir),
+            atTarget(p) &&
+            (hasReserve(p, settings.minimumRir) ||
+              (p.effort === "MODERATE" && p.observation?.rir == null)),
         );
       if (confident && s.work < maximum)
         return result(
@@ -174,9 +181,12 @@ export function recommendProgression(
         );
       const next = levels[loadsIndex + 1];
       if (
+        !input.holdWeight &&
         confident &&
         completeHistory &&
-        prior.every((p) => p!.work >= maximum) &&
+        prior.every(
+          (p) => p!.work >= maximum && hasReserve(p!, settings.minimumRir),
+        ) &&
         loadsIndex >= 0 &&
         next !== undefined &&
         (!kilograms ||
@@ -252,6 +262,54 @@ export function recommendProgression(
     rest,
     category: category as ProgressionCategory,
     recoveryReason,
+    ...(baselineHold ? { baselineBlocked: true } : {}),
     exposures: working.length,
+  };
+}
+
+/** Reuse proven resistance and set-by-set targets. The published plan remains the fallback. */
+export function workingSetBaseline(
+  exposure: TrainingExposure | null | undefined,
+  setNumber: number,
+  input: {
+    plannedLoad: number | null;
+    target: number;
+    allowedLoads?: number[];
+    blocked?: boolean;
+  },
+) {
+  const original = { load: input.plannedLoad, target: input.target };
+  const previous = exposure?.sets.find((set) => set.number === setNumber);
+  if (
+    !previous ||
+    previous.work <= 0 ||
+    input.blocked ||
+    exposure?.sets.some(
+      (set) =>
+        set.observation?.deload ||
+        (set.observation?.discomfort && set.observation.discomfort !== "NONE"),
+    ) ||
+    (previous.load !== null &&
+      input.allowedLoads?.length &&
+      !input.allowedLoads.includes(previous.load))
+  )
+    return original;
+  // A hard final set can share a baseline established by an earlier set at that resistance.
+  if (
+    previous.load !== null &&
+    input.plannedLoad !== null &&
+    previous.load > input.plannedLoad &&
+    !exposure?.sets.some(
+      (set) =>
+        set.load === previous.load &&
+        (set.effort === "EASY" ||
+          set.effort === "MODERATE" ||
+          hasReserve(set, 2)),
+    )
+  )
+    return original;
+  return {
+    load: previous.load ?? input.plannedLoad,
+    target: Math.min(input.target, previous.work),
   };
 }

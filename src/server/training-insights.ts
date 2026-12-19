@@ -14,6 +14,19 @@ import { completedExerciseFilter } from "./performance-history";
 
 type Target = OfflineExercise | OfflineCatalogueExercise;
 
+export function unresolvedExerciseRestrictions(
+  profile?: {
+    exerciseRestrictions: string | null;
+    limitationsConfirmed: boolean;
+    limitationReviewRequired: boolean;
+  } | null,
+) {
+  return (
+    !!profile?.exerciseRestrictions?.trim() ||
+    (!!profile?.limitationReviewRequired && !profile.limitationsConfirmed)
+  );
+}
+
 export function trainingConfiguration(revision: {
   id: string;
   snapshot: unknown;
@@ -235,33 +248,36 @@ export async function prepareTrainingInsights(
             equipment.some(
               (item) => !restrictions.equipment!.includes(item.id),
             )));
-      {
-        const config = settings.exercises.find(
-          (c) =>
-            c.exerciseId === e.exerciseId &&
-            c.revisionId === e.exerciseRevisionId,
-        );
-        e.progression = recommendProgression(
-          [...(sessions?.values() ?? [])],
-          config,
-          settings,
-          {
-            asOf,
-            restriction: restricted
-              ? "This exercise is restricted in your saved training profile."
-              : restrictions?.freeText
-                ? "Review your recorded exercise restrictions before changing this workload."
-                : undefined,
-            restSeconds:
-              "restSeconds" in e ? e.restSeconds : (e.defaultRestSeconds ?? 60),
-            plannedSets: "plannedSets" in e ? e.plannedSets : 3,
-            objective: settings.objective,
-            loadType: e.loadTrackingType!,
-            loadMode: e.loadEntryMode!,
-            measurement: e.measurementType ?? "REPETITIONS",
-          },
-        );
-      }
+      const guidance = settings.guidance.find(
+        (item) => item.exerciseId === e.exerciseId,
+      );
+      if ("position" in e && guidance) e.guidance = guidance;
+      const config = settings.exercises.find(
+        (c) =>
+          c.exerciseId === e.exerciseId &&
+          c.revisionId === e.exerciseRevisionId,
+      );
+      e.progression = recommendProgression(
+        [...(sessions?.values() ?? [])],
+        config,
+        settings,
+        {
+          asOf,
+          holdWeight: guidance?.hold,
+          restriction: restricted
+            ? "This exercise is restricted in your saved training profile."
+            : restrictions?.freeText
+              ? "Review your recorded exercise restrictions before changing this workload."
+              : undefined,
+          restSeconds:
+            "restSeconds" in e ? e.restSeconds : (e.defaultRestSeconds ?? 60),
+          plannedSets: "plannedSets" in e ? e.plannedSets : 3,
+          objective: settings.objective,
+          loadType: e.loadTrackingType!,
+          loadMode: e.loadEntryMode!,
+          measurement: e.measurementType ?? "REPETITIONS",
+        },
+      );
     }
     if (sessions) e.insights = analyseTraining([...sessions.values()], asOf);
   }

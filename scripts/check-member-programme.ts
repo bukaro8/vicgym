@@ -152,6 +152,21 @@ export async function checkMemberProgramme(
   }
   assert.deepEqual(await getActiveProgramme(db, other.id), otherPlan);
   assert.deepEqual(await readWorkout(), offline);
+  const refreshed = await changeMemberProgramme(db, member, {
+    action: "options", workoutId: started.id, versionId: version.id,
+    daySlug: "a", exerciseId: second.id,
+  });
+  assert.equal(refreshed.activeVersionId, active.id);
+  const secondEdit = memberAction.parse({
+    ...input, workoutId: started.id, exerciseId: second.id, allDays: false,
+    replacement: null, exclude: false,
+  });
+  await assert.rejects(() => changeMemberProgramme(db, member, secondEdit), /active plan changed/);
+  const secondSaved = await changeMemberProgramme(db, member, memberAction.parse({
+    ...secondEdit, versionId: refreshed.activeVersionId,
+  }));
+  assert.equal(secondSaved.versionNumber, 3);
+  assert.deepEqual(await readWorkout(), offline);
   assert.equal(
     await db.workoutExercise.count({
       where: {
@@ -234,7 +249,8 @@ export async function checkMemberProgramme(
     member,
     memberAction.parse({
       ...input,
-      versionId: active.id,
+      versionId: secondSaved.activeVersionId,
+      daySlug: "b",
       exerciseId: replacement.id,
       allDays: false,
       replacement: null,
@@ -244,11 +260,11 @@ export async function checkMemberProgramme(
   const removed = (await getActiveProgramme(db, member.id))!.activeVersion!;
   assert.deepEqual(
     removed.days.map((d) => d.workoutExercises.length),
-    [1, 2],
+    [1, 1],
   );
   assert.deepEqual(await readWorkout(), historical);
   // Replay observations from completed workouts through the same service used by the PWA.
-  const slot = removed.days[1].workoutExercises[0];
+  const slot = removed.days[0].workoutExercises[0];
   const trainingSettings = readTrainingSettings({
     exercises: [
       {
@@ -266,7 +282,7 @@ export async function checkMemberProgramme(
     data: { trainingSettings },
   });
   for (const offset of [7, 5, 3]) {
-    const historicalDay = offset === 7 ? active.days[0] : removed.days[1];
+    const historicalDay = offset === 7 ? active.days[0] : removed.days[0];
     const startedAt = new Date(Date.now() - offset * 86400000);
     const endedAt = new Date(startedAt.getTime() + 300000);
     await db.workoutSession.create({
@@ -343,6 +359,25 @@ export async function checkMemberProgramme(
     (await getActiveProgramme(db, member.id))?.activeVersionId,
     removed.id,
   );
+  const currentWorkout = await startWorkout(db, member.id, removed.days[0].id);
+  const currentSlot = await db.exerciseSession.findFirstOrThrow({
+    where: { workoutSessionId: currentWorkout.id, exerciseId: replacement.id },
+    include: { setLogs: { orderBy: { setNumber: "asc" } } },
+  });
+  assert.equal(Number(currentSlot.setLogs[0].loadValue), 9, "Carry comparable working load into the next workout");
+  assert.equal(currentSlot.targetReps, 8, "Keep the original prescription");
+  const currentChange = {
+    ...input, workoutId: currentWorkout.id, versionId: removed.id,
+    exerciseId: replacement.id, currentExerciseSessionId: currentSlot.id,
+    allDays: false, exclude: false,
+    replacement: { exerciseId: source.id, revisionId: source.currentRevisionId, sets: 3, target: 8, loadValue: null, restSeconds: 75 },
+  };
+  const currentSaved = await changeMemberProgramme(db, member, memberAction.parse(currentChange));
+  assert.equal(currentSaved.currentExercise?.exerciseId, source.id);
+  assert.equal(currentSaved.currentExercise?.sets[0].loadValue, null);
+  assert.notEqual(currentSaved.currentExercise?.sets[0].id, currentSlot.setLogs[0].id);
+  assert.equal((await db.workoutSession.findUniqueOrThrow({ where:{id:currentWorkout.id} })).programVersionId, removed.id);
+  assert.deepEqual(await readWorkout(), historical);
   console.log(
     "Verified three-exposure replay and no supported programme publication action for recommendations.",
   );
