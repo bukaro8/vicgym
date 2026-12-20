@@ -51,9 +51,9 @@ export function CardioTimer({ sessionId, initial, offlineSnapshot }: Readonly<{ 
   const running = Boolean(cardio.startedAt && !cardio.stoppedAt);
   const completed = Boolean(cardio.stoppedAt);
   return <section className="mt-5 flex items-center gap-4 rounded-2xl border border-primary/20 bg-accent/60 p-4" aria-label="Cardio timer">
-    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-white"><HeartPulse className="size-5"/></span>
+    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground"><HeartPulse className="size-5"/></span>
     <div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-primary">Generic cardio</p><p className="mt-0.5 text-2xl font-semibold tabular-nums">{formatCardioDuration(elapsed)}</p><p className="text-xs text-muted-foreground">{completed ? "Cardio completed" : running ? "Cardio in progress" : "Ready when you are"}</p>{error && <p role="alert" className="mt-1 text-xs text-destructive">{error}</p>}</div>
-    {!cardio.startedAt && <button type="button" disabled={busy} onClick={() => void start()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-white disabled:opacity-60"><Play className="size-4"/>Start cardio</button>}
-    {running && <button type="button" disabled={busy} onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-foreground px-4 text-sm font-semibold text-white disabled:opacity-60"><CircleStop className="size-4"/>Stop</button>}
+    {!cardio.startedAt && <button type="button" disabled={busy} onClick={() => void start()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60"><Play className="size-4"/>Start cardio</button>}
+    {running && <button type="button" disabled={busy} onClick={() => void stop()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-foreground px-4 text-sm font-semibold text-background disabled:opacity-60"><CircleStop className="size-4"/>Stop</button>}
   </section>;
 }

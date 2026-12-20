@@ -17,9 +17,10 @@ describe("route protection", () => {
     expect(proxy(authenticated).headers.get("x-middleware-next")).toBe("1");
   });
 
-  it("keeps login, verification, and health endpoints public", () => {
+  it("keeps login, verification, health, and the service worker public", () => {
     expect(proxy(new NextRequest("https://gym.example.com/login")).headers.get("x-middleware-next")).toBe("1");
     expect(proxy(new NextRequest("https://gym.example.com/api/auth/verify?token=x")).headers.get("x-middleware-next")).toBe("1");
     expect(proxy(new NextRequest("https://gym.example.com/api/health")).headers.get("x-middleware-next")).toBe("1");
+    expect(proxy(new NextRequest("https://gym.example.com/serwist/sw.js")).headers.get("x-middleware-next")).toBe("1");
   });
 });

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import { AUTH_COOKIE_NAME } from "@/lib/auth-constants";
 
-const publicPaths = ["/login", "/api/auth/magic-link", "/api/auth/verify", "/api/health"];
+const publicPaths = ["/login", "/api/auth/magic-link", "/api/auth/verify", "/api/health", "/serwist/sw.js"];
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;

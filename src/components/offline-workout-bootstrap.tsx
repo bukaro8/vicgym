@@ -16,7 +16,7 @@ export function OfflineWorkoutBootstrap({ snapshot, onReady, onError }: Readonly
       const registration = "serviceWorker" in navigator ? await navigator.serviceWorker.ready : undefined;
       const worker = navigator.serviceWorker?.controller ?? registration?.active;
       worker?.postMessage({ type: "VICGYM_PREPARE_WORKOUT", urls });
-    })().catch(() => onError?.("Local workout storage is unavailable. Reopen VicGym before logging sets."));
+    })().catch(() => onError?.("Local workout storage is unavailable. Reopen ViGrow before logging sets."));
   }, [snapshot, onReady, onError]);
   return null;
 }

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ currentUser: vi.fn(), getOnboardingState: vi.fn() }));
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/server/auth", () => ({ getCurrentUser: mocks.currentUser }));
 vi.mock("@/server/onboarding", () => ({ getOnboardingState: mocks.getOnboardingState }));
 vi.mock("@/lib/prisma", () => ({ getPrisma: () => ({}) }));

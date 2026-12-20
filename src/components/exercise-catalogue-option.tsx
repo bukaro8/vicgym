@@ -6,12 +6,14 @@ export function ExerciseCatalogueSummary({
   muscles,
   equipment,
   load,
+  variant,
 }: {
   name: string;
   image?: string | null;
   muscles?: { name: string; role: string }[];
   equipment?: string[];
   load?: string | null;
+  variant?: "browse";
 }) {
   const primary = muscles
     ?.filter((m) => m.role === "PRIMARY")
@@ -21,9 +23,9 @@ export function ExerciseCatalogueSummary({
     .map((m) => m.name);
   return (
     <>
-      <ExerciseThumbnail path={image} name={name} />
+      <ExerciseThumbnail path={image} name={name} className={variant === "browse" ? "size-20 sm:size-24" : undefined} />
       <span className="grid min-w-0 flex-1 gap-1 text-xs text-muted-foreground">
-        <strong className="text-sm leading-tight text-foreground">
+        <strong className={variant === "browse" ? "text-base leading-tight text-foreground" : "text-sm leading-tight text-foreground"}>
           {name}
         </strong>
         {!!primary?.length && <span>Primary · {primary.join(", ")}</span>}

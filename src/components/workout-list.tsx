@@ -17,7 +17,7 @@ export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive =
   const [replacementNotice, setReplacementNotice] = useState("");
   useEffect(() => {
     let mounted = true;
-    const refresh = () => { void getOfflineWorkout(sessionId).then((local) => { if (mounted && local) setWorkout(local); else if (mounted && !snapshot) setWorkout(null); }).catch(() => { if (mounted) setError("Local workout storage is unavailable. Reopen VicGym before logging sets."); }); };
+    const refresh = () => { void getOfflineWorkout(sessionId).then((local) => { if (mounted && local) setWorkout(local); else if (mounted && !snapshot) setWorkout(null); }).catch(() => { if (mounted) setError("Local workout storage is unavailable. Reopen ViGrow before logging sets."); }); };
     const onReplacement = (event: Event) => {
       const { originalId, replacement } = (event as CustomEvent<{originalId:string; replacement:OfflineExercise}>).detail;
       setExpandedExerciseId((id) => id === originalId ? replacement.id : id);
@@ -38,6 +38,9 @@ export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive =
   const exercises = [...(workout?.exercises ?? [])].sort((a, b) => a.position - b.position);
   const sets = exercises.flatMap((exercise) => exercise.sets);
   const completed = sets.filter((set) => set.completedAt).length;
+  const completedExercises = exercises.filter(({ sets, plannedSets }) =>
+    plannedSets > 0 && sets.length >= plannedSets && sets.every((set) => set.completedAt)
+  ).length;
   async function afterSetSaved(exerciseId: string, newlyCompleted: boolean) {
     if (!newlyCompleted) return;
     const local = await getOfflineWorkout(sessionId).catch(() => null);
@@ -55,16 +58,18 @@ export function WorkoutList({ sessionId, snapshot, newerProgrammeVersionActive =
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 sm:px-8 sm:py-8">
       {!workout ? <p role="status" className="text-sm text-muted-foreground">{error || (workout === null ? "Local workout unavailable. Reconnect to reload this workout." : "Loading locally saved workout…")}</p> : workout.status === "COMPLETED" ? <section className="rounded-2xl border bg-card p-5"><h1 className="text-xl font-semibold">Workout saved</h1><OfflineAwareLink href={`/offline/summary/${sessionId}`} offlineHref={`/offline/summary/${sessionId}`} className="mt-4 inline-flex min-h-11 items-center text-primary">View workout summary</OfflineAwareLink></section> : <>
         <p className="text-xs font-semibold text-primary">Programme version {workout.programVersionNumber}</p>
-        <h1 className="mt-1 text-2xl font-semibold">{workout.workoutDayName}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Train in any order. Open a card to log your sets.</p>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">{workout.workoutDayName}</h1>
+        <div className="mt-3 flex flex-wrap justify-between gap-1 text-sm text-muted-foreground" aria-live="polite">
+          <span className="font-semibold text-foreground">{completedExercises} of {exercises.length} exercises complete</span>
+          <span>{completed}/{sets.length} sets complete</span>
+        </div>
+        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true"><div className="h-full bg-primary" style={{ width: `${sets.length ? completed / sets.length * 100 : 0}%` }}/></div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><AddWorkoutExercise snapshot={workout} stayOnWorkout/><OfflineAwareLink href={`/workouts/${sessionId}/finish`} offlineHref={`/offline/finish/${sessionId}`} className="inline-flex min-h-11 items-center rounded-xl border bg-card px-4 text-sm font-semibold">Finish workout</OfflineAwareLink></div>
         {newerProgrammeVersionActive && <p className="mt-4 rounded-xl border bg-accent p-3 text-sm">Your updated programme is ready for future workouts.</p>}
         <p role="status" className={replacementNotice ? "mt-3 text-sm text-primary" : "sr-only"}>{replacementNotice}</p>
-        <p className="mt-5 text-sm font-medium" aria-live="polite">{completed}/{sets.length} sets complete</p>
-        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary" style={{ width: `${sets.length ? completed / sets.length * 100 : 0}%` }}/></div>
         <CardioTimer sessionId={sessionId} initial={{ planned: workout.cardioPlanned ?? false, startedAt: workout.cardioStartedAt ?? null, stoppedAt: workout.cardioStoppedAt ?? null, durationSeconds: workout.cardioDurationSeconds ?? 0 }}/>
         <div className="mt-5 space-y-3">{exercises.map((exercise) => <WorkoutExerciseCard versionId={workout.programVersionId} daySlug={workout.workoutDaySlug} key={exercise.id} sessionId={sessionId} exercise={exercise} expanded={expandedExerciseId === exercise.id} onToggle={() => setExpandedExerciseId((current) => current === exercise.id ? null : exercise.id)} onSetSaved={(newlyCompleted) => void afterSetSaved(exercise.id, newlyCompleted)}/>)}</div>
-        <OfflineAwareLink href={`/workouts/${sessionId}/finish`} offlineHref={`/offline/finish/${sessionId}`} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary px-5 text-sm font-semibold text-white">Finish workout</OfflineAwareLink>
+        <OfflineAwareLink href={`/workouts/${sessionId}/finish`} offlineHref={`/offline/finish/${sessionId}`} className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground">Finish workout</OfflineAwareLink>
       </>}
     </main>
   </AppShell>;
