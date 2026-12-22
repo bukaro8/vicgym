@@ -3,8 +3,8 @@ import {coachingWorkoutDuration,summariseCoachingDurations} from "@/lib/coaching
 export type DashboardRange = "week" | "month" | "6months" | "all";
 export const dashboardRanges = [{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "6months", label: "6 months" }, { value: "all", label: "All" }] as const;
 export function dashboardRange(value: unknown): DashboardRange { return dashboardRanges.some((range) => range.value === value) ? value as DashboardRange : "month"; }
-export function localDay(date: Date): string {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date).map((part) => [part.type, part.value]));
+export function localDay(date: Date, timeZone = "Europe/London"): string {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date).map((part) => [part.type, part.value]));
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 export function shiftDay(day: string, offset: number): string { const date = new Date(`${day}T12:00:00Z`); date.setUTCDate(date.getUTCDate() + offset); return date.toISOString().slice(0, 10); }

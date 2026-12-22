@@ -40,66 +40,76 @@ export default async function Home() {
   const workoutHref = activeSession
     ? `/workouts/${activeSession.id}`
     : "/workouts";
-  const programmeUpdated = activeSession && activeSession.programVersion.program.activeVersionId !== activeSession.programVersionId;
+  const workoutNote = activeSession
+    ? activeSession.programVersion.program.activeVersionId !== activeSession.programVersionId
+      ? "Programme updates apply to your next workout."
+      : null
+    : program?.notice ?? (version
+      ? `${version.days.length} workout ${version.days.length === 1 ? "day" : "days"}`
+      : "Your trainer will activate your programme before your first workout.");
+  const workoutAction = "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-[#bcf74c] px-4 text-base font-bold text-[#101909] transition-colors hover:bg-[#d0ff78] focus-visible:outline-white";
 
   return (
     <AppShell>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-3 sm:px-8 sm:py-10">
-        <h1 className="text-3xl leading-none font-bold tracking-tight sm:text-5xl">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-8 sm:py-10">
+        <h1 className="text-4xl leading-none font-bold tracking-tight sm:text-5xl">
           {greetingFor(now, settings?.timezone)}
         </h1>
 
-        <div className="mt-3 grid items-start gap-2 sm:mt-5 sm:gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-          <section className="relative isolate flex min-h-48 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#101c16] px-3 pt-3 text-white sm:min-h-72 sm:px-6 sm:pt-6" aria-labelledby="programme-card-title">
+        <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
+          <section className="relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#101c16] p-4 text-white sm:min-h-96 sm:p-6" aria-labelledby="programme-card-title">
             <Image src="/brand/workout.webp" alt="" fill sizes="(min-width: 1024px) 680px, 100vw" className="-z-20 object-cover object-[60%_38%]" preload />
             <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#08120e] via-[#08120e]/60 to-transparent" />
             <p className="text-sm font-semibold text-[#b9f6d5]">
               {activeSession ? "Workout in progress" : version ? "Active programme" : "Programme"}
               {program?.isDemo && " · Demo/test data"}
             </p>
-            <h2 id="programme-card-title" className="mt-1 text-2xl leading-tight font-black tracking-tight italic sm:text-4xl">
+            <h2 id="programme-card-title" className="mt-1 text-3xl leading-tight font-black tracking-tight italic sm:text-4xl">
               {activeSession?.workoutDayNameSnapshot ?? program?.name ?? "No active programme"}
             </h2>
-            {programmeUpdated && <p className="mt-1 text-sm text-white/85">Programme updates apply to your next workout.</p>}
-            {!activeSession && !version && <p className="mt-1 text-sm text-white/85">Your trainer will activate your programme before your first workout.</p>}
-            {(activeSession || version) && (
-              <Link className="mt-3 flex min-h-11 w-full items-center justify-between gap-3 rounded-xl bg-[#bcf74c] px-4 font-bold text-[#101909] transition-colors hover:bg-[#d0ff78] focus-visible:outline-white" href={workoutHref}>
+            {workoutNote && <p className="mt-2 text-sm text-white/80">{workoutNote}</p>}
+            {activeSession || version ? (
+              <Link className={`mt-4 ${workoutAction}`} href={workoutHref}>
                 {activeSession ? "Resume workout" : "Start workout"}
                 {activeSession ? <RotateCcw className="size-4" aria-hidden="true" /> : <Play className="size-4 fill-current" aria-hidden="true" />}
               </Link>
+            ) : (
+              <button type="button" disabled className={`mt-4 ${workoutAction} opacity-60`}>Start workout<Play className="size-4 fill-current" aria-hidden="true" /></button>
             )}
-            <Link href="/programme" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-white hover:underline">
+            <Link href="/programme" className="mt-2 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-white hover:underline">
               {program ? "Review programme" : "Programme status"}<ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </section>
 
-          <div className="divide-y overflow-hidden rounded-2xl border bg-card">
-            <section className="flex min-h-11 items-center justify-between gap-2 px-3 py-2 sm:p-4" aria-labelledby="week-title">
-              <h2 id="week-title" className="text-sm font-bold sm:text-base">Workouts this week</h2>
-              <div className="flex shrink-0 items-center gap-2">
+          <div className="grid content-start gap-3">
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border bg-card p-4" aria-labelledby="week-title">
+              <div>
+                <h2 id="week-title" className="font-bold">Weekly activity</h2>
+                <p className="text-xs text-muted-foreground">Completed workouts</p>
+              </div>
+              <div className="flex items-center gap-2">
                 {Array.from({ length: plannedWorkouts }, (_, index) => (
-                  <span key={index} aria-hidden="true" className={`hidden size-2.5 rounded-full min-[375px]:block ${index < weeklySessions ? "bg-growth" : "bg-muted-foreground/30"}`} />
+                  <span key={index} aria-hidden="true" className={`size-2.5 rounded-full ${index < weeklySessions ? "bg-growth" : "bg-muted-foreground/30"}`} />
                 ))}
-                <span className="text-lg leading-none font-bold tabular-nums">{weeklySessions}{plannedWorkouts > 0 && <span className="text-xs font-medium text-muted-foreground"> of {plannedWorkouts} planned</span>}</span>
+                <span className="text-xl font-bold tabular-nums">{weeklySessions}{plannedWorkouts > 0 && <span className="text-xs font-medium text-muted-foreground"> of {plannedWorkouts} planned</span>}</span>
               </div>
             </section>
-            <section className="flex items-start gap-3 px-3 py-2 sm:p-4" aria-labelledby="last-workout-title">
+            <section className="flex items-start gap-3 rounded-2xl border bg-card p-4" aria-labelledby="last-workout-title">
               <History className="mt-0.5 size-5 shrink-0 text-growth" aria-hidden="true" />
               <div>
-                <h2 id="last-workout-title" className="text-sm font-bold sm:text-base">Last workout</h2>
+                <h2 id="last-workout-title" className="font-bold">Last workout</h2>
                 {lastWorkout
-                  ? <p className="text-sm leading-tight text-muted-foreground">{lastWorkout.workoutDayNameSnapshot} · {lastWorkout.completedAt?.toLocaleDateString("en-GB")}</p>
-                  : <p className="text-sm leading-tight text-muted-foreground">No completed workouts yet</p>}
+                  ? <p className="mt-1 text-sm text-muted-foreground">{lastWorkout.workoutDayNameSnapshot} · {lastWorkout.completedAt?.toLocaleDateString("en-GB")}</p>
+                  : <p className="mt-1 text-sm text-muted-foreground">No completed workouts yet</p>}
               </div>
             </section>
-            <Link href="/progress" className="flex min-h-11 items-center gap-3 bg-accent px-3 py-2 font-bold hover:bg-muted focus-visible:outline-offset-[-3px] sm:p-4">
+            <Link href="/progress" className="flex min-h-16 items-center gap-3 rounded-2xl border border-growth/30 bg-accent px-4 py-3 font-bold hover:border-growth">
               <TrendingUp className="size-5 shrink-0 text-growth" aria-hidden="true" />
               <span className="flex-1">View your progress</span>
               <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         </div>
-
       </main>
     </AppShell>
   );
