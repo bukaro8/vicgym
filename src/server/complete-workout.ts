@@ -70,7 +70,7 @@ export async function completeWorkoutSnapshot(tx: Prisma.TransactionClient, user
       check(!existing || (existing.exerciseSessionId === exercise.id && existing.setNumber === set.setNumber), `${label}: set belongs to a different exercise`);
       const data = { trainingObservation: set.observation, effort: set.effort, ...measured, weightKg: set.weightKg, loadValue: load, loadTrackingType: type, completedAt, notes: set.notes ?? null };
       if (existing) await tx.setLog.update({ where: { id: set.id }, data });
-      else await tx.setLog.create({ data: { id: set.id, exerciseSessionId: exercise.id, measurementType: exercise.measurementType, targetDurationSeconds: exercise.targetDurationSeconds, setNumber: set.setNumber, targetReps: set.targetReps, ...data } });
+      else await tx.setLog.create({ data: { id: set.id, exerciseSessionId: exercise.id, measurementType: exercise.measurementType, targetDurationSeconds: exercise.measurementType === "DURATION" ? set.targetDurationSeconds ?? exercise.targetDurationSeconds : null, setNumber: set.setNumber, targetReps: set.targetReps, ...data } });
     }
   }
   const cardioStartedAt = snapshot.cardioStartedAt ? new Date(snapshot.cardioStartedAt) : null;

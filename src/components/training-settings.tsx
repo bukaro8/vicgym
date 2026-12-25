@@ -65,6 +65,7 @@ export function TrainingSettingsForm({
             action: "settings",
             settings: {
               objective: data.get("objective"),
+              loadIncreaseExposures: Number(data.get("loadIncreaseExposures")),
               minimumRir: Number(data.get("minimumRir")),
               breakDays: Number(data.get("breakDays")),
               maxKgStepPercent: Number(data.get("maxKgStepPercent")),
@@ -84,6 +85,7 @@ export function TrainingSettingsForm({
             <option value="GENERAL">General fitness</option>
             <option value="STRENGTH">Strength</option>
             <option value="HYPERTROPHY">Hypertrophy</option>
+            <option value="ENDURANCE">Muscular endurance</option>
           </select>
         </label>
         <details>
@@ -93,7 +95,8 @@ export function TrainingSettingsForm({
           <div className="grid grid-cols-2 gap-3">
             {(
               [
-                ["minimumRir", "Minimum reps in reserve", 1, 4],
+                ["loadIncreaseExposures", "Qualifying exposures before adding resistance", 2, 3],
+                ["minimumRir", "Minimum reported reps in reserve", 1, 4],
                 ["breakDays", "Training break (days)", 7, 90],
                 ["maxKgStepPercent", "Maximum kilogram step (%)", 1, 25],
                 ["minimumRecoveryHours", "Minimum interval (hours)", 0, 96],
@@ -160,6 +163,7 @@ export function TrainingSettingsForm({
                   minReps: Number(data.get("min")),
                   maxReps: Number(data.get("max")),
                   pattern: data.get("pattern"),
+                  repPattern: data.get("repPattern"),
                   loads,
                 },
               });
@@ -189,7 +193,7 @@ export function TrainingSettingsForm({
               ))}
             </div>
             <label className="grid gap-1 text-sm">
-              Set pattern
+              Resistance pattern
               <select
                 className={control}
                 name="pattern"
@@ -198,6 +202,13 @@ export function TrainingSettingsForm({
                 <option value="STRAIGHT">Straight sets</option>
                 <option value="PYRAMID">Pyramid sets</option>
                 <option value="REVERSE_PYRAMID">Reverse pyramid sets</option>
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm">
+              Repetition pattern when calibrating
+              <select className={control} name="repPattern" defaultValue={saved?.repPattern ?? "HISTORICAL"}>
+                <option value="HISTORICAL">Use demonstrated targets</option>
+                <option value="DESCENDING">Start with descending reps at a new load</option>
               </select>
             </label>
             {selected.loadLabel && (

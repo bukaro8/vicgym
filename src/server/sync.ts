@@ -93,8 +93,17 @@ async function applyMutation(tx: Prisma.TransactionClient, userId: string, mutat
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id) || setIds.has(id)) throw new Error("Invalid ad-hoc set ID");
       setIds.add(id);
       if (asBoundedInteger(set.setNumber, "setNumber", 1, plannedSets) !== index + 1) throw new Error("Invalid ad-hoc set order");
-      if (asBoundedInteger(set.targetReps, "set targetReps", 1, 1000) !== targetReps) throw new Error("Ad-hoc set target reps do not match");
-      return { id, setNumber: index + 1, targetReps, measurementType: exercise.measurementType, targetDurationSeconds: exercise.measurementType === "DURATION" ? asBoundedInteger(payload.targetDurationSeconds ?? exercise.defaultDurationSeconds, "targetDurationSeconds", 1, 86400) : null, actualReps: exercise.measurementType === "DURATION" ? null : targetReps, weightKg: null, loadValue: null, loadTrackingType: exercise.loadTrackingType };
+      const setReps = asBoundedInteger(set.targetReps, "set targetReps", 1, 999);
+      const loadValue = asOptionalNullableNumber(set.loadValue, "loadValue");
+      if (loadValue !== null && (loadValue < 0 || loadValue > 9999)) throw new Error("Invalid ad-hoc set load");
+      const { load } = validatedSyncLoad({ loadValue }, { loadTrackingTypeSnapshot: exercise.loadTrackingType });
+      const timed = exercise.measurementType === "DURATION";
+      return {
+        id, setNumber: index + 1, targetReps: setReps,
+        measurementType: exercise.measurementType,
+        targetDurationSeconds: timed ? asBoundedInteger(set.targetDurationSeconds ?? payload.targetDurationSeconds ?? exercise.defaultDurationSeconds, "targetDurationSeconds", 1, 86400) : null,
+        actualReps: timed ? null : setReps, ...load,
+      };
     });
     await tx.exerciseSession.create({ data: { id: mutation.targetId, workoutSessionId: session.id, exerciseId: exercise.id, exerciseRevisionId, measurementType: exercise.measurementType, targetDurationSeconds: exercise.measurementType === "DURATION" ? asBoundedInteger(payload.targetDurationSeconds ?? exercise.defaultDurationSeconds, "targetDurationSeconds", 1, 86400) : null, position, exerciseNameSnapshot: exercise.name, plannedSets, targetReps, restSeconds, autoRest: payload.autoRest, isAdHoc: true, loadTrackingTypeSnapshot: exercise.loadTrackingType, loadEntryModeSnapshot: exercise.loadEntryMode, loadMultiplierSnapshot: exercise.loadMultiplier, setLogs: { create: setLogs } } });
     return;

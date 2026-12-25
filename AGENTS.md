@@ -7,3 +7,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## ViGrow training methodology
+
+Use [ViGrow Training Methodology v1](docs/training-methodology.md) for programme creation,
+external coaching reviews, and adaptive progression. Keep numerical defaults configurable
+where practical, update the methodology version and regression tests when changing rules,
+and preserve published programme versions and logged performance.

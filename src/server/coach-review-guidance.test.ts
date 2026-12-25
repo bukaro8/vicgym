@@ -3,8 +3,8 @@ import { coachReviewGuidance as prompt } from "./coach-review-guidance";
 
 describe("external trainer review contract", () => {
   it("links repeated Easy sets to completed targets and confirmed load increments", () => {
-    expect(prompt).toContain("Easy / Easy / Easy with every planned set and target rep completed");
-    expect(prompt).toContain("especially when repeated across sessions");
+    expect(prompt).toContain("VIGROW TRAINING METHODOLOGY v1.0");
+    expect(prompt).toContain("2 consecutive complete upper-target exposures with manageable recorded effort");
     expect(prompt).toContain("if the next load is unknown, ask rather than inventing it");
   });
   it("requires fatigue and performance evidence for rest changes", () => {

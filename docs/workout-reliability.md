@@ -76,33 +76,35 @@ the deployment environment. These are not implied to be implemented by this chan
 
 ## Intelligent training and progression
 
-Exercise Insights uses recorded, synchronised sets. A comparison series is keyed
-by exercise identity, actual measurement and load convention, and pinned movement
-configuration. The configuration includes equipment IDs, repetition convention,
-load multiplier and movement instructions. A media or muscle metadata update can
-share history if that configuration is identical. Reconstructed definitions
-apply only to workouts started after the definition was created. Records without
-enough evidence stay in workout history. Selector levels stay in selector units.
+See [ViGrow Training Methodology v1](training-methodology.md) for the versioned
+product rules and [implementation audit](training-methodology-audit.md) for coverage.
+
+Exercise Insights uses recorded, synchronised sets. Comparison series are keyed
+by exercise identity, measurement, native load convention and pinned movement
+configuration. Compatible metadata-only revisions can share history. Recorded
+sets against a reconstructed movement definition can inform a starting baseline
+when the stored conventions match, but they cannot qualify an increase. Unknown
+or incompatible records remain in workout history.
 
 ### Deterministic rules
 
-VicGym uses the last three completed, compatible exposures across training
-days and programme versions. Empty sessions, unfinished sets, warm-ups and
-recorded deloads are excluded from progression. An increase requires the
-matched sets to reach their targets with reserve. VicGym uses explicit RIR or
-a recorded Easy rating as positive evidence, and a Hard rating blocks an
-increase. Missing ratings stay unknown. Repetitions advance first. A weight
-increase also requires three complete exposures at the upper rep target and
-a confirmed next equipment setting. Kilogram increases respect the configured
-step ceiling. Selector levels remain ordinal. A repeated high-effort target
-miss can support considering a lower configured setting. Two later-set declines
-after short completed rest timers can support a longer rest target.
+ViGrow considers the last three comparable working exposures across programme
+versions and workout days. Empty, uncompleted and warm-up sets do not qualify.
+Deload work does not replace the ordinary working baseline. Recent suitable
+resistance and individual rep targets carry forward. An exercise’s weight hold
+leaves this baseline available and pauses automatic recommendations to add load.
 
-Suggestions appear within the workout and can be applied to an unfinished
-set or its next rest timer. This changes the current workout inputs only.
-Previously published prescriptions and programme revisions remain intact.
-Recorded discomfort, saved restrictions and recovery checks suppress
-progression. Offline workouts use their cached compatible analysis.
+Repetitions progress first. The configurable v1 default for a resistance
+increase is two consecutive complete exposures at the upper targets with
+recorded Easy or Moderate effort and a confirmed next equipment setting. A
+configured step ceiling limits increases in kilograms. Missing effort stays
+unknown. Repeated high-effort misses or repeated declines after short rest
+can justify a smaller confirmed setting or extra rest. Relevant discomfort or
+structured restrictions withhold increases. Unmapped notes are surfaced for review.
+
+Suggestions apply only to unfinished, untouched inputs. The published plan and
+completed sets retain their original values. Online and prepared offline
+workouts use the same engine and evidence to preview the next exposure.
 Celebrations require recorded work and are deduplicated per account on each
 device. Reduced-motion preferences disable their entrance animation.
 

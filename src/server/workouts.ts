@@ -1,9 +1,8 @@
-import { workingSetBaseline } from "@/lib/progression";
+import { adaptiveSetTarget } from "@/lib/progression";
 import { prepareTrainingInsights, unresolvedExerciseRestrictions } from "./training-insights";
 import { memberPreferences } from "./member-preferences";
 import type { OfflineExercise } from "@/lib/offline-types";
 import { trainingPrescription, readTrainingSettings } from "@/lib/training-config";
-import { completedExerciseFilter } from "@/server/performance-history";
 import { Prisma, type PrismaClient } from "@/generated/prisma/client";
 import type { LoadEntryModeValue, LoadTrackingTypeValue } from "@/lib/load-tracking";
 
@@ -51,27 +50,6 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
         equipment:profile?.equipmentRestricted ? profile.availableEquipmentIds : undefined,
         freeText:unresolvedExerciseRestrictions(profile),
       });
-      const previousByExercise = new Map<string, PreviousTypedSet[]>();
-      await Promise.all(day.workoutExercises.map(async (planned) => {
-        const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
-        if (!isLegacy) return;
-        const trackingType = null;
-        const entryMode = null;
-        const previous = await tx.exerciseSession.findFirst({
-          where: {
-            ...completedExerciseFilter,
-            exerciseId: planned.exerciseId,
-            workoutSession: { userId, status: "COMPLETED", completedAt: { not: null } },
-            measurementType: planned.measurementType,
-            loadTrackingTypeSnapshot: trackingType,
-            loadEntryModeSnapshot: entryMode,
-          },
-          orderBy: { workoutSession: { completedAt: "desc" } },
-          include: { setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } },
-        });
-        previousByExercise.set(planned.id, previous?.setLogs.map((set) => ({ setNumber: set.setNumber, loadValue: isLegacy ? (set.weightKg === null ? null : Number(set.weightKg)) : (set.loadValue === null ? null : Number(set.loadValue)) })) ?? []);
-      }));
-
       return tx.workoutSession.create({
         data: {
           userId,
@@ -83,7 +61,6 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
             create: day.workoutExercises.map((planned, exerciseIndex) => {
               const evidence = targets[exerciseIndex];
               const isLegacy = planned.loadTrackingTypeSnapshot === null || planned.loadEntryModeSnapshot === null;
-              const prefilled = prefillLoads(planned.sets, previousByExercise.get(planned.id) ?? []);
               const trackingType = planned.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null;
               const entryMode = planned.loadEntryModeSnapshot as LoadEntryModeValue | null;
               const approved = trainingPrescription.safeParse(planned.trainingPrescription).data;
@@ -104,24 +81,27 @@ export async function startWorkout(prisma: PrismaClient, userId: string, workout
               loadEntryModeSnapshot: entryMode,
               loadMultiplierSnapshot: isLegacy ? null : (planned.exerciseRevision?.snapshot as { loadMultiplier?: number } | undefined)?.loadMultiplier ?? planned.exercise.loadMultiplier,
               setLogs: {
-                create: prefilled.map((loadValue, index) => {
-                  const accepted = authorised.find(set=>set.number===index+1);
-                  const working = workingSetBaseline(evidence.insights?.last,index+1,{
-                    plannedLoad:accepted?.load ?? (planned.plannedLoadValue === null ? null : Number(planned.plannedLoadValue)),
-                    target:planned.measurementType === "DURATION" ? accepted?.work ?? planned.targetDurationSeconds ?? 30 : accepted?.work ?? planned.targetReps,
-                    allowedLoads:equipment?.loads,blocked:evidence.progression?.baselineBlocked,
-                  });
+                create: Array.from({ length: planned.sets }, (_, index) => {
+                  const number = index + 1;
+                  const accepted = authorised.find((set) => set.number === number);
+                  const plannedLoad = isLegacy ? planned.plannedWeightKg : planned.plannedLoadValue;
                   const timed = planned.measurementType === "DURATION";
-                  const reps = isLegacy || timed ? planned.targetReps : working.target;
+                  const working = adaptiveSetTarget(evidence.progression, number, {
+                    plannedLoad: accepted?.load ?? (plannedLoad == null ? null : Number(plannedLoad)),
+                    target: accepted?.work ?? (timed ? planned.targetDurationSeconds ?? 30 : planned.targetReps),
+                    allowedLoads: equipment?.loads,
+                  });
                   return {
-                  setNumber: index + 1,
-                  measurementType: planned.measurementType, targetDurationSeconds: timed ? working.target : null,
-                  targetReps: reps,
-                  actualReps: planned.measurementType === "DURATION" ? null : reps,
-                  weightKg: isLegacy ? (planned.preferPlannedLoad && planned.plannedWeightKg !== null ? planned.plannedWeightKg : loadValue ?? planned.plannedWeightKg) : null,
-                  loadValue: isLegacy ? null : working.load,
-                  loadTrackingType: trackingType,
-                }; }),
+                    setNumber: number,
+                    measurementType: planned.measurementType,
+                    targetDurationSeconds: timed ? working.target : null,
+                    targetReps: timed ? planned.targetReps : working.target,
+                    actualReps: timed ? null : working.target,
+                    weightKg: isLegacy ? working.load : null,
+                    loadValue: isLegacy ? null : working.load,
+                    loadTrackingType: trackingType,
+                  };
+                }),
               },
             };
             }),

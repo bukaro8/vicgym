@@ -27,6 +27,7 @@ const command = z.discriminatedUnion("action", [
         minimumRecoveryHours: true,
       })
       .required()
+      .extend({ loadIncreaseExposures: z.number().int().min(2).max(3).optional() })
       .strict(),
   }),
   z.object({ action: z.literal("guidance"), guidance: exerciseGuidance }),
@@ -55,8 +56,11 @@ export async function POST(request: Request) {
           select: { trainingSettings: true },
         });
         const settings = readTrainingSettings(stored?.trainingSettings);
-        if (input.action === "settings")
-          Object.assign(settings, input.settings);
+        if (input.action === "settings") {
+          const { loadIncreaseExposures, ...rest } = input.settings;
+          Object.assign(settings, rest);
+          if (loadIncreaseExposures !== undefined) settings.loadIncreaseExposures = loadIncreaseExposures;
+        }
         if (input.action === "recovery") {
           settings.recovery = input.recovery;
           settings.recoveryAt = new Date().toISOString();

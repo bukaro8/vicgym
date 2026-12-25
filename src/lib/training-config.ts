@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { progressionDefaults } from "./training-methodology";
 
 export const setObservation = z
   .object({
@@ -21,6 +22,7 @@ export const exerciseTrainingConfig = z
     minReps: z.number().int().min(1).max(100),
     maxReps: z.number().int().min(1).max(100),
     pattern: z.enum(["STRAIGHT", "PYRAMID", "REVERSE_PYRAMID"]),
+    repPattern: z.enum(["HISTORICAL", "DESCENDING"]).optional(),
     loads: z.array(resistance).max(200),
   })
   .refine(
@@ -32,7 +34,8 @@ export type ExerciseTrainingConfig = z.infer<typeof exerciseTrainingConfig>;
 export const exerciseGuidance = z.object({ exerciseId:z.uuid(), hold:z.boolean(), notes:z.string().trim().max(500) });
 
 export const trainingSettings = z.object({
-  objective: z.enum(["STRENGTH", "HYPERTROPHY", "GENERAL"]).default("GENERAL"),
+  objective: z.enum(["STRENGTH", "HYPERTROPHY", "GENERAL", "ENDURANCE"]).default("GENERAL"),
+  loadIncreaseExposures: z.number().int().min(2).max(progressionDefaults.exposureWindow).default(progressionDefaults.loadIncreaseExposures),
   exposures: z.number().int().min(2).max(6).default(2),
   minimumRir: z.number().int().min(1).max(4).default(2),
   maxKgStepPercent: z.number().int().min(1).max(25).default(15),

@@ -14,6 +14,7 @@ export type RecordedSet = {
 export type TrainingExposure = {
   date: string;
   plannedSets?: number;
+  baselineOnly?: boolean;
   sets: RecordedSet[];
 };
 export type Comparison =

@@ -1,5 +1,6 @@
+import { progressionDefaults } from "@/lib/training-methodology";
 import { readObservation, type TrainingSettings } from "@/lib/training-config";
-import { recommendProgression } from "@/lib/progression";
+import { recentWorkingHistory, recommendProgression } from "@/lib/progression";
 import type { PrismaClient } from "@/generated/prisma/client";
 import type {
   OfflineCatalogueExercise,
@@ -81,13 +82,11 @@ export async function prepareTrainingInsights(
     freeText?: boolean;
   },
 ) {
-  const eligible = targets.filter(
-    (e) => e.exerciseRevisionId && e.loadTrackingType && e.loadEntryMode,
-  );
+  const eligible = targets;
   if (!eligible.length) return;
   const revisions = await db.exerciseRevision.findMany({
     where: {
-      id: { in: [...new Set(eligible.map((e) => e.exerciseRevisionId!))] },
+      id: { in: [...new Set(eligible.flatMap((e) => e.exerciseRevisionId ? [e.exerciseRevisionId] : []))] },
     },
     select: { id: true, exerciseId: true, snapshot: true },
   });
@@ -101,7 +100,6 @@ export async function prepareTrainingInsights(
     where: {
       ...completedExerciseFilter,
       exerciseId: { in: [...new Set(eligible.map((e) => e.exerciseId))] },
-      exerciseRevisionId: { not: null },
       workoutSession: {
         userId,
         status: "COMPLETED",
@@ -144,6 +142,7 @@ export async function prepareTrainingInsights(
           },
           actualDurationSeconds: true,
           loadValue: true,
+          weightKg: true,
           effort: true,
           trainingObservation: true,
         },
@@ -152,37 +151,37 @@ export async function prepareTrainingInsights(
   });
   const series = new Map<string, Map<string, TrainingExposure>>();
   for (const row of rows) {
-    // Historical backfills describe the catalogue at migration time. Later
-    // workouts actually used the pinned definition, even if it began as a backfill.
-    if (
-      !row.exerciseRevision ||
-      (row.exerciseRevision.provenance === "RECONSTRUCTED" &&
-        row.workoutSession.startedAt < row.exerciseRevision.createdAt)
-    )
-      continue;
+    const legacy = row.loadTrackingTypeSnapshot == null && row.loadEntryModeSnapshot == null;
+    if (!legacy && (!row.loadTrackingTypeSnapshot || !row.loadEntryModeSnapshot)) continue;
+    // Backfilled catalogue details did not exist when the set was logged.
+    // Recorded native load semantics can establish a baseline, but not an increase.
+    const reconstructed = row.exerciseRevision?.provenance === "RECONSTRUCTED" &&
+      row.workoutSession.startedAt < row.exerciseRevision.createdAt;
     const key = seriesKey(
       row.exerciseId,
-      trainingConfiguration(row.exerciseRevision),
+      row.exerciseRevision ? trainingConfiguration(row.exerciseRevision) : "unpinned",
       row.measurementType,
       row.loadTrackingTypeSnapshot,
       row.loadEntryModeSnapshot,
     );
-    const external =
-      row.loadTrackingTypeSnapshot === "KILOGRAM" ||
+    const external = legacy || row.loadTrackingTypeSnapshot === "KILOGRAM" ||
       row.loadTrackingTypeSnapshot === "MACHINE_LEVEL";
     const sets = row.setLogs.flatMap((set) => {
       const work =
         row.measurementType === "DURATION"
           ? set.actualDurationSeconds
           : set.actualReps;
-      const load = set.loadValue == null ? null : Number(set.loadValue);
+      const storedLoad = legacy ? set.weightKg : set.loadValue;
+      const load = storedLoad == null ? null : Number(storedLoad);
       if (
         set.measurementType !== row.measurementType ||
         work == null ||
         work <= 0 ||
         (set.loadTrackingType != null &&
           set.loadTrackingType !== row.loadTrackingTypeSnapshot) ||
-        (external && load === null)
+        (external && !legacy && load === null) ||
+        (load !== null && (!Number.isFinite(load) || load < 0 ||
+          (row.loadTrackingTypeSnapshot === "MACHINE_LEVEL" && !Number.isInteger(load))))
       )
         return [];
       return [
@@ -212,6 +211,7 @@ export async function prepareTrainingInsights(
     const session = sessions.get(row.workoutSession.id) ?? {
       date: row.workoutSession.completedAt!.toISOString(),
       plannedSets: row.plannedSets,
+      ...(reconstructed ? { baselineOnly: true } : {}),
       sets: [],
     };
     session.sets.push(...sets);
@@ -221,21 +221,19 @@ export async function prepareTrainingInsights(
   const asOf = new Date().toISOString();
   for (const e of eligible) {
     const pin = keys.get(e.exerciseRevisionId!);
-    if (pin?.id !== e.exerciseId) continue;
+    if (e.exerciseRevisionId && pin?.id !== e.exerciseId) continue;
     const sessions = series.get(
       seriesKey(
         e.exerciseId,
-        pin.key,
+        pin?.key ?? "unpinned",
         e.measurementType ?? "REPETITIONS",
         e.loadTrackingType,
         e.loadEntryMode,
       ),
     );
     if (settings) {
-      e.deload =
-        settings.recovery === "DELOAD" &&
-        settings.recoveryAt != null &&
-        Date.parse(asOf) - Date.parse(settings.recoveryAt) < 86400000;
+      const recoveryAge = settings.recoveryAt ? Date.parse(asOf) - Date.parse(settings.recoveryAt) : Infinity;
+      e.deload = settings.recovery === "DELOAD" && recoveryAge >= 0 && recoveryAge < 86400000;
       const equipment = (
         revisions.find((r) => r.id === e.exerciseRevisionId)?.snapshot as {
           equipment?: { id: string }[];
@@ -251,33 +249,32 @@ export async function prepareTrainingInsights(
       const guidance = settings.guidance.find(
         (item) => item.exerciseId === e.exerciseId,
       );
-      if ("position" in e && guidance) e.guidance = guidance;
+      if (guidance) e.guidance = guidance;
       const config = settings.exercises.find(
         (c) =>
           c.exerciseId === e.exerciseId &&
           c.revisionId === e.exerciseRevisionId,
       );
-      e.progression = recommendProgression(
-        [...(sessions?.values() ?? [])],
-        config,
-        settings,
-        {
-          asOf,
-          holdWeight: guidance?.hold,
-          restriction: restricted
-            ? "This exercise is restricted in your saved training profile."
-            : restrictions?.freeText
-              ? "Review your recorded exercise restrictions before changing this workload."
-              : undefined,
-          restSeconds:
-            "restSeconds" in e ? e.restSeconds : (e.defaultRestSeconds ?? 60),
-          plannedSets: "plannedSets" in e ? e.plannedSets : 3,
-          objective: settings.objective,
-          loadType: e.loadTrackingType!,
-          loadMode: e.loadEntryMode!,
-          measurement: e.measurementType ?? "REPETITIONS",
-        },
-      );
+      const recorded = recentWorkingHistory([...(sessions?.values() ?? [])], asOf);
+      const working = recorded.filter((item) => !item.sets.some((set) => set.observation?.deload)).slice(0, progressionDefaults.exposureWindow);
+      // Keep the latest exposure as well when it was a deload. Its discomfort
+      // still needs to be considered by the same engine on the offline client.
+      const history = recorded[0] && !working.includes(recorded[0]) ? [recorded[0], ...working] : working;
+      const input = {
+        asOf,
+        holdWeight: guidance?.hold,
+        restriction: restricted ? "This exercise is restricted in your saved training profile." : undefined,
+        reviewRestriction: restrictions?.freeText,
+        restSeconds: "restSeconds" in e ? e.restSeconds : (e.defaultRestSeconds ?? 60),
+        plannedSets: "plannedSets" in e ? e.plannedSets : 3,
+        objective: settings.objective,
+        loadType: e.loadTrackingType,
+        measurement: e.measurementType ?? "REPETITIONS",
+      };
+      const { loadIncreaseExposures, minimumRir, maxKgStepPercent, breakDays, minimumRecoveryHours, recovery, recoveryAt } = settings;
+      const limits = { loadIncreaseExposures, minimumRir, maxKgStepPercent, breakDays, minimumRecoveryHours, recovery, recoveryAt };
+      e.progressionEvidence = { history, config, settings: limits, input };
+      e.progression = recommendProgression(history, config, limits, input);
     }
     if (sessions) e.insights = analyseTraining([...sessions.values()], asOf);
   }

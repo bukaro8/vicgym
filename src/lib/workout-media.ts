@@ -12,15 +12,17 @@ export function refreshWorkoutMedia(local: OfflineWorkout, server: OfflineWorkou
   }
   return { ...local, exercises: local.exercises.map(exercise => {
     const current = media.get(exercise.exerciseId);
-    const fresh = current?.insights && current.exerciseRevisionId === exercise.exerciseRevisionId &&
+    const fresh = (current?.progressionEvidence || current?.insights) && current.exerciseRevisionId === exercise.exerciseRevisionId &&
       current.measurementType === exercise.measurementType && current.loadTrackingType === exercise.loadTrackingType &&
-      current.loadEntryMode === exercise.loadEntryMode && current.insights.asOf >= (exercise.insights?.asOf ?? "");
-    return current ? { ...exercise, ...(fresh ? { insights: current.insights, progression: current.progression, deload: current.deload } : {}), previousPerformance: previousPerformance(exercise), imagePath: current.imagePath, videoPath: current.videoPath } : exercise;
+      current.loadEntryMode === exercise.loadEntryMode && (current.progressionEvidence?.input.asOf ?? current.insights?.asOf ?? "") >=
+      (exercise.progressionEvidence?.input.asOf ?? exercise.insights?.asOf ?? "");
+    return current ? { ...exercise, ...(fresh ? { insights: current.insights, progression: current.progression, progressionEvidence: current.progressionEvidence, guidance: current.guidance, deload: current.deload } : {}), previousPerformance: previousPerformance(exercise), imagePath: current.imagePath, videoPath: current.videoPath } : exercise;
   }), catalogue: local.catalogue?.map(exercise => {
     const current = media.get(exercise.exerciseId);
-    const fresh = current?.insights && current.exerciseRevisionId === exercise.exerciseRevisionId &&
+    const fresh = (current?.progressionEvidence || current?.insights) && current.exerciseRevisionId === exercise.exerciseRevisionId &&
       current.measurementType === exercise.measurementType && current.loadTrackingType === exercise.loadTrackingType &&
-      current.loadEntryMode === exercise.loadEntryMode && current.insights.asOf >= (exercise.insights?.asOf ?? "");
-    return current ? { ...exercise, ...(fresh ? { insights: current.insights, progression: current.progression, deload: current.deload } : {}), previousPerformance: previousPerformance(exercise), imagePath: current.imagePath, videoPath: current.videoPath } : exercise;
+      current.loadEntryMode === exercise.loadEntryMode && (current.progressionEvidence?.input.asOf ?? current.insights?.asOf ?? "") >=
+      (exercise.progressionEvidence?.input.asOf ?? exercise.insights?.asOf ?? "");
+    return current ? { ...exercise, ...(fresh ? { insights: current.insights, progression: current.progression, progressionEvidence: current.progressionEvidence, guidance: current.guidance, deload: current.deload } : {}), previousPerformance: previousPerformance(exercise), imagePath: current.imagePath, videoPath: current.videoPath } : exercise;
   }) };
 }

@@ -1,3 +1,4 @@
+import { trainingConfiguration } from "@/server/training-insights";
 import { memberPreferences } from "./member-preferences";
 import { completedExerciseFilter } from "@/server/performance-history";
 import { measurementLabel } from "@/lib/exercise-measurement";
@@ -115,10 +116,17 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
 
   const historyCache = new Map<string, ReportSet[]>();
   const exerciseIds = [...new Set([...sessions.flatMap((session) => session.exerciseSessions.map((exercise) => exercise.exerciseId)), ...(currentVersion?.days.flatMap((day) => day.workoutExercises.map((item) => item.exerciseId)) ?? [])].filter(Boolean))];
-  const history = exerciseIds.length ? await prisma.exerciseSession.findMany({ where: { ...completedExerciseFilter, exerciseId: { in: exerciseIds }, workoutSession: { userId, status: "COMPLETED", completedAt: { gte: new Date(range.start.getTime() - 84 * 86400000), lt: range.end } } }, orderBy: [{ workoutSession: { completedAt: "asc" } }, { id: "asc" }], include: { workoutSession: { select: { completedAt: true, programVersion: { select: { versionNumber: true, program: { select: { slug: true } } } } } }, exercise: { select: { slug: true } }, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } }) : [];
+  const history = exerciseIds.length ? await prisma.exerciseSession.findMany({ where: { ...completedExerciseFilter, exerciseId: { in: exerciseIds }, workoutSession: { userId, status: "COMPLETED", completedAt: { gte: new Date(range.start.getTime() - 84 * 86400000), lt: range.end } } }, orderBy: [{ workoutSession: { completedAt: "asc" } }, { id: "asc" }], include: { workoutSession: { select: { completedAt: true, programVersion: { select: { versionNumber: true, program: { select: { slug: true } } } } } }, exercise: { select: { slug: true } }, exerciseRevision: {select: {id:true, snapshot:true}}, setLogs: { where: { completedAt: { not: null } }, orderBy: { setNumber: "asc" } } } }) : [];
   const previous = new Map<string, ReportSet[]>();
-  for (const item of history) {
-    const key = `${item.exerciseId}:${item.measurementType ?? "REPETITIONS"}:${item.loadTrackingTypeSnapshot}:${item.loadEntryModeSnapshot}`;
+  const seriesKey = (item: (typeof history)[number]) =>
+    JSON.stringify([item.exerciseId, item.measurementType ?? "REPETITIONS", item.loadTrackingTypeSnapshot,
+      item.loadEntryModeSnapshot, item.exerciseRevision ? trainingConfiguration(item.exerciseRevision) : "unpinned"]);
+  const isWorking = (set: { completedAt: Date | null; trainingObservation?: unknown; measurementType?: string; actualDurationSeconds?: number | null; actualReps?: number | null }) =>
+    set.completedAt && (set.trainingObservation as {kind?:string} | null)?.kind !== "WARMUP" &&
+    (set.measurementType === "DURATION" ? set.actualDurationSeconds ?? 0 : set.actualReps ?? 0) > 0;
+  const comparableHistory = history.map((item) => ({ ...item, setLogs: item.setLogs.filter(isWorking) })).filter((item) => item.setLogs.length);
+  for (const item of comparableHistory) {
+    const key = seriesKey(item);
     historyCache.set(item.id, previous.get(key) ?? []);
     previous.set(key, item.setLogs.map((set) => ({ measurementType: set.measurementType, actualDurationSeconds: set.actualDurationSeconds, setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort })));
   }
@@ -134,7 +142,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
     lines.push(duration.reason ? `Session duration uncertain: ${duration.reason}; logged span ${duration.spanSeconds??"unknown"} seconds (excluded from time total).` : `Recorded session span: ${Math.round(duration.reliableSeconds!/60)} min (includes rests/cardio; not measured active exercise time).`);
     if (session.cardioPlanned) { cardioSeconds += session.cardioDurationSeconds; lines.push(`Cardio: ${session.cardioDurationSeconds ? `${Math.floor(session.cardioDurationSeconds / 60)} min ${session.cardioDurationSeconds % 60} sec` : "planned but not recorded"}`); }
     for (const item of session.exerciseSessions) {
-      const sets: ReportSet[] = item.setLogs.filter((set) => set.completedAt).map((set) => ({ measurementType: set.measurementType, actualDurationSeconds: set.actualDurationSeconds, setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort }));
+      const sets: ReportSet[] = item.setLogs.filter(isWorking).map((set) => ({ measurementType: set.measurementType, actualDurationSeconds: set.actualDurationSeconds, setNumber: set.setNumber, actualReps: set.actualReps, targetReps: set.targetReps, weightKg: set.weightKg === null ? null : Number(set.weightKg), loadValue: set.loadValue === null ? null : Number(set.loadValue), loadTrackingType: item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, loadEntryMode: item.loadEntryModeSnapshot as LoadEntryModeValue | null, notes: set.notes, effort: set.effort }));
       const primary = revisionMuscles(item.exerciseRevision, item.exercise.muscles).filter((muscle) => muscle.role === "PRIMARY").map((muscle) => muscle.muscle.name);
       const secondary = revisionMuscles(item.exerciseRevision, item.exercise.muscles).filter((muscle) => muscle.role === "SECONDARY").map((muscle) => muscle.muscle.name);
       const exercise: ReportExercise = { slug: item.exercise.slug, name: item.exerciseNameSnapshot, targetReps: item.targetReps, restSeconds: item.restSeconds, notes: item.notes, sets, primary, secondary, progression: comparePerformance(sets, historyCache.get(item.id)) };
@@ -145,7 +153,16 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
           completedSets += 1; const kilograms = set.loadTrackingType === "KILOGRAM" ? set.loadValue : set.loadTrackingType === null ? set.weightKg : null; if (set.measurementType !== "DURATION" && set.actualDurationSeconds == null && kilograms !== null && set.actualReps !== null) volume += kilograms * set.actualReps * Number(item.loadMultiplierSnapshot ?? 1);
           primary.forEach((muscle) => primaryTotals.set(muscle, (primaryTotals.get(muscle) ?? 0) + 1)); secondary.forEach((muscle) => secondaryTotals.set(muscle, (secondaryTotals.get(muscle) ?? 0) + 1));
         }
-      } else lines.push("- No completed sets recorded.");
+      } else lines.push("- No valid working sets recorded.");
+      for (const set of item.setLogs.filter((set) => set.completedAt && !isWorking(set))) {
+        const load = formatLoad(item.loadTrackingTypeSnapshot, item.loadEntryModeSnapshot,
+          set.loadValue == null ? null : Number(set.loadValue),
+          { legacyWeightKg: set.weightKg == null ? null : Number(set.weightKg), blank: "unknown load" });
+        const work = set.measurementType === "DURATION" ? `${set.actualDurationSeconds ?? "unknown"}s work` :
+          set.actualReps == null ? "unknown reps" : `${set.actualReps} reps`;
+        const kind = (set.trainingObservation as {kind?:string} | null)?.kind;
+        lines.push(`- Set ${set.setNumber}: ${load} × ${work} · ${kind === "WARMUP" ? "warm-up" : "excluded from working totals"}`);
+      }
       const missed = Math.max(0, item.plannedSets - sets.length); if (missed) incomplete += missed; if (!sets.length) skippedExercises += 1;
       lines.push(`Progression: ${exercise.progression}`);
       for (const set of item.setLogs) {
@@ -165,7 +182,7 @@ export async function getWeeklyReview(prisma: PrismaClient, userId: string, requ
   if (skippedRests || completedRests || adjustedRestSeconds) lines.push("", "## REST INFORMATION", `Completed rest periods: ${completedRests}${knownRestTargets ? ` · average adjusted timer target ${Math.round(completedRestSeconds / knownRestTargets)} sec (${knownRestTargets} known targets)` : ""}`, `Skipped rest periods: ${skippedRests}`, `Net manual rest adjustment: ${adjustedRestSeconds >= 0 ? "+" : ""}${adjustedRestSeconds} sec`, "Timer targets are not measured actual recovery time. Completion acknowledgements may be delayed/offline; wall-clock acknowledgement spans are excluded.");
   lines.push("", "## RECENT COMPARABLE HISTORY", "Up to 3 completed exposures per exercise/load type/entry mode from this week and the preceding 12 weeks. Missing ratings/loads/reps remain unknown; current-week exposures may also appear above.");
   const recent = new Map<string, typeof history>();
-  for (const item of history) { const key = `${item.exerciseId}:${item.measurementType ?? "REPETITIONS"}:${item.loadTrackingTypeSnapshot}:${item.loadEntryModeSnapshot}`; recent.set(key, [...(recent.get(key) ?? []), item].slice(-3)); }
+  for (const item of comparableHistory) { const key = seriesKey(item); recent.set(key, [...(recent.get(key) ?? []), item].slice(-3)); }
   for (const entries of recent.values()) for (const item of entries) lines.push(`- ${item.exercise.slug} · ${localDate(item.workoutSession.completedAt!)} · ${item.workoutSession.programVersion.program.slug} v${item.workoutSession.programVersion.versionNumber} · ${item.loadTrackingTypeSnapshot ?? "LEGACY"}/${item.loadEntryModeSnapshot ?? "LEGACY"} · ${item.setLogs.length}/${item.plannedSets} sets · rest ${item.restSeconds}s: ${item.setLogs.map((set) => `S${set.setNumber} ${formatLoad(item.loadTrackingTypeSnapshot as LoadTrackingTypeValue | null, item.loadEntryModeSnapshot as LoadEntryModeValue | null, set.loadValue === null ? null : Number(set.loadValue), { legacyWeightKg: set.weightKg === null ? null : Number(set.weightKg), blank: "unknown load" })} × ${set.measurementType === "DURATION" ? `${set.actualDurationSeconds ?? "unknown"}s work` : `${set.actualReps ?? "unknown"}/${set.targetReps} target`} · ${set.effort ? effortLabel[set.effort] : "unrated"}`).join("; ")}${item.notes ? ` · Notes: ${item.notes}` : ""}`);
   if (!recent.size) lines.push("No recent comparable exposures available. Do not infer a trend.");
   if (sessions.some((session) => session.exerciseSessions.some((item) => item.exerciseRevision?.provenance === "RECONSTRUCTED"))) {

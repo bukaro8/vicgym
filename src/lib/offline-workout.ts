@@ -1,3 +1,4 @@
+import { adaptiveSetTarget } from "./progression";
 import { setObservation, type SetObservation } from "./training-config";
 import { validateSetMeasurement } from "@/lib/exercise-measurement";
 import { setEffortSchema, type SetEffortValue } from "@/lib/set-effort";
@@ -50,17 +51,28 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
   if (workout.exercises.some((item) => item.exerciseId === catalogueExercise.exerciseId)) throw new Error("This exercise is already in the workout.");
   const id = crypto.randomUUID();
   const position = Math.max(0, ...workout.exercises.map((item) => item.position)) + 1;
-  const sets = Array.from({ length: AD_HOC_DEFAULT_SETS }, (_, index): OfflineSet => ({
-    id: crypto.randomUUID(), setNumber: index + 1, targetReps: catalogueExercise.defaultTargetReps,
-    measurementType: catalogueExercise.measurementType, targetDurationSeconds: catalogueExercise.defaultDurationSeconds, actualDurationSeconds: null,
-    actualReps: catalogueExercise.measurementType === "DURATION" ? null : catalogueExercise.defaultTargetReps, weightKg: null, loadValue: null,
-    loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
-    completedAt: null, notes: null,
-  }));
+  const timed = catalogueExercise.measurementType === "DURATION";
+  const sets = Array.from({ length: AD_HOC_DEFAULT_SETS }, (_, index): OfflineSet => {
+    const setNumber = index + 1;
+    const target = adaptiveSetTarget(catalogueExercise.progression, setNumber, {
+      plannedLoad: null,
+      target: timed ? catalogueExercise.defaultDurationSeconds ?? 30 : catalogueExercise.defaultTargetReps,
+      allowedLoads: catalogueExercise.progressionEvidence?.config?.loads,
+    });
+    return {
+      id: crypto.randomUUID(), setNumber, targetReps: timed ? catalogueExercise.defaultTargetReps : target.target,
+      measurementType: catalogueExercise.measurementType, targetDurationSeconds: timed ? target.target : null,
+      actualDurationSeconds: null, actualReps: timed ? null : target.target, weightKg: null, loadValue: target.load,
+      loadTrackingType: catalogueExercise.loadTrackingType, loadEntryMode: catalogueExercise.loadEntryMode,
+      completedAt: null, notes: null,
+    };
+  });
   const created: OfflineExercise = {
     previousPerformance: catalogueExercise.previousPerformance,
     insights: catalogueExercise.insights,
     progression: catalogueExercise.progression,
+    progressionEvidence: catalogueExercise.progressionEvidence,
+    guidance: catalogueExercise.guidance,
     deload: catalogueExercise.deload,
     id, repMode:catalogueExercise.repMode, exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, slug: catalogueExercise.slug, name: catalogueExercise.name,
     measurementType: catalogueExercise.measurementType, targetDurationSeconds: catalogueExercise.defaultDurationSeconds,
@@ -77,7 +89,7 @@ export async function addExerciseLocally(sessionId: string, catalogueExercise: O
     payload: {
       exerciseRevisionId: catalogueExercise.exerciseRevisionId, exerciseId: catalogueExercise.exerciseId, position, plannedSets: created.plannedSets,
       targetDurationSeconds: created.targetDurationSeconds, targetReps: created.targetReps, restSeconds: created.restSeconds, autoRest: created.autoRest,
-      sets: sets.map((set) => ({ id: set.id, setNumber: set.setNumber, targetReps: set.targetReps, actualReps: set.actualReps })),
+      sets: sets.map(({ id, setNumber, targetReps, targetDurationSeconds, loadValue }) => ({ id, setNumber, targetReps, targetDurationSeconds, loadValue })),
     },
   }]);
   return created;

@@ -1,4 +1,4 @@
-import type { Progression } from "./progression";
+import type { Progression, ProgressionEvidence } from "./progression";
 import type { SetObservation } from "./training-config";
 import type { TrainingInsights } from "./training-performance";
 
@@ -44,16 +44,19 @@ export type OfflineExercise = {
   previousPerformance?: string[];
   insights?: TrainingInsights;
   progression?: Progression;
+  progressionEvidence?: ProgressionEvidence;
   deload?: boolean;
 };
 
 export type OfflineCatalogueExercise = {
+  guidance?: OfflineExercise["guidance"];
   aliases?: string[];
   muscles?: {name:string;role:string}[];
   equipment?: string[];
   previousPerformance?: string[];
   insights?: TrainingInsights;
   progression?: Progression;
+  progressionEvidence?: ProgressionEvidence;
   deload?: boolean;
   repMode?: "TOTAL" | "PER_SIDE";
   measurementType?: "REPETITIONS" | "DURATION"; defaultDurationSeconds?: number | null;

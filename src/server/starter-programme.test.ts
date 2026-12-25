@@ -36,11 +36,11 @@ describe("starter programme generator", () => {
     const workoutProgramFindFirst = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce({ id: "program-1" });
     const workoutProgramUpdate = vi.fn().mockResolvedValue({ id: "program-1" });
     const tx = {
-      appSettings: { upsert: appSettingsUpsert, update: vi.fn() },
+      appSettings: { upsert: appSettingsUpsert, update: vi.fn(), findUnique: vi.fn().mockResolvedValue(null) },
       workoutProgram: { findFirst: workoutProgramFindFirst, create: vi.fn().mockResolvedValue({ id: "program-1", versions: [{ id: "version-1", versionNumber: 1 }] }), updateMany: vi.fn(), update: workoutProgramUpdate },
       programVersion: { findFirst: vi.fn().mockResolvedValue({ id: "version-1" }) },
       exercise: { findMany: vi.fn().mockResolvedValue(catalogue.map((exercise) => ({ ...exercise, equipment: { type: exercise.equipmentType }, muscles: [{ muscle: { slug: exercise.primaryMuscle } }] }))) },
-      onboardingProfile: { upsert: vi.fn() },
+      onboardingProfile: { upsert: vi.fn(), findUnique: vi.fn().mockResolvedValue(null) },
     };
     const prisma = { $transaction: (callback: (value: typeof tx) => unknown) => callback(tx) };
     const result = await generateAndActivateStarterProgramme(prisma as never, "user-1", answers);

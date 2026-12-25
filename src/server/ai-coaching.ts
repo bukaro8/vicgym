@@ -74,10 +74,17 @@ export async function exportAiCoachingContext(db: PrismaClient, actor: Authentic
     if (mode === "review" && !program?.activeVersion)
         throw new LibraryConflict("Assign an active programme before reviewing it.");
     const weeklyReview = mode === "review" ? await getWeeklyReview(db, userId, undefined, { includeCatalogue: false, includeImportInstructions: false }) : null;
+    const trainingSettings = readTrainingSettings(training?.trainingSettings);
     const context = {
         mode,
         memberExercisePreferences: preferences,
-        exerciseGuidance: readTrainingSettings(training?.trainingSettings).guidance,
+        exerciseGuidance: trainingSettings.guidance,
+        progressionSettings: {
+            objective: trainingSettings.objective,
+            loadIncreaseExposures: trainingSettings.loadIncreaseExposures,
+            maxKgStepPercent: trainingSettings.maxKgStepPercent,
+            exercises: trainingSettings.exercises,
+        },
         profileReadiness: readiness,
         profileSource: profile ? "stored onboarding/coaching profile" : "missing profile row; no personal data inferred",
         weeklyReview,

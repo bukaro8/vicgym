@@ -191,7 +191,7 @@ it("accepts a cached suggestion into inputs without completing or changing the p
   configureOfflineOwner("test-user");
   await clearPrivateOfflineData();
   const saved = structuredClone(snapshot);
-  saved.exercises[0].progression = {exposures:3,category:"maintain",rest:null,recoveryReason:null,sets:[{
+  saved.exercises[0].progression = {methodologyVersion:"1.0",reviewReason:null,baseline:null,exposures:3,category:"maintain",rest:null,recoveryReason:null,sets:[{
     number:1,work:11,load:8,applicable:true,category:"reps",decision:"Increase repetitions",reason:"Three sets at target.",
   }]};
   await putOfflineWorkout(saved);
@@ -205,4 +205,12 @@ it("accepts a cached suggestion into inputs without completing or changing the p
   const after = await getOfflineWorkout(saved.id);
   expect(after?.exercises[0].sets[0]).toMatchObject({targetReps:12,completedAt:null});
   expect(await getOfflineOutbox()).toHaveLength(0);
+
+  fireEvent.change(card.getByLabelText("Set 1 weight per dumbbell (kg)"), { target: { value: "20" } });
+  fireEvent.click(card.getByRole("button", { name: "Complete set 1" }));
+  fireEvent.click(screen.getByRole("button", { name: "Moderate" }));
+  await waitFor(async () => expect((await getOfflineWorkout(saved.id))?.exercises[0].sets[0])
+    .toMatchObject({ targetReps: 12, actualReps: 11, loadValue: 20, effort: "MODERATE" }));
+  expect((await getOfflineOutbox()).find((mutation) => mutation.type === "UPSERT_SET")?.payload)
+    .toMatchObject({ actualReps: 11, loadValue: 20 });
 });
